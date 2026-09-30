@@ -1,12 +1,14 @@
 # Design notes for the next version (30 Sep 2026)
 
-Four decisions discussed with the owner after the overnight build. Each note says what was decided, what is still open, and what to build first.
+Four decisions discussed with the owner after the overnight build, and what was built and measured for each.
 
 | Note | Question | Status |
 | --- | --- | --- |
-| [Q1_INPUT_FORMAT.md](Q1_INPUT_FORMAT.md) | Loading any swarm's logs | Decided: the Hugging Face AI Village layout is the default. Built: `--village`, `stemma validate`, `reads.jsonl` support, canary export to this layout with a round-trip test. |
-| [Q2_CLAIM_MATCHING.md](Q2_CLAIM_MATCHING.md) | Matching reworded claims; are embeddings worthwhile? | Researched and tested (4 experiments): embeddings are a weak signal here; exact matching plus an LLM judge is the recommended design. |
-| [Q3_SPREAD_MODEL.md](Q3_SPREAD_MODEL.md) | Tracing every claim, per-agent timelines, link probabilities, copying versus independent discovery | Design written; distinctive-detail markers prototyped; an early claim that the o3 trace missed the fake hash's first posting was wrong and is corrected in the note. |
-| [Q4_FAIR_TEST.md](Q4_FAIR_TEST.md) | A fair test against a strong LLM | Design written. Built: task packs, masking, own-seed mode, lenient key, Stemma answering packs. Found: the overnight score relied on answer-key hints (0.778 falls to about 0.60, or 0.41 with names masked, after the exposure-timing fix), the answer key itself misses some mentions, and exposure was counted before the actual read (fixed). Audit checklist: KEY_AUDIT_SAMPLE.md. Analyst sessions not launched (needs go-ahead). |
+| [Q1_INPUT_FORMAT.md](Q1_INPUT_FORMAT.md) | Loading any swarm's logs | Decided: the Hugging Face AI Village layout is the default. Built: `--village`, `stemma validate`, `stemma convert` (flat log plus YAML mapping), `reads.jsonl`, optional tables, plain or gzipped JSON Lines, test-swarm export; round-trip tests. |
+| [Q2_CLAIM_MATCHING.md](Q2_CLAIM_MATCHING.md) | Matching reworded claims; are embeddings worthwhile? | Researched and tested (4 experiments): embeddings are a weak signal inside one swarm; exact matching plus an LLM judge is the recommended design. The judge is available as an option (`--judge`, `--expand`); neither is a net gain yet on the lenient score. |
+| [Q3_SPREAD_MODEL.md](Q3_SPREAD_MODEL.md) | Every claim, per-agent timelines, link probabilities, copying versus independent discovery | Built: distinctive-detail markers and marker expansion, ranked alternative parents, independent-source counts (match the key on 366 of 366 corroborated mentions; shown in reports). Not built: tracing every claim without a seed; calibrated link probabilities. |
+| [Q4_FAIR_TEST.md](Q4_FAIR_TEST.md) | A fair test against a strong LLM | Run: 10 blind Opus analysts on test packs; rebuilt answer key; causal re-runs. Current result on the rebuilt key: Stemma leads except on the lenient score with names hidden (0.85 against 0.95). Claims are usually overdetermined; Stemma's top 3 candidates contain a real cause in 39 of 40 testable cases. Next: repeat analyst runs (needs the owner's go-ahead). |
 
-Also: [O3_GROUND_TRUTH_CHECK.md](O3_GROUND_TRUTH_CHECK.md), three re-derived o3 rows confirmed against the raw public API.
+Also: [O3_GROUND_TRUTH_CHECK.md](O3_GROUND_TRUTH_CHECK.md) (three re-derived o3 rows confirmed against the raw public API) and [KEY_AUDIT_SAMPLE.md](KEY_AUDIT_SAMPLE.md) (40 judge-versus-key disagreements, marked).
+
+Correction: an earlier claim that the o3 trace missed the fake hash's first posting was wrong (see the Q3 note).
