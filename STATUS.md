@@ -16,7 +16,7 @@ Updated: see git log. Times are PT (29/30 Sep 2026).
 - [x] M4 Evaluation (final ~03:15, after review fixes): five real LLM canary runs, 24 claims: Stemma edge F1 0.751 (rules only 0.778), timestamp 0.007, LLM analyst 0.126; held-out seeds 2+3: 0.733 / 0.762 / 0.014 / 0.145. o3 hop recall 23/24.
 - [x] M5 Reports: swimlane tree, key-hops view, ladder, correction-reach matrix, coverage, checks; HTML + PNG per ledger in `out/reports/`.
 - [x] M6 Write-up (23:55): README, WRITEUP (under 800 words), DEMO_SCRIPT.
-- [~] M7 Morning report drafted (final checks at 08:30)
+- [x] M7 Morning report (08:28): final pytest (35 passed) and eval recorded in MORNING_REPORT.md
 - [x] S1 discovery scan (`python -m stemma discover`; `docs/DISCOVERY.md`): new episode "Environment Matrix" false action claim (Aug 2025).
 - [x] S2 PROV-JSON + Docent-style export (`python -m stemma export`).
 - [x] S3 corroboration canary config (`--config corroboration`; `docs/CANARY.md`).
