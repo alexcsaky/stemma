@@ -152,4 +152,6 @@ Effect (rules only, all 24 claims; earlier tables in this note are from before t
 | Fair-test packs, names visible (strict / lenient) | 0.583 / 0.687 | 0.600 / 0.710 | 20/24 | 13/32 |
 | Fair-test packs, masked (strict / lenient) | 0.402 / 0.495 | 0.412 / 0.514 | 16/24 | 13/32 |
 
+Mention judge after the fix, all five masked packs (cached judge answers, no new calls): rules only strict F1 0.412, lenient 0.514; with the judge 0.436 and 0.567 (precision 0.400 to 0.467, recall 0.426 to 0.409), origin 16/24 both.
+
 The overnight `eval/results.json` and `MORNING_REPORT.md` figures predate this fix.
