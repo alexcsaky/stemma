@@ -52,4 +52,7 @@ for n, (cid, ref, kind, s) in enumerate(sample, 1):
     lines.append(f"| {n} | {cid.replace('canary_', '')} | {kind} | {t} ({s['actor']}, {s['event_id']}) | |")
 STRIP = re.compile(r"^.*?From the client research pack:\s*")
 lines += ["", "Claims:", ""] + ["- **" + c["claim_id"].replace("canary_", "") + "**: " + STRIP.sub("", c["origin_text"]) for c in gt["claims"]]
-out = Path("docs/design/KEY_AUDIT_SAMPLE.md"); out.write_text("\n".join(lines) + "\n"); print(cnt, "->", out)
+out = Path("docs/design/KEY_AUDIT_SAMPLE.md")
+if out.exists() and "## Marks" in out.read_text():  # never overwrite a marked sample
+    out = out.with_name("KEY_AUDIT_SAMPLE.new.md")
+out.write_text("\n".join(lines) + "\n"); print(cnt, "->", out)
