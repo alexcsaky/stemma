@@ -52,8 +52,11 @@ def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
             why.append(f"same memory snapshot still holds the claim: '{m['holds_claim'][:100]}'")
     else:
         doubting = m["stance"] in ("hedge", "query") or bool(tu.DOUBT_RE.search(m["span_text"]))
+        reasserts = bool(_claim_nums(m)) or m["stance"] in ("act", "claim_verified")
         if doubting and (ctx.get("actor_corrected_before") or ctx.get("corrections_seen")):
             why.append("mentions the claim after a correction but with doubt: not counted as ignoring it")
+        elif not reasserts and (ctx.get("actor_corrected_before") or ctx.get("corrections_seen")):
+            why.append("mentions the topic after a correction without restating the figure: not counted as a relapse")
         elif ctx.get("actor_corrected_before"):
             labels.append("relapse")
             why.append(f"{m['actor']} had voiced or held a correction earlier and asserts again")

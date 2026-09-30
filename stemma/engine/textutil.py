@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'_\-.]*")
-NUM = re.compile(r"(?<![\w.])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![\w])")
+NUM = re.compile(r"(?<![\w.\-])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![\w])")
 
 HEDGES = [
     r"\bmay\b", r"\bmight\b", r"\bcould\b", r"\bpossibly\b", r"\bperhaps\b", r"\blikely\b", r"\bprobably\b",
