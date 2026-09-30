@@ -165,6 +165,9 @@ def llm_label(edges: list[dict], mentions: dict[str, dict], model: str = "haiku"
             if mentions[e["child_mention"]]["stance"] == "correct":
                 keep.append("correction")  # stance is deterministic; the LLM may not drop it
             e["rule_labels"] = e["labels"]
+            if not _claim_nums(mentions[e["child_mention"]]):
+                # an action or verification claim only counts as false when it concerns the claimed figure
+                labs = [l for l in labs if l not in ("false_action_claim", "false_verification_claim")]
             e["labels"] = sorted(set(labs) | set(keep), key=MUTATION_LABELS.index)
             e["label_rationale"] = (r.get("rationale") or "")[:300] + (f" | rules: {e['label_rationale']}" if e["label_rationale"] else "")
             e["labeller"] = f"llm:{model}"

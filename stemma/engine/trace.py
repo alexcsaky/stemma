@@ -152,7 +152,7 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
     mentions = find_mentions(events, seed, dedupe_memory=fam != "canary")
     expo = Exposure(events, fam)
     n_other = 0
-    if use_llm and seed.extra.get("lineage_check", fam == "canary"):
+    if use_llm and seed.extra.get("lineage_check", False):
         from stemma.engine.parents import assign_lineages
 
         n_other = assign_lineages(mentions)
