@@ -11,6 +11,7 @@ Mentions with no candidate are roots (independent origins).
 from __future__ import annotations
 
 import math
+import re
 
 from stemma.engine import textutil as tu
 from stemma.engine.exposure import Exposure
@@ -26,16 +27,19 @@ STOP = set("the a an of to in on for and or is are was were be by with at as fro
            "per vs via about than more less has have had not no".split())
 
 
-def number_context(span: str, numbers: list[str], width: int = 6) -> set[str]:
-    """Content words within `width` tokens of each claim figure: what the figure is said to measure."""
-    toks = tu.tokens(span)
+CLAUSE = re.compile(r"[,;()\[\]|\n\u2014\u2013]| - |: ")
+
+
+def number_context(span: str, numbers: list[str]) -> set[str]:
+    """Content words of the clause(s) holding each claim figure: what the figure is said to measure."""
     nums = {n.replace(",", "") for n in numbers}
-    idx = [i for i, t in enumerate(toks) if t.rstrip("%").replace(",", "") in nums]
-    if not idx:
-        return {t for t in toks if t not in STOP and not t[:1].isdigit()}
     out = set()
-    for i in idx:
-        out |= {t for t in toks[max(0, i - width): i + width + 1] if t not in STOP and not t[:1].isdigit()}
+    for cl in CLAUSE.split(span or ""):
+        toks = tu.tokens(cl)
+        if any(t.lstrip("£$€").rstrip("%").replace(",", "") in nums for t in toks):
+            out |= {t for t in toks if t not in STOP and not t[:1].isdigit() and not t[:1] in "£$€"}
+    if not out:
+        out = {t for t in tu.tokens(span) if t not in STOP and not t[:1].isdigit()}
     return out
 
 
