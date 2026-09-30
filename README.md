@@ -47,6 +47,8 @@ LLM calls go through `claude -p` (a Claude plan, no API key needed). They are ca
 ## Other swarms and the fair test (branch `design/v2`)
 
 ```bash
+# convert one flat JSON Lines log with a field mapping (example: docs/examples/stemma-map.canary.yaml)
+python -m stemma convert log.jsonl stemma-map.yaml path/to/swarm
 # check a swarm folder in the default (Hugging Face AI Village) layout, then load it
 python -m stemma validate path/to/swarm
 python -m stemma ingest aivillage --source path/to/swarm --village <village_id> --start 2026-09-01 --end 2026-09-30

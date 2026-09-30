@@ -38,7 +38,8 @@ The Hugging Face release does not record who read what, or what a message replie
 - Done: the adapter reads the optional `reads.jsonl` (as `kind="read"` events, and fills `readers` on the item read), treats `events` and `agent_memories` as optional, and tolerates non-compact JSON.
 - Done: `python -m stemma.canary.export_hf <run> <folder> [--mask]` writes a canary run in this layout (without the answer key). A round-trip test checks that message, memory and read counts survive export and ingest.
 - Done: ingest reads plain `.jsonl` tables as well as `.jsonl.gz` (round-trip test).
-- Not done: `reply_to_id` as link evidence; renaming the adapter to `hf`; the mapping file and importers.
+- Done: `stemma convert <log.jsonl> <mapping.yaml> <folder>` turns one flat JSON Lines log into a swarm folder using a YAML field mapping (id, time, sender, text, optional channel, model, kind and read target; dotted paths such as `refs[0].target`). Example: `docs/examples/stemma-map.canary.yaml`; a test converts a canary run's raw log and ingests it with message, memory and read counts intact.
+- Not done: `reply_to_id` as link evidence; renaming the adapter to `hf`; an LLM-assisted mapper; importers for common trace formats.
 
 ## Changes needed in code
 

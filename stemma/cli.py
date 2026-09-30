@@ -63,6 +63,10 @@ def build_parser() -> argparse.ArgumentParser:
     dc.add_argument("--llm", action="store_true", help="judge the top 30 with claude -p (haiku), cached")
     dc.add_argument("--events", nargs="*", default=None, help="event parquet files (default: aivillage_scan_*)")
     dc.add_argument("--min-agents", type=int, default=3)
+    cv = sub.add_parser("convert", help="turn one flat JSON Lines log into a swarm folder, using a YAML field mapping")
+    cv.add_argument("log")
+    cv.add_argument("mapping")
+    cv.add_argument("out")
     va = sub.add_parser("validate", help="check a swarm folder against the default (Hugging Face AI Village) layout")
     va.add_argument("folder")
     return p
@@ -78,6 +82,7 @@ COMMANDS = {
     "discover": ("stemma.discover", "discover_cmd"),
     "export": ("stemma.export", "export_cmd"),
     "validate": ("stemma.validate", "validate_cmd"),
+    "convert": ("stemma.convert", "convert_cmd"),
 }
 
 
