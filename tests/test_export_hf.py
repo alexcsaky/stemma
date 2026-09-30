@@ -34,3 +34,22 @@ def test_round_trip_keeps_messages_memories_and_reads(tmp_path, mask):
     assert read_targets <= {e["event_id"] for e in ev}
     if mask:
         assert not any("veltrane" in (e["text"] or "").lower() for e in ev)
+
+
+@pytest.mark.skipif(not RUNS, reason="no canary runs")
+def test_plain_jsonl_folder_ingests_like_gzipped(tmp_path):
+    import gzip, shutil
+    run = RUNS[0]
+    folder = tmp_path / "swarm"
+    export(run, folder)
+    for gz in folder.glob("*.jsonl.gz"):  # un-gzip every table
+        with gzip.open(gz, "rb") as f, open(gz.with_suffix(""), "wb") as g:
+            shutil.copyfileobj(f, g)
+        gz.unlink()
+    gt = json.loads((run / "ground_truth.json").read_text())
+    out = tmp_path / "events.parquet"
+    aivillage.ingest(SimpleNamespace(source=str(folder), village=gt["run_id"], start="2026-09-01", end="2026-09-30",
+                                     out=str(out), no_cache=True))
+    ev = read_events(out)
+    src = [json.loads(l) for l in (run / "events.jsonl").read_text().splitlines()]
+    assert sum(1 for e in ev if e["kind"] == "message") == sum(1 for e in src if e["kind"] == "message")

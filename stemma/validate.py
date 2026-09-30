@@ -57,8 +57,6 @@ def check(folder: Path) -> dict:
             lines.append(f"FAIL  {name}: " + ("empty" if not rows else f"rows lack {', '.join(missing)}"))
         else:
             lines.append(f"OK    {name}: {p.name}")
-        if p.suffix != ".gz":
-            lines.append(f"WARN  {name}: plain .jsonl; `ingest aivillage` currently reads only .jsonl.gz (gzip it first)")
         if name == "chat_messages" and rows:
             if not any(("agent_speaker_id" in r) or ("user_speaker_id" in r) for r in rows):
                 ok = False

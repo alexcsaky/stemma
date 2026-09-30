@@ -37,7 +37,9 @@ The Hugging Face release does not record who read what, or what a message replie
 - Done: `stemma validate <folder>` checks a folder against this spec and says what each gap costs.
 - Done: the adapter reads the optional `reads.jsonl` (as `kind="read"` events, and fills `readers` on the item read), treats `events` and `agent_memories` as optional, and tolerates non-compact JSON.
 - Done: `python -m stemma.canary.export_hf <run> <folder> [--mask]` writes a canary run in this layout (without the answer key). A round-trip test checks that message, memory and read counts survive export and ingest.
-- Not done: `reply_to_id` as link evidence; renaming the adapter to `hf`; plain `.jsonl` in ingest; the mapping file and importers.
+- Done: ingest reads plain `.jsonl` tables as well as `.jsonl.gz` (round-trip test).
+- Done: ingest reads plain `.jsonl` tables as well as `.jsonl.gz` (round-trip test).
+- Not done: `reply_to_id` as link evidence; renaming the adapter to `hf`; the mapping file and importers.
 
 ## Changes needed in code
 

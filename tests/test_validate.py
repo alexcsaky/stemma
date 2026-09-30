@@ -26,7 +26,6 @@ def test_minimal_folder_is_valid_and_reports_gaps(tmp_path):
     assert res["ok"], res["lines"]
     text = "\n".join(res["lines"])
     assert "reads: absent" in text and "grade C at best" in text
-    assert "WARN  chat_messages: plain .jsonl" in text
     assert res["villages"] == ["v1"]
 
 

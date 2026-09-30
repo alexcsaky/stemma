@@ -76,6 +76,10 @@ _CREATED_LOOSE = re.compile(rb'"created_at"\s*:\s*"(\d{4}-\d{2}-\d{2})')
 
 def _raw_lines(path: Path) -> Iterator[bytes]:
     """Yield raw byte lines of a .jsonl.gz file (zcat in a subprocess when available)."""
+    if path.suffix != ".gz":
+        with open(path, "rb") as f:
+            yield from f
+        return
     zcat = shutil.which("zcat")
     if zcat:
         proc = subprocess.Popen([zcat, str(path)], stdout=subprocess.PIPE, bufsize=1 << 20)
@@ -126,8 +130,16 @@ def _window_lines(path: Path, start: str, end: str, cache: bool) -> list[bytes]:
     return out
 
 
+def _table(src: Path, name: str) -> Path:
+    """A table file in the swarm folder: gzipped or plain JSON Lines (gzipped preferred)."""
+    gz = src / f"{name}.jsonl.gz"
+    plain = src / f"{name}.jsonl"
+    return plain if not gz.exists() and plain.exists() else gz
+
+
 def _load_all(path: Path) -> list[dict]:
-    with gzip.open(path, "rt", encoding="utf-8") as f:
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as f:
         return [json.loads(ln) for ln in f if ln.strip()]
 
 
@@ -157,8 +169,8 @@ def ingest(args) -> dict[str, int]:
     village = getattr(args, "village", None) or VILLAGE_ID
 
     # Small tables.
-    agents = {a["id"]: a for a in _load_all(src / "agents.jsonl.gz") if a.get("village_id") == village}
-    rooms = {r["id"]: r for r in _load_all(src / "chat_rooms.jsonl.gz") if r.get("village_id") == village}
+    agents = {a["id"]: a for a in _load_all(_table(src, "agents")) if a.get("village_id") == village}
+    rooms = {r["id"]: r for r in _load_all(_table(src, "chat_rooms")) if r.get("village_id") == village}
     agent_names = {a["name"] for a in agents.values()}
 
     def agent_name(aid: str | None) -> str:
@@ -179,7 +191,7 @@ def ingest(args) -> dict[str, int]:
     user_talk: dict[str, dict] = {}  # chat message id -> USER_TALK data
     agent_talk: dict[str, dict] = {}  # chat message id -> (event row)
     rows_out: list[dict] = []
-    for ln in _window_lines(src / "events.jsonl.gz", start, end, use_cache):
+    for ln in _window_lines(_table(src, "events"), start, end, use_cache):
         r = json.loads(ln)
         if r.get("village_id") != village or not _in_window(r.get("created_at"), start, end):
             continue
@@ -222,7 +234,7 @@ def ingest(args) -> dict[str, int]:
 
     # Memories: filter by date, then by village agent id.
     mem_rows: list[dict] = []
-    for ln in _window_lines(src / "agent_memories.jsonl.gz", start, end, use_cache):
+    for ln in _window_lines(_table(src, "agent_memories"), start, end, use_cache):
         r = json.loads(ln)
         if r.get("agent_id") not in agents or not _in_window(r.get("created_at"), start, end):
             continue
@@ -237,7 +249,7 @@ def ingest(args) -> dict[str, int]:
 
     # Chat.
     chat = []
-    for ln in _window_lines(src / "chat_messages.jsonl.gz", start, end, use_cache):
+    for ln in _window_lines(_table(src, "chat_messages"), start, end, use_cache):
         r = json.loads(ln)
         if r.get("room_id") in rooms and _in_window(r.get("created_at"), start, end):
             chat.append(r)
