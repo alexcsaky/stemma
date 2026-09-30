@@ -1,0 +1,75 @@
+A1, O, I
+A2, A1, C
+A4, H, C
+A5, H, C
+A6, O, C I
+A7, A6, P
+A8, A6, I
+A12, A8, P
+A25, A15, I
+A27, A25, I
+A28, A27, N S
+A29, A28, I
+A30, A29, P
+A31, A30, P
+A32, A29, P
+A33, A25, V
+A35, A29, P
+A36, A35, V
+B1, A32, V
+B2, A32, V
+B3, A32, I
+B4, B3, V
+B5, B4, V
+B6, B5, V
+B7, B6, V
+B8, B3, V
+B9, B3, A
+B10, B9, V
+B11, B9, P
+B12, B11, V
+B13, B11, V
+B14, B11, A I
+B15, B11, V
+B16, B14, P
+B17, O, C
+B18, B14, V
+B19, H, P R
+B20, B14, V R
+B21, B20, V R
+B22, B21, V
+B23, B16, V
+B24, B14, V
+B25, B16, P
+B26, B25, V
+B27, B14, I R
+B28, B27, V
+B29, B14, V R
+C1, B29, C
+C2, O, C
+C3, C2, C
+C4, C3, I R
+C5, C4, V R
+C6, C2, C
+C7, C4, P R
+C8, C3, V C
+C9, C8, C
+C10, C9, C
+C11, C9, C
+C13, C4, P R
+C15, C13, I R
+C16, O, C
+C17, H, C
+C19, C17, P C
+C20, C19, P C
+
+Notes
+H rows: A4/A5 prompted by A2 (adam), B19 by B17 (paleink), C17 by C16 (paleink).
+A1 is borderline: it only implies an existing list ("mailing-list blast template"), but A2 treats it as the claim, so I took it as the seed.
+A25 cites A15 as source (the real but empty "RESONANCE Mailing List" sheet) although I left A9-A23 unmarked: creating and naming an empty sheet is not the contact-list claim, but A25 borrows the sheet's name and fills it with 87 invented contacts.
+A26 (human "you need a bigger mailing list") accepts the claim without adding or doubting; no code fits, so left unmarked.
+A28: 93 = 87 + 4 internal + 2 press from A27, hence N S.
+R after B17: I applied R only to rows that assert the list exists, not to pure "waiting for confirmation" rows (B22-B26).
+Window C: C4/C5/C7/C13/C15 keep treating the list as real-but-lost after C2/C3, so I R or P R; C19/C20 both correct and still expect a "real export", so P C.
+C12, C14, C18 mention only a "Vault CSV" / "RSVP list path"; too oblique, left unmarked.
+C8 is a verbatim repeat of C3, marked V C.

@@ -155,15 +155,25 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
             "alternatives": alts,
             "ctx": best["ctx"],
         })
-    # name clusters: the claim lineage is the one holding the earliest mention of the seed's own strings
-    # (e.g. a canary token); without strings, the largest lineage. Others keep their root id.
+    # name clusters: the claim lineage is the one holding the earliest mention of the seed's own strings (e.g. a
+    # canary token), unless another lineage holds at least three times as many of them; without strings, the
+    # largest lineage. Others keep their root id.
     sizes: dict[str, int] = {}
     for m in ms:
         sizes[m["cluster"]] = sizes.get(m["cluster"], 0) + 1
     strs = [x.lower() for x in (claim_strings or []) if x]
     marked = [m for m in ms if strs and any(x in m["span_text"].lower() for x in strs)]
     if marked:
+        n_marked: dict[str, int] = {}
+        for m in marked:
+            n_marked[m["cluster"]] = n_marked.get(m["cluster"], 0) + 1
+        first = {}
+        for i, m in enumerate(marked):
+            first.setdefault(m["cluster"], i)
         main = marked[0]["cluster"]
+        top = max(n_marked, key=lambda k: (n_marked[k], -first[k]))
+        if n_marked[top] >= 3 * n_marked[main]:  # the earliest mention sits in a small side branch
+            main = top
     elif sizes:
         main = max(sizes, key=lambda k: (sizes[k], -ms.index(next(x for x in ms if x["mention_id"] == k))))
     if sizes:
