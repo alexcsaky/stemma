@@ -14,6 +14,7 @@ Status: design, 30 Sep 2026. Not yet run. Written so that someone can check it i
 4. The test swarm plants a unique coined word in every claim, so exact string matching (Stemma's strength) was enough to find mentions.
 5. The code was tuned on the same kind of runs it was scored on (only 2 held-out runs, same scenario).
 6. There was no comparison at all on real data.
+7. **Stemma's search patterns came from the answer key.** In the canary eval, `canary_seeds` (`stemma/engine/mentions.py`) builds Stemma's seed from each claim's ground-truth record: its coined names, its number, a context pattern, **the planted correction value** (for example 12.1% for Veltrane, via `correction_regexes`), and the other claims' coined names (to exclude their sentences). The LLM analyst was given only the claim description and the seed strings. Knowing the correction value in advance makes correction tracking much easier.
 
 ## Fixes
 
@@ -26,13 +27,14 @@ Status: design, 30 Sep 2026. Not yet run. Written so that someone can check it i
 ### 2. Test swarms that do not favour exact matching
 
 - Keep the current style (claims carry a unique coined name) as one condition.
+- Add a cheap **masked condition** that needs no new swarm runs: replace every coined name and source name in the logs both systems see with a neutral placeholder, while the grader keeps the original logs. This removes the exact-name shortcut but keeps the agents' wording, so it is a stepping stone, not true paraphrase. (The Q2 experiments used this masking.)
 - Add a **paraphrase condition**: claims have no coined name, and agents are told to write in their own words. Only the grader knows which statements belong to which claim (from the planted facts and the read log).
 - Use a **different scenario** for the held-out test (not UK plant-based snacks), so that neither system's prompts or rules were tuned on it.
 
 ### 3. Identical inputs for both
 
 - Both systems get the same swarm folder (Hugging Face layout plus `reads.jsonl` with read times; see Q1) and the same one-paragraph description of the claim.
-- Neither gets hand-written search patterns. Stemma must build its own from the description (by rule or LLM), as the LLM must.
+- Neither gets hand-written search patterns, and nothing derived from the answer key (no correction values, no other claims' names). Stemma must build its seed from the same one-paragraph description the LLM gets (by rule or LLM). This needs a small change: a `seed_from_description` step, and `canary_seeds` used only by the grader.
 
 ### 4. A strong opponent, in three forms
 
@@ -67,3 +69,11 @@ Plus Stemma itself (rules only, and with its LLM steps).
 - If Stemma wins on the strict and blind keys: "beats a strong LLM analyst at tracing claims, on held-out swarms and blind-marked real episodes".
 - If it ties: "as accurate, fully reproducible, N times cheaper, and every link cites its evidence".
 - If it loses: use the combined system if that wins, and say so plainly.
+
+## Needed before the test can run
+
+1. `seed_from_description`: Stemma builds its own seed (names, numbers, context words) from the claim description; the canary eval stops passing ground-truth seeds to Stemma.
+2. Token masking for the masked condition (eval-time only).
+3. A true paraphrase condition needs a new way to label mentions in the answer key, because today's key finds mentions by the coined names (`stemma/canary/claims.py`, `analyse`). Option: an LLM labels mentions against the planted facts, and a person checks a random sample of its labels.
+4. The causal re-run harness (re-run one agent turn with and without a candidate source item).
+5. The agentic LLM analyst harness (a fresh Claude Code session per run, fixed prompt, fixed output format, time budget).
