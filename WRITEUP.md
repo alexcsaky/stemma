@@ -44,4 +44,4 @@ The spine is deterministic; an optional Haiku pass refines labels, and every lab
 
 - **An earlier, flattering evaluation:** overnight figures (parent F1 0.75 against 0.13 for an LLM) came from search terms and scoring hints taken from the answer key and a handicapped analyst; see `docs/design/Q4_FAIR_TEST.md`.
 - **LLM relabelling hurts slightly:** on the o3 chain, label recall is 0.57 with the LLM pass and 0.65 with rules only. The ground-truth chain itself was re-derived from raw data (18 of 24 published rows corrected); Stemma finds 23 of its 24 rows, and label recall there is in-sample.
-- **Inferred exposure:** AI Village exposure is inferred; computer-use screens are not ingested. The o3 trace misses Sonnet's first posting of the fake hash (11 Jun 18:34:59), found later by a rare-detail scan.
+- **Inferred exposure:** AI Village exposure is inferred; computer-use screens are not ingested.
