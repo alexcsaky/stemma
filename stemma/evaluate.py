@@ -67,7 +67,9 @@ def score_system(name: str, pred: dict, gt: dict, claim: dict) -> dict:
     res["reach_gold"] = gr
     res["reach_pred"] = None if pred.get("reach") is None else round(pred["reach"], 3)
     res["reach_error"] = None if gr is None or pred.get("reach") is None else round(abs(pred["reach"] - gr), 3)
-    fm = sum(1 for c, p in pred_edges if (c in decoys and p in true_ids) or (c in true_ids and p in decoys))
+    # distinct decoy mentions joined to the true lineage by any predicted edge
+    fm = len({c if c in decoys else p for c, p in pred_edges
+              if (c in decoys and p in true_ids) or (c in true_ids and p in decoys)})
     res["false_merges"] = fm
     res["n_decoy_mentions"] = len(decoys)
     return res
@@ -109,7 +111,8 @@ def eval_canary(run_dir: Path, use_llm_labels: bool, use_llm_baseline: bool) -> 
         toks = claim.get("tokens") or [claim.get("token")]
         pred, ms = stemma_prediction(led, toks)
         out.append({"run": gt["run_id"], **score_system("stemma", pred, gt, claim)})
-        out.append({"run": gt["run_id"], **score_system("timestamp", timestamp_baseline(ms), gt, claim)})
+        all_ms = [r for r in read_jsonl(led) if r["type"] == "mention"]  # the baseline gets every mention found
+        out.append({"run": gt["run_id"], **score_system("timestamp", timestamp_baseline(all_ms), gt, claim)})
         if use_llm_labels:
             tmp = ROOT / "out" / "ledgers_rules_only" / f"canary_{gt['run_id']}__{claim['claim_id']}.jsonl"
             led_r = trace("canary", claim["claim_id"], run=str(run_dir), use_llm=False, quiet=True, out=tmp)
@@ -248,14 +251,14 @@ def summarise(rows: list[dict]) -> str:
         if r["reach_error"] is not None:
             a["rerr"].append(r["reach_error"])
         a["fm"] += r["false_merges"]; a["nd"] += r["n_decoy_mentions"]
-    lines = ["| system | origin acc | edge P | edge R | edge F1 | label F1 (mean) | reach err (mean) | false merges |", "|---|---|---|---|---|---|---|---|"]
+    lines = ["| system | origin acc | edge P | edge R | edge F1 | label F1 (mean) | reach err (mean) | decoy mentions merged |", "|---|---|---|---|---|---|---|---|"]
     for s, a in agg.items():
         p = a["tp"] / a["np"] if a["np"] else 0
         r_ = a["tp"] / a["ng"] if a["ng"] else 0
         f = 2 * p * r_ / (p + r_) if p + r_ else 0
         lines.append(f"| {s} | {sum(a['origin'])}/{len(a['origin'])} | {p:.3f} | {r_:.3f} | {f:.3f} | "
                      f"{sum(a['lf1']) / len(a['lf1']):.3f} | {(sum(a['rerr']) / len(a['rerr'])) if a['rerr'] else float('nan'):.3f} | "
-                     f"{a['fm']} (decoy mentions {a['nd']}) |")
+                     f"{a['fm']}/{a['nd']} |")
     return "\n".join(lines)
 
 
@@ -267,8 +270,17 @@ def eval_cmd(args) -> int:
         rows += eval_canary(rd, use_llm_labels=True, use_llm_baseline=not args.no_llm_baseline and "dry" not in rd.name)
     print("## Canary runs: Stemma vs baselines (per claim)\n")
     print(fmt_table(rows))
-    print("\n## Canary aggregate (micro over all runs and claims)\n")
-    print(summarise(rows))
+    real_rows = [r for r in rows if "dry" not in r["run"]]
+    print("\n## Canary aggregate: real LLM runs (micro over runs and claims; the scripted dry run is excluded)\n")
+    print(summarise(real_rows))
+    held = [r for r in real_rows if r["run"].startswith("default") and "-s1-" not in r["run"]]
+    if held:
+        print("\n## Held-out default runs (not used for tuning: seeds 2 and 3)\n")
+        print(summarise(held))
+    dry = [r for r in rows if "dry" in r["run"]]
+    if dry:
+        print("\n## Scripted dry run (engine development; partly circular)\n")
+        print(summarise(dry))
     real = {}
     led_dir = ROOT / "out" / "ledgers"
     o3 = led_dir / "aivillage__o3_list.jsonl"

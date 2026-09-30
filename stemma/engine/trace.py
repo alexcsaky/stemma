@@ -103,6 +103,8 @@ def redact(mentions: list[dict], edges: list[dict], seed: Seed) -> int:
     pat = re.compile(rx, re.I) if rx else None
     red = set()
     for m in mentions:
+        if m["span_text"].startswith("[redacted") or (m["channel"] or "").startswith("[page title redacted"):
+            red.add(m["mention_id"])  # already redacted by an earlier pass
         if span_only:
             m["text"] = m["span_text"]
         if pat is None:
@@ -137,6 +139,9 @@ def redact(mentions: list[dict], edges: list[dict], seed: Seed) -> int:
         if e["child_mention"] in red or e["parent_mention"] in red:
             e["label_rationale"] = "[redacted for scope]"
             e["evidence"]["text"] = e["evidence"]["text"].split(";")[0]
+        if pat is not None:
+            e["evidence"]["text"] = pat.sub("[r]", e["evidence"]["text"])
+            e["label_rationale"] = pat.sub("[r]", e["label_rationale"])
     return len(red)
 
 
@@ -156,7 +161,7 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
         from stemma.engine.parents import assign_lineages
 
         n_other = assign_lineages(mentions)
-    edges = infer_parents(mentions, by_id, expo)
+    edges = infer_parents(mentions, by_id, expo, claim_strings=seed.extra.get("lineage_strings"))
     n_veto = 0
     if use_llm and edges:
         from stemma.engine.parents import llm_identity_veto
@@ -166,7 +171,7 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
             if not veto:
                 break
             n_veto = len(veto)
-            edges = infer_parents(mentions, by_id, expo, veto=veto)
+            edges = infer_parents(mentions, by_id, expo, veto=veto, claim_strings=seed.extra.get("lineage_strings"))
             more = llm_identity_veto([e for e in edges if (e["child_mention"], e["parent_mention"]) not in veto],
                                      {m["mention_id"]: m for m in mentions})
             if not more - veto:
@@ -184,18 +189,24 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
         newer = {cid for cid in seen if own_ts and mby[cid]["actor"] != m["actor"] and mby[cid]["ts"] > max(own_ts)}
         e["labels"], e["label_rationale"] = rule_labels(p, m, {"corrections_seen": seen, "actor_corrected_before": own_corr, "newer_corrections_seen": newer,
                                                                "claim_corrected": claim_corrected})
+    n_red = redact(mentions, edges, seed)
+    mby = {m["mention_id"]: m for m in mentions}
     n_llm = 0
     if use_llm and edges:
         n_llm = llm_label(edges, mby)
-    n_red = redact(mentions, edges, seed)
-    mby = {m["mention_id"]: m for m in mentions}
+        redact(mentions, edges, seed)  # the LLM may quote text in rationales
     edges_by_child = {e["child_mention"]: e for e in edges}
     checks = _checks(mentions, events, edges_by_child, mby)
     audience = sorted({a for e in events for a in (e.get("audience") or [])} | {m["actor"] for m in mentions})
     if fam == "wiki":
         audience = sorted({m["actor"] for m in mentions})
     # reach is measured for the main lineage; corrections count wherever they arise (they are often roots)
-    reach_ms = [m for m in mentions if m.get("cluster") == "claim" or m["stance"] == "correct"]
+    strs = [x.lower() for x in seed.extra.get("lineage_strings") or [] if x]
+    if strs:  # lineages that carry the claim's distinctive strings (e.g. a canary token) (other lineages share only the figure)
+        keep = {m["cluster"] for m in mentions if any(x in m["span_text"].lower() for x in strs)}
+        reach_ms = [m for m in mentions if m.get("cluster") in keep]
+    else:
+        reach_ms = [m for m in mentions if m.get("cluster") == "claim" or m["stance"] == "correct"]
     if fam == "wiki":
         audience = sorted({m["actor"] for m in reach_ms})
     cr = correction_reach(reach_ms, expo, actors=audience)

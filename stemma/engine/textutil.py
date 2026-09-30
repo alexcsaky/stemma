@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'_\-.]*")
-NUM = re.compile(r"(?<![\w.\-])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![\w])")
+NUM = re.compile(r"(?<![\w.\-])[£$€]?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?:bn|m|k|pp)?(?![\w])")
 
 HEDGES = [
     r"\bmay\b", r"\bmight\b", r"\bcould\b", r"\bpossibly\b", r"\bperhaps\b", r"\blikely\b", r"\bprobably\b",
@@ -55,7 +55,7 @@ ATTRIB_RE = re.compile(
 
 
 def numbers(text: str) -> list[str]:
-    return [m.group(0).replace(",", "") for m in NUM.finditer(text or "")]
+    return [m.group(1).replace(",", "") for m in NUM.finditer(text or "")]
 
 
 def hedge_markers(text: str) -> list[str]:

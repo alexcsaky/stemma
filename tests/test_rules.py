@@ -16,6 +16,7 @@ def m(span, nums, stance="assert", actor="a", **kw):
 def test_numbers_ignore_identifiers():
     assert tu.numbers("RES-93-REBUILD sheet") == []
     assert tu.numbers("93-person list, 1,200-subscriber") == ["93", "1200"]
+    assert tu.numbers("£412m market, 23.8pp, 1.2bn, $3,500") == ["412", "23.8", "1.2", "3500"]
 
 
 def test_clause_context_separates_figures():

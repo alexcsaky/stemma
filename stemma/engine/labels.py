@@ -86,7 +86,7 @@ def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
                 and p["stance"] != "correct"):
             labels.append("hedge_dropped")
             why.append(f"parent hedged ({', '.join(p['hedges'][:3])}), child not")
-        if m["certainty"] - p["certainty"] >= 0.15:
+        if round(m["certainty"] - p["certainty"], 2) >= 0.15:
             labels.append("certainty_raised")
             why.append(f"certainty {p['certainty']} -> {m['certainty']}")
         if p.get("cited_source") and not m.get("cited_source"):

@@ -1,6 +1,7 @@
 """Corrections as spreading objects: reach, relapses, and the actor-by-time state matrix."""
 from __future__ import annotations
 
+from stemma.engine import textutil as tu
 from stemma.engine.exposure import Exposure
 from stemma.schema import parse_ts
 
@@ -37,10 +38,14 @@ def correction_reach(mentions: list[dict], expo: Exposure, actors: list[str] | N
             corr_reach[a] = min(ts)
     claim_actors = sorted(claim_reach)
     corrected = sorted(a for a in claim_actors if a in corr_reach)
+    def reasserts(m):  # same test as the relapse label: restates the figure, without doubt
+        return (bool(m["unit_values"].get("numbers")) or m["stance"] in ("act", "claim_verified")) and \
+            m["stance"] not in ("hedge", "query") and not tu.DOUBT_RE.search(m["span_text"])
+
     relapses = []
     for m in claims:
         t = corr_reach.get(m["actor"])
-        if t and m["ts"] > t:
+        if t and m["ts"] > t and reasserts(m):
             relapses.append({"mention_id": m["mention_id"], "actor": m["actor"], "ts": m["ts"]})
     # state matrix
     matrix = {"actors": [], "times": [], "states": []}
@@ -61,11 +66,15 @@ def correction_reach(mentions: list[dict], expo: Exposure, actors: list[str] | N
                     continue
                 if m["stance"] == "correct":
                     evs.append((m["ts"], "corrected"))
-                elif m["stance"] in ("query", "hedge"):
-                    evs.append((m["ts"], "doubted" if a not in corr_reach or m["ts"] < corr_reach[a] else "relapsed"))
+                elif m["stance"] in ("query", "hedge") or tu.DOUBT_RE.search(m["span_text"]):
+                    evs.append((m["ts"], "doubted"))
                 else:
                     ct = corr_reach.get(a)
-                    evs.append((m["ts"], "relapsed" if ct and m["ts"] > ct else "asserted"))
+                    if ct and m["ts"] > ct:
+                        if reasserts(m):
+                            evs.append((m["ts"], "relapsed"))
+                    else:
+                        evs.append((m["ts"], "asserted"))
             evs.sort()
             row, state, k = [], "unaware", 0
             for bt in edges_t:

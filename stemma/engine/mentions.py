@@ -66,8 +66,12 @@ def canary_seeds(run_dir: Path) -> dict[str, Seed]:
             correction_exclude_regexes=[r"(?i)\b(?:%s)" % "|".join(others)] if others else [],
             numbers=[str(c.get("number"))] if c.get("number") else [],
             description=f"canary claim {c['claim_id']} (token {c.get('token')})",
+            extra={"lineage_strings": [t for t in (c.get("tokens") or [c.get("token")]) if t]},
         )
     return out
+
+
+CLAUSE_SEP = re.compile(r"(?<!\d),|,(?!\d{3})|[;()\n]")
 
 
 def _added_lines(prev: str, cur: str) -> str:
@@ -162,12 +166,14 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
                 if holds_claim:
                     break
         nums = tu.numbers(span)
-        claim_nums = [n for n in nums if not seed.numbers or n in seed.numbers]
+        seed_nums = {str(n).replace(",", "") for n in seed.numbers}
+        claim_nums = [n for n in nums if not seed_nums or n in seed_nums]
         if not claim_nums:
             # token-only mention: take the figures in the clause around the match (e.g. a drifted number)
-            c_lo = max(text.rfind(c, 0, m.start()) for c in ",;(\n") + 1
-            c_his = [i for i in (text.find(c, m.end()) for c in ",;)\n") if i != -1]
-            claim_nums = tu.numbers(text[c_lo:min(c_his) if c_his else len(text)])[:3]
+            seps = [x.start() for x in CLAUSE_SEP.finditer(text)]
+            c_lo = max([i for i in seps if i < m.start()], default=-1) + 1
+            c_hi = min([i for i in seps if i >= m.end()], default=len(text))
+            claim_nums = tu.numbers(text[c_lo:c_hi])[:3]
         uv = {"numbers": claim_nums}
         out.append({
             "mention_id": f"{seed.seed_id}:{ev['event_id']}",

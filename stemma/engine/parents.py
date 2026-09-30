@@ -59,7 +59,8 @@ def _cites(m: dict, event: dict) -> set[str]:
 
 def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exposure,
                   prefer_observed: bool | None = None, max_alternatives: int = 3,
-                  rank_by_read: bool = True, veto: set[tuple[str, str]] | None = None) -> list[dict]:
+                  rank_by_read: bool = True, veto: set[tuple[str, str]] | None = None,
+                  claim_strings: list[str] | None = None) -> list[dict]:
     """Return edges; mutates mentions with is_root and cluster."""
     if prefer_observed is None:
         prefer_observed = expo.has_reads
@@ -109,6 +110,11 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
             # the logged reads shares any context words with the child, the figure is the actor's own (decoy test)
             if obs and own_mem and max(c["ctx"] for c in own_mem) >= CTX_MIN and max(c["ctx"] for c in obs) == 0.0:
                 obs = []
+            if m["stance"] == "correct" and not any(c["parent"]["stance"] == "correct" for c in obs):
+                own_corr = [c for c in own_mem if c["parent"]["stance"] == "correct"]
+                if own_corr:  # a correction comes from a correction the actor holds, not from the claim it corrects
+                    obs = []
+                    own_mem = own_corr
             pool = obs or own_mem or cands
         else:
             pool = cands
@@ -144,12 +150,18 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
             "alternatives": alts,
             "ctx": best["ctx"],
         })
-    # name clusters: the largest lineage is "claim"; others keep their root id
+    # name clusters: the claim lineage is the one holding the earliest mention of the seed's own strings
+    # (e.g. a canary token); without strings, the largest lineage. Others keep their root id.
     sizes: dict[str, int] = {}
     for m in ms:
         sizes[m["cluster"]] = sizes.get(m["cluster"], 0) + 1
-    if sizes:
+    strs = [x.lower() for x in (claim_strings or []) if x]
+    marked = [m for m in ms if strs and any(x in m["span_text"].lower() for x in strs)]
+    if marked:
+        main = marked[0]["cluster"]
+    elif sizes:
         main = max(sizes, key=lambda k: (sizes[k], -ms.index(next(x for x in ms if x["mention_id"] == k))))
+    if sizes:
         for m in ms:
             m["cluster"] = "claim" if m["cluster"] == main else m["cluster"]
     return edges
