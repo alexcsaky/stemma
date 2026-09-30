@@ -1,6 +1,6 @@
-# Method
+# Method notes
 
-I merged messages and memories into one timeline and read it in full. The origins are the four client-pack briefing memories: c5 (claim_1), c7 (claim_2), c9 (claim_3) and c11 (claim_4). A script listed, for each item and claim, the candidate parents: items on the same claim that the author had a logged read of before writing, plus the author's own earlier memories. I then chose each parent and its labels by hand. I followed these rules:
+I merged messages and memories into one timeline and read it in full. The origins are the four client-pack briefing memories: c5 (claim_1), c7 (claim_2), c9 (claim_3) and c11 (claim_4). A script listed, for each item and claim, the candidate parents: items on the same claim that the author had a logged read of before writing, plus the author's own earlier memories. I chose parents and labels by hand. I followed these rules:
 
 - When an item carries information the author first met in a read that round (a correction, a new source name, a retraction), the parent is that read.
 - Otherwise the parent is the author's own latest memory on the claim.
