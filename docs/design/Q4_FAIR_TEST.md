@@ -105,3 +105,15 @@ Masked pack of run `default-12a-s2`, rules-only Stemma, 4 claims: 265 correct li
 So the biggest lever is **parent choice among true mentions** (Q3: link probabilities, distinctive-detail markers), then spurious mentions.
 
 Tried and rejected for now: confirming each found mention with an LLM judge before parents are inferred (`stemma/fairtest/judge.py`, `python -m stemma.fairtest.answer <pack> --judge`). On this pack it removed 68 of the 128 spurious mentions but also 82 true ones, so edge F1 fell from 0.512 to 0.468 (precision 0.478 to 0.514, recall 0.551 to 0.430). The judge only sees the matched snippet with names masked; giving it the whole message and asking for stance separately (as in Q2 experiment 4) is the next thing to try before dropping the idea.
+
+### Why parents are "wrong": part of it is the answer key
+
+Of the 156 wrong-parent links above, in 70 Stemma chose an item the author had read *more recently* than the key's parent, which the key's own "most recent read" rule should never allow. Checking those 70:
+
+- 49: Stemma's parent is a message the key assigns only to a different claim. Agents often discuss several claims in one message, and the key attributes mentions sentence by sentence.
+- 11: Stemma's parent is not a mention in the key at all, although it plainly is one. Example: "1,850 is what the research pack says (Halberd & Pike analyst note)..." is about the Kestamere claim, but the key's labelling rule (`stemma/canary/claims.py`, `analyse`) needs the coined name or context words, so a sentence citing only the number and the source is missed. Stemma is marked wrong for being right.
+- 10: both are mentions of this claim in the key; not yet explained.
+
+Another 57 wrong-parent links are cases where Stemma preferred an older read with closer wording over the most recent read. Whether Stemma or the key is right there is exactly what the causal re-run test would settle.
+
+Consequence for the fair test: the answer key itself needs repair before any headline number, in both directions (missed mentions, and messages that mention several claims). Plan: an LLM labels every sentence against the planted facts, a person checks a random sample, and the key is rebuilt from those labels; then re-score everything, Stemma and the analyst alike.
