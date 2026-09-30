@@ -149,7 +149,7 @@ Effect (rules only, all 24 claims; earlier tables in this note are from before t
 | Own seeds, scorer picks lineage | 0.693 | 0.715 | 23/24 | 19/32 |
 | Own seeds, Stemma's own "claim" lineage | 0.597 | 0.617 | 20/24 | 13/32 |
 | Names masked, Stemma's own "claim" lineage | 0.412 | 0.422 | 16/24 | 13/32 |
-| Fair-test packs, names visible (strict / lenient) | 0.583 / 0.687 | see `eval/fairtest_stemma.md` | | |
+| Fair-test packs, names visible (strict / lenient) | 0.583 / 0.687 | 0.600 / 0.710 | 20/24 | 13/32 |
 | Fair-test packs, masked (strict / lenient) | 0.402 / 0.495 | 0.412 / 0.514 | 16/24 | 13/32 |
 
 The overnight `eval/results.json` and `MORNING_REPORT.md` figures predate this fix.
