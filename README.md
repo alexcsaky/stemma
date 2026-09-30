@@ -44,6 +44,21 @@ pytest -q
 
 LLM calls go through `claude -p` (a Claude plan, no API key needed). They are cached on disk under `cache/llm/` and logged to `costs.jsonl`. Use `--no-llm` on `trace` for rule-only labels.
 
+## Other swarms and the fair test (branch `design/v2`)
+
+```bash
+# check a swarm folder in the default (Hugging Face AI Village) layout, then load it
+python -m stemma validate path/to/swarm
+python -m stemma ingest aivillage --source path/to/swarm --village <village_id> --start 2026-09-01 --end 2026-09-30
+
+# fair-test task pack for one canary run (swarm folder + TASK.md, answer key kept outside), and Stemma's answer
+python -m stemma.fairtest.pack runs/canary/<run> out/fairtest/<run>-masked --mask
+python -m stemma.fairtest.answer out/fairtest/<run>-masked
+python scripts/fairtest_stemma.py        # all runs, masked and unmasked -> eval/fairtest_stemma.md
+```
+
+Design notes and experiment results: `docs/design/README.md`.
+
 ## Layout
 
 | Path | What |
@@ -75,4 +90,5 @@ LLM calls go through `claude -p` (a Claude plan, no API key needed). They are ca
 - `docs/FINDINGS_NOTES.md`: correction reach per ground-truth correction, and the hand-checked label precision sample.
 - `docs/INTERFACES.md`: data contracts between components.
 - `DECISIONS.md`: every judgement call made during the build.
+- `docs/design/`: decisions and experiments for the next version (input format, claim matching, spread model, fair test).
 - `ground_truth/`: the o3 list chain (with its raw-data re-derivation) and the wiki counts.
