@@ -46,7 +46,12 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
             m = re.search(r"board:(\S+?)\)", d)
             team = {e["actor"] for e in events if m and e["channel"] == f"board:{m.group(1)}"}
             evs = [e for e in events if not team or e["actor"] in team]
-            seeds[k].strings = judged_sentences(evs, strip.sub("", d))
+            judged = judged_sentences(evs, strip.sub("", d))
+            # same decoy gate as exact matches: a judged sentence carrying the claim's number needs a content word
+            sd = seeds[k]
+            vals = [re.compile(r) for r in sd.regexes[:sd.extra.get("value_patterns", 0)]]
+            ctx = re.compile(sd.context_regex) if sd.context_regex else None
+            seeds[k].strings = [x for x in judged if not (ctx and any(v.search(x) for v in vals) and not ctx.search(x))]
     # trace() loads its inputs through load_dataset; point it at this pack's events and seeds for the call.
     original, original_find = trace_mod.load_dataset, trace_mod.find_mentions
 

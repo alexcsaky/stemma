@@ -266,3 +266,5 @@ Against the blind analysts, current Stemma (decoy gate and correction anchor on)
 | original | visible | Stemma (rules only) | **0.720** | **0.904** | 12/12 | **1/32** |
 
 Caveat as before: both rules were designed after seeing the analysts' results; the dev/test split limits that. The remaining masked gap (lenient 0.822 against 0.946) is now mostly recall: mentions Stemma never finds without distinctive names.
+
+LLM-judge expansion (`fairtest.answer --expand`), masked default packs, rebuilt key, after the anchor: rules only lenient F1 0.822 (precision 0.964, recall 0.716, decoys 2/32); with expansion 0.822 (0.875, 0.776, 8/32); with expansion and the decoy gate applied to judged sentences 0.800 (0.875, 0.738, 3/32). The judge adds recall but also sentences about other claims, so it is not a net gain yet; it stays optional and off by default.
