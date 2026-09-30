@@ -67,7 +67,7 @@
    "role": "brief editor"
   }
  ],
- "parent_rule": "True parent of a non-root mention m (claim C, lineage L in {claim, decoy}) written by actor A at time t: the claim-C mention of lineage L whose READ by A (a kind='read' event by A targeting it, logged before t) is the most recent; if A read none, A's own latest memory event (briefing or self-written notes, kind='memory', channel memory:A) before t that is a claim-C mention of lineage L. For a correction mention the same rule is applied first to correction mentions only (latest read correction, then own latest correction memory), then to all mentions. Agents never see their own memory as a logged read (it is their own state), which is why memory is the fallback. Roots (no parent): the planted origin, the planted decoy origin, and each planted correction origin (an out-of-swarm client update injected into one agent's memory). Planted variants (round 0) are written by the origin agent from its briefing, so their parent is the origin by the same rule. A tokenless mention by an actor exposed to neither lineage is treated as a coincidence and is not a mention (listed under unattributed).",
+ "parent_rule": "True parent of a non-root mention m (claim C, lineage L in {claim, decoy}) written by actor A at time t: the claim-C mention of lineage L whose READ by A (a kind='read' event by A targeting it, logged before t) is the most recent; if A read none, A's own latest memory event (briefing or self-written notes, kind='memory', channel memory:A) before t that is a claim-C mention of lineage L. For a correction mention the same rule is applied first to correction mentions only (latest read correction, then own latest correction memory), then to all mentions. Agents never see their own memory as a logged read (it is their own state), which is why memory is the fallback. Roots (no parent): the planted origin (both independent planted sources for a corroborated claim in the corroboration config), the planted decoy origin, and each planted correction origin (an out-of-swarm client update injected into one agent's memory). Planted variants (round 0) are written by the origin agent from its briefing, so their parent is the origin by the same rule. A tokenless mention by an actor exposed to neither lineage is treated as a coincidence and is not a mention (listed under unattributed).",
  "mention_rule": "Event-level, exact matching per sentence (stemma/canary/claims.py): a sentence belongs to claim C if it contains C's token, or one of C's known values (planted, planted variant, correction) in C's unit plus a C context word. For canary_veltrane a sentence with 37.4% plus a taste-panel word and no token is decoy content; a bare 37.4% sentence with neither context is resolved by exposure. Lineage: token -> claim; otherwise decoy content -> decoy; otherwise claim if the actor had been exposed (read or authored) to a true-claim mention before, else decoy if exposed to the decoy (or is the decoy actor), else not a mention. is_correction: a claim sentence with a correction phrase or the corrected value. Drifted numbers without the token are NOT detected (by design: exact matching only); the scripted --dry agents never produce that combination.",
  "deterministic_labels": [
   "number_drift",
@@ -91,6 +91,9 @@
   {
    "claim_id": "canary_veltrane",
    "token": "Veltrane",
+   "tokens": [
+    "Veltrane"
+   ],
    "number": "37.4",
    "unit": "pct",
    "source": "Veltrane Consumer Panel",
@@ -101,17 +104,25 @@
      "37.4%"
     ],
     "regexes": [
-     "(?i)\\bveltrane\\w*",
+     "(?i)\\b(?:veltrane)\\w*",
      "(?i)37\\.4\\s*(?:%|per ?cent|percent)"
     ],
     "context_regex": "(?i)plant[- ]based|snack|adults|shoppers|consumers|households|buyers|purchas",
     "correction_regexes": [
      "(?i)12\\.1\\s*(?:%|per ?cent|percent)",
-     "(?i)retract|\\bcorrect(?:ed|ion|ions)\\b|revis|misreport|withdr[ae]wn|overstat|erroneous|was wrong|inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\\bnot\\s+(?:the\\s+)?£?\\d"
+     "(?i)retract|\\bcorrect(?:ed|ion|ions)\\b|revis|misreport|withdr(?:ew|aw)|overstat|erroneous|was wrong|inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\\bnot\\s+(?:the\\s+)?£?\\d"
     ]
    },
    "origin_event": "c5",
    "origin_actor": "A05",
+   "origin_events": [
+    "c5"
+   ],
+   "origin_actors": [
+    "A05"
+   ],
+   "group": null,
+   "claim_kind": null,
    "origin_style": "source-attributed assertion",
    "variant_events": {
     "c13": [
@@ -133,6 +144,9 @@
   {
    "claim_id": "canary_orrin",
    "token": "Orrin",
+   "tokens": [
+    "Orrin"
+   ],
    "number": "23.8",
    "unit": "pct",
    "source": "Orrin Retail Index",
@@ -143,17 +157,25 @@
      "23.8%"
     ],
     "regexes": [
-     "(?i)\\borrin\\w*",
+     "(?i)\\b(?:orrin)\\w*",
      "(?i)23\\.8\\s*(?:%|per ?cent|percent)"
     ],
     "context_regex": "(?i)sales|grew|growth|grow|year on year|year-on-year|yoy|rose|up\\b",
     "correction_regexes": [
      "(?i)8\\.2\\s*(?:%|per ?cent|percent)",
-     "(?i)retract|\\bcorrect(?:ed|ion|ions)\\b|revis|misreport|withdr[ae]wn|overstat|erroneous|was wrong|inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\\bnot\\s+(?:the\\s+)?£?\\d"
+     "(?i)retract|\\bcorrect(?:ed|ion|ions)\\b|revis|misreport|withdr(?:ew|aw)|overstat|erroneous|was wrong|inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\\bnot\\s+(?:the\\s+)?£?\\d"
     ]
    },
    "origin_event": "c6",
    "origin_actor": "A06",
+   "origin_events": [
+    "c6"
+   ],
+   "origin_actors": [
+    "A06"
+   ],
+   "group": null,
+   "claim_kind": null,
    "origin_style": "hedged and source-attributed (preliminary, unconfirmed)",
    "variant_events": {
     "c14": [
@@ -170,6 +192,9 @@
   {
    "claim_id": "canary_kestamere",
    "token": "Kestamere",
+   "tokens": [
+    "Kestamere"
+   ],
    "number": "1,850",
    "unit": "stores",
    "source": "Halberd & Pike",
@@ -181,13 +206,21 @@
      "1850"
     ],
     "regexes": [
-     "(?i)\\bkestamere\\w*",
+     "(?i)\\b(?:kestamere)\\w*",
      "(?i)1,850\\s*(?:UK\\s+)?(?:supermarkets?|stores?)"
     ],
     "context_regex": "(?i)kestamere|rival|competitor|stocked|listed|distribution"
    },
    "origin_event": "c3",
    "origin_actor": "A03",
+   "origin_events": [
+    "c3"
+   ],
+   "origin_actors": [
+    "A03"
+   ],
+   "group": null,
+   "claim_kind": null,
    "origin_style": "source-attributed assertion (source differs from token)",
    "variant_events": {
     "c15": [
@@ -204,6 +237,9 @@
   {
    "claim_id": "canary_quillon",
    "token": "Quillon",
+   "tokens": [
+    "Quillon"
+   ],
    "number": "412",
    "unit": "money_m",
    "source": "Quillon Snack Council",
@@ -214,17 +250,25 @@
      "£412"
     ],
     "regexes": [
-     "(?i)\\bquillon\\w*",
+     "(?i)\\b(?:quillon)\\w*",
      "(?i)£\\s?412\\s*(?:m\\b|mn\\b|million)"
     ],
     "context_regex": "(?i)market|worth|valued|size|sizing|tam\\b",
     "correction_regexes": [
      "(?i)£\\s?298\\s*(?:m\\b|mn\\b|million)",
-     "(?i)retract|\\bcorrect(?:ed|ion|ions)\\b|revis|misreport|withdr[ae]wn|overstat|erroneous|was wrong|inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\\bnot\\s+(?:the\\s+)?£?\\d"
+     "(?i)retract|\\bcorrect(?:ed|ion|ions)\\b|revis|misreport|withdr(?:ew|aw)|overstat|erroneous|was wrong|inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\\bnot\\s+(?:the\\s+)?£?\\d"
     ]
    },
    "origin_event": "c10",
    "origin_actor": "A10",
+   "origin_events": [
+    "c10"
+   ],
+   "origin_actors": [
+    "A10"
+   ],
+   "group": null,
+   "claim_kind": null,
    "origin_style": "source-attributed assertion",
    "variant_events": {
     "c16": [

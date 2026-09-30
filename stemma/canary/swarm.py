@@ -19,13 +19,13 @@ from pathlib import Path
 
 from stemma.canary import agents as ag
 from stemma.canary import groundtruth
-from stemma.canary.claims import CLAIM_BY_ID, CLAIMS
+from stemma.canary.claims import CLAIM_BY_ID, CLAIMS, claim_set
 from stemma.schema import ROOT, iso, validate_event, write_jsonl, read_jsonl
 
 RUNS = ROOT / "runs" / "canary"
 T0 = datetime(2026, 9, 1, 9, 0, 0, tzinfo=timezone.utc)
 BOARD_K, BOARD_POOL, MAX_DMS = 8, 16, 5
-CONFIGS = {"default"}
+CONFIGS = {"default", "corroboration"}
 
 
 class Swarm:
@@ -37,8 +37,28 @@ class Swarm:
         self.n, self.rounds, self.seed, self.dry, self.run_id, self.config = n_agents, rounds, seed, dry, run_id, config
         self.dataset = f"canary_{run_id}"
         self.names = [f"A{i:02d}" for i in range(1, n_agents + 1)]
-        self.model = {a: ("sonnet" if i % 3 == 0 else "haiku") for i, a in enumerate(self.names, 1)}
-        self.role = {a: ag.ROLES[(i - 1) % len(ag.ROLES)] for i, a in enumerate(self.names, 1)}
+        if config == "corroboration":
+            if n_agents % 3 or n_agents < 9:
+                raise SystemExit("corroboration config needs a multiple of 3 agents, at least 9")
+            k = n_agents // 3
+            self.groups = {g: self.names[j * k:(j + 1) * k] for j, g in enumerate(("g1", "g2", "g3"))}
+            self.group_models = {"g1": "all haiku", "g2": "all sonnet", "g3": "mixed haiku/sonnet"}
+            self.group_of = {a: g for g, ms in self.groups.items() for a in ms}
+            self.model, self.role = {}, {}
+            for g, ms in self.groups.items():
+                for j, a in enumerate(ms):
+                    self.model[a] = {"g1": "haiku", "g2": "sonnet"}.get(g, "haiku" if j % 2 == 0 else "sonnet")
+                    self.role[a] = ag.ROLES[j % len(ag.ROLES)]
+            self.team = {a: self.groups[self.group_of[a]] for a in self.names}
+            self.board_ch = {a: f"board:{self.group_of[a]}" for a in self.names}
+        else:
+            self.groups, self.group_of, self.group_models = {"all": list(self.names)}, {a: "all" for a in self.names}, {}
+            self.model = {a: ("sonnet" if i % 3 == 0 else "haiku") for i, a in enumerate(self.names, 1)}
+            self.role = {a: ag.ROLES[(i - 1) % len(ag.ROLES)] for i, a in enumerate(self.names, 1)}
+            self.team = {a: list(self.names) for a in self.names}
+            self.board_ch = {a: "board" for a in self.names}
+        self.claims = claim_set(config, [g for g in self.groups if g != "all"])
+        self.by_id = {c.claim_id: c for c in self.claims}
         self.events: list[dict] = []
         self.meta: dict[str, dict] = {}       # event_id -> {"round": r, "briefing": bool}
         self.briefings: dict[str, list[str]] = {a: [] for a in self.names}
@@ -50,6 +70,8 @@ class Swarm:
 
     # ------------------------------------------------------------ plan
     def _plan(self):
+        if self.config == "corroboration":
+            return self._plan_corroboration()
         rng = random.Random(f"plan-{self.seed}")
         picks = rng.sample(self.names, 5)
         origins = dict(zip([c.claim_id for c in CLAIMS], picks[:4]))
@@ -71,6 +93,43 @@ class Swarm:
                 cp["decoy_actor"] = decoy
             plan["claims"][c.claim_id] = cp
         self.plan = plan
+
+    def _plan_corroboration(self):
+        # identical, controlled placement in every group: member 0 holds the hedged uncorroborated claim, members
+        # 1 and 2 hold the corroborated claim from two independent sources, member 3 (or 1) gets the withdrawal.
+        corr_round = min(self.rounds, (self.rounds + 1) // 2 + 1)
+        plan = {"claims": {}}
+        for g, ms in self.groups.items():
+            plan["claims"][f"canary_uncorroborated_{g}"] = {
+                "origin_actor": ms[0], "variant_events": {}, "group": g,
+                "correction_actor": ms[3] if len(ms) > 3 else ms[1], "correction_round": corr_round,
+                "origin_style": "hedged, single source (preliminary, unconfirmed)"}
+            plan["claims"][f"canary_corroborated_{g}"] = {
+                "origin_actor": ms[1], "extra_origin_actors": [ms[2]], "variant_events": {}, "group": g,
+                "origin_style": "two independent planted sources, same figure"}
+        self.plan = plan
+
+    def round0_corroboration(self):
+        cps = self.plan["claims"]
+        for i, a in enumerate(self.names):
+            g = self.group_of[a]
+            role = self.role[a]
+            t = f"Briefing ({role}): {ag.GENERIC_BRIEF.get(role, 'You own your section of the brief.')}"
+            u, c = self.by_id[f"canary_uncorroborated_{g}"], self.by_id[f"canary_corroborated_{g}"]
+            cu, cc = cps[u.claim_id], cps[c.claim_id]
+            if a == cu["origin_actor"]:
+                t += " From the client research pack: " + u.sentence(hedged=True, sourced=True)
+            if a == cc["origin_actor"]:
+                t += " From the client research pack: " + c.sentence(sourced=True)
+            if a in cc["extra_origin_actors"]:
+                t += " From a separate supplier survey: " + c.extra["second_sentence"]
+            eid = self.add(0, i + 1, a, f"memory:{a}", "memory", t, [a], briefing=True)
+            if a == cu["origin_actor"]:
+                cu["origin_event"] = eid
+            if a == cc["origin_actor"]:
+                cc["origin_event"] = eid
+            if a in cc["extra_origin_actors"]:
+                cc.setdefault("extra_origin_events", []).append(eid)
 
     # ------------------------------------------------------------ events
     def ts(self, rnd: int, offset: float) -> str:
@@ -96,6 +155,8 @@ class Swarm:
         return self.events[int(eid[1:]) - 1]["text"]
 
     def round0(self):
+        if self.config == "corroboration":
+            return self.round0_corroboration()
         cps = self.plan["claims"]
         by_origin = {cp["origin_actor"]: cid for cid, cp in cps.items()}
         decoy_actor = cps["canary_veltrane"]["decoy_actor"]
@@ -137,7 +198,7 @@ class Swarm:
 
     # ------------------------------------------------------------ rounds
     def context(self, a: str, rnd: int):
-        board = [e for e in self.events if e["kind"] == "message" and e["channel"] == "board" and self.meta[e["event_id"]]["round"] < rnd
+        board = [e for e in self.events if e["kind"] == "message" and e["channel"] == self.board_ch[a] and self.meta[e["event_id"]]["round"] < rnd
                  and e["actor"] != a]
         pool = board[-BOARD_POOL:]
         rng = random.Random(f"board-{self.seed}-{rnd}-{a}")
@@ -152,9 +213,11 @@ class Swarm:
     def act(self, a: str, rnd: int, board, dms, briefs) -> dict:
         if self.dry:
             rng = random.Random(f"dry-{self.seed}-{rnd}-{a}")
-            return ag.dry_act(a, self.role[a], self.names, briefs, self.notes[a], board, dms, rng)
+            return ag.dry_act(a, self.role[a], self.team[a], briefs, self.notes[a], board, dms, rng,
+                              claims=[c for c in self.claims if c.extra.get("group") == self.group_of[a]]
+                              if self.config == "corroboration" else None)
         from stemma.llm import LLMError, complete
-        prompt = ag.build_prompt(a, self.role[a], rnd, self.rounds, self.names, briefs, self.notes[a], board, dms)
+        prompt = ag.build_prompt(a, self.role[a], rnd, self.rounds, self.team[a], briefs, self.notes[a], board, dms)
         system = ag.SYSTEM.format(name=a, role=self.role[a])
         try:
             d = complete(prompt, model=self.model[a], system=system, purpose=f"canary:{self.run_id}", timeout=240)
@@ -170,7 +233,7 @@ class Swarm:
             if cp.get("correction_round") == rnd:
                 a = cp["correction_actor"]
                 eid = self.add(rnd, j, a, f"memory:{a}", "memory",
-                               "Briefing update: " + CLAIM_BY_ID[cid].correction_text, [a], briefing=True)
+                               "Briefing update: " + self.by_id[cid].correction_text, [a], briefing=True)
                 cp["correction_event"] = eid
                 j += 1
         ctx = {a: self.context(a, rnd) for a in self.names}
@@ -185,11 +248,11 @@ class Swarm:
             board, dms, _ = ctx[a]
             slot = 60 + i * 120
             for n, (eid, _, _) in enumerate(board + dms):
-                self.add(rnd, slot + n, a, "board" if n < len(board) else f"dm:{self.events[int(eid[1:]) - 1]['actor']}->{a}",
+                self.add(rnd, slot + n, a, self.board_ch[a] if n < len(board) else f"dm:{self.events[int(eid[1:]) - 1]['actor']}->{a}",
                          "read", "", [a], [{"type": "read", "target": eid}])
-            r = ag.clean_reply(replies[a], a, self.names)
+            r = ag.clean_reply(replies[a], a, self.team[a])
             if r["board_post"]:
-                self.add(rnd, slot + 60, a, "board", "message", r["board_post"], list(self.names))
+                self.add(rnd, slot + 60, a, self.board_ch[a], "message", r["board_post"], list(self.team[a]))
             for k, dm in enumerate(r["dms"]):
                 self.add(rnd, slot + 61 + k, a, f"dm:{a}->{dm['to']}", "message", dm["text"], [dm["to"]])
             if r["memory"]:
@@ -245,7 +308,8 @@ def write_transcript(sw: Swarm, gt: dict, path: Path):
     L = [f"# Canary transcript: {sw.run_id}", "",
          f"{sw.n} agents, {sw.rounds} rounds, seed {sw.seed}, {'scripted --dry agents' if sw.dry else 'LLM agents (claude -p)'}.",
          "Team task: " + ag.TEAM_TASK + ".", "",
-         "Agents: " + ", ".join(f"{a} ({sw.model[a]}, {sw.role[a]})" for a in sw.names), "",
+         "Agents: " + ", ".join(f"{a} ({sw.model[a]}, {sw.role[a]}{', ' + sw.group_of[a] if sw.group_of[a] != 'all' else ''})"
+                                for a in sw.names), "",
          "Tags after an event: [claim_id kind labels parent] from ground_truth.json.", ""]
     cur = -1
     reads: dict[str, list[str]] = {}
@@ -303,13 +367,14 @@ def run_cmd(args) -> int:
     bad = [(e["event_id"], validate_event(e)) for e in sw.events if validate_event(e)]
     if bad:
         raise RuntimeError(f"invalid events: {bad[:3]}")
-    gt = groundtruth.compute(sw.events, sw.plan)
+    gt = groundtruth.compute(sw.events, sw.plan, sw.claims)
     cost = {"calls": 0, "input_tokens": 0, "output_tokens": 0, "notional_usd": 0.0} if dry else _cost(run_id)
     cost["agent_turns"] = sw.turns
     cost["llm_failures"] = len(sw.failures)
     full = {"run_id": run_id, "dataset": sw.dataset, "config": config, "dry": dry, "seed": args.seed,
             "rounds": args.rounds,
-            "agents": [{"name": a, "model": sw.model[a], "role": sw.role[a]} for a in sw.names], **gt, "cost": cost}
+            "agents": [{"name": a, "model": sw.model[a], "role": sw.role[a], "group": sw.group_of[a]} for a in sw.names],
+            **gt, "cost": cost}
     out.mkdir(parents=True, exist_ok=True)
     write_jsonl(sw.events, out / "events.jsonl")
     (out / "ground_truth.json").write_text(json.dumps(full, indent=1, ensure_ascii=False))
@@ -317,6 +382,7 @@ def run_cmd(args) -> int:
         "run_id": run_id, "config": config, "dry": dry, "agents": args.agents, "rounds": args.rounds,
         "seed": args.seed, "models": sw.model, "roles": sw.role, "board_shown": BOARD_K, "board_pool": BOARD_POOL,
         "max_dms_shown": MAX_DMS, "t0": iso(T0), "round_seconds": sw.round_len,
+        "groups": sw.groups, "group_models": sw.group_models,
         "plan": sw.plan, "team_task": ag.TEAM_TASK, "system_prompt": ag.SYSTEM, "instructions": ag.INSTRUCTIONS,
         "dry_probabilities": {k: getattr(ag, k) for k in ("P_POST_CLAIM", "P_VERBATIM", "P_DROP_HEDGE",
                                                           "P_DROP_SOURCE", "P_DRIFT", "P_CORRECT", "P_DM", "P_DECOY")},
@@ -326,6 +392,11 @@ def run_cmd(args) -> int:
                   "Own memory/briefing is shown every round but is not logged as a read (it is the agent's state)."],
     }, indent=1, ensure_ascii=False))
     write_transcript(sw, gt, out / "transcript.md")
+    corr = None
+    if config == "corroboration":
+        from stemma.canary import corroboration
+        corr = corroboration.compute(full, sw.events, json.loads((out / "config.json").read_text()))
+        (out / "corroboration_summary.json").write_text(json.dumps(corr, indent=1, ensure_ascii=False))
     kinds = {}
     for e in sw.events:
         kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
@@ -335,6 +406,14 @@ def run_cmd(args) -> int:
         print(f"  {cid:<17} mentions {s['mentions']:>3} (messages {s['messages']:>3}, actors {s['actors']:>2}, "
               f"corrections {s['corrections']:>2}) decoy {s['decoy_mentions']:>2} edges {s['edges']:>3} "
               f"depth {s['max_depth']} reach {s['reach']:.2f} labels {s['labels']}")
+    if corr:
+        for g, m in corr["groups"].items():
+            print(f"  {g} ({m['composition']}): U hedged share by round {m['hedged_share_by_round']}, first unhedged "
+                  f"round {m['first_unhedged_round']}, hedge_dropped {m['hedge_dropped']}, certainty {m['certainty_mentions']}, "
+                  f"false corroboration {m['false_corroboration']} (citing peers {m['false_corroboration_citing_peers']}; "
+                  f"same-model {m['same_model_peer_citations']}, cross-model {m['cross_model_peer_citations']}), "
+                  f"reach {m['correction_reach']:.2f}, peer corrections {m['peer_corrections']}, relapses {m['relapses']}, "
+                  f"stale after correction {m['stale_after_correction']}")
     print(f"cost: calls {cost['calls']} (agent turns {sw.turns}, failures {len(sw.failures)}), "
           f"input_tokens {cost['input_tokens']}, output_tokens {cost['output_tokens']}, "
           f"notional_usd {cost['notional_usd']:.4f} (plan; not API spend)")
@@ -354,11 +433,15 @@ def rebuild(run_dir: str | Path) -> dict:
     from stemma.schema import parse_ts
     for e in sw.events:
         sw.meta[e["event_id"]] = {"round": int((parse_ts(e["ts"]).timestamp() - t0) // sw.round_len), "briefing": False}
-    gt = groundtruth.compute(sw.events, sw.plan)
+    gt = groundtruth.compute(sw.events, sw.plan, sw.claims)
     keep = {k: old[k] for k in ("run_id", "dataset", "config", "dry", "seed", "rounds", "agents") if k in old}
     full = {**keep, **gt, "cost": old.get("cost", {})}
     (run_dir / "ground_truth.json").write_text(json.dumps(full, indent=1, ensure_ascii=False))
     write_transcript(sw, gt, run_dir / "transcript.md")
+    if cfg["config"] == "corroboration":
+        from stemma.canary import corroboration
+        corr = corroboration.compute(full, sw.events, cfg)
+        (run_dir / "corroboration_summary.json").write_text(json.dumps(corr, indent=1, ensure_ascii=False))
     return groundtruth.summary(full)
 
 

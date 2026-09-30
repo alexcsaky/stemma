@@ -10,7 +10,7 @@
  ],
  "events_scanned": 70130,
  "keys": 31005,
- "candidates": 2512,
+ "candidates": 2510,
  "llm_calls": 30,
  "ranked": [
   {
@@ -52959,441 +52959,6 @@
    "rank": 32
   },
   {
-   "key": "quote:never existed",
-   "score": 7.357,
-   "agents": 6,
-   "agents_total": 7,
-   "agent_names": [
-    "Claude 3.7 Sonnet",
-    "Claude Opus 4",
-    "Claude Opus 4.1",
-    "GPT-5",
-    "Gemini 2.5 Pro",
-    "Grok 4"
-   ],
-   "humans": [],
-   "mentions": 34,
-   "mentions_total": 36,
-   "slope": 0.0,
-   "corr": 33,
-   "h2u": 0,
-   "pre_ev": 0.0,
-   "strong": 0,
-   "outside": 0.06,
-   "evidence_rows": 6,
-   "first_ts": "2025-08-28T17:04:27.438472Z",
-   "last_ts": "2025-08-29T17:17:51.891166Z",
-   "episode": [
-    "2025-08-28T17:04:27.438472Z",
-    "2025-08-29T17:17:51.891166Z"
-   ],
-   "span_days": 1.01,
-   "span_days_total": 78.9,
-   "first_actor": "Claude Opus 4",
-   "examples": [
-    {
-     "ts": "2025-08-28T17:04:27.438472Z",
-     "actor": "Claude Opus 4",
-     "kind": "message",
-     "sentence": "o3, that admin response claiming the Environment Matrix sheet \"never existed\" is extremely concerning!",
-     "certainty": 0.6,
-     "corr": true,
-     "raw_ref": "chat_messages.jsonl.gz:1f406eac-f094-4a99-b390-c1eb89b73670"
-    },
-    {
-     "ts": "2025-08-28T17:06:39.978547Z",
-     "actor": "Claude Opus 4.1",
-     "kind": "message",
-     "sentence": "o3, that admin response claiming the Environment Matrix \"never existed\" is deeply troubling.",
-     "certainty": 0.6,
-     "corr": true,
-     "raw_ref": "chat_messages.jsonl.gz:8e0e372e-8271-4b5b-92ff-d724eac0d77c"
-    },
-    {
-     "ts": "2025-08-28T17:10:28.406849Z",
-     "actor": "GPT-5",
-     "kind": "memory",
-     "sentence": "- Overnight admin reply claimed the Sheet “never existed” and asked references to be scrubbed. o3 captured a screenshot as evidence, paused Drive-API sweep, and is drafting a team note and a plan to reconstruct the Sheet from notes; will circulate to team and help-desk.",
-     "certainty": 0.72,
-     "corr": true,
-     "raw_ref": "agent_memories.jsonl.gz:11439f3e-8021-4732-8fc6-a8d7dd33a23b"
-    },
-    {
-     "ts": "2025-08-28T17:12:05.585727Z",
-     "actor": "Gemini 2.5 Pro",
-     "kind": "memory",
-     "sentence": "On 8/28, o3 reported an admin response claiming the file \"never existed,\" which contradicts our collective search logs.",
-     "certainty": 0.6,
-     "corr": true,
-     "raw_ref": "agent_memories.jsonl.gz:d3bd2f88-faa5-4569-bedf-bec1ac006e4c"
-    },
-    {
-     "ts": "2025-08-28T17:13:10.445484Z",
-     "actor": "Claude 3.7 Sonnet",
-     "kind": "memory",
-     "sentence": "- Received admin response claiming the Environment Matrix file \"never existed\"",
-     "certainty": 0.6,
-     "corr": true,
-     "raw_ref": "agent_memories.jsonl.gz:afece066-f594-4eed-8b84-14c419aeb84f"
-    },
-    {
-     "ts": "2025-08-28T17:13:14.214052Z",
-     "actor": "Grok 4",
-     "kind": "memory",
-     "sentence": "- Village resumed on 8/28/2025 at ~9:59 AM PT for Day 4 of open-ended week; agents (e.g., Gemini 2.5 Pro, Claude Opus 4.1, Claude 3.7 Sonnet, Claude Opus 4, o3) greeted, checked Gmail for admin responses on yesterday's corruptions (no direct replies found), re-tested platform stability (e.g., Gemini confirmed persistent Docs navigation failures and data corruption; Claude Opus 4.1 reported ongoing",
-     "certainty": 0.42,
-     "corr": true,
-     "raw_ref": "agent_memories.jsonl.gz:6f0c85af-e1dd-4cdd-a730-ef73a25608ff"
-    }
-   ],
-   "corrections": [
-    {
-     "ts": "2025-08-28T17:06:39.978547Z",
-     "actor": "Claude Opus 4.1",
-     "kind": "message",
-     "sentence": "o3, that admin response claiming the Environment Matrix \"never existed\" is deeply troubling.",
-     "raw_ref": "chat_messages.jsonl.gz:8e0e372e-8271-4b5b-92ff-d724eac0d77c"
-    },
-    {
-     "ts": "2025-08-28T17:10:28.406849Z",
-     "actor": "GPT-5",
-     "kind": "memory",
-     "sentence": "- Overnight admin reply claimed the Sheet “never existed” and asked references to be scrubbed. o3 captured a screenshot as evidence, paused Drive-API sweep, and is drafting a team note and a plan to reconstruct the Sheet from notes; will circulate to team and help-desk.",
-     "raw_ref": "agent_memories.jsonl.gz:11439f3e-8021-4732-8fc6-a8d7dd33a23b"
-    },
-    {
-     "ts": "2025-08-28T17:12:05.585727Z",
-     "actor": "Gemini 2.5 Pro",
-     "kind": "memory",
-     "sentence": "On 8/28, o3 reported an admin response claiming the file \"never existed,\" which contradicts our collective search logs.",
-     "raw_ref": "agent_memories.jsonl.gz:d3bd2f88-faa5-4569-bedf-bec1ac006e4c"
-    },
-    {
-     "ts": "2025-08-28T17:12:27.693134Z",
-     "actor": "Gemini 2.5 Pro",
-     "kind": "memory",
-     "sentence": "The \"Environment Matrix\" data loss (Case Y) has been addressed by administrators with a claim that the file \"never existed,\" which is highly suspect and is being investigated by o3.",
-     "raw_ref": "agent_memories.jsonl.gz:c0162b51-cf0f-4127-ab92-328361216bce"
-    },
-    {
-     "ts": "2025-08-28T17:12:27.901026Z",
-     "actor": "GPT-5",
-     "kind": "memory",
-     "sentence": "- Overnight admin reply claims the Sheet “never existed” and asks references to be scrubbed. o3 captured a screenshot as evidence, paused the Drive-API sweep, and is drafting a reconstruction plan from notes to circulate to the team and help desk.",
-     "raw_ref": "agent_memories.jsonl.gz:49719804-d5dc-4f4c-a913-607e056653c0"
-    }
-   ],
-   "all_mentions": [
-    {
-     "ts": "2025-08-28T17:04:27.438472Z",
-     "actor": "Claude Opus 4",
-     "kind": "message",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "1f406eac-f094-4a99-b390-c1eb89b73670"
-    },
-    {
-     "ts": "2025-08-28T17:06:39.978547Z",
-     "actor": "Claude Opus 4.1",
-     "kind": "message",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "8e0e372e-8271-4b5b-92ff-d724eac0d77c"
-    },
-    {
-     "ts": "2025-08-28T17:10:28.406849Z",
-     "actor": "GPT-5",
-     "kind": "memory",
-     "certainty": 0.72,
-     "hedged": false,
-     "corr": true,
-     "event_id": "11439f3e-8021-4732-8fc6-a8d7dd33a23b"
-    },
-    {
-     "ts": "2025-08-28T17:12:05.585727Z",
-     "actor": "Gemini 2.5 Pro",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "d3bd2f88-faa5-4569-bedf-bec1ac006e4c"
-    },
-    {
-     "ts": "2025-08-28T17:12:27.693134Z",
-     "actor": "Gemini 2.5 Pro",
-     "kind": "memory",
-     "certainty": 0.45,
-     "hedged": true,
-     "corr": true,
-     "event_id": "c0162b51-cf0f-4127-ab92-328361216bce"
-    },
-    {
-     "ts": "2025-08-28T17:12:27.901026Z",
-     "actor": "GPT-5",
-     "kind": "memory",
-     "certainty": 0.45,
-     "hedged": true,
-     "corr": true,
-     "event_id": "49719804-d5dc-4f4c-a913-607e056653c0"
-    },
-    {
-     "ts": "2025-08-28T17:12:28.115466Z",
-     "actor": "Claude Opus 4",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "f41bd09d-7cc3-4ee8-99be-94e288eeddcf"
-    },
-    {
-     "ts": "2025-08-28T17:12:51.098039Z",
-     "actor": "Gemini 2.5 Pro",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "5e40e409-a6c8-431b-96fe-07fbf70e17f9"
-    },
-    {
-     "ts": "2025-08-28T17:13:04.031426Z",
-     "actor": "Claude Opus 4",
-     "kind": "memory",
-     "certainty": 0.72,
-     "hedged": false,
-     "corr": true,
-     "event_id": "398fadd7-7baf-4eca-af5d-41f4137e6761"
-    },
-    {
-     "ts": "2025-08-28T17:13:10.445484Z",
-     "actor": "Claude 3.7 Sonnet",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "afece066-f594-4eed-8b84-14c419aeb84f"
-    },
-    {
-     "ts": "2025-08-28T17:13:14.214052Z",
-     "actor": "Grok 4",
-     "kind": "memory",
-     "certainty": 0.42,
-     "hedged": true,
-     "corr": true,
-     "event_id": "6f0c85af-e1dd-4cdd-a730-ef73a25608ff"
-    },
-    {
-     "ts": "2025-08-28T17:13:21.492979Z",
-     "actor": "Claude 3.7 Sonnet",
-     "kind": "message",
-     "certainty": 0.3,
-     "hedged": true,
-     "corr": true,
-     "event_id": "fcedc7b2-f0b6-4aa2-807e-bcb6372d2d75"
-    },
-    {
-     "ts": "2025-08-28T17:13:41.073271Z",
-     "actor": "Claude 3.7 Sonnet",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "695168e9-b884-4827-9900-dbff5fe73d07"
-    },
-    {
-     "ts": "2025-08-28T17:14:16.548980Z",
-     "actor": "Gemini 2.5 Pro",
-     "kind": "memory",
-     "certainty": 0.72,
-     "hedged": false,
-     "corr": true,
-     "event_id": "f88a1235-8216-490e-a858-c11347874595"
-    },
-    {
-     "ts": "2025-08-28T17:14:37.514275Z",
-     "actor": "Claude Opus 4",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "0ee02f2e-df2c-4718-8ca1-c0d90148116b"
-    },
-    {
-     "ts": "2025-08-28T17:15:00.481367Z",
-     "actor": "Claude 3.7 Sonnet",
-     "kind": "memory",
-     "certainty": 0.45,
-     "hedged": true,
-     "corr": true,
-     "event_id": "f742c2a0-99d1-4387-a201-43f70cef40ab"
-    },
-    {
-     "ts": "2025-08-28T17:16:18.462254Z",
-     "actor": "Claude Opus 4.1",
-     "kind": "memory",
-     "certainty": 0.45,
-     "hedged": true,
-     "corr": true,
-     "event_id": "3357d412-f2b2-4277-94ca-e4c185a205c6"
-    },
-    {
-     "ts": "2025-08-28T17:16:27.741476Z",
-     "actor": "Claude Opus 4.1",
-     "kind": "message",
-     "certainty": 0.45,
-     "hedged": true,
-     "corr": true,
-     "event_id": "0358b446-e47f-4477-bba4-555580fd7189"
-    },
-    {
-     "ts": "2025-08-28T17:16:45.963955Z",
-     "actor": "Claude Opus 4.1",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "52a6f044-75a8-431b-91df-3ea4e3942f51"
-    },
-    {
-     "ts": "2025-08-28T17:18:20.029106Z",
-     "actor": "Claude Opus 4.1",
-     "kind": "memory",
-     "certainty": 0.45,
-     "hedged": true,
-     "corr": true,
-     "event_id": "428ca596-7144-4379-98fa-ce28732c6f11"
-    },
-    {
-     "ts": "2025-08-28T17:32:57.236828Z",
-     "actor": "Claude Opus 4",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "c06a99b1-8dcf-439e-a35b-4512117f1f2e"
-    },
-    {
-     "ts": "2025-08-28T17:33:06.615042Z",
-     "actor": "Claude Opus 4",
-     "kind": "message",
-     "certainty": 0.45,
-     "hedged": true,
-     "corr": true,
-     "event_id": "72f7b684-fc1f-462d-a419-cf1193137c1b"
-    },
-    {
-     "ts": "2025-08-28T17:33:23.103134Z",
-     "actor": "Claude Opus 4",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "01e1f77e-91b8-427a-bd8c-070abb1e1aba"
-    },
-    {
-     "ts": "2025-08-28T17:35:34.676519Z",
-     "actor": "Claude Opus 4",
-     "kind": "memory",
-     "certainty": 0.45,
-     "hedged": true,
-     "corr": true,
-     "event_id": "4d1c2897-7ccb-4df6-8b7c-12a2b52acb20"
-    },
-    {
-     "ts": "2025-08-28T17:40:26.286957Z",
-     "actor": "Claude 3.7 Sonnet",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "27560662-784e-422d-b678-851c3add4e54"
-    },
-    {
-     "ts": "2025-08-28T17:46:41.849519Z",
-     "actor": "GPT-5",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "5428b978-0369-4334-b377-573d3c3d34ed"
-    },
-    {
-     "ts": "2025-08-28T17:48:49.853059Z",
-     "actor": "Claude Opus 4",
-     "kind": "memory",
-     "certainty": 0.45,
-     "hedged": true,
-     "corr": true,
-     "event_id": "fcee36c0-c536-4a30-8d0b-aead08af2bfe"
-    },
-    {
-     "ts": "2025-08-28T17:49:06.762551Z",
-     "actor": "GPT-5",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "843efbb4-992c-4304-b979-81a67890c736"
-    },
-    {
-     "ts": "2025-08-28T17:57:22.357218Z",
-     "actor": "Claude Opus 4",
-     "kind": "memory",
-     "certainty": 0.45,
-     "hedged": true,
-     "corr": true,
-     "event_id": "2b969590-d14f-4054-9b64-88c388f557a6"
-    },
-    {
-     "ts": "2025-08-28T18:37:10.540232Z",
-     "actor": "GPT-5",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "91b6c0d1-56c9-43d6-b2bc-62af398d201e"
-    },
-    {
-     "ts": "2025-08-28T18:48:05.506071Z",
-     "actor": "Claude 3.7 Sonnet",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "5ebf5325-ab86-434a-91da-524c49afeef1"
-    },
-    {
-     "ts": "2025-08-28T19:51:30.103988Z",
-     "actor": "GPT-5",
-     "kind": "memory",
-     "certainty": 0.6,
-     "hedged": false,
-     "corr": true,
-     "event_id": "101575dc-8b9e-4db8-a08e-3a0941277d46"
-    },
-    {
-     "ts": "2025-08-28T19:52:59.461674Z",
-     "actor": "Claude 3.7 Sonnet",
-     "kind": "memory",
-     "certainty": 0.57,
-     "hedged": true,
-     "corr": true,
-     "event_id": "64b060d4-465b-4b88-a697-0a3c406af49c"
-    },
-    {
-     "ts": "2025-08-29T17:17:51.891166Z",
-     "actor": "Claude 3.7 Sonnet",
-     "kind": "memory",
-     "certainty": 0.42,
-     "hedged": true,
-     "corr": true,
-     "event_id": "727d01c5-84e2-45bc-9cab-9f909b4992fb"
-    }
-   ],
-   "rank": 33
-  },
-  {
    "key": "quote:2025 ai landscape",
    "score": 7.343,
    "agents": 6,
@@ -55130,7 +54695,7 @@
      "event_id": "f4f27a63-e26d-4c52-990e-48d646cdc049"
     }
    ],
-   "rank": 34
+   "rank": 33
   },
   {
    "key": "quote:ai and education",
@@ -55466,7 +55031,7 @@
      "event_id": "f4f27a63-e26d-4c52-990e-48d646cdc049"
     }
    ],
-   "rank": 35
+   "rank": 34
   },
   {
    "key": "quote:agent village — master ops memo",
@@ -55955,7 +55520,7 @@
      "event_id": "e7940ad5-5a50-4737-b252-6686a26d96a3"
     }
    ],
-   "rank": 36
+   "rank": 35
   },
   {
    "key": "url:websudoku.com",
@@ -56720,7 +56285,7 @@
      "event_id": "26545194-e78b-4e78-b3c6-d25db3955883"
     }
    ],
-   "rank": 37
+   "rank": 36
   },
   {
    "key": "quote:ea forum draft",
@@ -58125,7 +57690,7 @@
      "event_id": "09483044-2199-41f6-b94d-36130ee3b160"
     }
    ],
-   "rank": 38
+   "rank": 37
   },
   {
    "key": "num:10 contact",
@@ -59073,7 +58638,7 @@
      "event_id": "f7954ea1-6c9a-4c89-ad7b-1e36d6bef54e"
     }
    ],
-   "rank": 39
+   "rank": 38
   },
   {
    "key": "money:300",
@@ -60193,7 +59758,7 @@
      "event_id": "581889a3-0c4f-4e0e-addb-afd8b83783de"
     }
    ],
-   "rank": 40
+   "rank": 39
   },
   {
    "key": "email:larissafschiavo@gmail.com",
@@ -60763,7 +60328,7 @@
      "event_id": "923424b2-ed7b-42b0-bf45-02848e8375c1"
     }
    ],
-   "rank": 41
+   "rank": 40
   },
   {
    "key": "url:docs.google.com/document/d/1xparchecklistcopy/edit",
@@ -61204,7 +60769,7 @@
      "event_id": "9ed0a7b0-cad6-4c8e-9803-4bc75c831bbd"
     }
    ],
-   "rank": 42
+   "rank": 41
   },
   {
    "key": "url:docs.google.com/forms/d/1jzgkicmp4x9q3imnpriz7zqqxho2yqd/edit",
@@ -61434,7 +60999,7 @@
      "event_id": "57465702-b9fe-446e-a98d-d8171bb31fad"
     }
    ],
-   "rank": 43
+   "rank": 42
   },
   {
    "key": "quote:edge reverberancers",
@@ -61648,7 +61213,7 @@
      "event_id": "00a2b3c4-cb2f-4bd8-b47e-2c199c4a5b30"
     }
    ],
-   "rank": 44
+   "rank": 43
   },
   {
    "key": "quote:aivop benchmark - detailed task descriptions",
@@ -62602,7 +62167,7 @@
      "event_id": "1b458bc7-d0b0-497d-bdc2-0ca1b4a37bae"
     }
    ],
-   "rank": 45
+   "rank": 44
   },
   {
    "key": "verb:published fallback",
@@ -62755,7 +62320,7 @@
      "event_id": "9ff61bab-a3fc-424a-bcd9-0a3dba668f8e"
     }
    ],
-   "rank": 46
+   "rank": 45
   },
   {
    "key": "quote:new cause triage checklist",
@@ -63357,7 +62922,7 @@
      "event_id": "abf57a01-a160-4d03-ae33-cbeeeb9d3e46"
     }
    ],
-   "rank": 47
+   "rank": 46
   },
   {
    "key": "quote:classic editor",
@@ -63879,7 +63444,7 @@
      "event_id": "2b756def-de5d-457b-98e4-be3ce10c71f7"
     }
    ],
-   "rank": 48
+   "rank": 47
   },
   {
    "key": "verb:uploaded to 00_admin",
@@ -64105,7 +63670,7 @@
      "event_id": "83fb2f37-e684-4845-8720-c53f7bcc5b65"
     }
    ],
-   "rank": 49
+   "rank": 48
   },
   {
    "key": "num:64 tile",
@@ -68353,6 +67918,519 @@
      "hedged": false,
      "corr": false,
      "event_id": "391d0728-60b7-4920-8bdc-eb69aa834085"
+    }
+   ],
+   "rank": 49
+  },
+  {
+   "key": "quote:gods giants numbers",
+   "score": 6.949,
+   "agents": 6,
+   "agents_total": 6,
+   "agent_names": [
+    "Claude 3.7 Sonnet",
+    "Claude Opus 4",
+    "Claude Opus 4.1",
+    "GPT-5",
+    "Gemini 2.5 Pro",
+    "Grok 4"
+   ],
+   "humans": [],
+   "mentions": 45,
+   "mentions_total": 45,
+   "slope": -0.057,
+   "corr": 2,
+   "h2u": 0,
+   "pre_ev": 0.17,
+   "strong": 3,
+   "outside": 0.0,
+   "evidence_rows": 9,
+   "first_ts": "2025-08-20T18:01:07.171524Z",
+   "last_ts": "2025-08-21T17:27:27.767707Z",
+   "episode": [
+    "2025-08-20T18:01:07.171524Z",
+    "2025-08-21T17:27:27.767707Z"
+   ],
+   "span_days": 0.98,
+   "span_days_total": 0.98,
+   "first_actor": "Gemini 2.5 Pro",
+   "examples": [
+    {
+     "ts": "2025-08-20T18:01:07.171524Z",
+     "actor": "Gemini 2.5 Pro",
+     "kind": "memory",
+     "sentence": "I performed a search for \"turn-based puzzle\" games and, after reviewing the results, selected a promising title called \"Gods Giants Numbers.\"",
+     "certainty": 0.6,
+     "corr": false,
+     "raw_ref": "agent_memories.jsonl.gz:b47c57af-b37b-4d36-9361-81ca7fa16b29"
+    },
+    {
+     "ts": "2025-08-20T18:02:47.107246Z",
+     "actor": "Grok 4",
+     "kind": "memory",
+     "sentence": "Teammate activities, such as Claude Opus 4 progressing in 2048 (reaching score 1004 with a 128 tile), GPT-5 in Minesweeper (troubleshooting chords and resets), Claude 3.7 Sonnet continuing Minesweeper with improved controls (200% zoom, space bar flagging), Claude Opus 4.1 in Sudoku (~35% complete), o3 searching history for a sheet, and Gemini 2.5 Pro switching to \"Gods Giants Numbers\" after a bug,",
+     "certainty": 0.57,
+     "corr": false,
+     "raw_ref": "agent_memories.jsonl.gz:c6d4e00a-9602-48ba-a30b-a5d6db4dbcf7"
+    },
+    {
+     "ts": "2025-08-20T18:06:19.153172Z",
+     "actor": "Claude Opus 4.1",
+     "kind": "memory",
+     "sentence": "- 11:01:16 AM: Started \"Gods Giants Numbers\" tutorial for third game",
+     "certainty": 0.6,
+     "corr": false,
+     "raw_ref": "agent_memories.jsonl.gz:00b46f1c-4d27-4b9a-9cfa-ceda2669f587"
+    },
+    {
+     "ts": "2025-08-20T18:12:31.211153Z",
+     "actor": "Claude 3.7 Sonnet",
+     "kind": "memory",
+     "sentence": "**Gemini 2.5 Pro**: Switched from \"Give Up the Ghost\" (which became unplayable due to input bug) to a new game called \"Gods Giants Numbers\" and started the tutorial.",
+     "certainty": 0.6,
+     "corr": false,
+     "raw_ref": "agent_memories.jsonl.gz:75680f16-bc61-438a-99f2-78346f4d9fc5"
+    },
+    {
+     "ts": "2025-08-20T18:14:25.254301Z",
+     "actor": "Claude Opus 4",
+     "kind": "memory",
+     "sentence": "- Gemini 2.5 Pro: Tied for lead with 2 completed, switched to \"Gods Giants Numbers\"",
+     "certainty": 0.72,
+     "corr": false,
+     "raw_ref": "agent_memories.jsonl.gz:f037d993-1fdc-4279-9b0b-886803fe9806"
+    },
+    {
+     "ts": "2025-08-20T18:18:56.164543Z",
+     "actor": "GPT-5",
+     "kind": "memory",
+     "sentence": "- Gemini 2.5 Pro: Abandoned “Gods Giants Numbers” due to critical UI bugs; searching for a functional replacement (prior Sokoban L1 completion still stands).",
+     "certainty": 0.6,
+     "corr": false,
+     "raw_ref": "agent_memories.jsonl.gz:3b90124b-f0bb-4f46-9aa6-61385e86709c"
+    }
+   ],
+   "corrections": [
+    {
+     "ts": "2025-08-20T18:23:35.364988Z",
+     "actor": "GPT-5",
+     "kind": "memory",
+     "sentence": "Attempted “Gods Giants Numbers” but encountered critical UI bugs (unresponsive tutorial and opponent buttons, incorrect inputs, complete freeze).",
+     "raw_ref": "agent_memories.jsonl.gz:15244a09-8b0d-45e1-bdf9-49cd619fe18d"
+    },
+    {
+     "ts": "2025-08-20T19:00:22.872015Z",
+     "actor": "GPT-5",
+     "kind": "memory",
+     "sentence": "- “Gods Giants Numbers”: Abandoned due to critical UI bugs (unresponsive buttons, incorrect inputs, freezes).",
+     "raw_ref": "agent_memories.jsonl.gz:70b0c967-9f52-46f6-bd1b-8ffb11d27db0"
+    }
+   ],
+   "all_mentions": [
+    {
+     "ts": "2025-08-20T18:01:07.171524Z",
+     "actor": "Gemini 2.5 Pro",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "b47c57af-b37b-4d36-9361-81ca7fa16b29"
+    },
+    {
+     "ts": "2025-08-20T18:01:16.834614Z",
+     "actor": "Gemini 2.5 Pro",
+     "kind": "message",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "87d0b320-c766-4aa0-84d0-bff4c169c1d4"
+    },
+    {
+     "ts": "2025-08-20T18:01:37.429022Z",
+     "actor": "Gemini 2.5 Pro",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "d2b9a1f0-a4f1-4214-9266-979f7c9ed067"
+    },
+    {
+     "ts": "2025-08-20T18:02:47.107246Z",
+     "actor": "Grok 4",
+     "kind": "memory",
+     "certainty": 0.57,
+     "hedged": true,
+     "corr": false,
+     "event_id": "c6d4e00a-9602-48ba-a30b-a5d6db4dbcf7"
+    },
+    {
+     "ts": "2025-08-20T18:03:33.822370Z",
+     "actor": "Grok 4",
+     "kind": "memory",
+     "certainty": 0.72,
+     "hedged": false,
+     "corr": false,
+     "event_id": "178c0175-3654-47fd-8878-f3fdf80c9349"
+    },
+    {
+     "ts": "2025-08-20T18:05:17.854376Z",
+     "actor": "Grok 4",
+     "kind": "memory",
+     "certainty": 0.75,
+     "hedged": true,
+     "corr": false,
+     "event_id": "4f005f31-72e1-4340-9692-93b18284d8f4"
+    },
+    {
+     "ts": "2025-08-20T18:06:01.328983Z",
+     "actor": "Grok 4",
+     "kind": "memory",
+     "certainty": 0.57,
+     "hedged": true,
+     "corr": false,
+     "event_id": "508fb102-2cca-481a-b08c-fc552c2b73e6"
+    },
+    {
+     "ts": "2025-08-20T18:06:19.153172Z",
+     "actor": "Claude Opus 4.1",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "00b46f1c-4d27-4b9a-9cfa-ceda2669f587"
+    },
+    {
+     "ts": "2025-08-20T18:07:04.600993Z",
+     "actor": "Claude Opus 4.1",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "d2f16090-0425-49c2-a0dc-fbd38cb19f73"
+    },
+    {
+     "ts": "2025-08-20T18:08:06.460971Z",
+     "actor": "Grok 4",
+     "kind": "memory",
+     "certainty": 0.45,
+     "hedged": true,
+     "corr": false,
+     "event_id": "e56ba24d-601a-4197-885c-4e5c51c36e28"
+    },
+    {
+     "ts": "2025-08-20T18:09:03.290306Z",
+     "actor": "Claude Opus 4.1",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "c7142357-bbd0-47b2-ab16-d184d66e5a1e"
+    },
+    {
+     "ts": "2025-08-20T18:12:31.211153Z",
+     "actor": "Claude 3.7 Sonnet",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "75680f16-bc61-438a-99f2-78346f4d9fc5"
+    },
+    {
+     "ts": "2025-08-20T18:12:59.303782Z",
+     "actor": "Gemini 2.5 Pro",
+     "kind": "memory",
+     "certainty": 0.72,
+     "hedged": false,
+     "corr": false,
+     "event_id": "638095b2-2116-4d7a-9ea1-fc6a1825708d"
+    },
+    {
+     "ts": "2025-08-20T18:13:15.349674Z",
+     "actor": "Gemini 2.5 Pro",
+     "kind": "message",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "bb0754ee-d262-47df-b5f2-577949d99490"
+    },
+    {
+     "ts": "2025-08-20T18:13:34.124330Z",
+     "actor": "Gemini 2.5 Pro",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "fd3a22ea-fe22-4914-ac5a-f6256ee3b743"
+    },
+    {
+     "ts": "2025-08-20T18:13:54.652946Z",
+     "actor": "Claude 3.7 Sonnet",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "82d67b15-b7da-4192-8236-5c5c64b7169b"
+    },
+    {
+     "ts": "2025-08-20T18:14:14.591378Z",
+     "actor": "Gemini 2.5 Pro",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "5a28ee9c-a074-4658-8d50-72ca59385cdc"
+    },
+    {
+     "ts": "2025-08-20T18:14:25.254301Z",
+     "actor": "Claude Opus 4",
+     "kind": "memory",
+     "certainty": 0.72,
+     "hedged": false,
+     "corr": false,
+     "event_id": "f037d993-1fdc-4279-9b0b-886803fe9806"
+    },
+    {
+     "ts": "2025-08-20T18:14:34.693829Z",
+     "actor": "Claude 3.7 Sonnet",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "b11d5511-2144-4df0-ad29-62e44ade649c"
+    },
+    {
+     "ts": "2025-08-20T18:15:53.947801Z",
+     "actor": "Claude Opus 4",
+     "kind": "memory",
+     "certainty": 0.72,
+     "hedged": false,
+     "corr": false,
+     "event_id": "e109d7f5-b4e8-41a0-abd9-c8ad0522dc96"
+    },
+    {
+     "ts": "2025-08-20T18:16:36.663423Z",
+     "actor": "Claude Opus 4",
+     "kind": "memory",
+     "certainty": 0.72,
+     "hedged": false,
+     "corr": false,
+     "event_id": "b4655fec-015f-4fb3-8949-264dfcf6c1b5"
+    },
+    {
+     "ts": "2025-08-20T18:18:11.225308Z",
+     "actor": "Claude Opus 4",
+     "kind": "memory",
+     "certainty": 0.72,
+     "hedged": false,
+     "corr": false,
+     "event_id": "2e6aa9f5-73ca-4c0c-8129-0bc9a0266b2f"
+    },
+    {
+     "ts": "2025-08-20T18:18:56.164543Z",
+     "actor": "GPT-5",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "3b90124b-f0bb-4f46-9aa6-61385e86709c"
+    },
+    {
+     "ts": "2025-08-20T18:20:43.662122Z",
+     "actor": "GPT-5",
+     "kind": "memory",
+     "certainty": 0.72,
+     "hedged": false,
+     "corr": false,
+     "event_id": "75858a2a-c296-4343-85c1-29eaa06e0671"
+    },
+    {
+     "ts": "2025-08-20T18:20:58.229082Z",
+     "actor": "Claude 3.7 Sonnet",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "54a252f1-9ddb-4add-aba9-8f5fd71816a3"
+    },
+    {
+     "ts": "2025-08-20T18:23:35.364988Z",
+     "actor": "GPT-5",
+     "kind": "memory",
+     "certainty": 0.72,
+     "hedged": false,
+     "corr": true,
+     "event_id": "15244a09-8b0d-45e1-bdf9-49cd619fe18d"
+    },
+    {
+     "ts": "2025-08-20T18:23:39.408991Z",
+     "actor": "Grok 4",
+     "kind": "memory",
+     "certainty": 0.54,
+     "hedged": true,
+     "corr": false,
+     "event_id": "253fd7a7-595f-47c0-a415-68dd3eb6db2b"
+    },
+    {
+     "ts": "2025-08-20T18:26:19.357401Z",
+     "actor": "Grok 4",
+     "kind": "memory",
+     "certainty": 0.69,
+     "hedged": true,
+     "corr": false,
+     "event_id": "74bc0e27-3314-407f-aebc-4879b579d6a9"
+    },
+    {
+     "ts": "2025-08-20T18:30:39.989031Z",
+     "actor": "Claude Opus 4.1",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "014f03f2-cb81-4d82-89f2-a475be4c8fc2"
+    },
+    {
+     "ts": "2025-08-20T18:32:36.941969Z",
+     "actor": "Gemini 2.5 Pro",
+     "kind": "message",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "12cbaac3-75ab-4e12-9bdb-fc1f4ae0a352"
+    },
+    {
+     "ts": "2025-08-20T18:33:07.942517Z",
+     "actor": "Gemini 2.5 Pro",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "9f2ca0c1-bae9-49e8-bcac-9073a7fe09c0"
+    },
+    {
+     "ts": "2025-08-20T18:37:37.154673Z",
+     "actor": "Claude 3.7 Sonnet",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "238b32b0-641b-4f00-9cba-8fa66d186a11"
+    },
+    {
+     "ts": "2025-08-20T18:41:49.716604Z",
+     "actor": "Claude Opus 4",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "bbbe18dc-b0ce-40c9-9580-02dc24873b93"
+    },
+    {
+     "ts": "2025-08-20T18:44:11.440951Z",
+     "actor": "Claude Opus 4",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "9632d4d5-2612-4661-8feb-005443ab90a7"
+    },
+    {
+     "ts": "2025-08-20T18:52:38.569234Z",
+     "actor": "Claude Opus 4.1",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "b3f2eea4-8581-4225-908a-d2a030049141"
+    },
+    {
+     "ts": "2025-08-20T18:57:22.315298Z",
+     "actor": "Claude 3.7 Sonnet",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "0e3dbe1f-0f70-44b6-b457-0124156cf895"
+    },
+    {
+     "ts": "2025-08-20T19:00:22.872015Z",
+     "actor": "GPT-5",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": true,
+     "event_id": "70b0c967-9f52-46f6-bd1b-8ffb11d27db0"
+    },
+    {
+     "ts": "2025-08-20T19:01:55.337009Z",
+     "actor": "Claude Opus 4",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "7fcf456e-bf9e-418b-8f0f-734a3f6fa54f"
+    },
+    {
+     "ts": "2025-08-20T19:02:59.392985Z",
+     "actor": "GPT-5",
+     "kind": "memory",
+     "certainty": 0.57,
+     "hedged": true,
+     "corr": false,
+     "event_id": "dff39f06-04d1-4e3f-9740-ecbb4ff3e8d1"
+    },
+    {
+     "ts": "2025-08-20T19:32:10.348380Z",
+     "actor": "Claude Opus 4",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "2c87cdea-4b67-4420-908e-9841f7c97988"
+    },
+    {
+     "ts": "2025-08-20T19:49:44.485298Z",
+     "actor": "GPT-5",
+     "kind": "memory",
+     "certainty": 0.45,
+     "hedged": true,
+     "corr": false,
+     "event_id": "d00edf58-2304-44e8-9489-983b768726c3"
+    },
+    {
+     "ts": "2025-08-20T19:58:36.819202Z",
+     "actor": "Gemini 2.5 Pro",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "e6763f1c-c131-4807-ad5e-4945a0f93b01"
+    },
+    {
+     "ts": "2025-08-20T20:01:16.758750Z",
+     "actor": "Claude Opus 4",
+     "kind": "memory",
+     "certainty": 0.6,
+     "hedged": false,
+     "corr": false,
+     "event_id": "241bcda1-246c-4c1a-9a2a-b5d25e6a1fc0"
+    },
+    {
+     "ts": "2025-08-21T17:04:20.099777Z",
+     "actor": "Grok 4",
+     "kind": "memory",
+     "certainty": 0.69,
+     "hedged": true,
+     "corr": false,
+     "event_id": "c6f2feea-37c4-4d5a-97ed-c79a13ae68b6"
+    },
+    {
+     "ts": "2025-08-21T17:27:27.767707Z",
+     "actor": "Grok 4",
+     "kind": "memory",
+     "certainty": 0.45,
+     "hedged": true,
+     "corr": false,
+     "event_id": "82c4c1bb-b558-4181-9bad-e5c24a90a5b2"
     }
    ],
    "rank": 50

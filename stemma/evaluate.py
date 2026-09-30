@@ -37,7 +37,8 @@ def score_system(name: str, pred: dict, gt: dict, claim: dict) -> dict:
         if pe:
             by_grade[g] = {"n": len(pe), "precision": round(len(pe & gold_edges) / len(pe), 3)}
     res["edges_by_grade"] = by_grade
-    res["origin_correct"] = pred.get("origin_event") == claim.get("origin_event")
+    origins = claim.get("origin_events") or [claim.get("origin_event")]  # corroborated claims have two roots
+    res["origin_correct"] = pred.get("origin_event") in origins
     # label agreement on mentions with planted labels (excluding pure wording labels)
     pl = {e["child_event"]: set(e.get("labels", [])) - WORDING for e in pred["edges"]}
     tp = fp = fn = 0

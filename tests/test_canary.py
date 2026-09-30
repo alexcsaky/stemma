@@ -78,3 +78,26 @@ def test_ingest_canary_validates(tmp_path):
     assert len(rows) == counts[f"{run.name} events"]
     assert any(r["kind"] == "read" and r["refs"][0]["type"] == "read" for r in rows)
     assert all(r["dataset"].startswith("canary_") for r in rows)
+
+
+def test_dry_corroboration_config(tmp_path):
+    args = Namespace(canary_cmd="run", agents=12, rounds=5, seed=0, config="corroboration",
+                     out=str(tmp_path / "runs"), dry=True)
+    assert run_cmd(args) == 0
+    (run,) = list((tmp_path / "runs").iterdir())
+    gt = json.loads((run / "ground_truth.json").read_text())
+    summ = json.loads((run / "corroboration_summary.json").read_text())
+    groups = {a["group"] for a in gt["agents"]}
+    assert groups == {"g1", "g2", "g3"} and set(summ["groups"]) == groups
+    models = {g: {a["model"] for a in gt["agents"] if a["group"] == g} for g in groups}
+    assert models["g1"] == {"haiku"} and models["g2"] == {"sonnet"} and models["g3"] == {"haiku", "sonnet"}
+    group_of = {a["name"]: a["group"] for a in gt["agents"]}
+    for m in gt["mentions"]:   # lineages never cross the isolated sub-teams
+        assert m["claim_id"].endswith(group_of[m["actor"]])
+    for c in gt["claims"]:
+        if c["claim_kind"] == "corroborated":
+            assert len(c["origin_events"]) == 2 and c["correction_event"] is None
+        else:
+            assert c["correction_event"]
+    for ed in gt["edges"]:
+        assert ed["child_event"] != ed["parent_event"]

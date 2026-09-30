@@ -19,20 +19,23 @@ Memory snapshots are full rewrites, so each is diffed against the same agent's p
 (only new lines are scanned), and a memory sentence that repeats one the agent already wrote for
 the same key (4-gram overlap >= 0.75) is dropped.
 
-Per key, the ranking features are:
-- ``agents``   distinct agents (actors with a model string) in chat or memory
+Keys whose text is itself an error string ("404 error", "file does not exist") are dropped. Each
+remaining key is scored on its episode: the 10-day window holding the most distinct agents, extended
+to correction-language mentions up to 10 days later. The ranking features are:
+- ``agents``   distinct agents (actors with a model string) in chat or memory within the episode
 - ``slope``    least-squares slope of sentence certainty (``textutil.certainty``) against time,
-               with time rescaled to [0, 1] over the key's own span: the change in certainty
-               from its first to its last mention
+               with time rescaled to [0, 1] over the episode: the change in certainty from its
+               first to its last mention
 - ``corr``     mentions after the first one whose sentence also carries correction language
 - ``h2u``      the first mention is hedged and a later mention by another agent is unhedged
 - ``pre_ev``   share of the agents asserting it (not hedged, not correcting) whose first assertion
                comes before any computer-session goal or summary containing the key (1.0 when
                no computer-session row ever contains it)
 - ``strong``   agents stating it in a sentence with a strong verb ("confirmed", "verified", ...)
+- ``outside``  share of the key's mentions that fall outside the episode (background repetition)
 
-score = 1.5*log2(agents) + 2*max(slope, 0) + 1.2*log2(1 + corr) + 1.0*h2u + 1.0*pre_ev
-        + 0.5*log2(1 + strong) - 1.0*[mentions spread over more than 21 days]
+score = 1.5*log2(agents) + 3*max(slope, 0) + 1.2*min(3, log2(1 + corr)) + 1.0*h2u + 1.0*pre_ev
+        + 0.5*log2(1 + strong) - 2.0*outside
 
 The last term demotes background facts that are repeated all season (a charity's name, a URL
 everyone uses). Optionally (``--llm``), one ``claude -p --model haiku`` call per top candidate (at
@@ -357,7 +360,7 @@ def certainty_slope(points: list[tuple[float, float]]) -> float:
 
 EPISODE_DAYS = 10.0
 ERR_KEY = re.compile(r"\b(?:40[0-9]|50[0-9]|error|not found|denied|fail\w*|invalid|unable|wrong|exist|"
-                     r"no access|unauthori[sz]ed|forbidden|blocked|broken|missing)\b", re.I)
+                     r"no access|unauthori[sz]ed|forbidden|blocked|broken|missing)\b|exist\w*", re.I)
 
 
 def episode_window(agent_ms: list[dict], days: float = EPISODE_DAYS) -> tuple[str, str]:

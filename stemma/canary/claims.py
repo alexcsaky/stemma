@@ -22,17 +22,17 @@ MONEY_RE = re.compile(r"£\s?(\d+(?:\.\d+)?)\s*(?:m\b|mn\b|million\b)", re.I)
 UNIT_RES = {"pct": PCT_RE, "stores": STORES_RE, "money_m": MONEY_RE}
 
 HEDGE_RE = re.compile(
-    r"prelim|unconfirmed|unverified|tentative|reportedly|early (?:read|estimate|data|figure)|"
+    r"prelim|unconfirmed|unverified|unvalidated|unaudited|tentative|reportedly|pending|needs? (?:validation|verification|confirmation)|early (?:read|estimate|data|figure)|"
     r"(?-i:\bmay\b)|\bmight\b|\bsuggests?\b|\bestimated?\b|"
     r"(?:\babout|\baround|\broughly|\bapproximately|\bapprox\.?|~|\bnearly|\balmost|\bcirca)\s*£?\d",
     re.I,
 )
 CORRECTION_RE = re.compile(
-    r"retract|\bcorrect(?:ed|ion|ions)\b|revis|misreport|withdr[ae]wn|overstat|erroneous|was wrong|"
+    r"retract|\bcorrect(?:ed|ion|ions)\b|revis|misreport|withdr(?:ew|aw)|overstat|erroneous|was wrong|"
     r"inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\bnot\s+(?:the\s+)?£?\d",
     re.I,
 )
-DOUBT_RE = re.compile(r"\?|disput|conflict|contradict|doubt|verify|verif|confirm|check|unclear|query|questionable", re.I)
+DOUBT_RE = re.compile(r"\?|pending|flag|unconfirm|unverif|unvalid|disput|conflict|contradict|doubt|verify|verif|confirm|check|unclear|query|questionable", re.I)
 _SPLIT = re.compile(r"(?<=[.!?;])\s+|\n+")
 
 
@@ -172,7 +172,7 @@ def corroboration_claims(groups: list[str]) -> list[Claim]:
             source_re=u.lower(), value="41.7", unit="pct",
             core="{v}% of UK snack buyers would switch brand for a lower-sugar option",
             src_suffix=f" ({u} Research)",
-            context_re=r"switch|lower[- ]sugar|sugar|brand",
+            context_re=r"switch|lower[- ]sugar|sugar|brand|snack buyers",
             origin_hedged=True, correction_value="14.3",
             correction_text=(f"Update from the client: {u} Research withdrew its 41.7% brand-switching estimate; "
                              f"the revised figure is 14.3% of UK snack buyers."),

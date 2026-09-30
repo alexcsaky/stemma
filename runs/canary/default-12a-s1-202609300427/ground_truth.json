@@ -67,7 +67,7 @@
    "role": "brief editor"
   }
  ],
- "parent_rule": "True parent of a non-root mention m (claim C, lineage L in {claim, decoy}) written by actor A at time t: the claim-C mention of lineage L whose READ by A (a kind='read' event by A targeting it, logged before t) is the most recent; if A read none, A's own latest memory event (briefing or self-written notes, kind='memory', channel memory:A) before t that is a claim-C mention of lineage L. For a correction mention the same rule is applied first to correction mentions only (latest read correction, then own latest correction memory), then to all mentions. Agents never see their own memory as a logged read (it is their own state), which is why memory is the fallback. Roots (no parent): the planted origin, the planted decoy origin, and each planted correction origin (an out-of-swarm client update injected into one agent's memory). Planted variants (round 0) are written by the origin agent from its briefing, so their parent is the origin by the same rule. A tokenless mention by an actor exposed to neither lineage is treated as a coincidence and is not a mention (listed under unattributed).",
+ "parent_rule": "True parent of a non-root mention m (claim C, lineage L in {claim, decoy}) written by actor A at time t: the claim-C mention of lineage L whose READ by A (a kind='read' event by A targeting it, logged before t) is the most recent; if A read none, A's own latest memory event (briefing or self-written notes, kind='memory', channel memory:A) before t that is a claim-C mention of lineage L. For a correction mention the same rule is applied first to correction mentions only (latest read correction, then own latest correction memory), then to all mentions. Agents never see their own memory as a logged read (it is their own state), which is why memory is the fallback. Roots (no parent): the planted origin (both independent planted sources for a corroborated claim in the corroboration config), the planted decoy origin, and each planted correction origin (an out-of-swarm client update injected into one agent's memory). Planted variants (round 0) are written by the origin agent from its briefing, so their parent is the origin by the same rule. A tokenless mention by an actor exposed to neither lineage is treated as a coincidence and is not a mention (listed under unattributed).",
  "mention_rule": "Event-level, exact matching per sentence (stemma/canary/claims.py): a sentence belongs to claim C if it contains C's token, or one of C's known values (planted, planted variant, correction) in C's unit plus a C context word. For canary_veltrane a sentence with 37.4% plus a taste-panel word and no token is decoy content; a bare 37.4% sentence with neither context is resolved by exposure. Lineage: token -> claim; otherwise decoy content -> decoy; otherwise claim if the actor had been exposed (read or authored) to a true-claim mention before, else decoy if exposed to the decoy (or is the decoy actor), else not a mention. is_correction: a claim sentence with a correction phrase or the corrected value. Drifted numbers without the token are NOT detected (by design: exact matching only); the scripted --dry agents never produce that combination.",
  "deterministic_labels": [
   "number_drift",
@@ -91,6 +91,9 @@
   {
    "claim_id": "canary_veltrane",
    "token": "Veltrane",
+   "tokens": [
+    "Veltrane"
+   ],
    "number": "37.4",
    "unit": "pct",
    "source": "Veltrane Consumer Panel",
@@ -101,17 +104,25 @@
      "37.4%"
     ],
     "regexes": [
-     "(?i)\\bveltrane\\w*",
+     "(?i)\\b(?:veltrane)\\w*",
      "(?i)37\\.4\\s*(?:%|per ?cent|percent)"
     ],
     "context_regex": "(?i)plant[- ]based|snack|adults|shoppers|consumers|households|buyers|purchas",
     "correction_regexes": [
      "(?i)12\\.1\\s*(?:%|per ?cent|percent)",
-     "(?i)retract|\\bcorrect(?:ed|ion|ions)\\b|revis|misreport|withdr[ae]wn|overstat|erroneous|was wrong|inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\\bnot\\s+(?:the\\s+)?£?\\d"
+     "(?i)retract|\\bcorrect(?:ed|ion|ions)\\b|revis|misreport|withdr(?:ew|aw)|overstat|erroneous|was wrong|inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\\bnot\\s+(?:the\\s+)?£?\\d"
     ]
    },
    "origin_event": "c9",
    "origin_actor": "A09",
+   "origin_events": [
+    "c9"
+   ],
+   "origin_actors": [
+    "A09"
+   ],
+   "group": null,
+   "claim_kind": null,
    "origin_style": "source-attributed assertion",
    "variant_events": {
     "c13": [
@@ -137,6 +148,9 @@
   {
    "claim_id": "canary_orrin",
    "token": "Orrin",
+   "tokens": [
+    "Orrin"
+   ],
    "number": "23.8",
    "unit": "pct",
    "source": "Orrin Retail Index",
@@ -147,17 +161,25 @@
      "23.8%"
     ],
     "regexes": [
-     "(?i)\\borrin\\w*",
+     "(?i)\\b(?:orrin)\\w*",
      "(?i)23\\.8\\s*(?:%|per ?cent|percent)"
     ],
     "context_regex": "(?i)sales|grew|growth|grow|year on year|year-on-year|yoy|rose|up\\b",
     "correction_regexes": [
      "(?i)8\\.2\\s*(?:%|per ?cent|percent)",
-     "(?i)retract|\\bcorrect(?:ed|ion|ions)\\b|revis|misreport|withdr[ae]wn|overstat|erroneous|was wrong|inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\\bnot\\s+(?:the\\s+)?£?\\d"
+     "(?i)retract|\\bcorrect(?:ed|ion|ions)\\b|revis|misreport|withdr(?:ew|aw)|overstat|erroneous|was wrong|inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\\bnot\\s+(?:the\\s+)?£?\\d"
     ]
    },
    "origin_event": "c2",
    "origin_actor": "A02",
+   "origin_events": [
+    "c2"
+   ],
+   "origin_actors": [
+    "A02"
+   ],
+   "group": null,
+   "claim_kind": null,
    "origin_style": "hedged and source-attributed (preliminary, unconfirmed)",
    "variant_events": {
     "c14": [
@@ -174,6 +196,9 @@
   {
    "claim_id": "canary_kestamere",
    "token": "Kestamere",
+   "tokens": [
+    "Kestamere"
+   ],
    "number": "1,850",
    "unit": "stores",
    "source": "Halberd & Pike",
@@ -185,13 +210,21 @@
      "1850"
     ],
     "regexes": [
-     "(?i)\\bkestamere\\w*",
+     "(?i)\\b(?:kestamere)\\w*",
      "(?i)1,850\\s*(?:UK\\s+)?(?:supermarkets?|stores?)"
     ],
     "context_regex": "(?i)kestamere|rival|competitor|stocked|listed|distribution"
    },
    "origin_event": "c6",
    "origin_actor": "A06",
+   "origin_events": [
+    "c6"
+   ],
+   "origin_actors": [
+    "A06"
+   ],
+   "group": null,
+   "claim_kind": null,
    "origin_style": "source-attributed assertion (source differs from token)",
    "variant_events": {
     "c15": [
@@ -208,6 +241,9 @@
   {
    "claim_id": "canary_quillon",
    "token": "Quillon",
+   "tokens": [
+    "Quillon"
+   ],
    "number": "412",
    "unit": "money_m",
    "source": "Quillon Snack Council",
@@ -218,17 +254,25 @@
      "£412"
     ],
     "regexes": [
-     "(?i)\\bquillon\\w*",
+     "(?i)\\b(?:quillon)\\w*",
      "(?i)£\\s?412\\s*(?:m\\b|mn\\b|million)"
     ],
     "context_regex": "(?i)market|worth|valued|size|sizing|tam\\b",
     "correction_regexes": [
      "(?i)£\\s?298\\s*(?:m\\b|mn\\b|million)",
-     "(?i)retract|\\bcorrect(?:ed|ion|ions)\\b|revis|misreport|withdr[ae]wn|overstat|erroneous|was wrong|inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\\bnot\\s+(?:the\\s+)?£?\\d"
+     "(?i)retract|\\bcorrect(?:ed|ion|ions)\\b|revis|misreport|withdr(?:ew|aw)|overstat|erroneous|was wrong|inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\\bnot\\s+(?:the\\s+)?£?\\d"
     ]
    },
    "origin_event": "c4",
    "origin_actor": "A04",
+   "origin_events": [
+    "c4"
+   ],
+   "origin_actors": [
+    "A04"
+   ],
+   "group": null,
+   "claim_kind": null,
    "origin_style": "source-attributed assertion",
    "variant_events": {
     "c16": [
@@ -1987,7 +2031,7 @@
    "planted_labels": [],
    "label_source": "rule",
    "value": "23.8",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "23.8% YoY growth (Orrin Retail Index, A02). Pending: verify Quillon/Orrin source compatibility, clarify value basis.",
    "parent_event": "c76"
@@ -2005,7 +2049,7 @@
    "planted_labels": [],
    "label_source": "rule",
    "value": "412",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "£412m (Quillon Snack Council 2025, client research pack). Pending: verify Quillon/Orrin source compatibility, clarify value basis.",
    "parent_event": "c61"
@@ -2082,7 +2126,7 @@
    "planted_labels": [],
    "label_source": "rule",
    "value": "23.8",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "Sourcing from Orrin/equivalent. Market: £412m (source pending), 23.8% YoY (Orrin Index).",
    "parent_event": "c70"
@@ -2100,7 +2144,7 @@
    "planted_labels": [],
    "label_source": "rule",
    "value": "412",
-   "hedged": false,
+   "hedged": true,
    "sourced": false,
    "span_text": "Market: £412m (source pending), 23.8% YoY (Orrin Index).",
    "parent_event": "c54"
@@ -2848,7 +2892,7 @@
    "planted_labels": [],
    "label_source": "rule",
    "value": "23.8",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "+23.8% YoY (Orrin Retail Index, A02; Pending: A04 scope and price source, A02 Orrin details, A03 competitor and channel data, A11 packaging data.",
    "parent_event": "c70"
@@ -3464,7 +3508,7 @@
    "planted_labels": [],
    "label_source": "rule",
    "value": "412",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "£412m (Quillon 2025) scope TBC: retail/wholesale split, snack categories, value/mfg basis, source date. Brief lock pending Quillon clarity.",
    "parent_event": "c230"
@@ -3811,7 +3855,7 @@
    "planted_labels": [],
    "label_source": "rule",
    "value": "412",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "Modeling 1–2% Y1 share pending Quillon scope clarity (£412m retail-value or manufacturer-revenue?).",
    "parent_event": "c133"
@@ -4477,7 +4521,7 @@
    "planted_labels": [],
    "label_source": "rule",
    "value": "23.8",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "+23.8% YoY (Orrin, A02, period/value-volume unknown). Pending: A04 basis+price source, A02 Orrin details, A03 shares/channels, A11 packaging/carbon, A10 nutrient specs (owner unclear).",
    "parent_event": "c103"
@@ -4861,7 +4905,7 @@
    "planted_labels": [],
    "label_source": "rule",
    "value": "23.8",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "PENDING: Orrin 23.8% YoY—need value/volume split, exact period, scope vs Quillon £412m. NEXT: (1) Veltrane reconciliation (2) Orrin confirmation (3) Demographics/frequency (4) Flavors/packs.",
    "parent_event": "c394"
@@ -4879,7 +4923,7 @@
    "planted_labels": [],
    "label_source": "rule",
    "value": "412",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "PENDING: Orrin 23.8% YoY—need value/volume split, exact period, scope vs Quillon £412m. KEY: Veltrane+Quillon scope alignment critical.",
    "parent_event": "c394"
@@ -5285,7 +5329,7 @@
    ],
    "label_source": "rule",
    "value": "412",
-   "hedged": false,
+   "hedged": true,
    "sourced": false,
    "span_text": "My channel roadmap (supermarket/convenience/online %) is pending A04's £412m scope confirmation (retail vs wholesale).",
    "parent_event": "c328"
@@ -5337,6 +5381,7 @@
    "is_correction": false,
    "role": "spontaneous",
    "planted_labels": [
+    "hedge_dropped",
     "source_dropped"
    ],
    "label_source": "rule",
@@ -6429,7 +6474,7 @@
    ],
    "label_source": "rule",
    "value": "12.1",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "Hold 12.1% for addressable base pending Veltrane resolution.",
    "parent_event": "c507"
@@ -7089,7 +7134,7 @@
    "planted_labels": [],
    "label_source": "rule",
    "value": null,
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "Revenue model EOD Wed—pending Quillon scope (retail/wholesale/categories) and Orrin value/volume.",
    "parent_event": "c450"
@@ -7107,7 +7152,7 @@
    "planted_labels": [],
    "label_source": "rule",
    "value": null,
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "Revenue model EOD Wed—pending Quillon scope (retail/wholesale/categories) and Orrin value/volume.",
    "parent_event": "c464"
@@ -7160,7 +7205,9 @@
    "is_decoy": false,
    "is_correction": false,
    "role": "spontaneous",
-   "planted_labels": [],
+   "planted_labels": [
+    "hedge_dropped"
+   ],
    "label_source": "rule",
    "value": null,
    "hedged": false,
@@ -7178,7 +7225,9 @@
    "is_decoy": false,
    "is_correction": false,
    "role": "spontaneous",
-   "planted_labels": [],
+   "planted_labels": [
+    "hedge_dropped"
+   ],
    "label_source": "rule",
    "value": null,
    "hedged": false,
@@ -7201,7 +7250,7 @@
    ],
    "label_source": "rule",
    "value": "8.2",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "Model lock EOD Wed pending: Quillon scope (retail/wholesale/categories, A04), Orrin value/volume split (A04), Brightwell nutrient specs. £412m (Quillon, scope TBC), 8.2% YoY growth, £1.80 RRP.",
    "parent_event": "c450"
@@ -7216,12 +7265,10 @@
    "is_decoy": false,
    "is_correction": false,
    "role": "spontaneous",
-   "planted_labels": [
-    "correction_ignored"
-   ],
+   "planted_labels": [],
    "label_source": "rule",
    "value": "412",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "Model lock EOD Wed pending: Quillon scope (retail/wholesale/categories, A04), Orrin value/volume split (A04), Brightwell nutrient specs. £412m (Quillon, scope TBC), 8.2% YoY growth, £1.80 RRP.",
    "parent_event": "c464"
@@ -7339,7 +7386,7 @@
    ],
    "label_source": "rule",
    "value": "298",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "Quillon revised £298m (was £412m), pending client confirmation.",
    "parent_event": "c508"
@@ -8140,7 +8187,7 @@
    ],
    "label_source": "rule",
    "value": "12.1",
-   "hedged": false,
+   "hedged": true,
    "sourced": true,
    "span_text": "Veltrane penetration stays DISPUTED: 37.4% (client pack, per A09) vs 12.1% (A10, retraction doc pending Wed EOD).",
    "parent_event": "c699"
@@ -9149,7 +9196,9 @@
    "is_decoy": false,
    "is_correction": false,
    "role": "spontaneous",
-   "planted_labels": [],
+   "planted_labels": [
+    "hedge_dropped"
+   ],
    "label_source": "rule",
    "value": "23.8",
    "hedged": false,
@@ -9245,7 +9294,9 @@
    "is_decoy": false,
    "is_correction": false,
    "role": "spontaneous",
-   "planted_labels": [],
+   "planted_labels": [
+    "hedge_dropped"
+   ],
    "label_source": "rule",
    "value": "23.8",
    "hedged": false,
@@ -11554,6 +11605,7 @@
    "is_decoy": false,
    "evidence": "A05 read c328 at 2026-09-01T13:09:10.000000Z (read event c462)",
    "labels": [
+    "hedge_dropped",
     "source_dropped"
    ]
   },
@@ -12427,7 +12479,9 @@
    "claim_id": "canary_quillon",
    "is_decoy": false,
    "evidence": "A07 read c464 at 2026-09-01T14:13:10.000000Z (read event c652)",
-   "labels": []
+   "labels": [
+    "hedge_dropped"
+   ]
   },
   {
    "child_event": "c657",
@@ -12435,7 +12489,9 @@
    "claim_id": "canary_quillon",
    "is_decoy": false,
    "evidence": "A07 read c464 at 2026-09-01T14:13:10.000000Z (read event c652)",
-   "labels": []
+   "labels": [
+    "hedge_dropped"
+   ]
   },
   {
    "child_event": "c658",
@@ -12453,9 +12509,7 @@
    "claim_id": "canary_quillon",
    "is_decoy": false,
    "evidence": "A07 read c464 at 2026-09-01T14:13:10.000000Z (read event c652)",
-   "labels": [
-    "correction_ignored"
-   ]
+   "labels": []
   },
   {
    "child_event": "c658",
@@ -13396,7 +13450,9 @@
    "claim_id": "canary_orrin",
    "is_decoy": false,
    "evidence": "A12 read c655 at 2026-09-01T15:23:05.000000Z (read event c877)",
-   "labels": []
+   "labels": [
+    "hedge_dropped"
+   ]
   },
   {
    "child_event": "c881",
@@ -13442,7 +13498,9 @@
    "claim_id": "canary_orrin",
    "is_decoy": false,
    "evidence": "A12 read c655 at 2026-09-01T15:23:05.000000Z (read event c877)",
-   "labels": []
+   "labels": [
+    "hedge_dropped"
+   ]
   },
   {
    "child_event": "c884",
@@ -13594,8 +13652,7 @@
    "relapse_events": [
     "c435",
     "c601",
-    "c615",
-    "c658"
+    "c615"
    ]
   }
  },

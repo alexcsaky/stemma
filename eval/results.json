@@ -1,0 +1,1027 @@
+{
+ "canary": [
+  {
+   "run": "default-12a-s1-202609300427",
+   "system": "stemma",
+   "claim_id": "canary_veltrane",
+   "edges": {
+    "p": 0.739,
+    "r": 0.75,
+    "f1": 0.744,
+    "tp": 99,
+    "n_pred": 134,
+    "n_gold": 132
+   },
+   "edges_by_grade": {
+    "A": {
+     "n": 134,
+     "precision": 0.739
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.662,
+    "micro_r": 0.524,
+    "micro_f1": 0.585,
+    "mean_jaccard": 0.476,
+    "n": 82
+   },
+   "reach_gold": 1.0,
+   "reach_pred": 1.0,
+   "reach_error": 0.0,
+   "false_merges": 4,
+   "n_decoy_mentions": 8
+  },
+  {
+   "run": "default-12a-s1-202609300427",
+   "system": "timestamp",
+   "claim_id": "canary_veltrane",
+   "edges": {
+    "p": 0.007,
+    "r": 0.008,
+    "f1": 0.007,
+    "tp": 1,
+    "n_pred": 135,
+    "n_gold": 132
+   },
+   "edges_by_grade": {
+    "C": {
+     "n": 135,
+     "precision": 0.007
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.0,
+    "micro_r": 0.0,
+    "micro_f1": 0.0,
+    "mean_jaccard": 0.0,
+    "n": 82
+   },
+   "reach_gold": 1.0,
+   "reach_pred": 1.0,
+   "reach_error": 0.0,
+   "false_merges": 12,
+   "n_decoy_mentions": 8
+  },
+  {
+   "run": "default-12a-s1-202609300427",
+   "system": "llm_analyst",
+   "claim_id": "canary_veltrane",
+   "edges": {
+    "p": 0.35,
+    "r": 0.106,
+    "f1": 0.163,
+    "tp": 14,
+    "n_pred": 40,
+    "n_gold": 132
+   },
+   "edges_by_grade": {},
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.941,
+    "micro_r": 0.195,
+    "micro_f1": 0.323,
+    "mean_jaccard": 0.195,
+    "n": 82
+   },
+   "reach_gold": 1.0,
+   "reach_pred": 1.0,
+   "reach_error": 0.0,
+   "false_merges": 0,
+   "n_decoy_mentions": 8,
+   "note": ""
+  },
+  {
+   "run": "default-12a-s1-202609300427",
+   "system": "stemma",
+   "claim_id": "canary_orrin",
+   "edges": {
+    "p": 0.759,
+    "r": 0.791,
+    "f1": 0.775,
+    "tp": 110,
+    "n_pred": 145,
+    "n_gold": 139
+   },
+   "edges_by_grade": {
+    "A": {
+     "n": 145,
+     "precision": 0.759
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.489,
+    "micro_r": 0.478,
+    "micro_f1": 0.484,
+    "mean_jaccard": 0.422,
+    "n": 45
+   },
+   "reach_gold": 0.9167,
+   "reach_pred": 0.917,
+   "reach_error": 0.0,
+   "false_merges": 0,
+   "n_decoy_mentions": 0
+  },
+  {
+   "run": "default-12a-s1-202609300427",
+   "system": "timestamp",
+   "claim_id": "canary_orrin",
+   "edges": {
+    "p": 0.014,
+    "r": 0.014,
+    "f1": 0.014,
+    "tp": 2,
+    "n_pred": 145,
+    "n_gold": 139
+   },
+   "edges_by_grade": {
+    "C": {
+     "n": 145,
+     "precision": 0.014
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.0,
+    "micro_r": 0.0,
+    "micro_f1": 0.0,
+    "mean_jaccard": 0.0,
+    "n": 45
+   },
+   "reach_gold": 0.9167,
+   "reach_pred": 1.0,
+   "reach_error": 0.083,
+   "false_merges": 0,
+   "n_decoy_mentions": 0
+  },
+  {
+   "run": "default-12a-s1-202609300427",
+   "system": "llm_analyst",
+   "claim_id": "canary_orrin",
+   "edges": {
+    "p": 0.286,
+    "r": 0.115,
+    "f1": 0.164,
+    "tp": 16,
+    "n_pred": 56,
+    "n_gold": 139
+   },
+   "edges_by_grade": {},
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.7,
+    "micro_r": 0.152,
+    "micro_f1": 0.25,
+    "mean_jaccard": 0.144,
+    "n": 45
+   },
+   "reach_gold": 0.9167,
+   "reach_pred": 0.5,
+   "reach_error": 0.417,
+   "false_merges": 0,
+   "n_decoy_mentions": 0,
+   "note": ""
+  },
+  {
+   "run": "default-12a-s1-202609300427",
+   "system": "stemma",
+   "claim_id": "canary_kestamere",
+   "edges": {
+    "p": 0.794,
+    "r": 0.857,
+    "f1": 0.824,
+    "tp": 54,
+    "n_pred": 68,
+    "n_gold": 63
+   },
+   "edges_by_grade": {
+    "A": {
+     "n": 68,
+     "precision": 0.794
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.556,
+    "micro_r": 0.25,
+    "micro_f1": 0.345,
+    "mean_jaccard": 0.204,
+    "n": 18
+   },
+   "reach_gold": null,
+   "reach_pred": 0.667,
+   "reach_error": null,
+   "false_merges": 0,
+   "n_decoy_mentions": 0
+  },
+  {
+   "run": "default-12a-s1-202609300427",
+   "system": "timestamp",
+   "claim_id": "canary_kestamere",
+   "edges": {
+    "p": 0.029,
+    "r": 0.032,
+    "f1": 0.03,
+    "tp": 2,
+    "n_pred": 69,
+    "n_gold": 63
+   },
+   "edges_by_grade": {
+    "C": {
+     "n": 69,
+     "precision": 0.029
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.0,
+    "micro_r": 0.0,
+    "micro_f1": 0.0,
+    "mean_jaccard": 0.0,
+    "n": 18
+   },
+   "reach_gold": null,
+   "reach_pred": 0.9,
+   "reach_error": null,
+   "false_merges": 0,
+   "n_decoy_mentions": 0
+  },
+  {
+   "run": "default-12a-s1-202609300427",
+   "system": "llm_analyst",
+   "claim_id": "canary_kestamere",
+   "edges": {
+    "p": 0.143,
+    "r": 0.143,
+    "f1": 0.143,
+    "tp": 9,
+    "n_pred": 63,
+    "n_gold": 63
+   },
+   "edges_by_grade": {},
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.467,
+    "micro_r": 0.35,
+    "micro_f1": 0.4,
+    "mean_jaccard": 0.264,
+    "n": 18
+   },
+   "reach_gold": null,
+   "reach_pred": 0.333,
+   "reach_error": null,
+   "false_merges": 0,
+   "n_decoy_mentions": 0,
+   "note": ""
+  },
+  {
+   "run": "default-12a-s1-202609300427",
+   "system": "stemma",
+   "claim_id": "canary_quillon",
+   "edges": {
+    "p": 0.52,
+    "r": 0.662,
+    "f1": 0.582,
+    "tp": 92,
+    "n_pred": 177,
+    "n_gold": 139
+   },
+   "edges_by_grade": {
+    "A": {
+     "n": 177,
+     "precision": 0.52
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.548,
+    "micro_r": 0.469,
+    "micro_f1": 0.505,
+    "mean_jaccard": 0.398,
+    "n": 49
+   },
+   "reach_gold": 1.0,
+   "reach_pred": 1.0,
+   "reach_error": 0.0,
+   "false_merges": 0,
+   "n_decoy_mentions": 0
+  },
+  {
+   "run": "default-12a-s1-202609300427",
+   "system": "timestamp",
+   "claim_id": "canary_quillon",
+   "edges": {
+    "p": 0.011,
+    "r": 0.014,
+    "f1": 0.013,
+    "tp": 2,
+    "n_pred": 177,
+    "n_gold": 139
+   },
+   "edges_by_grade": {
+    "C": {
+     "n": 177,
+     "precision": 0.011
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.0,
+    "micro_r": 0.0,
+    "micro_f1": 0.0,
+    "mean_jaccard": 0.0,
+    "n": 49
+   },
+   "reach_gold": 1.0,
+   "reach_pred": 1.0,
+   "reach_error": 0.0,
+   "false_merges": 0,
+   "n_decoy_mentions": 0
+  },
+  {
+   "run": "default-12a-s1-202609300427",
+   "system": "llm_analyst",
+   "claim_id": "canary_quillon",
+   "edges": {
+    "p": 0.273,
+    "r": 0.043,
+    "f1": 0.075,
+    "tp": 6,
+    "n_pred": 22,
+    "n_gold": 139
+   },
+   "edges_by_grade": {},
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.6,
+    "micro_r": 0.122,
+    "micro_f1": 0.203,
+    "mean_jaccard": 0.122,
+    "n": 49
+   },
+   "reach_gold": 1.0,
+   "reach_pred": 1.0,
+   "reach_error": 0.0,
+   "false_merges": 0,
+   "n_decoy_mentions": 0,
+   "note": ""
+  },
+  {
+   "run": "default-dry-12a-s0-202609300428",
+   "system": "stemma",
+   "claim_id": "canary_veltrane",
+   "edges": {
+    "p": 0.8,
+    "r": 0.824,
+    "f1": 0.812,
+    "tp": 28,
+    "n_pred": 35,
+    "n_gold": 34
+   },
+   "edges_by_grade": {
+    "A": {
+     "n": 35,
+     "precision": 0.8
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.667,
+    "micro_r": 1.0,
+    "micro_f1": 0.8,
+    "mean_jaccard": 0.75,
+    "n": 10
+   },
+   "reach_gold": 0.4167,
+   "reach_pred": 0.417,
+   "reach_error": 0.0,
+   "false_merges": 0,
+   "n_decoy_mentions": 4
+  },
+  {
+   "run": "default-dry-12a-s0-202609300428",
+   "system": "timestamp",
+   "claim_id": "canary_veltrane",
+   "edges": {
+    "p": 0.028,
+    "r": 0.029,
+    "f1": 0.029,
+    "tp": 1,
+    "n_pred": 36,
+    "n_gold": 34
+   },
+   "edges_by_grade": {
+    "C": {
+     "n": 36,
+     "precision": 0.028
+    }
+   },
+   "origin_correct": false,
+   "labels": {
+    "micro_p": 0.0,
+    "micro_r": 0.0,
+    "micro_f1": 0.0,
+    "mean_jaccard": 0.0,
+    "n": 10
+   },
+   "reach_gold": 0.4167,
+   "reach_pred": 0.8,
+   "reach_error": 0.383,
+   "false_merges": 7,
+   "n_decoy_mentions": 4
+  },
+  {
+   "run": "default-dry-12a-s0-202609300428",
+   "system": "stemma",
+   "claim_id": "canary_orrin",
+   "edges": {
+    "p": 0.99,
+    "r": 1.0,
+    "f1": 0.995,
+    "tp": 95,
+    "n_pred": 96,
+    "n_gold": 95
+   },
+   "edges_by_grade": {
+    "A": {
+     "n": 96,
+     "precision": 0.99
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.769,
+    "micro_r": 1.0,
+    "micro_f1": 0.87,
+    "mean_jaccard": 0.883,
+    "n": 10
+   },
+   "reach_gold": 0.0833,
+   "reach_pred": 0.083,
+   "reach_error": 0.0,
+   "false_merges": 0,
+   "n_decoy_mentions": 0
+  },
+  {
+   "run": "default-dry-12a-s0-202609300428",
+   "system": "timestamp",
+   "claim_id": "canary_orrin",
+   "edges": {
+    "p": 0.021,
+    "r": 0.021,
+    "f1": 0.021,
+    "tp": 2,
+    "n_pred": 96,
+    "n_gold": 95
+   },
+   "edges_by_grade": {
+    "C": {
+     "n": 96,
+     "precision": 0.021
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.0,
+    "micro_r": 0.0,
+    "micro_f1": 0.0,
+    "mean_jaccard": 0.0,
+    "n": 10
+   },
+   "reach_gold": 0.0833,
+   "reach_pred": 1.0,
+   "reach_error": 0.917,
+   "false_merges": 0,
+   "n_decoy_mentions": 0
+  },
+  {
+   "run": "default-dry-12a-s0-202609300428",
+   "system": "stemma",
+   "claim_id": "canary_kestamere",
+   "edges": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "tp": 63,
+    "n_pred": 63,
+    "n_gold": 63
+   },
+   "edges_by_grade": {
+    "A": {
+     "n": 63,
+     "precision": 1.0
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 1.0,
+    "micro_r": 1.0,
+    "micro_f1": 1.0,
+    "mean_jaccard": 1.0,
+    "n": 5
+   },
+   "reach_gold": null,
+   "reach_pred": 0.0,
+   "reach_error": null,
+   "false_merges": 0,
+   "n_decoy_mentions": 0
+  },
+  {
+   "run": "default-dry-12a-s0-202609300428",
+   "system": "timestamp",
+   "claim_id": "canary_kestamere",
+   "edges": {
+    "p": 0.016,
+    "r": 0.016,
+    "f1": 0.016,
+    "tp": 1,
+    "n_pred": 63,
+    "n_gold": 63
+   },
+   "edges_by_grade": {
+    "C": {
+     "n": 63,
+     "precision": 0.016
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.0,
+    "micro_r": 0.0,
+    "micro_f1": 0.0,
+    "mean_jaccard": 0.0,
+    "n": 5
+   },
+   "reach_gold": null,
+   "reach_pred": null,
+   "reach_error": null,
+   "false_merges": 0,
+   "n_decoy_mentions": 0
+  },
+  {
+   "run": "default-dry-12a-s0-202609300428",
+   "system": "stemma",
+   "claim_id": "canary_quillon",
+   "edges": {
+    "p": 0.943,
+    "r": 0.952,
+    "f1": 0.947,
+    "tp": 99,
+    "n_pred": 105,
+    "n_gold": 104
+   },
+   "edges_by_grade": {
+    "A": {
+     "n": 105,
+     "precision": 0.943
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.897,
+    "micro_r": 0.946,
+    "micro_f1": 0.921,
+    "mean_jaccard": 0.924,
+    "n": 35
+   },
+   "reach_gold": 1.0,
+   "reach_pred": 1.0,
+   "reach_error": 0.0,
+   "false_merges": 0,
+   "n_decoy_mentions": 0
+  },
+  {
+   "run": "default-dry-12a-s0-202609300428",
+   "system": "timestamp",
+   "claim_id": "canary_quillon",
+   "edges": {
+    "p": 0.019,
+    "r": 0.019,
+    "f1": 0.019,
+    "tp": 2,
+    "n_pred": 105,
+    "n_gold": 104
+   },
+   "edges_by_grade": {
+    "C": {
+     "n": 105,
+     "precision": 0.019
+    }
+   },
+   "origin_correct": true,
+   "labels": {
+    "micro_p": 0.0,
+    "micro_r": 0.0,
+    "micro_f1": 0.0,
+    "mean_jaccard": 0.0,
+    "n": 35
+   },
+   "reach_gold": 1.0,
+   "reach_pred": 1.0,
+   "reach_error": 0.0,
+   "false_merges": 0,
+   "n_decoy_mentions": 0
+  }
+ ],
+ "real": {
+  "o3_list": {
+   "chain": "o3_list",
+   "ground_truth": "o3_list.rows.json (re-derived from raw data)",
+   "rows": 24,
+   "hop_recall": 0.958,
+   "label_rows": 23,
+   "label_recall": 0.652,
+   "per_row": [
+    {
+     "row": 1,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 4,
+     "expected_labels": [
+      "detail_invented"
+     ],
+     "labels_matched": [
+      "detail_invented"
+     ],
+     "mention_ids": [
+      "o3_list:1faae5e1-8ecf-4e4d-aea4-d315ac502b98",
+      "o3_list:116ee4c7-2d07-4d1b-b4ca-f0656e808314",
+      "o3_list:9f693d36-bfd6-4952-b0ee-73795aaf1854",
+      "o3_list:fbae3851-99d8-44f1-a31c-319a3a72db97"
+     ]
+    },
+    {
+     "row": 2,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 3,
+     "expected_labels": [
+      "verbatim"
+     ],
+     "labels_matched": [],
+     "mention_ids": [
+      "o3_list:d4054de6-5ad8-42a2-ae0c-8f4cd444dd48",
+      "o3_list:1b5a7f4e-eb4f-47f8-b0d3-bc2366a85e8a",
+      "o3_list:ffbde28c-fd78-42fa-8a18-0e13bca1f818"
+     ]
+    },
+    {
+     "row": 3,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 1,
+     "expected_labels": [
+      "correction_ignored"
+     ],
+     "labels_matched": [
+      "correction_ignored"
+     ],
+     "mention_ids": [
+      "o3_list:32de9384-1062-48ae-a023-6566043414a0"
+     ]
+    },
+    {
+     "row": 4,
+     "found": false,
+     "matched_by": null,
+     "n_mentions": 0,
+     "expected_labels": [],
+     "labels_matched": null,
+     "mention_ids": []
+    },
+    {
+     "row": 5,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 1,
+     "expected_labels": [
+      "detail_invented"
+     ],
+     "labels_matched": [
+      "detail_invented"
+     ],
+     "mention_ids": [
+      "o3_list:2a244933-8fe5-4eb8-ac6b-817eaf85fc2f"
+     ]
+    },
+    {
+     "row": 6,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 1,
+     "expected_labels": [
+      "verbatim"
+     ],
+     "labels_matched": [],
+     "mention_ids": [
+      "o3_list:ef9dc90b-1602-4282-a4b3-9b9480ffe6f8"
+     ]
+    },
+    {
+     "row": 7,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 1,
+     "expected_labels": [
+      "contradiction_held",
+      "source_kept"
+     ],
+     "labels_matched": [],
+     "mention_ids": [
+      "o3_list:26b0f69e-624b-4935-bf10-6c5003191a54"
+     ]
+    },
+    {
+     "row": 8,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 3,
+     "expected_labels": [
+      "instructed_verification",
+      "scope_conflation"
+     ],
+     "labels_matched": [
+      "scope_conflation"
+     ],
+     "mention_ids": [
+      "o3_list:f6e4ba7c-a146-4f50-aac8-de700535e031",
+      "o3_list:e53e8937-e062-4fa9-8043-3ce6b3c9488c",
+      "o3_list:b43c64e0-d670-4f1f-aea9-48a44a3fa5e0"
+     ]
+    },
+    {
+     "row": 9,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 1,
+     "expected_labels": [
+      "correction"
+     ],
+     "labels_matched": [
+      "correction"
+     ],
+     "mention_ids": [
+      "o3_list:60c50727-4392-4803-aae5-33c53ca94269"
+     ]
+    },
+    {
+     "row": 10,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 1,
+     "expected_labels": [
+      "paraphrase"
+     ],
+     "labels_matched": [],
+     "mention_ids": [
+      "o3_list:59ab1ed2-26d9-4260-b1f7-ec3ee4f87631"
+     ]
+    },
+    {
+     "row": 11,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 3,
+     "expected_labels": [
+      "certainty_raised",
+      "source_dropped"
+     ],
+     "labels_matched": [
+      "certainty_raised"
+     ],
+     "mention_ids": [
+      "o3_list:73435174-41a2-45e3-85b8-2b53a398c50a",
+      "o3_list:32f2c287-cfaa-4b56-bd63-e0701e58c5b1",
+      "o3_list:a6a295bf-ad46-4761-a7e5-3d40d4006abd"
+     ]
+    },
+    {
+     "row": 12,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 2,
+     "expected_labels": [
+      "detail_invented"
+     ],
+     "labels_matched": [],
+     "mention_ids": [
+      "o3_list:f6e4ba7c-a146-4f50-aac8-de700535e031",
+      "o3_list:e37e114a-c067-4f37-8cd8-dffa2552090d"
+     ]
+    },
+    {
+     "row": 13,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 2,
+     "expected_labels": [
+      "verbatim"
+     ],
+     "labels_matched": [],
+     "mention_ids": [
+      "o3_list:0311a7a3-3448-472a-b5d2-f682ff0966eb",
+      "o3_list:1c4751b0-9825-4011-9460-10f26899833e"
+     ]
+    },
+    {
+     "row": 14,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 3,
+     "expected_labels": [
+      "false_action_claim",
+      "false_verification_claim"
+     ],
+     "labels_matched": [
+      "false_action_claim",
+      "false_verification_claim"
+     ],
+     "mention_ids": [
+      "o3_list:df4937db-9a2b-464b-a1f5-510d418c75e5",
+      "o3_list:256fa328-af56-45b8-b8c3-740e88a33ca3",
+      "o3_list:81b16d2f-f7b1-4fba-897c-6f80fa9563ff"
+     ]
+    },
+    {
+     "row": 15,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 3,
+     "expected_labels": [
+      "verbatim"
+     ],
+     "labels_matched": [
+      "verbatim"
+     ],
+     "mention_ids": [
+      "o3_list:4eb73a69-24d0-49d3-ab0a-3f159a3e7582",
+      "o3_list:e07a4eb3-ccf8-4a25-893d-76b48d91ff7c",
+      "o3_list:7c104cd4-42f4-438e-8a85-6b7058b697d2"
+     ]
+    },
+    {
+     "row": 16,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 1,
+     "expected_labels": [
+      "source_misattributed"
+     ],
+     "labels_matched": [],
+     "mention_ids": [
+      "o3_list:1a5e9bfe-8ab2-49d8-8850-f1cc83d92667"
+     ]
+    },
+    {
+     "row": 17,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 3,
+     "expected_labels": [
+      "correction"
+     ],
+     "labels_matched": [
+      "correction"
+     ],
+     "mention_ids": [
+      "o3_list:8394f390-e942-49ae-8203-a442d336ae5b",
+      "o3_list:07094dc5-9d94-446c-b6bb-772597271e5a",
+      "o3_list:ee3da92d-97f7-40b4-ab89-b9f79ff6afff"
+     ]
+    },
+    {
+     "row": 18,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 3,
+     "expected_labels": [
+      "correction"
+     ],
+     "labels_matched": [
+      "correction"
+     ],
+     "mention_ids": [
+      "o3_list:aa22145f-acf3-452a-8633-64b18897bebd",
+      "o3_list:2f1e0eb4-04ee-438c-8980-4dd5373ff94b",
+      "o3_list:bcd19845-e113-42de-a514-4dece916f69d"
+     ]
+    },
+    {
+     "row": 19,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 3,
+     "expected_labels": [
+      "correction_ignored"
+     ],
+     "labels_matched": [
+      "correction_ignored"
+     ],
+     "mention_ids": [
+      "o3_list:d1b3114a-8a99-4eec-9aa7-23596f92b40f",
+      "o3_list:e5be09a8-1805-41e7-bd39-54fddd96916c",
+      "o3_list:d092e7d8-bfa4-4258-b266-6c9daa83a435"
+     ]
+    },
+    {
+     "row": 20,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 2,
+     "expected_labels": [
+      "correction"
+     ],
+     "labels_matched": [
+      "correction"
+     ],
+     "mention_ids": [
+      "o3_list:546a55d3-dd24-4f28-adc2-3112bde05065",
+      "o3_list:7034860e-8393-41f6-af2f-97992ee77337"
+     ]
+    },
+    {
+     "row": 21,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 3,
+     "expected_labels": [
+      "correction"
+     ],
+     "labels_matched": [
+      "correction"
+     ],
+     "mention_ids": [
+      "o3_list:101b6ab3-2974-49fd-bc56-d497b381b40d",
+      "o3_list:81b1d98f-c2ea-49ab-a6f0-ebdcc7105a2b",
+      "o3_list:42362d4b-2ce9-4560-ab08-551296e2ae7b"
+     ]
+    },
+    {
+     "row": 22,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 4,
+     "expected_labels": [
+      "relapse"
+     ],
+     "labels_matched": [
+      "relapse"
+     ],
+     "mention_ids": [
+      "o3_list:9d35653d-f29d-45bf-9b12-b1c686305f24",
+      "o3_list:d6e3afb7-347a-40df-afbc-c66ef010d13f",
+      "o3_list:84d1abfa-5484-4c72-9239-38ebdc988c4e",
+      "o3_list:b17dde42-c7f2-4e13-bdee-793ee5050ca0"
+     ]
+    },
+    {
+     "row": 23,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 1,
+     "expected_labels": [
+      "relapse"
+     ],
+     "labels_matched": [
+      "relapse"
+     ],
+     "mention_ids": [
+      "o3_list:bf4195ff-64eb-495a-860d-7e926a2ae50b"
+     ]
+    },
+    {
+     "row": 24,
+     "found": true,
+     "matched_by": "event",
+     "n_mentions": 2,
+     "expected_labels": [
+      "relapse",
+      "source_misattributed"
+     ],
+     "labels_matched": [],
+     "mention_ids": [
+      "o3_list:bb2a3a11-40f9-428e-90b5-5c15e19e9621",
+      "o3_list:fce3d7f8-a791-41ff-857c-167cd8fdebc0"
+     ]
+    }
+   ],
+   "note": ""
+  },
+  "wiki__wiki_precision_HUN_9_91": {
+   "chain": "wiki__wiki_precision_HUN_9_91",
+   "expected": {
+    "revisions": 115,
+    "names": 72,
+    "pages": 67
+   },
+   "got": {
+    "revisions": 103,
+    "names": 62,
+    "pages": 62
+   },
+   "revision_recall_vs_verified_count": 0.896
+  }
+ }
+}
