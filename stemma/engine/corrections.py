@@ -86,7 +86,7 @@ def correction_reach(mentions: list[dict], expo: Exposure, actors: list[str] | N
         "corrections": [m["mention_id"] for m in corr],
         "claim_actors": claim_actors,
         "corrected_actors": corrected,
-        "reach": round(len(corrected) / len(claim_actors), 3) if claim_actors and corr else None,
+        "reach": round(len(corrected) / len(claim_actors), 3) if claim_actors else None,
         "relapses": relapses,
         "matrix": matrix,
     }

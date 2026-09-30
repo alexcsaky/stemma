@@ -53,13 +53,16 @@ def canary_seeds(run_dir: Path) -> dict[str, Seed]:
     gt = json.loads((run_dir / "ground_truth.json").read_text())
     ds = f"canary_{gt['run_id']}"
     out = {}
+    tokens = {c["claim_id"]: c.get("token") for c in gt["claims"]}
     for c in gt["claims"]:
         s = c.get("seed") or {}
+        others = [re.escape(t) for cid, t in tokens.items() if t and cid != c["claim_id"]]
         out[c["claim_id"]] = Seed(
             seed_id=c["claim_id"], dataset=ds, regexes=list(s.get("regexes") or []),
             strings=list(s.get("strings") or []),
             correction_regexes=list(s.get("correction_regexes") or []),
             context_regex=s.get("context_regex"),
+            exclude_regexes=[r"(?i)\b(?:%s)" % "|".join(others)] if others else [],
             numbers=[str(c.get("number"))] if c.get("number") else [],
             description=f"canary claim {c['claim_id']} (token {c.get('token')})",
         )
@@ -121,7 +124,7 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
             for p in cpats:
                 for m in p.finditer(text):
                     sent = tu.sentence_around(text, m.start(), m.end())
-                    if ctx is None or ctx.search(sent):
+                    if (ctx is None or ctx.search(sent)) and not any(x.search(sent) for x in excl):
                         hit = (m, True)
                         break
                 if hit:
