@@ -58,7 +58,7 @@ def _cites(m: dict, event: dict) -> set[str]:
 
 
 def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exposure,
-                  prefer_observed: bool | None = None, max_alternatives: int = 3,
+                  prefer_observed: bool | None = None, max_alternatives: int = 10,
                   rank_by_read: bool = True, veto: set[tuple[str, str]] | None = None,
                   claim_strings: list[str] | None = None) -> list[dict]:
     """Return edges; mutates mentions with is_root and cluster."""
