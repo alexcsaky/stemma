@@ -138,6 +138,18 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
         if hit is None:
             continue
         m, is_corr = hit
+        if not is_corr and cpats and ev["kind"] == "message":
+            # a correction later in the same text (e.g. "... 37.4%. Update: retracted, 12.1%") outranks the claim
+            span0 = tu.sentence_around(text, m.start(), m.end())
+            if not any(p.search(span0) for p in cpats):
+                for p in cpats:
+                    cm = next((x for x in p.finditer(text) if x.start() > m.end()), None)
+                    if cm is None:
+                        continue
+                    sent = tu.sentence_around(text, cm.start(), cm.end())
+                    if (ctx is None or ctx.search(sent)) and not any(x.search(sent) for x in cexcl):
+                        m, is_corr = cm, True
+                        break
         span = tu.sentence_around(text, m.start(), m.end())
         if ev["kind"] in ("memory", "tool_result", "tool_call") and dedupe_memory:
             # memory rewrites re-state the same belief with small edits: count a snapshot only when the
