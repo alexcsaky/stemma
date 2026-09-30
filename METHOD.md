@@ -20,5 +20,5 @@ Only `TASK.md` and `swarm/` were used; I saw no answer key or grading file.
 
 - Parent choice is a similarity heuristic. Memories and board posts could have other true parents.
 - Items that cite both conflicting sources were placed in the client-pack claim.
-- Hedge and certainty labels were mostly removed from the automatic pass because it was too noisy, so they are under-reported.
+- Hedge and certainty labels were mostly removed from the automatic pass because it was too noisy; under-reported.
 - The 18.6% claims have no formal correction, so their corrected_actors lists are empty.
