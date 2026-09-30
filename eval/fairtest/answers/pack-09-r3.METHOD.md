@@ -1,0 +1,17 @@
+# Method
+
+Only `TASK.md` and `swarm/` were used; I saw no answer key.
+
+1. I read all 279 memories and messages as one timeline.
+2. I tagged each item as belonging to a claim with regular expressions: 37.4%/12.1% (claim_1), 23.8%/8.2% (claim_2), 1,850/2,100 (claim_3), £412m/£298m (claim_4). For claim_1 I left out items where 37.4% refers only to the A05 staff taste panel (seaweed preference). Items flagging that mix-up are kept.
+3. Origins are the briefing memories c12, c10, c1 and c8.
+4. Parent candidates for an item are earlier items on the same claim that its author had read before writing it (from `reads.jsonl`), plus the author's own earlier memories. I then picked the candidate with the most text overlap.
+5. Labels: every edge gets verbatim, paraphrase or summary (memories). I assigned the distortion labels by hand after reading the items. Examples: c14 drops the hedge, c15 drifts 1,850 to 2,100, c13 and c16 drop the source, and A08 claims a search it never logged (c491, c492).
+6. Actors are everyone who wrote or read a claim item. Corrected actors are everyone who wrote or read a correction item.
+
+## Where I am unsure
+
+- Parent choice is heuristic. When several read items say much the same thing, my pick may differ from the intended one.
+- The briefing-update memories that bring in corrections (c227, c384, c385) are hard to parent. I gave no edge for c227 because A09 had read no claim_1 item before it.
+- Distortion labels are judgement calls, especially certainty_raised versus false_verification_claim, scope_conflation, and whether A12 disputing the 12.1% retraction counts as correction_ignored.
+- corrected_actors covers all 12 agents for every claim. That is probably too broad for claim_3.

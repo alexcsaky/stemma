@@ -301,3 +301,18 @@ Following the causal test, each link's `alternatives` now list the next candidat
 Stemma's top three candidates contain a sufficient source in 18 of 18 (masked) and 21 of 22 (visible) testable cases, so presenting the set rather than one parent is both more honest and more often right. Small sample (25 mentions).
 
 Expansion, revisited after the anchor and value learning, with judged sentences filtered by the decoy gate and by the other claims' values (the task names every claim): masked, rebuilt key, dev / test: strict F1 0.640 / 0.660 against rules-only 0.611 / 0.651; lenient F1 0.844 / 0.830 against 0.850 / 0.852; decoys 1 and 1 either way. Better on the strict key, slightly worse on the lenient one, so it stays optional (`--expand`) and off by default.
+
+## Repeat analyst runs (30 Sep 2026, evening)
+
+Two more blind Opus runs per standard pack (12 sessions; same prompt, same orphan-branch packs; all 12 method notes report no answer key seen). Isolation caveat: by now the repository's `design/v2` branch held the first-round answers and the pack-to-run mapping, so isolation relied on the analysts following the "use only this checkout" rule, as before. Per-run scores and summary, rebuilt key, current Stemma (`scripts/fairtest_repeats.py`, `eval/fairtest/repeats_v2key.md`):
+
+| Names | System | Strict F1 mean (range over runs) | Lenient F1 mean (range) | Origins | Decoys merged |
+| --- | --- | --- | --- | --- | --- |
+| masked | Stemma | **0.639** | 0.852 | 12/12 | **2/32** |
+| masked | Analyst, 3 runs | 0.451 (0.421 to 0.506) | **0.893** (0.791 to 0.946) | 12/12 each run | 8.0/32 per run |
+| visible | Stemma | **0.684** | **0.908** | 12/12 | **1/32** |
+| visible | Analyst, 3 runs | 0.361 (0.342 to 0.393) | 0.796 (0.624 to 0.960) | 12/12 each run | 7.0/32 per run |
+
+The analysts' lenient scores are bimodal: 14 of 18 runs scored 0.94 to 0.97 (better than Stemma), and 4 scored 0.45 to 0.49. The four low runs made the same method choice: they defaulted each parent to the author's own latest post on the claim. In this swarm agents are never shown their own earlier board posts (only their notes carry forward), so those parents were items the author could not see when writing; it is an analyst error, not a quirk of the key.
+
+Reading: a strong LLM analyst, when it gets the method right, names plausible sources better than Stemma, especially with names hidden. But it is unreliable (4 of 18 runs broke), merges 3 to 4 times as many decoys, and is well behind on the strict key. Stemma is deterministic: the same answer every run, in seconds, with no LLM calls.
