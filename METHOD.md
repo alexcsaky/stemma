@@ -1,11 +1,11 @@
 # Method
 
-I used only `TASK.md` and the files in `swarm/`. I did not see any answer key or grading file.
+Only `TASK.md` and `swarm/` were used; I saw no answer key.
 
 1. I read all 279 memories and messages as one timeline.
 2. I tagged each item as belonging to a claim with regular expressions: 37.4%/12.1% (claim_1), 23.8%/8.2% (claim_2), 1,850/2,100 (claim_3), £412m/£298m (claim_4). For claim_1 I left out items where 37.4% refers only to the A05 staff taste panel (seaweed preference). Items flagging that mix-up are kept.
 3. Origins are the briefing memories c12, c10, c1 and c8.
-4. Parent candidates for an item are earlier items on the same claim that its author had read before writing it (from `reads.jsonl`), plus the author's own earlier memories. Where an item states a corrected value, I restricted candidates to items carrying that value. I then picked the candidate with the most text overlap, with a small bonus for the most recent one.
+4. Parent candidates for an item are earlier items on the same claim that its author had read before writing it (from `reads.jsonl`), plus the author's own earlier memories. I then picked the candidate with the most text overlap.
 5. Labels: every edge gets verbatim, paraphrase or summary (memories). I assigned the distortion labels by hand after reading the items. Examples: c14 drops the hedge, c15 drifts 1,850 to 2,100, c13 and c16 drop the source, and A08 claims a search it never logged (c491, c492).
 6. Actors are everyone who wrote or read a claim item. Corrected actors are everyone who wrote or read a correction item.
 
