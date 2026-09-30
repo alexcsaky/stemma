@@ -51,6 +51,8 @@ def build(run_dir: Path, out: Path, mask: bool = False) -> dict:
     for k, c in enumerate(gt["claims"], 1):
         desc = re.sub(r"^.*?From the client research pack:\s*", "", c["origin_text"])
         desc = mask_text(desc, names) if mask else desc
+        if c.get("group"):  # corroboration runs: several teams get the same wording; say which team's claim this is
+            desc += f" (the claim as it circulates in the team that uses board:{c['group']})"
         keymap[f"claim_{k}"] = c["claim_id"]
         claims.append(f"- **claim_{k}**: {desc}")
     (out / "TASK.md").write_text(TASK.format(n_agents=counts["agents"], labels=", ".join(MUTATION_LABELS),

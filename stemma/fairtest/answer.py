@@ -38,16 +38,26 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False) -> dict:
     events = read_events(parquet)
     corpus = [e.get("text") or "" for e in events]
     claims = dict(_CLAIM.findall((pack / "TASK.md").read_text()))
-    seeds = {k: seed_from_description(k, "pack", d, corpus) for k, d in claims.items()}
+    strip = re.compile(r"\s*\(the claim as it circulates in the team that uses board:\S+?\)\s*$")
+    seeds = {k: seed_from_description(k, "pack", strip.sub("", d), corpus) for k, d in claims.items()}
     # trace() loads its inputs through load_dataset; point it at this pack's events and seeds for the call.
     original, original_find = trace_mod.load_dataset, trace_mod.find_mentions
-    trace_mod.load_dataset = lambda *a, **k: ("pack", events, seeds)
+
+    def events_for(key: str) -> list[dict]:
+        """A description naming a team ("... board:g1") restricts the trace to that team's agents."""
+        m = re.search(r"board:(\S+?)\)", claims[key])
+        if not m:
+            return events
+        team = {e["actor"] for e in events if e["channel"] == f"board:{m.group(1)}"}
+        return [e for e in events if e["actor"] in team]
     if judge:  # confirm each found mention with an LLM judge before parents are inferred
         from stemma.fairtest.judge import confirm
         trace_mod.find_mentions = lambda ev, seed, **k: confirm(original_find(ev, seed, **k), seed.description)
     out: dict = {"claims": {}}
     try:
         for key in claims:
+            ev_k = events_for(key)
+            trace_mod.load_dataset = lambda *a, _ev=ev_k, **k: ("pack", _ev, seeds)
             led = trace_mod.trace("pack", key, use_llm=use_llm, quiet=True, out=tmp / f"{key}.jsonl")
             rows = read_jsonl(led)
             mby = {m["mention_id"]: m for m in rows if m["type"] == "mention"}
