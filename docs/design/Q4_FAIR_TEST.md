@@ -133,4 +133,6 @@ Another 57 wrong-parent links are cases where Stemma preferred an older read wit
 
 Size of the gap (default runs s1 to s3; corroboration runs excluded because their groups deliberately share numbers): of 1,508 messages and memories that contain a claim's exact value or its distinctive source name (decoy events excluded), 159 (11%) have no key mention of that claim. Almost all are Quillon: 138 of 517 (27%), for example "Quillon scope (£412m vs £298m; A04 resolving today)". Veltrane 0 of 357, Orrin 9 of 438, Kestamere 12 of 196.
 
+A checklist for the human spot-check is ready: `docs/design/KEY_AUDIT_SAMPLE.md` (40 random sentence-claim pairs from run s1 where the LLM judge and the key disagree; 293 disagreements in total, 188 where only the judge says "mention" and 105 where only the key does). Marking it tells us how far to trust each when rebuilding. Regenerate with `python scripts/key_audit.py [run] [n]` (uses cached judge answers only).
+
 Consequence for the fair test: the answer key itself needs repair before any headline number, in both directions (missed mentions, and messages that mention several claims). Plan: an LLM labels every sentence against the planted facts, a person checks a random sample, and the key is rebuilt from those labels; then re-score everything, Stemma and the analyst alike.
