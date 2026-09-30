@@ -180,8 +180,8 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
         nums = tu.numbers(span)
         seed_nums = {str(n).replace(",", "") for n in seed.numbers}
         claim_nums = [n for n in nums if not seed_nums or n in seed_nums]
-        if not claim_nums:
-            # token-only mention: take the figures in the clause around the match (e.g. a drifted number)
+        if not claim_nums and seed.extra.get("lineage_strings"):
+            # token-only mention (seeds with a distinctive token, e.g. canary): take the figures in the clause around the match (e.g. a drifted number)
             seps = [x.start() for x in CLAUSE_SEP.finditer(text)]
             c_lo = max([i for i in seps if i < m.start()], default=-1) + 1
             c_hi = min([i for i in seps if i >= m.end()], default=len(text))
