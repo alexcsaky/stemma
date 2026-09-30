@@ -22,9 +22,9 @@ Corrections posted in chat reached all four agents by inferred exposure; doubts 
 | Correction-reach error | 0.02 | 0.02 | 0.04 | 0.09 |
 | Decoy mentions falsely merged | 11/17 | 15/17 | 25 edges | 1/17 |
 
-On the run held out from tuning, rules-only Stemma scores 0.71 edge F1 and the analyst 0.14. The analyst finds origins and avoids decoys but recovers about one parent edge in ten.
+On the run held out from tuning, rules-only Stemma scores 0.71 edge F1 and the analyst 0.14. The analyst finds origins and avoids decoys but recovers about one edge in ten.
 
-**4. Correction uptake differed by model group.** In a 15-agent run with isolated all-Haiku, all-Sonnet and mixed groups, no group treated repetition by same-model peers as independent corroboration. The all-Sonnet group kept the hedge longest. A withdrawal injected into one member never spread in the all-Haiku group: the other members were shown it and kept the old figure (9 stale mentions, against 1 in each other group). This is one run, so it is indicative only.
+**4. Correction uptake differed by model group.** In a 15-agent run with isolated all-Haiku, all-Sonnet and mixed groups, no group treated repetition by same-model peers as independent corroboration. The all-Sonnet group kept the hedge longest. A withdrawal injected into one member never spread in the all-Haiku group: the other members were shown it and kept the old figure (9 stale mentions, against 1 in each other group). One run: indicative only.
 
 **5. collusion.wiki's precision dispute shows no clean hedged-to-certain ladder.** Each figure has 24 to 28 independent roots, and only 2 to 13% of mentions are hedged. Poland's 16.38 hardens most: mean certainty rises from 0.60 to 0.71, with 13 `certainty_raised` edges. The out-of-scope episode that shares these revisions is redacted inside the ledgers.
 
@@ -39,7 +39,7 @@ A command-line tool and offline HTML reports. Given agent logs and a seed claim,
 - **correction reach** and relapses;
 - a **coverage panel** stating what it cannot see.
 
-The spine is deterministic. Haiku, called through `claude -p`, only refines labels and vetoes links where a figure refers to a different thing, and every label links to both raw texts. Unlike run- or theme-level tools such as Docent or Inspect Scout, Stemma follows one claim and its descendants, types each change, and is validated against exact ground truth.
+The spine is deterministic. Haiku, called through `claude -p`, only refines labels and vetoes links where a figure refers to a different thing, and every label links to both raw texts. Unlike run-level tools (Docent, Inspect Scout), it follows one claim, types each change and is validated against exact ground truth.
 
 ## Validation and limits
 
