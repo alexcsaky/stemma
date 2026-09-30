@@ -57,6 +57,11 @@ def load_dataset(dataset: str, run: str | None = None, seed_id: str | None = Non
         for e in events:
             e["refs"] = e.get("refs") or []
         events.sort(key=lambda e: (e["ts"], e["event_id"]))
+        if os.environ.get("STEMMA_CANARY_MASK") == "1":  # fair-test masked condition: coined names hidden
+            from stemma.canary.mask import mask_events, mask_text, names_to_mask
+            names = names_to_mask(gt)
+            events = mask_events(events, gt)
+            gt = {**gt, "claims": [{**c, "origin_text": mask_text(c["origin_text"], names)} for c in gt["claims"]]}
         if os.environ.get("STEMMA_CANARY_SEEDS") == "description":  # fair-test mode: seeds from the claim text only
             from stemma.engine.describe import seed_from_description
             corpus = [e.get("text") or "" for e in events]

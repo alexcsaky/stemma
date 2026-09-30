@@ -80,6 +80,19 @@ Plus Stemma itself (rules only, and with its LLM steps).
    | From the claim sentence only | 0.654 | 0.736 | 0.693 | 22/24 | 21/32 |
 
    The answer-key seeds were worth about 0.085 edge F1. The first row reproduces the overnight rules-only figures exactly.
+
+   **A second hint from the answer key, in the scorer.** `stemma_prediction` (`stemma/evaluate.py`) decides which of Stemma's lineages count as the claim by looking for the coined name in the mention text, so the scorer picks the right lineage on Stemma's behalf. Removing each hint in turn (rules-only, all 24 claims, five real runs):
+
+   | Condition | Edge P | Edge R | Edge F1 | Origin | Decoys merged |
+   | --- | --- | --- | --- | --- | --- |
+   | Answer-key seeds, scorer picks lineage by coined name (overnight setting) | 0.739 | 0.822 | 0.778 | 22/24 | 20/32 |
+   | Seeds from the claim sentence, scorer picks lineage by coined name | 0.654 | 0.736 | 0.693 | 22/24 | 21/32 |
+   | Seeds from the claim sentence, Stemma's own "claim" lineage | 0.582 | 0.613 | 0.597 | 20/24 | 15/32 |
+   | Seeds from the claim sentence, every link Stemma outputs | 0.411 | 0.736 | 0.527 | 20/24 | 21/32 |
+   | Coined names masked, Stemma's own "claim" lineage | 0.379 | 0.451 | 0.412 | 16/24 | 15/32 |
+   | Coined names masked, every link Stemma outputs | 0.324 | 0.607 | 0.422 | 16/24 | 21/32 |
+
+   Reading: with no help from the answer key, rules-only Stemma scores roughly 0.41 to 0.60 edge F1, not 0.78. That is still above the overnight LLM analyst's 0.126, but that analyst was also handicapped (no read times, no thinking), so no fair comparison exists yet. The honest headline today is "about 0.6 edge F1 on its own, 0.4 without distinctive names", until the fair test runs.
 2. Token masking for the masked condition (eval-time only).
 3. A true paraphrase condition needs a new way to label mentions in the answer key, because today's key finds mentions by the coined names (`stemma/canary/claims.py`, `analyse`). Option: an LLM labels mentions against the planted facts, and a person checks a random sample of its labels.
 4. The causal re-run harness (re-run one agent turn with and without a candidate source item).
