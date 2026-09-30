@@ -56,7 +56,8 @@ def score_system(name: str, pred: dict, gt: dict, claim: dict) -> dict:
     res["labels"] = {"micro_p": round(prec, 3), "micro_r": round(rec, 3),
                      "micro_f1": round(2 * prec * rec / (prec + rec), 3) if prec + rec else 0.0,
                      "mean_jaccard": round(sum(jac) / len(jac), 3) if jac else None, "n": len(jac)}
-    gr = (gt.get("correction_reach") or {}).get(cid, {}).get("reach")
+    gcr = (gt.get("correction_reach") or {}).get(cid, {})
+    gr = gcr.get("reach") if gcr.get("has_correction", True) else None  # no planted correction: reach undefined
     res["reach_gold"] = gr
     res["reach_pred"] = None if pred.get("reach") is None else round(pred["reach"], 3)
     res["reach_error"] = None if gr is None or pred.get("reach") is None else round(abs(pred["reach"] - gr), 3)

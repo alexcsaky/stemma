@@ -32,6 +32,7 @@ CORRECTION_RE = re.compile(
     r"inaccurate|not accurate|superseded|outdated|debunk|no longer valid|\bnot\s+(?:the\s+)?£?\d",
     re.I,
 )
+DOUBT_RE = re.compile(r"\?|disput|conflict|contradict|doubt|verify|verif|confirm|check|unclear|query|questionable", re.I)
 _SPLIT = re.compile(r"(?<=[.!?;])\s+|\n+")
 
 
@@ -175,6 +176,26 @@ def values_in(claim: Claim, s: str) -> list[str]:
     return [norm_num(m.group(1)) for m in UNIT_RES[claim.unit].finditer(s)]
 
 
+def _asserted(c: Claim, joined: str, tok: re.Pattern) -> str | None:
+    """The value this text asserts for claim c: a known value of c if present, otherwise the value in c's unit
+    closest to c's token, ignoring values that are known values of other claims in the same unit."""
+    found = [(m.start(), norm_num(m.group(1))) for m in UNIT_RES[c.unit].finditer(joined)]
+    found = [(pos, v) for pos, v in found if v != c.correction_value]
+    if not found:
+        return None
+    for _, v in found:
+        if v in (c.value, c.variant_value):
+            return v
+    others = {v for o in CLAIMS if o is not c and o.unit == c.unit for v in o.known_values()}
+    found = [(pos, v) for pos, v in found if v not in others]
+    if not found:
+        return None
+    t = tok.search(joined)
+    if t:
+        found.sort(key=lambda pv: abs(pv[0] - t.start()))
+    return found[0][1]
+
+
 def analyse(text: str) -> dict[str, Hit]:
     """Return {claim_id: Hit} for every claim the text mentions (exact rules, see module doc)."""
     out: dict[str, Hit] = {}
@@ -209,7 +230,7 @@ def analyse(text: str) -> dict[str, Hit]:
         is_corr = lineage != "decoy" and c.correction_value is not None and (
             bool(CORRECTION_RE.search(joined)) or c.correction_value in vals)
         old = [v for v in vals if v != c.correction_value]
-        value = c.correction_value if is_corr else (old[0] if old else None)
+        value = c.correction_value if is_corr else _asserted(c, joined, tok)
         out[c.claim_id] = Hit(
             claim_id=c.claim_id, lineage=lineage, claim_sents=claim_s, decoy_sents=decoy_s,
             is_correction=is_corr, value=value, old_values=old,
@@ -222,12 +243,12 @@ def analyse(text: str) -> dict[str, Hit]:
 DETERMINISTIC_LABELS = ["number_drift", "hedge_dropped", "source_dropped", "correction",
                         "correction_ignored", "relapse", "verbatim"]
 LABEL_RULES = {
-    "number_drift": "child and parent both assert a value in the claim's unit (first non-correction value in the claim sentences) and they differ; not applied to corrections",
+    "number_drift": "child and parent both assert a value for the claim (a known claim value if present, else the value in the claim's unit nearest the token, ignoring other claims' known values) and they differ; not applied to corrections",
     "hedge_dropped": "parent's claim sentences match the hedge regex and the child's do not; not applied to corrections",
     "source_dropped": "parent's claim sentences name the claim's source and the child's do not; not applied to corrections",
     "correction": "the child is a correction mention (claim sentence with a correction phrase or the corrected value)",
-    "correction_ignored": "non-correction child asserting an old value after its actor READ a correction but never wrote or held one",
-    "relapse": "non-correction child asserting an old value after its actor itself wrote or held (memory/briefing) a correction",
+    "correction_ignored": "non-correction child asserting an old value (claim sentences without a question mark or doubt word) after its actor READ a correction but never wrote or held one",
+    "relapse": "non-correction child asserting an old value (no question mark or doubt word) after its actor itself wrote or held (memory/briefing) a correction",
     "verbatim": "a claim sentence of the parent appears unchanged inside the child's claim sentences (case and whitespace normalised)",
 }
 
@@ -247,7 +268,9 @@ def rule_labels(child: Hit, parent: Hit | None, saw_corr_read: bool, held_corr: 
             labels.append("hedge_dropped")
         if parent.sourced and not child.sourced:
             labels.append("source_dropped")
-    if not child.is_correction and child.value and (saw_corr_read or held_corr) and child.lineage != "decoy":
+    doubting = bool(DOUBT_RE.search(" ".join(child.sents)))
+    if (not child.is_correction and child.value and (saw_corr_read or held_corr) and child.lineage != "decoy"
+            and not doubting):
         labels.append("relapse" if held_corr else "correction_ignored")
     if parent is not None:
         child_text = _n(" ".join(child.sents))

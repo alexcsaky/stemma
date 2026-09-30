@@ -14,7 +14,7 @@ from __future__ import annotations
 import html
 import json
 import os
-import sys
+import re
 from bisect import bisect_right
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -71,6 +71,10 @@ COL_W = NODE_W + GAP
 ROW_MIN = 78
 CHIP_H, CHIP_GAP = 19, 4
 PAD_L, PAD_T, PAD_R, PAD_B = 28, 54, 40, 24
+LADDER_MAX, LADDER_HEAD, LADDER_TAIL = 25, 10, 10
+SWIMLANE_MIN = 60  # ledgers with more mentions than this use actor swimlanes and the key-hops filter
+RELAPSE_EXAMPLES, CHECK_ROWS, MATRIX_ROWS = 10, 15, 16
+KEY_FILTER_MIN = 80  # above this many claim mentions the default view shows key hops only
 
 
 def e(v: Any) -> str:
@@ -180,31 +184,26 @@ class Trace:
         return 1 if any(lb not in BENIGN for lb in (ed.get("labels") or [])) else 0
 
     def _main_chain(self) -> list[str]:
-        memo: dict[str, tuple[int, int, list[str]]] = {}
-
-        def best(n: str) -> tuple[int, int, list[str]]:
-            if n in memo:
-                return memo[n]
-            res = (0, 0, [n])
-            for c in sorted(self.children.get(n, []), key=self.tkey):
-                mc, ln, path = best(c)
-                cand = (mc + self.mutation_count(self.parent_edge[c]), ln + 1, [n] + path)
-                if cand[:2] > res[:2]:
-                    res = cand
-            memo[n] = res
-            return res
-
-        old = sys.getrecursionlimit()
-        sys.setrecursionlimit(max(old, 10000))
-        try:
-            top = None
-            for r in self.roots:
-                b = best(r)
-                if top is None or b[:2] > top[:2]:
-                    top = b
-        finally:
-            sys.setrecursionlimit(old)
-        return top[2] if top else []
+        """Root-to-leaf path collecting the most distinct mutation labels (anything but
+        verbatim/paraphrase/summary); ties: more mutation-labelled edges only if they add
+        no length, i.e. fewest hops first, then earliest leaf. Distinct labels read better
+        than raw edge counts on real logs, where long chains of repeated relapses dominate."""
+        best, best_key = [], None
+        for leaf in self.claim_ids:
+            if self.children.get(leaf):
+                continue
+            path, labels, nlab, cur = [leaf], set(), 0, leaf
+            while cur in self.parent_edge:
+                ed = self.parent_edge[cur]
+                muts = {lb for lb in (ed.get("labels") or []) if lb not in BENIGN}
+                labels |= muts
+                nlab += 1 if muts else 0
+                cur = ed["parent_mention"]
+                path.append(cur)
+            key = (len(labels), -len(path), nlab)
+            if best_key is None or key > best_key or (key == best_key and self.tkey(leaf) < self.tkey(best[-1])):
+                best, best_key = path[::-1], key
+        return best
 
     def height(self, n: str) -> int:
         """Longest downward path length from n (iterative, cached)."""
@@ -416,8 +415,8 @@ def svg_tree(tr: Trace, lay: dict, tf: TimeFmt) -> str:
     pos, m = lay["pos"], tr.m
     main = set(tr.main_chain)
     main_edges = {tr.main_chain[i + 1] for i in range(len(tr.main_chain) - 1)}
-    out = [f'<svg id="tree" viewBox="0 0 {lay["width"]:.0f} {lay["height"]:.0f}" width="{lay["width"]:.0f}" '
-           f'height="{lay["height"]:.0f}" role="img" aria-label="Stemma tree">']
+    out = [f'<svg class="main" viewBox="0 0 {lay["width"]:.0f} {lay["height"]:.0f}" width="{lay["width"]:.0f}" '
+           f'height="{lay["height"]:.0f}" data-w="{lay["width"]:.0f}" data-h="{lay["height"]:.0f}" role="img" aria-label="Stemma tree">']
     # time axis
     out.append('<g class="axis">')
     last = None
@@ -518,7 +517,226 @@ def svg_tree(tr: Trace, lay: dict, tf: TimeFmt) -> str:
     return "".join(out)
 
 
-def legend_html() -> str:
+# ----------------------------------------------------------------------------- swimlanes (big ledgers)
+
+AGENT_RE = re.compile(r"^(o\d|gpt|chatgpt|claude|gemini|grok|llama|deepseek|qwen|mistral|kimi|opus|sonnet|haiku|command)", re.I)
+KIND_RANK = {"bad": 4, "false": 3, "hard": 2, "fix": 1, "flat": 0}
+GUTTER_W = 210
+LANE_TOP = 40
+
+
+def edge_kind(labels: list) -> str:
+    kinds = [LABEL_KIND.get(lb, "flat") for lb in labels or []]
+    return max(kinds, key=lambda k: KIND_RANK[k]) if kinds else "flat"
+
+
+def key_hops(tr: Trace) -> tuple[set[str], dict[str, list[str]]]:
+    """Roots, each actor's first correction, and for every (actor, mutation label) pair its
+    first occurrence together with that hop's parent."""
+    rc = tr.led.get("reach") or {}
+    corr_ids = set(rc.get("corrections") or [])
+    key = set(tr.roots)
+    seen_corr, seen = set(), set()
+    fresh: dict[str, list[str]] = defaultdict(list)
+    for n in sorted(tr.claim_ids, key=tr.tkey):
+        mm = tr.m[n]
+        a = mm.get("actor")
+        ed = tr.parent_edge.get(n)
+        labels = [lb for lb in ((ed or {}).get("labels") or []) if lb not in BENIGN]
+        is_corr = "correction" in labels or mm.get("stance") == "correct" or n in corr_ids
+        add = False
+        if is_corr and a not in seen_corr:
+            seen_corr.add(a)
+            add = True
+        for lb in labels:
+            if (a, lb) not in seen:
+                seen.add((a, lb))
+                fresh[n].append(lb)
+                add = True
+        if add:
+            key.add(n)
+            if ed:
+                key.add(ed["parent_mention"])
+    return key, dict(fresh)
+
+
+def _gap(dt: float) -> float:
+    import math
+    return 0.0 if dt <= 0 else min(80.0, 3.0 + 10.0 * math.log2(1.0 + dt / 60.0))
+
+
+def swimlane_html(tr: Trace, visible: set[str], tf: TimeFmt, chips: dict[str, list[str]] | None) -> str:
+    """Actor swimlanes. `chips` maps mention -> labels to show as chips (None: no chips)."""
+    lane_h = 34 if chips is not None else 28
+    m = tr.m
+    claim_set = set(tr.claim_ids)
+    order = sorted((n for n in visible if n in m), key=tr.tkey)
+    claim_vis = [n for n in order if n in claim_set]
+    actors: list[str] = []
+    for n in claim_vis:
+        a = str(m[n].get("actor"))
+        if a not in actors:
+            actors.append(a)
+    agent_flags = {a: bool(AGENT_RE.match(a)) for a in actors}
+    mixed = any(agent_flags.values()) and not all(agent_flags.values())
+    agents = [a for a in actors if agent_flags[a] or not mixed]
+    humans = [a for a in actors if mixed and not agent_flags[a]]
+
+    def chip_list(n):
+        return (chips or {}).get(n, [])
+
+    # x positions: monotone in time with compressed gaps; nodes in one lane keep clear of each other
+    xs: dict[str, float] = {}
+    lane_of: dict[str, tuple] = {}
+    lane_min: dict[tuple, float] = defaultdict(float)
+    other_rows: list[float] = []
+    base: dict[str, float] = {}
+    prev_x, prev_t = 20.0, None
+    for n in order:
+        t = _ts(m[n].get("ts"))
+        dt = (t - prev_t).total_seconds() if (t and prev_t) else 0.0
+        xc = prev_x + _gap(dt)
+        if n in claim_set:
+            key = ("c", str(m[n].get("actor")))
+        else:
+            for k, mn in enumerate(other_rows):
+                if mn <= xc:
+                    break
+            else:
+                k = len(other_rows)
+                other_rows.append(0.0)
+            key = ("o", k)
+        x = max(xc, lane_min[key])
+        ped = tr.parent_edge.get(n)
+        if ped and ped["parent_mention"] in xs:
+            x = max(x, xs[ped["parent_mention"]] + 10)
+        cl = chip_list(n)
+        need = 18 + (sum(_chip_w(lb) + 4 for lb in cl) + 14 if cl else 0)
+        lane_min[key] = x + need
+        if key[0] == "o":
+            other_rows[key[1]] = x + need
+        xs[n], lane_of[n], base[n] = x, key, xc
+        prev_x = xc
+        if t:
+            prev_t = t
+    # lanes and groups
+    lanes: list[tuple[str, tuple, str]] = []  # (label, key, group)
+    lanes += [(a, ("c", a), "agents") for a in agents]
+    lanes += [(a, ("c", a), "humans") for a in humans]
+    lanes += [("other lineages" if len(other_rows) == 1 else f"other lineages {k + 1}", ("o", k), "other") for k in range(len(other_rows))]
+    counts = Counter(lane_of.values())
+    lane_y: dict[tuple, float] = {}
+    y = LANE_TOP
+    group_hdr: list[tuple[float, str]] = []
+    last_group = "agents"
+    for label, key, group in lanes:
+        if group != last_group:
+            y += 22
+            group_hdr.append((y - 6, {"humans": "Humans and other accounts", "other": "Decoys and other lineages (not this claim)"}[group]))
+            last_group = group
+        lane_y[key] = y
+        y += lane_h
+    height = y + 16
+    width = (max((lane_min[k] for k in lane_min), default=100) + 40)
+    ys = {n: lane_y[lane_of[n]] + lane_h / 2 for n in order}
+    main_edges = {tr.main_chain[i + 1] for i in range(len(tr.main_chain) - 1)}
+
+    g_out = [f'<svg class="gutter" viewBox="0 0 {GUTTER_W} {height:.0f}" width="{GUTTER_W}" height="{height:.0f}" '
+             f'data-w="{GUTTER_W}" data-h="{height:.0f}" aria-hidden="true">']
+    out = [f'<svg class="main" viewBox="0 0 {width:.0f} {height:.0f}" width="{width:.0f}" height="{height:.0f}" '
+           f'data-w="{width:.0f}" data-h="{height:.0f}" role="img" aria-label="Stemma swimlanes">']
+    for i, (label, key, group) in enumerate(lanes):
+        ly = lane_y[key]
+        cls = "lane-bg alt" if i % 2 else "lane-bg"
+        if group == "other":
+            cls += " oth"
+        for buf, w in ((g_out, GUTTER_W), (out, width)):
+            buf.append(f'<rect x="0" y="{ly:.1f}" width="{w:.0f}" height="{lane_h}" class="{cls}"/>')
+        short = label if len(label) <= 22 else label[:21] + "…"
+        g_out.append(f'<text x="12" y="{ly + lane_h / 2 + 4.5:.1f}" class="lane-lbl"><title>{e(label)}</title>{e(short)}'
+                     f'<tspan class="lane-n" dx="6">{counts.get(key, 0)}</tspan></text>')
+    for gy, gl in group_hdr:
+        g_out.append(f'<text x="12" y="{gy:.1f}" class="grp-lbl">{e(gl)}</text>')
+        out.append(f'<line x1="0" y1="{gy + 5:.1f}" x2="{width:.0f}" y2="{gy + 5:.1f}" class="grp-line"/>')
+    # time axis
+    last_lbl, last_x = None, -1e9
+    for n in order:
+        lbl = tf.short(m[n].get("ts"))
+        bx = base[n]
+        if lbl != last_lbl and bx - last_x >= 120:
+            out.append(f'<line x1="{bx:.1f}" y1="{LANE_TOP - 8}" x2="{bx:.1f}" y2="{height - 16:.0f}" class="gridline"/>'
+                       f'<text x="{bx:.1f}" y="{LANE_TOP - 14}" class="axis-t">{e(lbl)}</text>')
+            last_lbl, last_x = lbl, bx
+    g_out.append(f'<text x="12" y="{LANE_TOP - 14}" class="axis-t">actor</text></svg>')
+
+    def path(x1, y1, x2, y2):
+        if abs(y1 - y2) < 0.5:
+            if x2 - x1 > 40:
+                return f"M{x1:.1f},{y1:.1f} Q{(x1 + x2) / 2:.1f},{y1 - min(14.0, (x2 - x1) / 6):.1f} {x2:.1f},{y2:.1f}"
+            return f"M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}"
+        dx = max(8.0, (x2 - x1) * 0.5)
+        return f"M{x1:.1f},{y1:.1f} C{x1 + dx:.1f},{y1:.1f} {x2 - dx:.1f},{y2:.1f} {x2:.1f},{y2:.1f}"
+
+    out.append('<g class="edges">')
+    for n in order:
+        if n in claim_set:
+            ed = tr.parent_edge.get(n)
+            if not ed:
+                continue
+            anc, hidden = ed["parent_mention"], 0
+            while anc not in visible and anc in tr.parent_edge:
+                anc = tr.parent_edge[anc]["parent_mention"]
+                hidden += 1
+            if anc not in xs:
+                continue
+            labels = ed.get("labels") or []
+            grade = ed.get("grade") if ed.get("grade") in ("A", "B", "C", "D") else "D"
+            d = path(xs[anc], ys[anc], xs[n], ys[n])
+            if hidden or anc != ed["parent_mention"]:
+                out.append(f'<g class="edge claim-edge" data-child="{e(n)}"><path d="{d}" class="ln elided"/><path d="{d}" class="hit"/>'
+                           f'<title>via {hidden + 1} hidden mention(s); last hop grade {e(grade)} {e(", ".join(labels))}</title></g>')
+                continue
+            k = edge_kind(labels)
+            halo = f'<path d="{d}" class="halo"/>' if n in main_edges else ""
+            out.append(f'<g class="edge claim-edge" data-child="{e(n)}">{halo}<path d="{d}" class="ln g{grade} kc-{k}"/>'
+                       f'<path d="{d}" class="hit"/><title>grade {e(grade)} {e(", ".join(labels))}</title></g>')
+    for ed in tr.other_edges:
+        c, p = ed["child_mention"], ed["parent_mention"]
+        if c in xs and p in xs:
+            grade = ed.get("grade") if ed.get("grade") in ("A", "B", "C", "D") else "D"
+            d = path(xs[p], ys[p], xs[c], ys[c])
+            out.append(f'<g class="edge other-edge" data-child="{e(c)}"><path d="{d}" class="ln g{grade}"/><path d="{d}" class="hit"/></g>')
+    out.append('</g><g class="nodes">')
+    main = set(tr.main_chain)
+    for n in order:
+        mm = m[n]
+        stance = mm.get("stance") or ""
+        other = n not in claim_set
+        cls = ["dot", STANCE_CLASS.get(stance, "st-soft")]
+        is_root = (not other) and (mm.get("is_root") or n not in tr.parent_edge)
+        if other:
+            cls.append("other")
+        if is_root:
+            cls.append("root")
+        if n in main:
+            cls.append("main")
+        x, yy = xs[n], ys[n]
+        ring = f'<circle cx="{x:.1f}" cy="{yy:.1f}" r="9.5" class="ring"/>' if is_root else ""
+        out.append(f'<g class="{" ".join(cls)}" data-id="{e(n)}" tabindex="0"><title>{e(mm.get("actor"))} | '
+                   f'{e(tf.short(mm.get("ts")))} | {e(stance)}</title><circle cx="{x:.1f}" cy="{yy:.1f}" r="11" class="hitc"/>'
+                   f'{ring}<circle cx="{x:.1f}" cy="{yy:.1f}" r="6" class="d"/></g>')
+        cx = x + 14
+        for lb in chip_list(n):
+            w = _chip_w(lb)
+            out.append(f'<g class="chip-s k-{LABEL_KIND.get(lb, "flat")}" data-chip="{e(n)}"><rect x="{cx:.1f}" y="{yy - 9.5:.1f}" '
+                       f'width="{w:.1f}" height="{CHIP_H}" rx="9.5"/><text x="{cx + w / 2:.1f}" y="{yy + 4:.1f}">'
+                       f'{e(LABEL_SHORT.get(lb, lb))}</text></g>')
+            cx += w + 4
+    out.append("</g></svg>")
+    return f'<div class="lanes">{"".join(g_out)}{"".join(out)}</div>'
+
+
+def legend_html(swim: bool = False) -> str:
     g = []
     for gr in "ABCD":
         g.append(f'<span class="lg-item"><svg width="44" height="12" aria-hidden="true"><line x1="2" y1="6" x2="42" y2="6" '
@@ -528,19 +746,43 @@ def legend_html() -> str:
     k = "".join(f'<span class="lg-item"><span class="chip k-{kk}">{e(t)}</span></span>' for kk, t in kinds)
     st = "".join(f'<span class="lg-item"><b class="glyph">{e(gl)}</b> {e(s.replace("_", " "))}</span>'
                  for s, gl in STANCE_GLYPH.items())
+    if swim:
+        dots = [("st-strong", "assert, verified, act"), ("st-soft", "hedge, query"), ("st-fix", "correct, deny")]
+        st = "".join(f'<span class="lg-item"><svg width="16" height="16" aria-hidden="true"><g class="dot {c}">'
+                     f'<circle cx="8" cy="8" r="6" class="d"/></g></svg>{e(t)}</span>' for c, t in dots)
+        st += ('<span class="lg-item"><svg width="22" height="22" aria-hidden="true"><g class="dot st-soft root">'
+               '<circle cx="11" cy="11" r="9.5" class="ring"/><circle cx="11" cy="11" r="6" class="d"/></g></svg>root</span>'
+               '<span class="lg-item"><svg width="44" height="12" aria-hidden="true"><line x1="2" y1="6" x2="42" y2="6" '
+               'class="ln elided"/></svg>via hidden mentions</span>')
     return (f'<div class="legend"><div class="lg-row"><span class="lg-h">Edge grade</span>{"".join(g)}</div>'
-            f'<div class="lg-row"><span class="lg-h">Mutation</span>{k}'
+            f'<div class="lg-row"><span class="lg-h">{"Mutation (chip and edge colour)" if swim else "Mutation"}</span>{k}'
             f'<span class="lg-item"><svg width="44" height="12" aria-hidden="true"><line x1="2" y1="6" x2="42" y2="6" class="halo"/>'
             f'<line x1="2" y1="6" x2="42" y2="6" class="ln gB"/></svg>main chain</span></div>'
             f'<div class="lg-row"><span class="lg-h">Stance</span>{st}'
-            f'<span class="lg-item"><span class="certdemo"><i></i></span>certainty bar</span></div></div>')
+            + ("" if swim else '<span class="lg-item"><span class="certdemo"><i></i></span>certainty bar</span>')
+            + '</div></div>')
+
+
+def ladder_summary(tr: Trace) -> str:
+    labels = {lb for n in tr.main_chain for lb in ((tr.parent_edge.get(n) or {}).get("labels") or []) if lb not in BENIGN}
+    return f"{_plural(len(labels), 'distinct label')} over {_plural(max(len(tr.main_chain) - 1, 0), 'hop')}"
 
 
 def ladder_html(tr: Trace, tf: TimeFmt) -> str:
     if not tr.main_chain:
         return '<p class="muted">No chain to show.</p>'
     rows = []
-    for i, n in enumerate(tr.main_chain):
+    chain = tr.main_chain
+    shown = list(range(len(chain)))
+    if len(chain) > LADDER_MAX:
+        shown = list(range(LADDER_HEAD)) + [-1] + list(range(len(chain) - LADDER_TAIL, len(chain)))
+    for i in shown:
+        if i < 0:
+            skipped = len(chain) - LADDER_HEAD - LADDER_TAIL
+            rows.append(f'<li class="step gap"><div class="step-n">\u22ee</div><div class="step-b muted">'
+                        f'\u2026 {skipped} steps not shown (open any node in the tree for the full chain) \u2026</div></li>')
+            continue
+        n = chain[i]
         mm = tr.m[n]
         ed = tr.parent_edge.get(n)
         chips = "".join(chip_html(lb) for lb in (ed.get("labels") or [])) if ed else ""
@@ -552,11 +794,10 @@ def ladder_html(tr: Trace, tf: TimeFmt) -> str:
         stance = mm.get("stance") or "no stance"
         rows.append(
             f'<li class="step" data-id="{e(n)}" tabindex="0"><div class="step-n">{i + 1}</div><div class="step-b">'
-            f'<div class="step-h"><b>{e(mm.get("actor"))}</b><span class="muted">{e(tf.full(mm.get("ts")))}</span>'
+            f'<div class="step-h"><b>{e(mm.get("actor"))}</b><span class="muted" title="{e(tf.full(mm.get("ts")))}">{e(tf.short(mm.get("ts")))}</span>'
             f'<span class="stance"><b class="glyph">{e(STANCE_GLYPH.get(stance, ""))}</b> {e(stance.replace("_", " "))}</span>'
-            f'<span class="muted">certainty {e(certs)}</span>{certbar}</div>'
-            f'<blockquote>{e(mm.get("span_text") or mm.get("text") or "")}</blockquote>'
-            f'<div class="step-l">{grade}{chips}</div></div></li>')
+            f'<span class="muted">cert. {e(certs)}</span>{certbar}<span class="step-l">{grade}{chips}</span></div>'
+            f'<blockquote>{e(mm.get("span_text") or mm.get("text") or "")}</blockquote></div></li>')
     return f'<ol class="ladder">{"".join(rows)}</ol>'
 
 
@@ -573,14 +814,35 @@ def matrix_html(tr: Trace, tf: TimeFmt) -> str:
         words = f"The correction reached {len(got)} of {len(held)} actors who held the claim{pct}."
     else:
         words = f"No correction was found; {_plural(len(held), 'actor')} held the claim."
-    rel = rc.get("relapses") or []
-    if rel:
-        rl = "; ".join(f"{r.get('actor')} at {tf.short(r.get('ts'))}" for r in rel)
-        words += f" Relapses after the correction: {rl}."
     missed = [a for a in held if a not in set(got)]
     if missed and (corr or got):
-        words += f" Not reached: {', '.join(str(a) for a in missed)}."
+        more = f" and {len(missed) - 12} more" if len(missed) > 12 else ""
+    else:
+        more = ""
     parts = [f'<p class="reach">{e(words)}</p>']
+    if missed and (corr or got):
+        parts.append(f'<p class="relapses"><b>Not reached:</b> <span class="muted">{e(", ".join(str(a) for a in missed[:12]))}{e(more)}.</span></p>')
+    rel = [r for r in (rc.get("relapses") or []) if isinstance(r, dict)]
+    if rel:
+        # examples spread across actors: each actor's first relapse, then the next ones, in time order
+        per: dict[str, list[dict]] = defaultdict(list)
+        for r in sorted(rel, key=lambda r: str(r.get("ts") or "")):
+            per[str(r.get("actor"))].append(r)
+        picked: list[dict] = []
+        depth = 0
+        while len(picked) < min(RELAPSE_EXAMPLES, len(rel)):
+            for a in per:
+                if depth < len(per[a]) and len(picked) < RELAPSE_EXAMPLES:
+                    picked.append(per[a][depth])
+            depth += 1
+        picked.sort(key=lambda r: str(r.get("ts") or ""))
+        ex = "; ".join(f"{r.get('actor')} at {tf.short(r.get('ts'))}" for r in picked)
+        more = f", and {len(rel) - RELAPSE_EXAMPLES} more" if len(rel) > RELAPSE_EXAMPLES else ""
+        by_actor = Counter(str(r.get("actor")) for r in rel)
+        who = ", ".join(f"{a} ({n})" for a, n in by_actor.most_common(6))
+        parts.append(f'<p class="relapses"><b>{e(_plural(len(rel), "relapse"))}</b> after the correction'
+                     f'{e(" by " + who) if len(rel) > RELAPSE_EXAMPLES else ""}. '
+                     f'<span class="muted">{"Examples" if len(rel) > RELAPSE_EXAMPLES else "At"}: {e(ex)}{e(more)}.</span></p>')
     mx = rc.get("matrix") or {}
     actors, times, states = mx.get("actors") or [], mx.get("times") or [], mx.get("states") or []
     if actors and times and states:
@@ -595,8 +857,11 @@ def matrix_html(tr: Trace, tf: TimeFmt) -> str:
                 cells.append(f'<td class="s-{s}" title="{e(a)}, {e(tf.short(times[j]))}: {e(s)}">{e(STATE_ABBR[s])}</td>')
             flag = ' <span class="muted">(held claim)</span>' if a in held else ""
             body.append(f'<tr><th scope="row">{e(a)}{flag}</th>{"".join(cells)}</tr>')
-        parts.append(f'<div class="mx-wrap"><table class="matrix"><thead><tr><th></th>{hdr}</tr></thead>'
-                     f'<tbody>{"".join(body)}</tbody></table></div>')
+        head = f'<thead><tr><th></th>{hdr}</tr></thead>'
+        parts.append(f'<div class="mx-wrap"><table class="matrix">{head}<tbody>{"".join(body[:MATRIX_ROWS])}</tbody></table></div>')
+        if len(body) > MATRIX_ROWS:
+            parts.append(f'<details class="more"><summary>Show {len(body) - MATRIX_ROWS} more actors</summary><div class="mx-wrap">'
+                         f'<table class="matrix">{head}<tbody>{"".join(body[MATRIX_ROWS:])}</tbody></table></div></details>')
         parts.append('<div class="legend mx-legend">' + "".join(
             f'<span class="lg-item"><span class="sw s-{s}">{e(STATE_ABBR[s])}</span>{e(s)}</span>' for s in STATES) + "</div>")
     else:
@@ -636,7 +901,13 @@ def coverage_html(tr: Trace, tf: TimeFmt) -> str:
     notes = cv.get("notes") or []
     if notes:
         parts.append('<div class="kv"><span class="k">Notes</span><ul>' + "".join(f"<li>{e(n)}</li>" for n in notes) + "</ul></div>")
-    checks = tr.led.get("checks") or []
+    return "".join(parts)
+
+
+def checks_html(tr: Trace, tf: TimeFmt) -> str:
+    parts: list[str] = []
+    checks = sorted(tr.led.get("checks") or [], key=lambda c: (c.get("check_type") != "verification_claim_without_check",
+                                                               tr.tkey(c["mention_id"]) if c.get("mention_id") in tr.m else (True, "", "")))
     if checks:
         rows = []
         for c in checks:
@@ -644,13 +915,18 @@ def coverage_html(tr: Trace, tf: TimeFmt) -> str:
             ct = c.get("check_type") or ""
             bad = ct == "verification_claim_without_check"
             rows.append(f'<tr class="{"bad" if bad else ""}" data-id="{e(c.get("mention_id"))}" tabindex="0"><td>{e(mm.get("actor", "?"))}</td>'
-                        f'<td>{e(tf.short(mm.get("ts")))}</td><td>{e(ct.replace("_", " "))}</td><td>{e(c.get("detail"))}</td></tr>')
+                        f'<td>{e(tf.short(mm.get("ts")))}</td><td>{e(ct.replace("_", " "))}</td><td><div>{e(c.get("detail"))}</div></td></tr>')
         nbad = sum(1 for c in checks if c.get("check_type") == "verification_claim_without_check")
-        parts.append(f'<h3>Checks <span class="muted">({_plural(nbad, "verification claim")} without a check)</span></h3>'
-                     f'<table class="checks"><thead><tr><th>Actor</th><th>Time</th><th>Type</th><th>Detail</th></tr></thead>'
-                     f'<tbody>{"".join(rows)}</tbody></table>')
+        head = '<thead><tr><th>Actor</th><th>Time</th><th>Type</th><th>Detail</th></tr></thead>'
+        ntool = len(checks) - nbad
+        parts.append(f'<h2>5. Checks <span class="muted h-sub">({_plural(nbad, "verification claim")} without a check, '
+                     f'{_plural(ntool, "other check record")}; click a row for the raw text)</span></h2>'
+                     f'<table class="checks">{head}<tbody>{"".join(rows[:CHECK_ROWS])}</tbody></table>')
+        if len(rows) > CHECK_ROWS:
+            parts.append(f'<details class="more"><summary>and {len(rows) - CHECK_ROWS} more (show all {len(rows)})</summary>'
+                         f'<table class="checks">{head}<tbody>{"".join(rows)}</tbody></table></details>')
     else:
-        parts.append('<h3>Checks</h3><p class="muted">No check records.</p>')
+        parts.append('<h2>5. Checks</h2><p class="muted">No check records.</p>')
     return "".join(parts)
 
 
@@ -662,7 +938,7 @@ def _json_for_script(obj: Any) -> str:
 
 def render_html(led: dict, name: str = "") -> str:
     tr = Trace(led)
-    lay = tr.layout()
+    lay = tr.layout() if len(tr.m) <= SWIMLANE_MIN else None
     tf = TimeFmt([mm.get("ts") for mm in tr.m.values()])
     meta = led.get("meta") or {}
     claim_actors = {tr.m[n].get("actor") for n in tr.claim_ids}
@@ -673,12 +949,42 @@ def render_html(led: dict, name: str = "") -> str:
     seed = meta.get("seed")
     seed_txt = json.dumps(seed, ensure_ascii=False) if isinstance(seed, (dict, list)) else (seed or "not recorded")
     title = f"Stemma: {meta.get('seed_id') or name}"
+    desc = seed.get("description") if isinstance(seed, dict) else None
+    if len(seed_txt) > 180 or desc:
+        head = desc or (seed_txt[:170] + "\u2026")
+        seed_html = (f'<details class="seed"><summary><span class="k">seed</span> {e(head)}</summary>'
+                     f'<code>{e(seed_txt)}</code></details>')
+    else:
+        seed_html = f'<div class="seed"><span class="k">seed</span> <code>{e(seed_txt)}</code></div>'
+
     data = {
         "mentions": tr.m,
         "edges": {c: ed for c, ed in tr.parent_edge.items()},
         "other_edges": {ed["child_mention"]: ed for ed in tr.other_edges},
         "children": {k: v for k, v in tr.children.items()},
     }
+    swim = len(tr.m) > SWIMLANE_MIN
+    if swim:
+        if len(tr.claim_ids) > KEY_FILTER_MIN:
+            key, fresh = key_hops(tr)
+            shown_txt = (f"Showing {len(key)} key hops of {len(tr.claim_ids)} mentions: roots, each actor\'s first correction, "
+                         f"and the first time each actor shows each mutation, with its parent")
+        else:
+            key = set(tr.claim_ids)
+            fresh = {n: [lb for lb in (ed.get("labels") or []) if lb not in BENIGN] for n, ed in tr.parent_edge.items()}
+            shown_txt = f"Showing all {len(tr.claim_ids)} mentions of the claim"
+        tree_note = ("One lane per actor, left to right by time (quiet gaps compressed). Edge colour shows the strongest "
+                     "mutation on the hop, line style the grade; chips name the mutations (in the key-hops view, only the first time each actor shows one). Dots in a busy "
+                     "lane are nudged right to stay apart, so the axis is approximate. Click a dot, chip or edge for the raw texts.")
+        n_other = f"; {_plural(len(tr.other_ids), 'decoy or other-lineage mention')} shown only in the full view" if tr.other_ids else ""
+        filter_html = (f'<div class="filter"><label><input type="checkbox" id="show-all"> Show all {len(tr.m)} mentions</label>'
+                       f'<span class="muted" id="key-note">{e(shown_txt)}{e(n_other)}.</span></div>')
+        views = (f'<div class="view active" id="v-key">{swimlane_html(tr, key, tf, chips=fresh)}</div>'
+                 f'<div class="view" id="v-all">{swimlane_html(tr, set(tr.m), tf, chips=None)}</div>')
+    else:
+        tree_note = "Left to right by time; each row continues one line of descent. Click a node or edge for the raw texts."
+        filter_html = ""
+        views = f'<div class="view active" id="v-tree">{svg_tree(tr, lay, tf)}</div>'
     stats = [("mentions", f"{len(tr.claim_ids)}" + (f" (+{len(tr.other_ids)} other)" if tr.other_ids else "")),
              ("edges", str(n_edges)), ("actors", str(len(claim_actors))), ("time span", span)]
     stat_html = "".join(f'<div class="stat"><span class="k">{e(k)}</span><span class="v">{e(v)}</span></div>' for k, v in stats)
@@ -694,26 +1000,27 @@ def render_html(led: dict, name: str = "") -> str:
   <span>labeller <b>{e(meta.get('labeller') or 'unknown')}</b></span>
   <span>events scanned <b>{e(meta.get('n_events_scanned', 'n/a'))}</b></span>
   <span>created <b>{e(meta.get('created') or 'n/a')}</b></span></div>
-  <div class="seed"><span class="k">seed</span> <code>{e(seed_txt)}</code></div>
+  {seed_html}
   <div class="stats">{stat_html}</div>
   <p class="caption">{e(caption(tr, tf))}</p>
 </header>
 <main>
 <section class="card tree-card" id="tree-sec">
   <div class="sec-h wrap-in"><h2>1. Stemma tree</h2>
-  <span class="muted">Left to right by time; each row continues one line of descent. Click a node or edge for the raw texts.</span>
+  <span class="muted">{e(tree_note)}</span>
   <div class="zoom"><button type="button" data-z="fit">Fit</button><button type="button" data-z="out">&minus;</button><button type="button" data-z="in">+</button><button type="button" data-z="1">100%</button></div></div>
-  <div class="wrap-in">{legend_html()}</div>
-  <div class="tree-wrap" id="tree-wrap">{svg_tree(tr, lay, tf)}</div>
+  <div class="wrap-in">{legend_html(swim)}{filter_html}</div>
+  <div class="tree-wrap" id="tree-wrap">{views}</div>
 </section>
 <div class="wrap grid2">
 <section class="card"><h2>2. Hardening ladder</h2>
-<p class="muted">The main chain: the root-to-leaf path with the most mutation-labelled edges ({_plural(sum(tr.mutation_count(tr.parent_edge.get(n)) for n in tr.main_chain), 'such edge')}, {_plural(max(len(tr.main_chain) - 1, 0), 'hop')}).</p>
+<p class="muted">The main chain: the root-to-leaf path that collects the most distinct mutation labels ({ladder_summary(tr)}; ties go to the shorter path).</p>
 {ladder_html(tr, tf)}</section>
 <div class="col">
 <section class="card"><h2>3. Correction reach</h2>{matrix_html(tr, tf)}</section>
 <section class="card"><h2>4. Coverage</h2><p class="muted">What this trace cannot see.</p>{coverage_html(tr, tf)}</section>
 </div></div>
+<div class="wrap"><section class="card">{checks_html(tr, tf)}</section></div>
 </main>
 <footer class="wrap muted">Generated by Stemma from <code>{e(name)}</code>. Every label links back to both raw texts; grades describe evidence of exposure, not truth.</footer>
 <aside id="panel" aria-hidden="true"><button type="button" id="panel-x" aria-label="Close">&times;</button><div id="panel-body"></div></aside>
@@ -751,7 +1058,7 @@ h3{font-size:1.02rem;margin:1.1em 0 .4em}
 .meta-line{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--muted);font-size:.92rem}
 .meta-line b{color:var(--ink);font-weight:600}
 .seed{margin:.5em 0;font-size:.92rem;color:var(--muted);word-break:break-word}
-.seed code{white-space:pre-wrap;word-break:break-all;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.seed summary{cursor:pointer}.seed code{display:inline-block;margin-top:4px;white-space:pre-wrap;word-break:break-all;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 .stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;display:flex;flex-direction:column}
 .stat .k{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
@@ -767,6 +1074,33 @@ main>.tree-card{margin:0 20px 18px;padding:18px 0 8px}
 .tree-wrap{overflow:auto;max-height:80vh;border-top:1px solid var(--line);margin-top:10px}
 .capture .tree-wrap{max-height:none;overflow:visible}
 .capture .wrap{max-width:none;padding:0 40px}
+.view{display:none}.view.active{display:block}
+.lanes{display:flex;width:max-content}.lanes svg{display:block;flex:none}
+.gutter{position:sticky;left:0;z-index:2;background:var(--card);border-right:1px solid var(--line)}
+.filter{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-top:10px;font-size:.92rem}
+.filter label{font-weight:650;cursor:pointer}
+.lane-bg{fill:var(--card)}.lane-bg.alt{fill:var(--lane)}.lane-bg.oth{opacity:.6}
+.lane-lbl{font-size:13px;font-weight:600;fill:var(--ink)}.lane-n{font-size:12px;font-weight:400;fill:var(--muted)}
+.grp-lbl{font-size:12px;font-weight:700;fill:var(--muted);letter-spacing:.04em}
+.grp-line{stroke:var(--line);stroke-width:1}
+.dot{cursor:pointer}.dot .hitc{fill:transparent}
+.dot .d{stroke:var(--card);stroke-width:1.5}
+.dot.st-strong .d{fill:#d9822b}.dot.st-soft .d{fill:#8a94a3}.dot.st-fix .d{fill:#2f9e5b}
+.dot .ring{fill:none;stroke:var(--ink);stroke-width:2}
+.dot.main .d{stroke:var(--accent);stroke-width:2.5}
+.dot.other{opacity:.5}
+.dot:hover .d,.dot.sel .d,.dot:focus .d{stroke:var(--accent);stroke-width:3.5}
+.chip-s[data-chip]{cursor:pointer}
+.ln.kc-hard{stroke:#d98a1c}.ln.kc-false{stroke:#e0622a}.ln.kc-fix{stroke:#2f9e5b}.ln.kc-bad{stroke:#d93a3a}
+#v-all .ln.kc-flat{opacity:.5}
+.ln.elided{stroke:var(--edgeD);stroke-width:1.4;stroke-dasharray:2 4}
+.step.gap{cursor:default}.step.gap .step-n{background:var(--line);color:var(--ink)}
+.step blockquote{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+details.more{margin-top:8px}details.more summary{cursor:pointer;color:var(--accent);font-size:.92rem}
+.relapses{font-size:.95rem;margin:0 0 10px}
+table.checks td:last-child div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+table.checks td:nth-child(1),table.checks td:nth-child(2),table.checks td:nth-child(3){white-space:nowrap}
+.h-sub{font-size:.95rem;font-weight:400}
 #tree{display:block}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:900px){.grid2{grid-template-columns:1fr}}
@@ -814,20 +1148,20 @@ main>.tree-card{margin:0 20px 18px;padding:18px 0 8px}
 .certdemo{display:inline-block;width:44px;height:5px;border-radius:3px;background:var(--grid);overflow:hidden;vertical-align:middle}
 .certdemo i{display:block;height:100%;width:60%;background:var(--accent)}
 .ladder{list-style:none;padding:0;margin:0;position:relative}
-.step{display:flex;gap:12px;padding:0 0 14px;position:relative;cursor:pointer}
+.step{display:flex;gap:12px;padding:0 0 8px;position:relative;cursor:pointer}
 .step:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--line)}
 .step-n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
 .step-b{flex:1;min-width:0}
 .step-h{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;font-size:.93rem}
-.step blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:4px;word-break:break-word}
+.step blockquote{margin:3px 0;padding:6px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:4px;word-break:break-word}
 .step:hover blockquote{border-left-color:var(--accent)}
 .gpill{display:inline-block;font-size:.78rem;font-weight:700;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-right:6px}
 .reach{font-size:1.05rem;font-weight:600;margin:0 0 10px}
 .mx-wrap{overflow-x:auto}
 .matrix{border-collapse:separate;border-spacing:2px;font-size:.84rem}
 .matrix th{font-weight:600;text-align:left;padding:2px 8px 2px 0;white-space:nowrap}
-.matrix th.tcol{text-align:center;font-weight:500;color:var(--muted);padding:0 2px;min-width:34px}
-.matrix td{width:36px;height:26px;text-align:center;border-radius:4px;font-weight:700;font-size:.78rem}
+.matrix th.tcol{font-weight:500;color:var(--muted);padding:4px 0;writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;font-size:12px;height:auto;white-space:nowrap}
+.matrix td{min-width:24px;width:24px;height:24px;text-align:center;border-radius:4px;font-weight:700;font-size:.78rem}
 .s-unaware{background:var(--s-unaware);color:var(--muted)}.s-exposed{background:var(--s-exposed);color:var(--ink)}
 .s-asserted{background:var(--s-asserted);color:var(--s-ink)}.s-doubted{background:var(--s-doubted);color:var(--s-ink)}
 .s-corrected{background:var(--s-corrected);color:#fff}.s-relapsed{background:var(--s-relapsed);color:#fff}
@@ -863,15 +1197,21 @@ JS = r"""
 (function(){
 var D=JSON.parse(document.getElementById('stemma-data').textContent);
 var panel=document.getElementById('panel'),body=document.getElementById('panel-body');
-var svg=document.getElementById('tree'),wrap=document.getElementById('tree-wrap');
-var W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),scale=1;
-function setScale(s){scale=Math.max(0.2,Math.min(3,s));svg.setAttribute('width',W*scale);svg.setAttribute('height',H*scale);}
-function fit(){setScale(Math.min(1,(wrap.clientWidth-4)/W));}
+var wrap=document.getElementById('tree-wrap'),scale=1;
+function view(){return document.querySelector('.view.active');}
+function svgs(){return view().querySelectorAll('svg[data-w]');}
+function natW(){var w=0;svgs().forEach(function(v){w+=+v.getAttribute('data-w');});return w;}
+function setScale(s){scale=Math.max(0.1,Math.min(3,s));svgs().forEach(function(v){v.setAttribute('width',v.getAttribute('data-w')*scale);v.setAttribute('height',v.getAttribute('data-h')*scale);});}
+function fit(){setScale(Math.min(1,(wrap.clientWidth-4)/natW()));}
 document.querySelectorAll('.zoom button').forEach(function(b){b.addEventListener('click',function(){
 var z=b.getAttribute('data-z');if(z==='fit')fit();else if(z==='in')setScale(scale*1.25);else if(z==='out')setScale(scale/1.25);else setScale(1);});});
-window.stemmaTreeWidth=function(){return W;};
-window.stemmaCapture=function(maxW){document.body.classList.add('capture');if(W<=maxW)return;var s=Math.max(maxW/W,0.6);setScale(s);
-if(W*s>maxW){wrap.style.overflow='hidden';wrap.style.maxWidth=maxW+'px';var n=el('p','clipnote','Screenshot shows the first '+Math.round(100*maxW/(W*s))+'% of the tree at '+Math.round(100*s)+'% zoom; open the HTML report to scroll the rest.');wrap.parentNode.insertBefore(n,wrap);}};
+var all=document.getElementById('show-all');
+if(all)all.addEventListener('change',function(){document.getElementById('v-key').classList.toggle('active',!all.checked);
+document.getElementById('v-all').classList.toggle('active',all.checked);setScale(scale);});
+window.stemmaTreeWidth=function(){return natW();};
+window.stemmaCapture=function(maxW){document.body.classList.add('capture');var W=natW();if(W<=maxW)return;
+var s=Math.max(maxW/W,view().querySelector('.lanes')?0.9:0.6);setScale(s);
+if(W*s>maxW){wrap.style.overflow='hidden';wrap.style.maxWidth=maxW+'px';var n=el('p','clipnote','Screenshot shows the first '+Math.round(100*maxW/(W*s))+'% of the timeline at '+Math.round(100*s)+'% zoom; open the HTML report to scroll the rest.');wrap.parentNode.insertBefore(n,wrap);}};
 function el(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined&&text!==null)x.textContent=String(text);return x;}
 function highlighted(text,span){var d=el('div','txt');text=text||'';var i=span?text.indexOf(span):-1;
 if(i<0){d.textContent=text;return d;}d.appendChild(document.createTextNode(text.slice(0,i)));d.appendChild(el('mark',null,span));
@@ -910,7 +1250,7 @@ document.getElementById('panel-x').addEventListener('click',close);
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close();});
 function bind(sel,attr){document.querySelectorAll(sel).forEach(function(n){var h=function(){show(n.getAttribute(attr));};
 n.addEventListener('click',h);n.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();h();}});});}
-bind('.node','data-id');bind('.edge','data-child');bind('.step','data-id');bind('table.checks tr[data-id]','data-id');
+bind('.node','data-id');bind('.dot','data-id');bind('.chip-s[data-chip]','data-chip');bind('.edge','data-child');bind('.step','data-id');bind('table.checks tr[data-id]','data-id');
 })();
 """
 

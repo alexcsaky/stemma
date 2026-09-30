@@ -53,6 +53,14 @@ def build_parser() -> argparse.ArgumentParser:
     ex.add_argument("--ledger", default=None)
 
     sub.add_parser("status", help="print environment, data and cost status")
+
+    dc = sub.add_parser("discover", help="rank claims recurring across 3+ agents with rising certainty")
+    dc.add_argument("--start", default="2025-06-08", help="first UTC date (inclusive)")
+    dc.add_argument("--end", default="2025-06-17", help="last UTC date (inclusive)")
+    dc.add_argument("--top", type=int, default=20)
+    dc.add_argument("--llm", action="store_true", help="judge the top 30 with claude -p (haiku), cached")
+    dc.add_argument("--events", nargs="*", default=None, help="event parquet files (default: aivillage_scan_*)")
+    dc.add_argument("--min-agents", type=int, default=3)
     return p
 
 
@@ -63,6 +71,7 @@ COMMANDS = {
     "eval": ("stemma.evaluate", "eval_cmd"),
     "report": ("stemma.report.html", "report_cmd"),
     "status": ("stemma.status", "status_cmd"),
+    "discover": ("stemma.discover", "discover_cmd"),
     "export": ("stemma.export", "export_cmd"),
 }
 

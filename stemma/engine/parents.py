@@ -18,6 +18,29 @@ from stemma.schema import parse_ts
 
 GRADE_WEIGHT = {"A": 1.0, "B": 0.7, "C": 0.4, "D": 0.1}
 VERBATIM_RUN = 8
+CTX_MIN = 0.15  # lineage gate threshold (see infer_parents)
+IDENTITY_CTX = 0.1  # edges whose figure contexts overlap less than this get an LLM same-claim check
+
+
+STOP = set("the a an of to in on for and or is are was were be by with at as from that this it its our we you i "
+           "per vs via about than more less has have had not no".split())
+
+
+def number_context(span: str, numbers: list[str], width: int = 6) -> set[str]:
+    """Content words within `width` tokens of each claim figure: what the figure is said to measure."""
+    toks = tu.tokens(span)
+    nums = {n.replace(",", "") for n in numbers}
+    idx = [i for i, t in enumerate(toks) if t.rstrip("%").replace(",", "") in nums]
+    if not idx:
+        return {t for t in toks if t not in STOP and not t[:1].isdigit()}
+    out = set()
+    for i in idx:
+        out |= {t for t in toks[max(0, i - width): i + width + 1] if t not in STOP and not t[:1].isdigit()}
+    return out
+
+
+def _jac(a: set, b: set) -> float:
+    return len(a & b) / len(a | b) if a and b else 0.0
 
 
 def _cites(m: dict, event: dict) -> set[str]:
@@ -32,7 +55,7 @@ def _cites(m: dict, event: dict) -> set[str]:
 
 def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exposure,
                   prefer_observed: bool | None = None, max_alternatives: int = 3,
-                  rank_by_read: bool = True) -> list[dict]:
+                  rank_by_read: bool = True, veto: set[tuple[str, str]] | None = None) -> list[dict]:
     """Return edges; mutates mentions with is_root and cluster."""
     if prefer_observed is None:
         prefer_observed = expo.has_reads
@@ -45,7 +68,7 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
         cands = []
         mt = parse_ts(m["ts"])
         for p in ms[:i]:
-            if p["ts"] >= m["ts"]:
+            if p["ts"] >= m["ts"] or (veto and (m["mention_id"], p["mention_id"]) in veto):
                 continue
             level, why = expo.level(m["actor"], m["ts"], p["event_id"], cited=cited, child_channel=m["channel"])
             run = tu.longest_common_run(p["span_text"], m["span_text"])
@@ -65,14 +88,21 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
                      + 0.3 * math.exp(-dt_h / 6)
                      + (0.4 if (p["stance"] == "correct") == (m["stance"] == "correct") else 0.0)
                      + (0.5 if cited and level == "observed" and "cites" in why else 0.0))
+            ctx_sim = _jac(number_context(p["span_text"], p["unit_values"].get("numbers", [])),
+                           number_context(m["span_text"], m["unit_values"].get("numbers", [])))
             rts = expo.last_read(m["actor"], p["event_id"], m["ts"]) if level == "observed" else None
-            cands.append({"parent": p, "grade": grade, "score": round(score, 3), "why": why, "read_ts": rts,
+            cands.append({"parent": p, "grade": grade, "score": round(score, 3), "why": why, "read_ts": rts, "ctx": round(ctx_sim, 3),
                           "overlap": round(ov, 3), "run": run, "level": level})
         if prefer_observed:
             # complete read log: cross-actor sources come from logged reads; the actor's own state is its
             # memory (own posts written in the same turn are siblings, not parents)
             obs = [c for c in cands if c["level"] == "observed"]
-            pool = obs or [c for c in cands if c["level"] == "own" and c["parent"]["kind"] == "memory"] or cands
+            own_mem = [c for c in cands if c["level"] == "own" and c["parent"]["kind"] == "memory"]
+            # lineage gate: if the actor's own memory talks about the figure in the child's context and none of
+            # the logged reads shares any context words with the child, the figure is the actor's own (decoy test)
+            if obs and own_mem and max(c["ctx"] for c in own_mem) >= CTX_MIN and max(c["ctx"] for c in obs) == 0.0:
+                obs = []
+            pool = obs or own_mem or cands
         else:
             pool = cands
         pool.sort(key=lambda c: (-c["score"], c["parent"]["ts"]))
@@ -105,6 +135,7 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
             "label_rationale": "",
             "labeller": "rule",
             "alternatives": alts,
+            "ctx": best["ctx"],
         })
     # name clusters: the largest lineage is "claim"; others keep their root id
     sizes: dict[str, int] = {}
@@ -115,3 +146,34 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
         for m in ms:
             m["cluster"] = "claim" if m["cluster"] == main else m["cluster"]
     return edges
+
+
+SAME_PROMPT = """Each pair below quotes two agents' messages that contain the same figure. Decide whether the figure
+refers to the SAME fact (same quantity of the same thing, even if reworded, hedged, corrected or mis-sourced) or a
+DIFFERENT fact that merely shares the number. Reply with JSON: a list of {{"id": <id>, "same": true|false}}.
+
+{pairs}"""
+
+
+def llm_identity_veto(edges: list[dict], mentions: dict[str, dict], model: str = "haiku", batch: int = 8) -> set:
+    """LLM confirmation at the edges: returns (child, parent) pairs judged to be different facts."""
+    from stemma.llm import LLMError, complete
+
+    todo = [e for e in edges if e.get("ctx", 1.0) < IDENTITY_CTX]
+    veto = set()
+    for i in range(0, len(todo), batch):
+        b = todo[i : i + batch]
+        pairs = "\n\n".join(f"## id {k}\nA: {mentions[e['parent_mention']]['span_text'][:400]}\n"
+                             f"B: {mentions[e['child_mention']]['span_text'][:400]}" for k, e in enumerate(b))
+        try:
+            res = complete(SAME_PROMPT.format(pairs=pairs), model=model, purpose="identity-check")
+        except LLMError:
+            continue
+        for r in res if isinstance(res, list) else []:
+            try:
+                e = b[int(r["id"])]
+            except (KeyError, ValueError, IndexError, TypeError):
+                continue
+            if r.get("same") is False:
+                veto.add((e["child_mention"], e["parent_mention"]))
+    return veto

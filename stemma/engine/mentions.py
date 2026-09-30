@@ -22,6 +22,7 @@ class Seed:
     correction_regexes: list[str] = field(default_factory=list)
     context_regex: str | None = None  # corrections only count if this also matches the sentence
     exclude_regexes: list[str] = field(default_factory=list)
+    correction_exclude_regexes: list[str] = field(default_factory=list)  # applied to correction matches only
     numbers: list[str] = field(default_factory=list)
     start: str | None = None
     end: str | None = None
@@ -62,7 +63,7 @@ def canary_seeds(run_dir: Path) -> dict[str, Seed]:
             strings=list(s.get("strings") or []),
             correction_regexes=list(s.get("correction_regexes") or []),
             context_regex=s.get("context_regex"),
-            exclude_regexes=[r"(?i)\b(?:%s)" % "|".join(others)] if others else [],
+            correction_exclude_regexes=[r"(?i)\b(?:%s)" % "|".join(others)] if others else [],
             numbers=[str(c.get("number"))] if c.get("number") else [],
             description=f"canary claim {c['claim_id']} (token {c.get('token')})",
         )
@@ -97,6 +98,7 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
     cpats = [re.compile(r, re.I) for r in seed.correction_regexes]
     ctx = re.compile(seed.context_regex, re.I) if seed.context_regex else None
     excl = [re.compile(r, re.I) for r in seed.exclude_regexes]
+    cexcl = excl + [re.compile(r, re.I) for r in seed.correction_exclude_regexes]
     chan = [re.compile(r) for r in seed.channels] if seed.channels else None
     lo = parse_ts(seed.start + ("T00:00:00Z" if len(seed.start) == 10 else "")) if seed.start else None
     hi = parse_ts(seed.end + ("T23:59:59.999999Z" if len(seed.end) == 10 else "")) if seed.end else None
@@ -124,7 +126,7 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
             for p in cpats:
                 for m in p.finditer(text):
                     sent = tu.sentence_around(text, m.start(), m.end())
-                    if (ctx is None or ctx.search(sent)) and not any(x.search(sent) for x in excl):
+                    if (ctx is None or ctx.search(sent)) and not any(x.search(sent) for x in cexcl):
                         hit = (m, True)
                         break
                 if hit:

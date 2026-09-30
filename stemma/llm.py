@@ -92,6 +92,7 @@ def complete(prompt: str, model: str = "haiku", system: str = DEFAULT_SYSTEM, pu
         u = d.get("usage") or {}
         log_cost({"purpose": purpose, "model": model, "input_tokens": u.get("input_tokens", 0),
                   "cache_read_input_tokens": u.get("cache_read_input_tokens", 0),
+                  "cache_creation_input_tokens": u.get("cache_creation_input_tokens", 0),
                   "output_tokens": u.get("output_tokens", 0),
                   "notional_usd": d.get("total_cost_usd"), "cost": "plan",
                   "seconds": round(time.time() - t0, 2), "is_error": d.get("is_error", False)})
@@ -122,7 +123,8 @@ def cost_summary() -> dict:
     for line in COSTS.read_text().splitlines():
         r = json.loads(line)
         tot["calls"] += 1
-        tot["input_tokens"] += r.get("input_tokens", 0) + r.get("cache_read_input_tokens", 0)
+        tot["input_tokens"] += (r.get("input_tokens", 0) + r.get("cache_read_input_tokens", 0)
+                                + r.get("cache_creation_input_tokens", 0))
         tot["output_tokens"] += r.get("output_tokens", 0)
         tot["notional_usd"] += r.get("notional_usd") or 0.0
         if r.get("cost") != "plan":

@@ -53,6 +53,32 @@ def channel_name(wiki: str, name: str, multi: bool = True) -> str:
     return f"{WIKI_NAMES.get(wiki, wiki)}:{name}" if multi else name
 
 
+MOJIBAKE = ("\u00c3", "\u00c2")
+
+
+def fix_mojibake(text: str) -> str:
+    """Repair UTF-8 text that was decoded as Latin-1 upstream (present in ~180 source revisions). Each run of
+    mojibake characters is repaired on its own; a run whose round trip fails is left unchanged."""
+    if not text or not any(m in text for m in MOJIBAKE):
+        return text
+
+    def rep(m):
+        try:
+            return m.group(0).encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return m.group(0)
+
+    for _ in range(3):  # some revisions are double-encoded
+        fixed = _MOJI_RUN.sub(rep, text)
+        if fixed == text:
+            break
+        text = fixed
+    return text
+
+
+_MOJI_RUN = __import__("re").compile("(?:[\u00c2-\u00f4][\u0080-\u00bf]{1,3})+")
+
+
 def _lines(body: str) -> list[str]:
     # The export's hunks index lines of body.split("\n") (checked: identical to difflib opcodes).
     return (body or "").split("\n")
@@ -122,7 +148,7 @@ def build_events(src: Path) -> tuple[list[dict], dict, list]:
             "actor_model": None,
             "channel": channel_name(r.get("wiki") or "", r.get("name") or page, multi),
             "kind": "revision",
-            "text": text,
+            "text": fix_mojibake(text),
             "audience": None,
             "readers": None,
             "refs": refs,

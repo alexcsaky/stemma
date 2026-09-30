@@ -122,3 +122,10 @@ def test_real_wiki_parquet():
     t = pq.read_table(events_path("wiki"), columns=["event_id", "channel", "actor"])
     assert t.num_rows == 14591
     assert sum(1 for c in t.column("channel").to_pylist() if c.startswith("DSEWiki:")) == 13403
+
+
+def test_fix_mojibake():
+    from stemma.adapters.wiki import fix_mojibake
+    assert fix_mojibake("schÃ¶n") == "schön"
+    assert fix_mojibake("plain 9.91") == "plain 9.91"
+    assert fix_mojibake("Ã then – dash") == "Ã then – dash"  # unrepairable: unchanged

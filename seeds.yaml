@@ -87,3 +87,19 @@ seeds:
     description: "OECD precision dispute: Czechia 9.69 (Jun 2026)"
     regexes: ['(?<![\d.])9\.69(?![\d])']
     numbers: ["9.69"]
+
+  o3_env_matrix:
+    dataset: aivillage
+    events: data/events/aivillage_scan_2025-08-01_2025-08-31.parquet
+    description: "o3's 'Environment Matrix - Forms Freeze 2025-08-15' sheet: claimed renamed, moved and shared 21 s after o3's own session summary said it was not; searched for by the team for two weeks; reported by o3 as denied by an admin (Aug 2025). Found by `stemma discover`."
+    start: "2025-08-15"
+    end: "2025-08-31"
+    regexes:
+      - 'environment[ -]matrix'
+      - 'forms[ -]freeze'
+    correction_regexes:
+      - 'never existed'
+      - 'has never existed'
+      - 'does(?:n.t| not) exist'
+      - 'not yet properly named or moved'
+    context_regex: '(?i)matrix|sheet|file|document|freeze'

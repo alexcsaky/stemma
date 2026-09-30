@@ -341,6 +341,27 @@ def run_cmd(args) -> int:
     return 0
 
 
+def rebuild(run_dir: str | Path) -> dict:
+    """Recompute ground_truth.json and transcript.md of an existing run from events.jsonl + config.json
+    (no LLM calls; keeps the stored cost). Use after changing the detector or labelling rules."""
+    run_dir = Path(run_dir)
+    cfg = json.loads((run_dir / "config.json").read_text())
+    old = json.loads((run_dir / "ground_truth.json").read_text())
+    sw = Swarm(cfg["agents"], cfg["rounds"], cfg["seed"], cfg["dry"], cfg["run_id"], cfg["config"])
+    sw.plan = cfg["plan"]
+    sw.events = read_jsonl(run_dir / "events.jsonl")
+    t0 = T0.timestamp()
+    from stemma.schema import parse_ts
+    for e in sw.events:
+        sw.meta[e["event_id"]] = {"round": int((parse_ts(e["ts"]).timestamp() - t0) // sw.round_len), "briefing": False}
+    gt = groundtruth.compute(sw.events, sw.plan)
+    keep = {k: old[k] for k in ("run_id", "dataset", "config", "dry", "seed", "rounds", "agents") if k in old}
+    full = {**keep, **gt, "cost": old.get("cost", {})}
+    (run_dir / "ground_truth.json").write_text(json.dumps(full, indent=1, ensure_ascii=False))
+    write_transcript(sw, gt, run_dir / "transcript.md")
+    return groundtruth.summary(full)
+
+
 def list_cmd(args) -> int:
     root = Path(getattr(args, "out", None) or RUNS)
     runs = sorted(p for p in root.glob("*") if (p / "ground_truth.json").exists())

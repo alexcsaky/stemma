@@ -46,7 +46,7 @@ def canary_run_dir(run: str | None) -> Path:
     return (real or runs)[-1]
 
 
-def load_dataset(dataset: str, run: str | None = None) -> tuple[str, list[dict], dict[str, Seed]]:
+def load_dataset(dataset: str, run: str | None = None, seed_id: str | None = None) -> tuple[str, list[dict], dict[str, Seed]]:
     if dataset.startswith("canary"):
         rd = canary_run_dir(run)
         gt = json.loads((rd / "ground_truth.json").read_text())
@@ -55,7 +55,9 @@ def load_dataset(dataset: str, run: str | None = None) -> tuple[str, list[dict],
             e["refs"] = e.get("refs") or []
         events.sort(key=lambda e: (e["ts"], e["event_id"]))
         return f"canary_{gt['run_id']}", events, canary_seeds(rd)
-    return dataset, read_events(events_path(dataset)), load_seeds()
+    seeds = load_seeds()
+    ev_path = seeds[seed_id].extra.get("events") if seed_id in seeds else None  # optional per-seed event table
+    return dataset, read_events(ROOT / ev_path if ev_path else events_path(dataset)), seeds
 
 
 def _checks(mentions: list[dict], events: list[dict], edges_by_child: dict[str, dict], mby: dict[str, dict]) -> list[dict]:
@@ -134,7 +136,7 @@ def redact(mentions: list[dict], edges: list[dict], seed: Seed) -> int:
 
 def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = True, out: Path | None = None,
           quiet: bool = False) -> Path:
-    ds_name, events, seeds = load_dataset(dataset, run)
+    ds_name, events, seeds = load_dataset(dataset, run, seed_id)
     if seed_id not in seeds:
         raise SystemExit(f"unknown seed {seed_id!r}; known: {sorted(seeds)}")
     seed = seeds[seed_id]
@@ -144,6 +146,21 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
     mentions = find_mentions(events, seed, dedupe_memory=fam != "canary")
     expo = Exposure(events, fam)
     edges = infer_parents(mentions, by_id, expo)
+    n_veto = 0
+    if use_llm and edges:
+        from stemma.engine.parents import llm_identity_veto
+
+        veto = llm_identity_veto(edges, {m["mention_id"]: m for m in mentions})
+        for _ in range(3):  # re-infer until no new low-context edge is vetoed
+            if not veto:
+                break
+            n_veto = len(veto)
+            edges = infer_parents(mentions, by_id, expo, veto=veto)
+            more = llm_identity_veto([e for e in edges if (e["child_mention"], e["parent_mention"]) not in veto],
+                                     {m["mention_id"]: m for m in mentions})
+            if not more - veto:
+                break
+            veto |= more
     mby = {m["mention_id"]: m for m in mentions}
     corrections = [m for m in mentions if m["stance"] == "correct"]
     claim_corrected = bool(corrections)
@@ -166,7 +183,11 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
     audience = sorted({a for e in events for a in (e.get("audience") or [])} | {m["actor"] for m in mentions})
     if fam == "wiki":
         audience = sorted({m["actor"] for m in mentions})
-    cr = correction_reach(mentions, expo, actors=audience)
+    # reach is measured for the main lineage; corrections count wherever they arise (they are often roots)
+    reach_ms = [m for m in mentions if m.get("cluster") == "claim" or m["stance"] == "correct"]
+    if fam == "wiki":
+        audience = sorted({m["actor"] for m in reach_ms})
+    cr = correction_reach(reach_ms, expo, actors=audience)
     grades = Counter(e["grade"] for e in edges)
     cov = {
         "type": "coverage",
@@ -178,6 +199,7 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
             f"{len(mentions)} mentions from {len(events)} events; {sum(m['is_root'] for m in mentions)} roots (independent origins)",
             f"{grades.get('D', 0)} edges with no known exposure path (grade D)",
             f"labels: {n_llm} of {len(edges)} edges refined by LLM; rest rule-based",
+            f"{n_veto} candidate edge(s) vetoed by the LLM same-fact check (figure used for a different fact)",
         ],
     }
     seed_d = seed.as_dict()

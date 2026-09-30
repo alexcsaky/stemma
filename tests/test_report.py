@@ -34,7 +34,7 @@ def test_render_fixture_offline(tmp_path):
 
 def test_main_chain_and_robustness(tmp_path):
     tr = rep.Trace(rep.load_ledger(FIXTURE))
-    assert [m.split(":")[1] for m in tr.main_chain] == ["c012", "c027", "c035", "c041", "c050", "c081", "c088"]
+    assert [m.split(":")[1] for m in tr.main_chain] == ["c012", "c027", "c035", "c041", "c050", "c066"]
     # a ledger with only mentions (no edges, reach, coverage or meta) still renders
     p = tmp_path / "bare.jsonl"
     p.write_text("\n".join(json.dumps(r) for r in [
