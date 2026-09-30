@@ -112,7 +112,14 @@ Tried and rejected for now: confirming each found mention with an LLM judge befo
 | Judge, snippet only | 0.514 | 0.430 | 0.468 | 0.658 | 4/4 |
 | Judge, whole message (now the default for `--judge`) | 0.528 | 0.476 | 0.501 | 0.669 | 4/4 |
 
-Mixed: on the strict key the judge is still slightly worse than rules only; on the lenient key it is best. One run only; which key to believe is the question the causal test and the key rebuild must settle first.
+Mixed on that one run. Across all five masked packs (24 claims):
+
+| Stemma variant | Edge P | Edge R | Strict F1 | Lenient F1 | Origin |
+| --- | --- | --- | --- | --- | --- |
+| Rules only | 0.376 | 0.433 | 0.402 | 0.495 | 16/24 |
+| Judge, whole message | 0.432 | 0.416 | 0.424 | 0.549 | 16/24 |
+
+A small net gain on both keys, mainly from precision. Cost: about 16 Haiku calls per run (cached). Worth keeping as an option; the larger lever is still parent choice.
 
 ### Why parents are "wrong": part of it is the answer key
 
