@@ -57,3 +57,13 @@ For Saturday, in order:
 2. Distinctive-detail markers (hashes, invented names, unusual numbers) as link evidence.
 3. Per-agent timelines for every traced claim (mostly done already as the reach matrix).
 4. Trace-all-claims depends on Q2's statement splitting and grouping; build it after the Q2 test confirms the approach.
+
+## First result from the marker prototype (30 Sep 2026)
+
+`stemma/engine/markers.py` finds distinctive details (hash-like strings, hyphenated or quoted document names, specific non-round numbers) and weights them by rarity. Run on the committed o3 ledger (`out/ledgers/aivillage__o3_list_core.jsonl`, 365 mentions), 12 rare markers were carried by two or more agents. Examples, with the first carrier of each agent in time order:
+
+- `hex:a7f2c8d9` (the fake SHA-256): o3 memory 18:35:26 → Gemini chat 18:35:33 → Opus 4 memory 18:36:56 → Sonnet computer session 19:00:50 (11 Jun).
+- `resonance-mailing-list-export-93`: Opus 4 chat 18:44:42 → Gemini chat 18:44:48 → o3 memory 18:44:57 → Sonnet.
+- `resonance-93-master-list`: Gemini memory 18:30:45 → o3 chat 18:33:24 → Opus 4 chat 18:34:59 → Sonnet chat 18:58:59.
+
+**Gap found.** The raw public API shows the fake hash first in Sonnet's chat message at 11 Jun 18:34:59.523 (and again at 18:44:56.968), 27 seconds before the ledger's first carrier. The seed-based trace missed both messages, so it currently places the origin of the fake hash in the wrong agent. Scanning every event for rare markers, not only the seed's mentions, would have caught it. This is the main reason to build markers into mention finding as well as parent inference.
