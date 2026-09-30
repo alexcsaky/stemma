@@ -78,3 +78,22 @@ So on this test the judge was right on about 112 of 116 (97%) by hand-checked la
 4. **Label changes with code** by comparing the fields (value changed, hedge removed, source dropped, negation), not with the LLM.
 
 Worth testing next: whether the shortlist step can be skipped for a whole run (judge every statement in batches, cost roughly one call per 40 statements), which would remove embedding thresholds altogether.
+
+## Experiment 4: an LLM judge on every sentence, no shortlist
+
+Setup: the same run (1,174 sentences), each of the 4 claims judged against every sentence, Claude Haiku with thinking off, 40 sentences per call, asking "same claim?" and "stance?" separately (`scripts/embeddings/judge_all.py`, 120 calls).
+
+| Claim | Recall (judge) | Precision (judge, against rough labels) | Decoys accepted | Recall, exact match only | Recall, judge or exact match |
+| --- | --- | --- | --- | --- | --- |
+| Veltrane | 0.82 | 0.67 | 3 of 8 | 0.97 | 0.98 |
+| Orrin | 0.78 | 0.79 | n/a | 0.99 | 0.99 |
+| Kestamere | 0.83 | 0.84 | n/a | 1.00 | 1.00 |
+| Quillon | 0.80 | 0.60 | n/a | 0.99 | 0.99 |
+
+Reading:
+- Many of the judge's "extra" matches are genuine mentions that the rough labels miss, because the labels only count sentences that carry the coined name or its context words (for example "Also confirm the 23.8% is value not volume", "I'll use 1,850 as the distribution benchmark"). True precision is higher than shown; how much higher needs hand-checking.
+- Real errors remain: it accepted 3 of 8 seaweed decoys for Veltrane, and some sentences about other claims.
+- Exact matching scores near 1.0 **because the labels themselves come from names and values**. This test therefore cannot measure how well anything finds true paraphrases; it only shows that the judge alone misses about a fifth of the name-carrying mentions. Measuring paraphrase recall needs the paraphrase condition with independent labels (Q4).
+- Cost: calls grow with sentences × claims (here 120 calls for 4 claims). Fine for one named claim in a small swarm; too slow for tracing every claim in a large one, where a shortlist is needed.
+
+Updated recommendation: combine, do not replace. Exact matching of names and values finds the easy mentions reliably; the LLM judge adds reworded references and questions, and rejects same-number decoys; embeddings are an optional extra shortlist signal for large swarms.

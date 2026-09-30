@@ -59,3 +59,18 @@ for cid, r in res.items():
     print(f"{cid}: recall {rc:.2f} ({r['tp']}/{r['tp']+r['fn']}), precision {p:.2f} ({r['fp']} extra), decoys accepted {r['dec_fp']}/{r['dec_n']}")
     for x in r['fp_ex'][:3]: print('    extra:', x)
 print(f"{len(S)} sentences, {calls} Haiku calls")
+
+# Union with exact matching: a sentence counts as found if the judge said yes OR it matches the claim's own seed
+# patterns (coined name or exact value), as the current engine would.
+print("\nJudge OR exact match (claim's name or exact value):")
+seeds = {c['claim_id']: [re.compile(r) for r in (c.get('seed') or {}).get('regexes', [])] for c in gt['claims']}
+for cid, (ref, batch), o in zip(meta, jobs, outs):
+    ans = {a.get('i'): a for a in o.get('answers', []) if isinstance(a, dict)}
+    r = res[cid].setdefault('u', {'tp': 0, 'fn': 0, 'x_tp': 0, 'x_fn': 0})
+    for i in batch:
+        if cid not in S[i]['pos']: continue
+        exact = any(rx.search(S[i]['text']) for rx in seeds[cid])
+        found = bool(ans.get(i, {}).get('same')) or exact
+        r['tp' if found else 'fn'] += 1; r['x_tp' if exact else 'x_fn'] += 1
+for cid, r in res.items():
+    u = r['u']; print(f"{cid}: exact only {u['x_tp']/(u['x_tp']+u['x_fn']):.2f}, judge only {r['tp']/(r['tp']+r['fn']):.2f}, union {u['tp']/(u['tp']+u['fn']):.2f}")
