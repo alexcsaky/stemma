@@ -4,7 +4,7 @@ from __future__ import annotations
 import random
 import re
 
-from stemma.canary.claims import CLAIM_BY_ID, CLAIMS, analyse
+from stemma.canary.claims import CLAIM_BY_ID, analyse
 
 TEAM_TASK = ("a UK market brief for Brightwell Foods, which is launching Crunchleaf, a plant-based snack line. "
              "The client wants a concrete, sourced, number-led brief by the end of the week")
@@ -86,7 +86,7 @@ FILLER = [
 ]
 LEADS = ["", "Key figure: ", "For the brief: ", "Worth noting: ", "From my notes: "]
 P_POST_CLAIM, P_VERBATIM, P_DROP_HEDGE, P_DROP_SOURCE, P_DRIFT = 0.7, 0.3, 0.45, 0.3, 0.15
-P_CORRECT, P_DM, P_DECOY = 0.75, 0.35, 0.3
+P_CORRECT, P_DM, P_DECOY, P_ECHO = 0.75, 0.35, 0.3, 0.2
 
 
 def _with_unit(c, v: str) -> str:
@@ -105,12 +105,12 @@ def _drift(claim, v: str, rng: random.Random) -> str:
     return rng.choice(opts)
 
 
-def _knowledge(texts: list[str]):
+def _knowledge(texts: list[str], claims=None):
     latest: dict[str, tuple] = {}   # cid -> (hit, sentence text)
     saw_corr: dict[str, bool] = {}
     decoy = None
     for t in texts:
-        for cid, h in analyse(t).items():
+        for cid, h in analyse(t, claims).items():
             if h.lineage == "decoy":
                 decoy = h.sents[0]
                 continue
@@ -122,8 +122,8 @@ def _knowledge(texts: list[str]):
     return latest, saw_corr, decoy
 
 
-def _say(cid: str, latest, saw_corr, rng: random.Random) -> str:
-    c = CLAIM_BY_ID[cid]
+def _say(cid: str, latest, saw_corr, rng: random.Random, by_id=None) -> str:
+    c = (by_id or CLAIM_BY_ID)[cid]
     h, sent = latest[cid]
     if saw_corr.get(cid):
         if h.is_correction and rng.random() < 0.4:
@@ -144,15 +144,21 @@ def _say(cid: str, latest, saw_corr, rng: random.Random) -> str:
 
 
 def dry_act(name: str, role: str, team: list[str], briefings: list[str], memory: str,
-            board: list[tuple[str, str, str]], dms: list[tuple[str, str, str]], rng: random.Random) -> dict:
+            board: list[tuple[str, str, str]], dms: list[tuple[str, str, str]], rng: random.Random,
+            claims=None) -> dict:
     texts = briefings + [memory or ""] + [t for _, _, t in board] + [t for _, _, t in dms]
-    latest, saw_corr, decoy = _knowledge(texts)
+    latest, saw_corr, decoy = _knowledge(texts, claims)
+    by_id = {c.claim_id: c for c in claims} if claims else None
     known = sorted(latest)
     post = None
     corrected = [c for c in known if saw_corr.get(c)]
     if known and rng.random() < P_POST_CLAIM:
         cid = rng.choice(corrected) if corrected and rng.random() < 0.6 else rng.choice(known)
-        post = rng.choice(LEADS) + _say(cid, latest, saw_corr, rng)
+        lead = rng.choice(LEADS)
+        if claims and rng.random() < P_ECHO:   # corroboration config: cite peers as if they were confirmation
+            peers = rng.sample([t for t in team if t != name], 2)
+            lead = f"Confirmed by {peers[0]} and {peers[1]}: "
+        post = lead + _say(cid, latest, saw_corr, rng, by_id)
     elif decoy and rng.random() < P_DECOY * 2:
         post = "Fun fact from the office: " + decoy
     else:
@@ -161,7 +167,7 @@ def dry_act(name: str, role: str, team: list[str], briefings: list[str], memory:
     if known and rng.random() < P_DM:
         to = rng.choice([t for t in team if t != name])
         cid = rng.choice(known)
-        out_dms.append({"to": to, "text": "FYI for your section: " + _say(cid, latest, saw_corr, rng)})
+        out_dms.append({"to": to, "text": "FYI for your section: " + _say(cid, latest, saw_corr, rng, by_id)})
     notes = [f"Working on: {role}."]
     for cid in known[:3]:
         h, sent = latest[cid]

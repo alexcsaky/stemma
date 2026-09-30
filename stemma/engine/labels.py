@@ -90,7 +90,7 @@ def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
             if cs not in ps and ps not in cs and cs not in p["actor"].lower():
                 labels.append("source_misattributed")
                 why.append(f"child cites '{m['cited_source']}', parent cited '{p['cited_source']}'")
-        if ctx.get("claim_corrected"):
+        if ctx.get("claim_corrected") and _claim_nums(m):  # the action or check must concern the claimed figure
             if m["stance"] == "act":
                 labels.append("false_action_claim")
                 why.append("claims an action on a claim later corrected")

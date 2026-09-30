@@ -20,7 +20,8 @@ NOT_OBSERVED = {
     "aivillage": [
         "per-turn context window (what each agent actually saw) is not logged; chat exposure is inferred",
         "other agents' memories are private; memory-to-memory spread has no observed path",
-        "computer-use screens and raw LLM calls are excluded",
+        "computer-use screens and raw LLM calls are excluded, so 'no check' flags cannot see on-screen actions "
+        "(e.g. Gemini really did create the empty 'RESONANCE Mailing List' sheet)",
         "human helpers' private channels",
     ],
     "wiki": [

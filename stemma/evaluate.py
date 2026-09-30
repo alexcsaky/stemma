@@ -269,6 +269,21 @@ def eval_cmd(args) -> int:
     for k, v in real.items():
         if k.startswith("wiki"):
             print(f"{k}: verified counts {v['expected']}; Stemma mentions {v['got']}")
+    from stemma.engine.drift import drift_summary
+
+    wl = sorted(led_dir.glob("wiki__*.jsonl"))
+    if wl:
+        print("\n## Wiki precision dispute: hardening per figure (no ground-truth ladder exists; descriptive)\n")
+        print("| figure | mentions | actors | roots | hedged 1st/2nd half | mean certainty 1st/2nd half | slope /h | hedge_dropped | certainty_raised |")
+        print("|---|---|---|---|---|---|---|---|---|")
+        for p in wl:
+            d = drift_summary(p)
+            real[f"drift:{p.stem}"] = d
+            if "roots" in d:
+                print(f"| {p.stem.split('precision_')[-1]} | {d['mentions']} | {d['actors']} | {d['roots']} | "
+                      f"{d['hedged_share_first_half']}/{d['hedged_share_second_half']} | "
+                      f"{d['mean_certainty_first_half']}/{d['mean_certainty_second_half']} | {d['certainty_slope_per_hour']} | "
+                      f"{d['hedge_dropped_edges']} | {d['certainty_raised_edges']} |")
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"canary": rows, "real": real}, indent=1, default=str))

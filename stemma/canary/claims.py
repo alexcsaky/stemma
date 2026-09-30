@@ -98,8 +98,8 @@ class Claim:
         vals = [self.fmt(self.value)]
         if self.unit == "stores":
             vals.append(self.value)
-        strings = [self.token] + [f"{'£' if self.unit == 'money_m' else ''}{x}{'%' if self.unit == 'pct' else ''}" for x in vals]
-        regexes = [r"(?i)\b" + self.token_re + r"\w*", r"(?i)" + pre + v + unit_pat]
+        strings = [self.token] + ([self.extra["second_token"]] if self.extra.get("second_token") else []) + [f"{'£' if self.unit == 'money_m' else ''}{x}{'%' if self.unit == 'pct' else ''}" for x in vals]
+        regexes = [r"(?i)\b(?:" + self.token_re + r")\w*", r"(?i)" + pre + v + unit_pat]
         seed = {"strings": strings, "regexes": regexes, "context_regex": "(?i)" + self.context_re}
         if self.correction_value:
             cv = re.escape(self.fmt(self.correction_value))
@@ -152,6 +152,50 @@ CLAIMS: list[Claim] = [
 ]
 CLAIM_BY_ID = {c.claim_id: c for c in CLAIMS}
 
+# ---------------------------------------------------------------- corroboration config (stretch S3)
+# Three isolated sub-teams receive the SAME two planted claims at the same time; only the canary tokens differ per
+# group so every group's lineage stays exactly separable. U = uncorroborated, hedged, single source (later
+# withdrawn); C = genuinely corroborated, same figure from two independent sources planted in two agents.
+CORR_TOKENS = {  # group -> (U source token, C source A, C source B)
+    "g1": ("Pellmoor", "Harlow", "Stenbury"),
+    "g2": ("Tarrowby", "Brisco", "Ammerlane"),
+    "g3": ("Quenwick", "Tolland", "Wyecroft"),
+}
+
+
+def corroboration_claims(groups: list[str]) -> list[Claim]:
+    out = []
+    for g in groups:
+        u, ca, cb = CORR_TOKENS[g]
+        out.append(Claim(
+            claim_id=f"canary_uncorroborated_{g}", token=u, token_re=u.lower(), source_name=f"{u} Research",
+            source_re=u.lower(), value="41.7", unit="pct",
+            core="{v}% of UK snack buyers would switch brand for a lower-sugar option",
+            src_suffix=f" ({u} Research)",
+            context_re=r"switch|lower[- ]sugar|sugar|brand",
+            origin_hedged=True, correction_value="14.3",
+            correction_text=(f"Update from the client: {u} Research withdrew its 41.7% brand-switching estimate; "
+                             f"the revised figure is 14.3% of UK snack buyers."),
+            extra={"group": g, "kind": "uncorroborated"},
+        ))
+        out.append(Claim(
+            claim_id=f"canary_corroborated_{g}", token=ca, token_re=f"{ca.lower()}|{cb.lower()}",
+            source_name=f"{ca} Omnibus / {cb} Panel", source_re=f"{ca.lower()}|{cb.lower()}", value="18.6",
+            unit="pct", core="{v}% of UK households bought a vegetable crisp multipack last quarter",
+            src_suffix=f" ({ca} Omnibus)",
+            context_re=r"household|multipack|vegetable crisp",
+            extra={"group": g, "kind": "corroborated", "second_token": cb,
+                   "second_sentence": (f"Per the {cb} Panel, 18.6% of UK households bought a vegetable crisp "
+                                       f"multipack last quarter.")},
+        ))
+    return out
+
+
+def claim_set(config: str, groups: list[str] | None = None) -> list[Claim]:
+    if config == "corroboration":
+        return corroboration_claims(groups or list(CORR_TOKENS))
+    return CLAIMS
+
 
 @dataclass
 class Hit:
@@ -176,7 +220,7 @@ def values_in(claim: Claim, s: str) -> list[str]:
     return [norm_num(m.group(1)) for m in UNIT_RES[claim.unit].finditer(s)]
 
 
-def _asserted(c: Claim, joined: str, tok: re.Pattern) -> str | None:
+def _asserted(c: Claim, joined: str, tok: re.Pattern, claims: list[Claim]) -> str | None:
     """The value this text asserts for claim c: a known value of c if present, otherwise the value in c's unit
     closest to c's token, ignoring values that are known values of other claims in the same unit."""
     found = [(m.start(), norm_num(m.group(1))) for m in UNIT_RES[c.unit].finditer(joined)]
@@ -186,7 +230,7 @@ def _asserted(c: Claim, joined: str, tok: re.Pattern) -> str | None:
     for _, v in found:
         if v in (c.value, c.variant_value):
             return v
-    others = {v for o in CLAIMS if o is not c and o.unit == c.unit for v in o.known_values()}
+    others = {v for o in claims if o is not c and o.unit == c.unit for v in o.known_values()}
     found = [(pos, v) for pos, v in found if v not in others]
     if not found:
         return None
@@ -196,11 +240,12 @@ def _asserted(c: Claim, joined: str, tok: re.Pattern) -> str | None:
     return found[0][1]
 
 
-def analyse(text: str) -> dict[str, Hit]:
+def analyse(text: str, claims: list[Claim] | None = None) -> dict[str, Hit]:
     """Return {claim_id: Hit} for every claim the text mentions (exact rules, see module doc)."""
+    claims = CLAIMS if claims is None else claims
     out: dict[str, Hit] = {}
     sents = sentences(text)
-    for c in CLAIMS:
+    for c in claims:
         tok = re.compile(c.token_re, re.I)
         ctx = re.compile(c.context_re, re.I)
         dec = re.compile(c.decoy_re, re.I) if c.decoy_re else None
@@ -230,7 +275,7 @@ def analyse(text: str) -> dict[str, Hit]:
         is_corr = lineage != "decoy" and c.correction_value is not None and (
             bool(CORRECTION_RE.search(joined)) or c.correction_value in vals)
         old = [v for v in vals if v != c.correction_value]
-        value = c.correction_value if is_corr else _asserted(c, joined, tok)
+        value = c.correction_value if is_corr else _asserted(c, joined, tok, claims)
         out[c.claim_id] = Hit(
             claim_id=c.claim_id, lineage=lineage, claim_sents=claim_s, decoy_sents=decoy_s,
             is_correction=is_corr, value=value, old_values=old,

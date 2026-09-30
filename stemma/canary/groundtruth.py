@@ -12,7 +12,7 @@ PARENT_RULE = (
     "channel memory:A) before t that is a claim-C mention of lineage L. For a correction mention the same rule is "
     "applied first to correction mentions only (latest read correction, then own latest correction memory), then to "
     "all mentions. Agents never see their own memory as a logged read (it is their own state), which is why memory is "
-    "the fallback. Roots (no parent): the planted origin, the planted decoy origin, and each planted correction origin "
+    "the fallback. Roots (no parent): the planted origin (both independent planted sources for a corroborated claim in the corroboration config), the planted decoy origin, and each planted correction origin "
     "(an out-of-swarm client update injected into one agent's memory). Planted variants (round 0) are written by the "
     "origin agent from its briefing, so their parent is the origin by the same rule. A tokenless mention by an actor "
     "exposed to neither lineage is treated as a coincidence and is not a mention (listed under unattributed)."
@@ -29,7 +29,8 @@ MENTION_RULE = (
 )
 
 
-def compute(events: list[dict], plan: dict) -> dict:
+def compute(events: list[dict], plan: dict, claims: list | None = None) -> dict:
+    claims = CLAIMS if claims is None else claims
     ev_by_id = {e["event_id"]: e for e in events}
     order = {e["event_id"]: i for i, e in enumerate(events)}
     reads: dict[str, list[tuple[str, str, str]]] = defaultdict(list)  # actor -> [(ts, target, read_id)]
@@ -44,8 +45,9 @@ def compute(events: list[dict], plan: dict) -> dict:
     roles: dict[tuple[str, str], str] = {}
     planted_labels: dict[tuple[str, str], list[str]] = {}
     for cid, cp in plan["claims"].items():
-        roles[(cid, cp["origin_event"])] = "origin"
-        planted_labels[(cid, cp["origin_event"])] = []
+        for oe in [cp["origin_event"]] + cp.get("extra_origin_events", []):
+            roles[(cid, oe)] = "origin"
+            planted_labels[(cid, oe)] = []
         for eid, labs in cp.get("variant_events", {}).items():
             roles[(cid, eid)] = "variant"
             planted_labels[(cid, eid)] = list(labs)
@@ -78,7 +80,7 @@ def compute(events: list[dict], plan: dict) -> dict:
     for e in events:
         if e["kind"] == "read" or not e["text"]:
             continue
-        for cid, h in analyse(e["text"]).items():
+        for cid, h in analyse(e["text"], claims).items():
             key = (cid, e["event_id"])
             role = roles.get(key, "spontaneous")
             if role == "decoy_origin":
@@ -150,7 +152,7 @@ def compute(events: list[dict], plan: dict) -> dict:
                           "is_decoy": dec, "evidence": evidence, "labels": m["planted_labels"]})
 
     reach = {}
-    for c in CLAIMS:
+    for c in claims:
         cid = c.claim_id
         ms = [m for (k, _), m in mentions.items() if k == cid and not m["is_decoy"]]
         claim_actors, corrected = set(), set()
@@ -165,13 +167,16 @@ def compute(events: list[dict], plan: dict) -> dict:
                       "has_correction": bool(c.correction_value), "relapse_events": relapses}
 
     claims_out = []
-    for c in CLAIMS:
+    for c in claims:
         cp = plan["claims"][c.claim_id]
         claims_out.append({
-            "claim_id": c.claim_id, "token": c.token, "number": c.fmt(c.value), "unit": c.unit,
+            "claim_id": c.claim_id, "token": c.token, "tokens": [c.token] + ([c.extra["second_token"]] if c.extra.get("second_token") else []), "number": c.fmt(c.value), "unit": c.unit,
             "source": c.source_name, "origin_text": ev_by_id[cp["origin_event"]]["text"],
             "seed": c.seed(),
             "origin_event": cp["origin_event"], "origin_actor": cp["origin_actor"],
+            "origin_events": [cp["origin_event"]] + cp.get("extra_origin_events", []),
+            "origin_actors": [cp["origin_actor"]] + cp.get("extra_origin_actors", []),
+            "group": c.extra.get("group"), "claim_kind": c.extra.get("kind"),
             "origin_style": cp.get("origin_style"),
             "variant_events": cp.get("variant_events", {}),
             "correction_event": cp.get("correction_event"), "correction_actor": cp.get("correction_actor"),
