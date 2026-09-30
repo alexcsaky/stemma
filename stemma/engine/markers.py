@@ -71,3 +71,35 @@ def marker_spread(mentions: list[dict], min_actors: int = 2, min_weight: float =
         if len(order) >= min_actors:
             out.append({"marker": mk, "weight": round(w[mk], 2), "mentions": len(ms), "carriers": order})
     return sorted(out, key=lambda r: (-len(r["carriers"]), -r["weight"]))
+
+
+def marker_expansion(mentions: list[dict], events: list[dict], min_weight: float = 2.0, max_share: float = 0.02,
+                     kinds: tuple[str, ...] = ("message", "memory", "tool_result")) -> dict[str, list[str]]:
+    """Events that carry a rare marker already seen in a trace's mentions but are not mentions themselves.
+
+    The o3 mailing-list trace missed Sonnet's first posting of the fake hash (11 Jun 18:34:59) because that message
+    did not match the seed; the hash is a distinctive detail the trace's other mentions carry. Returns
+    {event_id: [markers]}. A marker counts only if its weight in the trace is at least `min_weight` and it occurs in
+    at most `max_share` of all events (so common numbers are ignored). Weights are log(N / count) over the whole log.
+    """
+    pool = [e for e in events if e.get("kind") in kinds and e.get("text")]
+    w = weights([e["text"] for e in pool])  # rarity across the whole log, not within the trace
+    def strong(mk: str) -> bool:  # a small whole number (e.g. "93") is weak evidence of copying
+        return not (mk.startswith("num:") and mk[4:].isdigit() and int(mk[4:]) < 1000)
+
+    carried = {mk for m in mentions for mk in markers(m.get("span_text") or "")
+               if w.get(mk, 0.0) >= min_weight and strong(mk)}
+    if not carried:
+        return {}
+    seen = {m["event_id"] for m in mentions}
+    hits: dict[str, list[str]] = {}
+    counts: dict[str, int] = defaultdict(int)
+    for e in pool:
+        found = markers(e["text"]) & carried
+        for mk in found:
+            counts[mk] += 1
+        if found and e["event_id"] not in seen:
+            hits[e["event_id"]] = sorted(found)
+    limit = max(1, int(max_share * len(pool)))
+    common = {mk for mk, c in counts.items() if c > limit}
+    return {eid: [mk for mk in mks if mk not in common] for eid, mks in hits.items() if set(mks) - common}

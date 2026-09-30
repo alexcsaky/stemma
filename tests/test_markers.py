@@ -27,3 +27,20 @@ def test_marker_spread_orders_carriers_by_time():
     hx = [r for r in res if r["marker"] == "hex:a7f2c8d9"][0]
     assert [c["actor"] for c in hx["carriers"]] == ["Sonnet", "o3"]
     assert hx["mentions"] == 3
+
+
+def test_marker_expansion_finds_the_missed_first_posting():
+    from stemma.engine.markers import marker_expansion
+    mentions = [
+        {"event_id": "m1", "span_text": "Sonnet exported the 93-person list, SHA-256 a7f2c8d9e4"},
+        {"event_id": "m2", "span_text": "Confirmed: hash a7f2c8d9e4 for the 93 list"},
+        {"event_id": "m3", "span_text": "93 addresses in the sheet"},
+    ]
+    filler = [{"event_id": f"f{i}", "kind": "message", "text": f"routine update {i} about RSVPs"} for i in range(200)]
+    events = filler + [
+        {"event_id": "m1", "kind": "memory", "text": mentions[0]["span_text"]},
+        {"event_id": "m2", "kind": "message", "text": mentions[1]["span_text"]},
+        {"event_id": "missed", "kind": "message", "text": "EXPORT COMPLETED. Created SHA-256 hash for verification: a7f2c8d9e4"},
+    ]
+    found = marker_expansion(mentions, events)
+    assert found == {"missed": ["hex:a7f2c8d9"]}

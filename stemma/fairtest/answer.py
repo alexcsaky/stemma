@@ -29,7 +29,7 @@ def _village(folder: Path) -> str:
         return json.loads(f.readline())["village_id"]
 
 
-def answer(pack: Path, use_llm: bool = False, judge: bool = False) -> dict:
+def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool = False) -> dict:
     folder = pack / "swarm"
     tmp = Path(tempfile.mkdtemp(prefix="stemma_answer_"))
     parquet = tmp / "events.parquet"
@@ -40,6 +40,13 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False) -> dict:
     claims = dict(_CLAIM.findall((pack / "TASK.md").read_text()))
     strip = re.compile(r"\s*\(the claim as it circulates in the team that uses board:\S+?\)\s*$")
     seeds = {k: seed_from_description(k, "pack", strip.sub("", d), corpus) for k, d in claims.items()}
+    if expand:  # add sentences an LLM judge says refer to the claim, as exact strings
+        from stemma.fairtest.expand import judged_sentences
+        for k, d in claims.items():
+            m = re.search(r"board:(\S+?)\)", d)
+            team = {e["actor"] for e in events if m and e["channel"] == f"board:{m.group(1)}"}
+            evs = [e for e in events if not team or e["actor"] in team]
+            seeds[k].strings = judged_sentences(evs, strip.sub("", d))
     # trace() loads its inputs through load_dataset; point it at this pack's events and seeds for the call.
     original, original_find = trace_mod.load_dataset, trace_mod.find_mentions
 
@@ -72,7 +79,8 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False) -> dict:
                 "claim_actors": actors, "corrected_actors": corrected}
     finally:
         trace_mod.load_dataset, trace_mod.find_mentions = original, original_find
-    (pack / ("answer.stemma_judge.json" if judge else "answer.stemma.json")).write_text(json.dumps(out, indent=1))
+    name = "answer.stemma" + ("_judge" if judge else "") + ("_expand" if expand else "") + ".json"
+    (pack / name).write_text(json.dumps(out, indent=1))
     return out
 
 
@@ -81,8 +89,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("pack")
     p.add_argument("--llm", action="store_true", help="also use Stemma's LLM steps (default: rules only)")
     p.add_argument("--judge", action="store_true", help="confirm found mentions with an LLM judge (Haiku, cached)")
+    p.add_argument("--expand", action="store_true", help="add mentions an LLM judge finds by meaning (Haiku, cached)")
     a = p.parse_args(argv)
-    res = answer(Path(a.pack), use_llm=a.llm, judge=a.judge)
+    res = answer(Path(a.pack), use_llm=a.llm, judge=a.judge, expand=a.expand)
     print({k: len(v["edges"]) for k, v in res["claims"].items()})
     return 0
 
