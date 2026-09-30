@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import os
 import re
 import tempfile
 from pathlib import Path
@@ -72,6 +73,14 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
             trace_mod.load_dataset = lambda *a, _ev=ev_k, **k: ("pack", _ev, seeds)
             led = trace_mod.trace("pack", key, use_llm=use_llm, quiet=True, out=tmp / f"{key}.jsonl")
             rows = read_jsonl(led)
+            if os.environ.get("STEMMA_LEARN_VALUES", "1") == "1":  # second pass with values learned from corrections
+                from stemma.engine.describe import learned_values, with_values
+                spans = [r.get("span_text") or "" for r in rows if r["type"] == "mention" and r.get("stance") == "correct"]
+                learned = learned_values(seeds[key], spans)
+                if learned:
+                    seeds[key] = with_values(seeds[key], learned)
+                    led = trace_mod.trace("pack", key, use_llm=use_llm, quiet=True, out=tmp / f"{key}.jsonl")
+                    rows = read_jsonl(led)
             mby = {m["mention_id"]: m for m in rows if m["type"] == "mention"}
             sel = {k for k, m in mby.items() if m["cluster"] == "claim"}
             roots = sorted((m for k, m in mby.items() if k in sel and m["is_root"]), key=lambda m: m["ts"])

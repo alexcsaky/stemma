@@ -23,3 +23,16 @@ def test_thousands_and_money():
     pats = [re.compile(r) for r in s.regexes]
     assert any(p.search("in 1850 stores") for p in pats) and any(p.search("£412m market") for p in pats)
     assert not any(p.search("11,850 units") for p in pats[:1])
+
+
+def test_learned_values_come_only_from_the_claims_own_corrections():
+    from stemma.engine.describe import learned_values, with_values
+    s = seed_from_description("c", "d", "UK plant-based snack sales grew 23.8% year on year (Orrin Retail Index).", CORPUS)
+    spans = ["Correction: growth was 8.2%, not 23.8%.",                      # the claim's own correction: learn 8.2
+             "Client update: Quillon £298m and Veltrane 12.1% are the real figures."]  # other claims: learn nothing
+    learned = learned_values(s, spans)
+    assert [v[1] for v in learned] == ["8.2"]
+    s2 = with_values(s, learned)
+    pats = [re.compile(r) for r in s2.regexes]
+    assert any(p.search("Orrin growth +8.2% YoY") for p in pats)
+    assert s2.extra["value_patterns"] == s.extra["value_patterns"] + 1

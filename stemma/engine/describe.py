@@ -72,3 +72,48 @@ def seed_from_description(seed_id: str, dataset: str, description: str, corpus: 
                                      if (values or names) and __import__("os").environ.get("STEMMA_CORR_ANCHOR", "1") == "1" else None),
                "value_context_gate": __import__("os").environ.get("STEMMA_VALUE_GATE", "1") == "1"},
     )
+
+
+def learned_values(seed: Seed, correction_spans: list[str]) -> list[tuple]:
+    """Numbers in the claim's own correction sentences that share the claim's unit and differ from its value
+    ("12.1%, not 37.4%" teaches 12.1% for the 37.4% claim). Returns (pound, number, unit) tuples like `_NUM`."""
+    base = [(m.group(1), m.group(2), m.group(3)) for m in _NUM.finditer(seed.description)]
+    base = [v for v in base if v[1] in seed.numbers]
+    if not base:
+        return []
+    pound, num, unit = base[0]
+    unit_key = (unit or "").lower().replace(" ", "")
+    unit_key = "pct" if unit_key in ("%", "percent", "percent") else ("m" if unit_key in ("m", "million") else unit_key)
+    known = {n.replace(",", "") for n in seed.numbers}
+    out = []
+    own = re.compile(_value_regex(pound, num, unit))
+    for span in correction_spans:
+        anchors = [a.start() for a in own.finditer(span)]
+        if not anchors:
+            continue  # only learn from sentences that name the claim's own value ("12.1%, not 37.4%")
+        for m in _NUM.finditer(span):
+            if min(abs(m.start() - a) for a in anchors) > 40:
+                continue
+            p2, n2, u2 = m.group(1), m.group(2), m.group(3)
+            k2 = (u2 or "").lower().replace(" ", "")
+            k2 = "pct" if k2 in ("%", "percent") else ("m" if k2 in ("m", "million") else k2)
+            if k2 != unit_key or bool(p2) != bool(pound) or n2.replace(",", "") in known:
+                continue
+            if not unit_key and not re.fullmatch(r"\d{1,3}(?:,\d{3})+|\d{4,}", n2):
+                continue  # a bare number needs to look like the claim's (e.g. 2,100 for 1,850), not a stray small integer
+            known.add(n2.replace(",", ""))
+            out.append((p2, n2, u2))
+    return out
+
+
+def with_values(seed: Seed, values: list[tuple]) -> Seed:
+    """The seed plus extra claim values (as value patterns, so the decoy gate applies to them too)."""
+    if not values:
+        return seed
+    n = seed.extra.get("value_patterns", 0)
+    regexes = seed.regexes[:n] + [_value_regex(*v) for v in values] + seed.regexes[n:]
+    extra = {**seed.extra, "value_patterns": n + len(values), "learned_values": [v[1] for v in values]}
+    anchor = extra.get("correction_anchor")
+    if anchor:
+        extra["correction_anchor"] = anchor + "|" + "|".join(f"(?:{_value_regex(*v)[4:]})" for v in values)
+    return Seed(**{**seed.__dict__, "regexes": regexes, "numbers": seed.numbers + [v[1] for v in values], "extra": extra})

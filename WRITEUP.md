@@ -18,11 +18,11 @@ Corrections posted in chat reached all four agents (inferred); doubts kept in on
 | | Names visible: Stemma | Names visible: Opus analyst | Names hidden: Stemma | Names hidden: Opus analyst |
 |---|---|---|---|---|
 | Parent F1, strict (key's parent) | 0.68 | 0.34 | 0.64 | 0.51 |
-| Parent F1, lenient (any source read before writing) | 0.90 | 0.63 | 0.82 | 0.95 |
+| Parent F1, lenient (any source read before writing) | 0.91 | 0.63 | 0.85 | 0.95 |
 | Origins found | 12/12 | 12/12 | 12/12 | 12/12 |
 | Same-number decoys wrongly merged | 1/32 | 6/32 | 2/32 | 8/32 |
 
-Stemma needs seconds and no LLM calls; each analyst took about 6 minutes of Opus. Re-running agents' turns with sources removed showed that most claims are overdetermined: in 25 of 30 re-run turns, 83% of the sources an author had read could each produce the claim alone, and the answer key's own chosen parent was one of them in only 18 of 24 testable cases. So "which single message was the parent" is often unanswerable, and the lenient score is the fairer one. One analyst run per swarm, so gaps of this size may be noise; two of Stemma's rules (decoy and correction filters) were added after seeing these results and checked on held-out swarms.
+Stemma needs seconds and no LLM calls; each analyst took about 6 minutes of Opus. Re-running agents' turns with sources removed showed that most claims are overdetermined: in 25 of 30 re-run turns, 83% of the sources an author had read could each produce the claim alone, and the answer key's own chosen parent was one of them in only 18 of 24 testable cases. So "which single message was the parent" is often unanswerable, and the lenient score is the fairer one. One analyst run per swarm, so gaps of this size may be noise; three of Stemma's rules (decoy and correction filters, learning corrected values) were added after seeing these results and checked on held-out swarms.
 
 **4. Same-model peers were not treated as corroboration, and Sonnet held hedges longer.** In two 15-agent runs with isolated all-Haiku, all-Sonnet and mixed groups, no group presented a single-source figure as corroborated, and the all-Sonnet group kept the hedge until round 4, against round 2 elsewhere. An apparent all-Haiku failure to spread a withdrawal did not replicate.
 

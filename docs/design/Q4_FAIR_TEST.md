@@ -268,3 +268,16 @@ Against the blind analysts, current Stemma (decoy gate and correction anchor on)
 Caveat as before: both rules were designed after seeing the analysts' results; the dev/test split limits that. The remaining masked gap (lenient 0.822 against 0.946) is now mostly recall: mentions Stemma never finds without distinctive names.
 
 LLM-judge expansion (`fairtest.answer --expand`), masked default packs, rebuilt key, after the anchor: rules only lenient F1 0.822 (precision 0.964, recall 0.716, decoys 2/32); with expansion 0.822 (0.875, 0.776, 8/32); with expansion and the decoy gate applied to judged sentences 0.800 (0.875, 0.738, 3/32). The judge adds recall but also sentences about other claims, so it is not a net gain yet; it stays optional and off by default.
+
+## Learning corrected values (30 Sep 2026)
+
+Of the 404 answer-key links whose child Stemma never linked (masked, rebuilt key), 217 were corrections written with only the new figure ("Orrin +8.2% YoY"); with names masked Stemma could not tie them to the claim, and the corrected value is not in the description. New second pass in `fairtest.answer` (default on; `STEMMA_LEARN_VALUES=0` turns it off): numbers in the claim's own correction sentences, within 40 characters of the claim's value and with the same unit, become extra values of the claim (`describe.learned_values`). A first version that learned every same-unit number in correction sentences made things worse (masked dev lenient F1 0.869 to 0.661), because correction messages list several claims.
+
+| Names | Runs | Learn | Strict F1 | Lenient P | Lenient R | Lenient F1 |
+| --- | --- | --- | --- | --- | --- | --- |
+| masked | dev | off / on | 0.639 / 0.611 | 0.967 / 0.941 | 0.789 / 0.776 | 0.869 / 0.850 |
+| masked | test | off / on | 0.643 / 0.651 | 0.962 / 0.917 | 0.680 / 0.795 | 0.797 / 0.852 |
+| visible | dev | off / on | 0.720 / 0.710 | 0.991 / 0.991 | 0.865 / 0.865 | 0.924 / 0.924 |
+| visible | test | off / on | 0.657 / 0.670 | 0.984 / 0.979 | 0.817 / 0.836 | 0.893 / 0.902 |
+
+Against the blind analysts, current Stemma, default runs, rebuilt key (`eval/fairtest/compare_v2key_default_current.md`): names masked, strict F1 0.638 against 0.507, lenient 0.851 against 0.946; names visible, 0.683 against 0.344 and 0.909 against 0.626; decoys merged 2 and 1 of 32 against 8 and 6; origins 12/12 for both.
