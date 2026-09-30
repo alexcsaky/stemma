@@ -52,7 +52,11 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
             sd = seeds[k]
             vals = [re.compile(r) for r in sd.regexes[:sd.extra.get("value_patterns", 0)]]
             ctx = re.compile(sd.context_regex) if sd.context_regex else None
-            seeds[k].strings = [x for x in judged if not (ctx and any(v.search(x) for v in vals) and not ctx.search(x))]
+            judged = [x for x in judged if not (ctx and any(v.search(x) for v in vals) and not ctx.search(x))]
+            # the task names every claim: drop judged sentences that carry another claim's value but not this one's
+            others = [re.compile(r) for k2, s2 in seeds.items() if k2 != k
+                      for r in s2.regexes[:s2.extra.get("value_patterns", 0)]]
+            seeds[k].strings = [x for x in judged if any(v.search(x) for v in vals) or not any(o.search(x) for o in others)]
     # trace() loads its inputs through load_dataset; point it at this pack's events and seeds for the call.
     original, original_find = trace_mod.load_dataset, trace_mod.find_mentions
 

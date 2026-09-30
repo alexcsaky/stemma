@@ -299,3 +299,5 @@ Following the causal test, each link's `alternatives` now list the next candidat
 | Analyst, visible | 25 | 14 | 2 | 7 | 2 | 88% |
 
 Stemma's top three candidates contain a sufficient source in 18 of 18 (masked) and 21 of 22 (visible) testable cases, so presenting the set rather than one parent is both more honest and more often right. Small sample (25 mentions).
+
+Expansion, revisited after the anchor and value learning, with judged sentences filtered by the decoy gate and by the other claims' values (the task names every claim): masked, rebuilt key, dev / test: strict F1 0.640 / 0.660 against rules-only 0.611 / 0.651; lenient F1 0.844 / 0.830 against 0.850 / 0.852; decoys 1 and 1 either way. Better on the strict key, slightly worse on the lenient one, so it stays optional (`--expand`) and off by default.
