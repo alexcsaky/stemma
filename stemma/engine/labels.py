@@ -47,15 +47,24 @@ def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
     if m["stance"] == "correct":
         labels.append("correction")
         why.append("child uses correction language")
+        if m.get("holds_claim"):
+            labels.append("correction_ignored")
+            why.append(f"same memory snapshot still holds the claim: '{m['holds_claim'][:100]}'")
     else:
         if ctx.get("actor_corrected_before"):
             labels.append("relapse")
             why.append(f"{m['actor']} had voiced or held a correction earlier and asserts again")
+            if ctx.get("newer_corrections_seen"):
+                labels.append("correction_ignored")
+                why.append(f"and has since seen {len(ctx['newer_corrections_seen'])} newer correction(s) by others")
         elif ctx.get("corrections_seen"):
             labels.append("correction_ignored")
             why.append(f"{m['actor']} was exposed to {len(ctx['corrections_seen'])} correction(s) before this")
         pn, mn = _claim_nums(p), _claim_nums(m)
         new = sorted(mn - pn)
+        if new and not pn and p["stance"] != "correct":
+            labels.append("detail_invented")
+            why.append(f"child introduces figure(s) {new} absent from the parent")
         if new and pn:
             parts = None
             for n in new:

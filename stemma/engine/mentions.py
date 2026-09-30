@@ -147,6 +147,18 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
         if st == "correct" and not (is_corr or corr_near) and cpats:
             # generic correction words without seed-specific correction evidence: treat as assert/hedge
             st = "hedge" if tu.hedge_markers(span) else "assert"
+        holds_claim = False
+        if st == "correct" and ev["kind"] == "memory":
+            # a memory snapshot that adds a correction while still holding the claim elsewhere in the same snapshot
+            full = ev["text"] or ""
+            for p in pats:
+                for cm in p.finditer(full):
+                    sent = tu.sentence_around(full, cm.start(), cm.end())
+                    if not any(cp.search(sent) for cp in cpats):
+                        holds_claim = sent
+                        break
+                if holds_claim:
+                    break
         nums = tu.numbers(span)
         uv = {"numbers": [n for n in nums if not seed.numbers or n in seed.numbers] or nums[:5]}
         out.append({
@@ -164,6 +176,7 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
             "cited_source": tu.cited_source(span),
             "unit_values": uv,
             "hedges": tu.hedge_markers(span),
+            "holds_claim": holds_claim or None,
             "raw_ref": ev["raw_ref"],
         })
     return out

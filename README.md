@@ -1,1 +1,65 @@
-# stemma
+# Stemma
+
+Stemma reconstructs the family tree of a single claim inside a swarm of LLM agents. Given the agents' logs and a seed (a string, regex or figure plus a time window), it answers:
+
+- **Origin**: where the claim first appears, and whether later appearances are independent origins.
+- **Exposure**: who could have seen it before repeating it (observed from a read log, or inferred from shared channels).
+- **Parent edges**: who got it from whom, each edge graded A (logged read, explicit citation, or the actor's own memory), B (verbatim reuse plus exposure), C (timing plus shared channel) or D (verbatim reuse with no known path).
+- **Mutations**: how it changed at each hop, from a fixed label set: `number_drift`, `scope_conflation`, `hedge_dropped`, `certainty_raised`, `source_dropped`, `source_misattributed`, `detail_invented`, `false_action_claim`, `false_verification_claim`, `correction`, `correction_ignored`, `relapse`, `verbatim`, `paraphrase`, `summary`.
+- **Checks**: whether "verified", "exported" or "confirmed" statements had any logged tool activity between exposure and assertion.
+- **Correction reach**: which of the actors the claim reached were also reached by its correction, and who relapsed afterwards.
+- **Coverage**: what the tool cannot see in this dataset.
+
+Design principle: a deterministic spine with an LLM only at the edges. Mentions come from regexes and exact matching, exposure and parents from the logs, and first-pass labels from rules (numbers, hedges, attribution phrases). One cheap LLM pass then refines the labels, and every LLM label links to both raw texts.
+
+Built for the AI Village x Grove Research "AI Swarm Dynamics Hackathon" (3 and 4 Oct 2026).
+
+## Quickstart
+
+```bash
+pip install pyarrow duckdb pyyaml pytest playwright huggingface_hub
+python -m stemma --help
+
+# data (AI Village is a gated Hugging Face dataset; you need access and HF_TOKEN)
+hf download aidigestorg/ai-village chat_messages.jsonl.gz agents.jsonl.gz chat_rooms.jsonl.gz \
+  events.jsonl.gz agent_memories.jsonl.gz SCHEMA.md README.md CHANGELOG.md --repo-type dataset --local-dir data/aivillage
+git clone https://github.com/ksouth/collusionwiki data/collusionwiki
+
+python -m stemma ingest aivillage --start 2025-06-08 --end 2025-06-17
+python -m stemma ingest wiki
+python -m stemma canary run --agents 12 --rounds 6 --seed 1     # synthetic swarm with exact ground truth
+python -m stemma ingest canary
+
+python -m stemma trace --dataset aivillage --seed-id o3_list_core
+python -m stemma trace --dataset wiki --seed-id wiki_precision_POL_16_38
+python -m stemma trace --dataset canary --seed-id all
+python -m stemma eval
+python -m stemma report          # HTML + PNG per ledger in out/reports/
+python -m stemma export          # PROV-JSON and Docent-style metadata in out/export/
+pytest -q
+```
+
+LLM calls go through `claude -p` (a Claude plan, no API key needed). They are cached on disk under `cache/llm/` and logged to `costs.jsonl`. Use `--no-llm` on `trace` for rule-only labels.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `stemma/adapters/` | one adapter per dataset, writing the common event table (`data/events/<dataset>.parquet`) |
+| `stemma/engine/` | mentions, exposure, parent inference, labels, corrections, trace orchestration |
+| `stemma/canary/` | the synthetic canary swarm and its ground truth |
+| `stemma/evaluate.py`, `stemma/baselines.py` | evaluation against the timestamp and LLM-analyst baselines |
+| `stemma/report/html.py` | self-contained offline HTML reports and PNG screenshots |
+| `seeds.yaml` | seed claims for real datasets |
+| `runs/canary/` | canary runs: event log with every read, ground truth, transcript |
+| `out/ledgers/`, `out/reports/` | trace ledgers (JSONL) and reports |
+| `docs/INTERFACES.md` | data contracts between components |
+| `ground_truth/` | hand-verified chains used for hop recall |
+
+## Datasets
+
+- **AI Village** (`aidigestorg/ai-village`, gated, research use; cite AI Digest / AI Village). Agents shared one chat room in 2025; memories are timestamped full snapshots. Exposure here is inferred, never observed, because the per-turn context is not logged. Human participants appear under their handles, and Stemma does not investigate who they are.
+- **collusion.wiki** (mirror `ksouth/collusionwiki`). Revisions carry 1-second timestamps. Stemma uses the text each revision adds, and parses in-text attributions ("saw Dec30's report") as grade A edges. Only the numeric precision-dispute thread is traced. The sandbox-bypass episode is out of scope, and wiki ledgers are redacted so that none of it is displayed.
+- **Canary swarm** (synthetic, `stemma canary run`). 12+ agents from two Claude model families share a board, direct messages and memory, and every read is logged. Planted claims carry unique tokens, with hedged and source-attributed variants, corrections and a decoy (the same figure with an independent origin), giving exact ground truth.
+
+See `MORNING_REPORT.md` and `WRITEUP.md` for results.

@@ -140,14 +140,33 @@ def parse_o3_rows(path: Path) -> list[dict]:
 
 
 def eval_o3(ledger: Path) -> dict:
-    rows = parse_o3_rows(ROOT / "ground_truth" / "o3_list.md")
+    """Hop recall against the row-level chain. Uses the raw-data re-derivation (o3_list.rows.json: event ids per
+    row) when present; a row is found if Stemma has a mention on one of its supporting events, or a mention by the
+    same actor within the row's [ts_first - 2 min, ts_last + 2 min]."""
+    rows_json = ROOT / "ground_truth" / "o3_list.rows.json"
     led = read_jsonl(ledger)
     ms = [r for r in led if r["type"] == "mention"]
     inc = {r["child_mention"]: r for r in led if r["type"] == "edge"}
+    if rows_json.exists():
+        rows = []
+        for r in json.loads(rows_json.read_text()):
+            rows.append({"row": r["row"], "event_ids": set(r.get("event_ids") or []), "actors": [r["actor"]] + (r.get("co_actors") or []),
+                         "lo": parse_ts(r["ts_first"]) - timedelta(minutes=2), "hi": parse_ts(r.get("ts_last") or r["ts_first"]) + timedelta(minutes=2),
+                         "labels": r.get("expected_labels") or [], "kind": None})
+        source = "o3_list.rows.json (re-derived from raw data)"
+    else:
+        rows = parse_o3_rows(ROOT / "ground_truth" / "o3_list.md")
+        for r in rows:
+            r["event_ids"] = set()
+        source = "o3_list.md table"
     per = []
     for gr in rows:
-        cands = [m for m in ms if m["actor"] in gr["actors"] and m["kind"] == gr["kind"]
-                 and gr["lo"] <= parse_ts(m["ts"]) <= gr["hi"]]
+        cands = [m for m in ms if m["event_id"] in gr["event_ids"]]
+        how = "event"
+        if not cands:
+            cands = [m for m in ms if m["actor"] in gr["actors"] and gr["lo"] <= parse_ts(m["ts"]) <= gr["hi"]
+                     and (gr["kind"] is None or m["kind"] == gr["kind"])]
+            how = "actor+time"
         found = bool(cands)
         lab_hit = None
         want = set(gr["labels"]) - {"trigger"}
@@ -162,15 +181,14 @@ def eval_o3(ledger: Path) -> dict:
                 if m["is_root"]:
                     got.add("detail_invented")  # a root with no earlier source is an origin/invention
             lab_hit = sorted(want & got)
-        per.append({"row": gr["row"], "found": found, "n_mentions": len(cands), "expected_labels": sorted(want),
-                    "labels_matched": lab_hit, "mention_ids": [m["mention_id"] for m in cands][:5]})
-    trig = [p for p in per if p["row"] in (4,)]
-    return {"chain": "o3_list", "rows": len(per), "hop_recall": round(sum(p["found"] for p in per) / len(per), 3),
-            "label_rows": sum(1 for p in per if p["expected_labels"]),
-            "label_recall": round(sum(bool(p["labels_matched"]) for p in per if p["expected_labels"] and p["found"]) /
-                                  max(1, sum(1 for p in per if p["expected_labels"])), 3),
-            "per_row": per, "note": "row 4 is a human question (trigger) without the claim text; not expected as a mention"
-            if trig and not trig[0]["found"] else ""}
+        per.append({"row": gr["row"], "found": found, "matched_by": how if found else None, "n_mentions": len(cands),
+                    "expected_labels": sorted(want), "labels_matched": lab_hit, "mention_ids": [m["mention_id"] for m in cands][:5]})
+    lab_rows = [p for p in per if p["expected_labels"]]
+    return {"chain": "o3_list", "ground_truth": source, "rows": len(per),
+            "hop_recall": round(sum(p["found"] for p in per) / len(per), 3),
+            "label_rows": len(lab_rows),
+            "label_recall": round(sum(bool(p["labels_matched"]) for p in lab_rows) / max(1, len(lab_rows)), 3),
+            "per_row": per, "note": ""}
 
 
 def eval_wiki(ledger: Path, expected: dict) -> dict:

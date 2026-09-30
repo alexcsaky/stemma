@@ -77,7 +77,8 @@ def complete(prompt: str, model: str = "haiku", system: str = DEFAULT_SYSTEM, pu
         with _SEM:
             t0 = time.time()
             try:
-                proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout)
+                env = {**os.environ, "MAX_THINKING_TOKENS": os.environ.get("STEMMA_THINKING_TOKENS", "0")}
+                proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, env=env)
             except subprocess.TimeoutExpired:
                 last = "timeout"
                 continue

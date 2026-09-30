@@ -151,8 +151,10 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
         m, p = mby[e["child_mention"]], mby[e["parent_mention"]]
         seen = {c["mention_id"] for c in corrections if c["ts"] < m["ts"] and c["mention_id"] != m["mention_id"]
                 and (c["actor"] == m["actor"] or expo.level(m["actor"], m["ts"], c["event_id"], child_channel=m["channel"])[0] != "none")}
-        own_corr = any(c["actor"] == m["actor"] and c["ts"] < m["ts"] for c in corrections)
-        e["labels"], e["label_rationale"] = rule_labels(p, m, {"corrections_seen": seen, "actor_corrected_before": own_corr,
+        own_ts = [c["ts"] for c in corrections if c["actor"] == m["actor"] and c["ts"] < m["ts"]]
+        own_corr = bool(own_ts)
+        newer = {cid for cid in seen if own_ts and mby[cid]["actor"] != m["actor"] and mby[cid]["ts"] > max(own_ts)}
+        e["labels"], e["label_rationale"] = rule_labels(p, m, {"corrections_seen": seen, "actor_corrected_before": own_corr, "newer_corrections_seen": newer,
                                                                "claim_corrected": claim_corrected})
     n_llm = 0
     if use_llm and edges:
