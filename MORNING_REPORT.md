@@ -18,18 +18,19 @@ Start with `out/reports/aivillage__o3_list_core.png`, `out/reports/aivillage__o3
 
 ## Headline numbers (tonight's eval)
 
-All figures cover 14 claims across three real LLM canary runs; the scripted dry run is excluded.
+All figures cover 24 claims across five real LLM canary runs; the scripted dry run is excluded.
 
 | | Stemma | Stemma, rules only | Timestamp baseline | LLM analyst (Sonnet) |
 |---|---|---|---|---|
-| Parent-edge F1 | 0.709 | 0.740 | 0.016 | 0.127 |
-| Origin accuracy | 13/14 | 13/14 | 13/14 | 14/14 |
-| Label F1 (mean) | 0.489 | 0.547 | 0 | 0.291 |
-| Correction-reach error | 0.022 | 0.022 | 0.041 | 0.087 |
-| Decoy mentions falsely merged | 11/17 | 15/17 | 25 edges | 1/17 |
+| Parent-edge F1 | 0.714 | 0.746 | 0.016 | 0.126 |
+| Origin accuracy | 22/24 | 22/24 | 22/24 | 24/24 |
+| Label F1 (mean) | 0.527 | 0.571 | 0 | 0.300 |
+| Correction-reach error | 0.013 | 0.013 | 0.024 | 0.066 |
+| Decoy mentions falsely merged | 18/32 | 23/32 | 44 edges | 1/32 |
 
-- **Held-out run (seed 2, not used for tuning):** Stemma 0.671, rules only 0.712, LLM analyst 0.137.
-- **o3 list ground truth (24 rows, re-derived from raw data):** hop recall 23/24. The one miss is a human question that doesn't contain the claim. Label recall is 0.61 with the LLM pass and 0.74 with rules only; both are in-sample, since I tuned correction patterns on this chain.
+- **Held-out runs (seeds 2 and 3, not used for tuning):** Stemma 0.696, rules only 0.731, timestamp 0.014, LLM analyst 0.145.
+- **o3 list ground truth (24 rows, re-derived from raw data):** hop recall 23/24. The miss is a human question that doesn't contain the claim. Label recall is 0.61 with the LLM pass and 0.65 with rules only; both are in-sample.
+- **Hand-checked label precision on o3 (25 sampled edges):** 30/45 labels correct. `false_action_claim` scored 0/5 and has since been tightened (`docs/FINDINGS_NOTES.md`).
 
 ## Three most interesting findings
 
@@ -41,7 +42,7 @@ All figures cover 14 claims across three real LLM canary runs; the scripted dry 
 
 - **Operon:** not attached, so it was skipped entirely.
 - **factwash and no-key provider probes:** blocked by the auto-mode classifier in the preflight; not retried.
-- **Decoys:** they still merge often. The LLM same-fact check helps (15 to 11 of 17) but costs about 0.03 edge F1.
+- **Decoys:** they still merge often. The LLM same-fact check helps (23 to 18 of 32) but costs about 0.03 edge F1. A mention-level lineage check and a relative gate were tried and rejected (DECISIONS.md).
 - **LLM label pass:** it slightly lowers label scores against both kinds of ground truth. The rule labels are the stronger component tonight.
 - **Label noise on real data:**
   - `relapse` and `correction_ignored` dominate AI Village ledgers, because any later mention counts, including the rebuild effort.

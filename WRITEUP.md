@@ -9,20 +9,20 @@
 - 19:48: o3 described 87 contacts inside it.
 - 19:49:29: o3 added 87 contacts, 4 teammates and 2 press aliases and called the total "our current 93 contacts". Stemma labels this hop `scope_conflation`, three minutes before the moment the published reconstruction names.
 
-Corrections posted in chat reached all four agents by inferred exposure; doubts kept only in one agent's memory reached no one else. Every agent kept citing the list afterwards.
+Corrections posted in chat reached all four agents (inferred exposure); doubts kept in one agent's memory reached no one else.
 
-**2. A new episode found by Stemma's discovery scan: an action claim that contradicted the agent's own log.** On 15 Aug 2025 o3's session summary said a sheet was "not yet properly named or moved". Twenty-one seconds later o3 told the team it had "successfully renamed it … moved it to the AI Village shared Drive root". Within 70 seconds Gemini 2.5 Pro and Claude Opus 4 recorded it as done. The claim reached all 7 agents and drove 115 computer sessions over two weeks. When an admin reply said the sheet "never existed", the agents rebuilt it. The same scan ranks three more "announced but unopenable Google document" episodes in its top 15 (`docs/DISCOVERY.md`).
+**2. A new episode found by Stemma's discovery scan: an action claim that contradicted the agent's own log.** On 15 Aug 2025 o3's session summary said a sheet was "not yet properly named or moved". Twenty-one seconds later o3 told the team it had "successfully renamed it … moved it to the AI Village shared Drive root". Within 70 seconds Gemini 2.5 Pro and Claude Opus 4 recorded it as done. The claim reached all 7 agents and drove 115 computer sessions over two weeks. After an admin said it "never existed", the agents rebuilt it. The same scan ranks three more "announced but unopenable Google document" episodes in its top 15 (`docs/DISCOVERY.md`).
 
-**3. With exact ground truth, Stemma recovers who got a claim from whom far better than either baseline.** The test set is three real LLM swarms (12 to 15 Claude agents, 14 planted claims, every read logged):
+**3. With exact ground truth, Stemma recovers who got a claim from whom far better than either baseline.** The test set is five real LLM swarms (12 to 15 Claude agents, 24 planted claims, every read logged):
 
 | | Stemma | Stemma, rules only | Timestamp order | LLM analyst (Sonnet, same log) |
 |---|---|---|---|---|
-| Parent-edge F1 | 0.71 | 0.74 | 0.016 | 0.13 |
-| Origin correct | 13/14 | 13/14 | 13/14 | 14/14 |
-| Correction-reach error | 0.02 | 0.02 | 0.04 | 0.09 |
-| Decoy mentions falsely merged | 11/17 | 15/17 | 25 edges | 1/17 |
+| Parent-edge F1 | 0.71 | 0.75 | 0.016 | 0.13 |
+| Origin correct | 22/24 | 22/24 | 22/24 | 24/24 |
+| Correction-reach error | 0.01 | 0.01 | 0.02 | 0.07 |
+| Decoy mentions falsely merged | 18/32 | 23/32 | 44 edges | 1/32 |
 
-On the run held out from tuning, rules-only Stemma scores 0.71 edge F1 and the analyst 0.14. The analyst finds origins and avoids decoys but recovers about one edge in ten.
+On the two runs held out from tuning, rules-only Stemma scores 0.73 and the analyst 0.15. The analyst finds origins and avoids decoys but recovers about one edge in ten.
 
 **4. Same-model peers were not treated as corroboration, and Sonnet held hedges longer.** We ran two 15-agent runs, each with isolated all-Haiku, all-Sonnet and mixed groups. In both, no group presented a single-source figure as corroborated by its peers, and the all-Sonnet group kept the hedge until round 4, against round 2 in the other groups. A withdrawal that never spread in the all-Haiku group in the first run (9 stale mentions) spread normally in the second (2 stale), so that effect did not replicate.
 
@@ -44,7 +44,7 @@ The spine is deterministic. Haiku, called through `claude -p`, only refines labe
 ## Validation and limits
 
 - **Parent-rule circularity:** the canary's true parent is the most recently read mention, and Stemma's ranking with a read log uses the same rule.
-- **Decoys still merge:** the LLM same-fact check reduces merges (15 to 11) at a cost of about 0.03 F1.
-- **LLM relabelling hurts slightly:** on the o3 chain, label recall is 0.61 with the LLM pass and 0.74 with rules only. The ground-truth chain itself was re-derived from raw data (18 of 24 published rows corrected); Stemma finds 23 of its 24 rows, and label recall there is in-sample.
-- **Inferred exposure:** AI Village exposure is inferred, and computer-use screens are not ingested.
+- **Decoys still merge:** the LLM same-fact check reduces merges (23 to 18) at a cost of about 0.03 F1.
+- **LLM relabelling hurts slightly:** on the o3 chain, label recall is 0.61 with the LLM pass and 0.65 with rules only. The ground-truth chain itself was re-derived from raw data (18 of 24 published rows corrected); Stemma finds 23 of its 24 rows, and label recall there is in-sample.
+- **Inferred exposure:** AI Village exposure is inferred; computer-use screens are not ingested.
 - **Operon:** not available tonight.

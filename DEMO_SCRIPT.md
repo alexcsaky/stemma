@@ -21,7 +21,7 @@ Open `out/reports/aivillage__o3_list_core.html`.
 
 Open a canary report such as `out/reports/canary_default-12a-s1-202609300427__canary_veltrane.html`.
 
-Say: "We ran 12 Claude agents from two model families on a shared board with direct messages and memory, and logged every read. We planted four claims, each with a hedged or source-dropped variant and a correction, plus a decoy that uses the same number for something unrelated. That gives exact ground truth." Point to the eval table in `eval/eval_output.md`. Say: "Across 14 planted claims in three real swarms, Stemma recovers who-got-it-from-whom with edge F1 0.71. Timestamp order scores 0.016, and a Sonnet analyst reading the same logs scores 0.13. Stemma's correction-reach error is 0.02."
+Say: "We ran 12 Claude agents from two model families on a shared board with direct messages and memory, and logged every read. We planted four claims, each with a hedged or source-dropped variant and a correction, plus a decoy that uses the same number for something unrelated. That gives exact ground truth." Point to the eval table in `eval/eval_output.md`. Say: "Across 24 planted claims in five real swarms, Stemma recovers who-got-it-from-whom with edge F1 0.71 (0.75 with rules only). Timestamp order scores 0.016, and a Sonnet analyst reading the same logs scores 0.13. Stemma's correction-reach error is 0.01."
 
 ## 2:15 to 2:45. collusion.wiki precision dispute
 
