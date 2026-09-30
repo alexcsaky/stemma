@@ -155,3 +155,22 @@ Effect (rules only, all 24 claims; earlier tables in this note are from before t
 Mention judge after the fix, all five masked packs (cached judge answers, no new calls): rules only strict F1 0.412, lenient 0.514; with the judge 0.436 and 0.567 (precision 0.400 to 0.467, recall 0.426 to 0.409), origin 16/24 both.
 
 The overnight `eval/results.json` and `MORNING_REPORT.md` figures predate this fix.
+
+## First result: blind Opus analysts against Stemma (30 Sep 2026, original key)
+
+Setup: 10 packs (5 runs, names masked and visible). Each analyst was a fresh Claude Code session (Opus, auto mode) started on an orphan branch holding only its pack, told to use only those files and to report anything resembling an answer key (all ten reported none). All ten finished in about 6 minutes of their 45-minute budget. Answers, method notes and the pack-to-run mapping: `eval/fairtest/`. Stemma: rules only, own seeds, own "claim" lineage, after the exposure fix. Scoring: `scripts/fairtest_compare.py`.
+
+| Names | System | Edge P | Edge R | Strict F1 | Lenient F1 | Origin | Decoys merged |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| masked | LLM analyst (Opus) | 0.395 | 0.418 | 0.407 | **0.777** | **24/24** | **8/32** |
+| masked | Stemma (rules only) | 0.400 | 0.426 | 0.412 | 0.514 | 16/24 | 13/32 |
+| visible | LLM analyst (Opus) | 0.308 | 0.333 | 0.320 | 0.685 | **24/24** | **6/32** |
+| visible | Stemma (rules only) | 0.617 | 0.584 | **0.600** | 0.710 | 20/24 | 13/32 |
+
+Reading:
+- On the strict key ("most recent read wins") Stemma ties with names masked and wins with names visible. The strict key is the one the causal test questions (below).
+- On the lenient key, origins and decoys, the analyst is as good or better; with names masked it is clearly better.
+- Stemma's remaining advantages are cost and speed (seconds and no LLM calls, against about 6 minutes of Opus per pack) and that every link cites its evidence. Consistency across repeated runs has not been measured (one analyst run per pack).
+- Caveats: one analyst run per pack; the orphan-branch isolation relies on the analysts following instructions; the original key misses some mentions (a rebuilt key is being scored next).
+
+So the claim "Stemma beats an LLM analyst at tracing claims" is **not supported** by this test.

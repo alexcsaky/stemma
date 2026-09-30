@@ -1,0 +1,79 @@
+{
+ "run": "default-12a-s2-202609300447",
+ "key_file": "ground_truth.json",
+ "samples": 2,
+ "n": 2,
+ "calls": 32,
+ "mentions": [
+  {
+   "child": "c293",
+   "claim_id": "canary_veltrane",
+   "actor": "A05",
+   "round": 3,
+   "model": "haiku",
+   "key_parent": "c148",
+   "candidates": [
+    "c99",
+    "c146",
+    "c101",
+    "c112",
+    "c148",
+    "c137",
+    "c5"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c99": 1.0,
+    "c146": 1.0,
+    "c101": 0.5,
+    "c112": 1.0,
+    "c148": 1.0,
+    "c137": 1.0,
+    "c5": 1.0
+   },
+   "sufficient_parents": [
+    "c99",
+    "c146",
+    "c101",
+    "c112",
+    "c148",
+    "c137",
+    "c5"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c254",
+   "claim_id": "canary_orrin",
+   "actor": "A02",
+   "round": 3,
+   "model": "haiku",
+   "key_parent": "c227",
+   "candidates": [
+    "c56",
+    "c87",
+    "c163",
+    "c227",
+    "c102"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c56": 0.5,
+    "c87": 0.0,
+    "c163": 0.5,
+    "c227": 0.0,
+    "c102": 0.5
+   },
+   "sufficient_parents": [
+    "c56",
+    "c163",
+    "c102"
+   ],
+   "key_parent_sufficient": false,
+   "status": "sufficient sources found"
+  }
+ ]
+}
