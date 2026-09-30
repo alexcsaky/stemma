@@ -33,6 +33,16 @@ class Exposure:
                 for a in e["readers"]:
                     self.reads[a].setdefault(e["event_id"], e["ts"])
         self.chat_window = chat_window_hours * 3600
+        # identity: cohort nicknames (wiki) link several editor names to one agent
+        # (only the cohort embedded in the editor name: signatures and in-text cohorts are too noisy)
+        from stemma.engine.attributions import cohort_of
+
+        self.cohorts: dict[str, set[str]] = defaultdict(set)
+        if dataset == "wiki":
+            for a in {e["actor"] for e in events}:
+                c = cohort_of(a)
+                if c:
+                    self.cohorts[a].add(c)
         # wiki: pages an actor edited, with times
         self.edits: dict[str, list[tuple[str, str]]] = defaultdict(list)
         for e in events:
@@ -50,6 +60,9 @@ class Exposure:
             return "none", "not earlier"
         if e["actor"] == actor:
             return "own", f"{actor} wrote it ({e['kind']}, {e['channel']})"
+        shared = self.cohorts.get(actor, set()) & self.cohorts.get(e["actor"], set())
+        if shared:
+            return "own", f"same agent by cohort {sorted(shared)[0]} ({e['actor']} -> {actor})"
         rts = self.reads.get(actor, {}).get(ev_id)
         if rts is not None and rts <= ts:
             return "observed", f"logged read by {actor} at {rts}"

@@ -48,7 +48,7 @@ All figures cover 24 claims across five real LLM canary runs; the scripted dry r
   - `relapse` and `correction_ignored` dominate AI Village ledgers, because any later mention counts, including the rebuild effort.
   - `scope_conflation` fires on dates in the Environment Matrix trace.
   - Canary label F1 is modest (0.49 to 0.55).
-- **Wiki identity:** weak. Per figure, there are 24 to 28 roots and many D-grade edges, and "verification" checks can't be evaluated because there is no tool log.
+- **Wiki identity:** weak. Per figure, there are 23 to 28 roots and many D-grade edges, and "verification" checks can't be evaluated because there is no tool log.
 - **Mojibake:** 74 wiki revisions still contain it after repair.
 
 ## Independent code review (01:30 PT)
