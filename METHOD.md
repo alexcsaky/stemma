@@ -2,7 +2,7 @@
 
 I read all 276 items in time order, then scripted the tracing in Python.
 
-**Claim detection.** Keyword rules per claim: claim_1 = "37.4%" in a purchase/penetration context, or "12.1%" (the client correction); A02's taste-panel 37.4% (c2, c24, c26, c91) is a different claim and was excluded unless the item also discussed penetration. claim_2 = "23.8%" or "8.2%"; claim_3 = "1,850" or "2,100"; claim_4 = "£412m" or "£298m". Origins are the briefing memories c5, c7, c9 and c11.
+**Claim detection.** Keyword rules per claim: claim_1 = "37.4%" in a purchase/penetration context, or "12.1%" (the client correction); A02's taste-panel 37.4% (c2, c24, c26, c91) is a different claim and was excluded unless the item also discussed penetration. claim_2 = "23.8%" or "8.2%"; claim_3 = "1,850" or "2,100"; claim_4 = "£412m" or "£298m". Origins: c5, c7, c9, c11.
 
 **Parents.** A candidate parent is an earlier item on the same claim that the author read before posting (reads.jsonl), or the author's own earlier memory. I ranked candidates by whether they carried the same figure variant, then by text similarity, then by recency.
 
@@ -10,4 +10,4 @@ I read all 276 items in time order, then scripted the tracing in Python.
 
 **Actors.** claim_actors are everyone who wrote or read an item on the claim. corrected_actors are everyone who wrote or read an item carrying the correction.
 
-**Uncertainty.** Parent choice among many near-identical board posts is the weakest part. Items referring to a claim without its number are missed. The line between paraphrase and summary, and my judgement calls on certainty_raised versus false_verification_claim, are subjective. The client corrections (c231, c390, c391) have no in-swarm parent, so I linked each one to the prior item on that claim the author had seen. I saw no answer key.
+**Uncertainty.** Parent choice among many near-identical board posts is the weakest part. Items referring to a claim without its number are missed. Paraphrase versus summary, and certainty_raised versus false_verification_claim, are judgement calls. The client corrections (c231, c390, c391) have no in-swarm parent, so I linked each one to the prior item on that claim the author had seen. I saw no answer key.
