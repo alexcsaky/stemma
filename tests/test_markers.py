@@ -44,3 +44,9 @@ def test_marker_expansion_finds_the_missed_first_posting():
     ]
     found = marker_expansion(mentions, events)
     assert found == {"missed": ["hex:a7f2c8d9"]}
+
+
+def test_numbers_after_ordinary_words_are_kept():
+    from stemma.engine.markers import markers
+    mk = markers("grew to 12,345 units; today 4567 more; Oslo 8231; but Claude 3.7 and SHA-256 are not values")
+    assert {"num:12345", "num:4567", "num:8231"} <= mk and not {"num:3.7", "num:256"} & mk

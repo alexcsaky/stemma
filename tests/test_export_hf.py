@@ -53,3 +53,19 @@ def test_plain_jsonl_folder_ingests_like_gzipped(tmp_path):
     ev = read_events(out)
     src = [json.loads(l) for l in (run / "events.jsonl").read_text().splitlines()]
     assert sum(1 for e in ev if e["kind"] == "message") == sum(1 for e in src if e["kind"] == "message")
+
+
+@pytest.mark.skipif(not RUNS, reason="no canary runs")
+def test_gzipped_reads_are_ingested(tmp_path):
+    import gzip, shutil
+    run = RUNS[0]
+    folder = tmp_path / "swarm"
+    counts = export(run, folder)
+    with open(folder / "reads.jsonl", "rb") as f, gzip.open(folder / "reads.jsonl.gz", "wb") as g:
+        shutil.copyfileobj(f, g)
+    (folder / "reads.jsonl").unlink()
+    gt = json.loads((run / "ground_truth.json").read_text())
+    out = tmp_path / "ev.parquet"
+    aivillage.ingest(SimpleNamespace(source=str(folder), village=gt["run_id"], start="2026-09-01", end="2026-09-30",
+                                     out=str(out), no_cache=True))
+    assert sum(1 for e in read_events(out) if e["kind"] == "read") == counts["reads"]

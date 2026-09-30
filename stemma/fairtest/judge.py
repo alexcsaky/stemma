@@ -31,8 +31,11 @@ def _call(prompt: str, model: str) -> dict:
     if p.exists():
         return json.loads(p.read_text())
     for _ in range(3):
-        r = subprocess.run(["claude", "-p", "--model", model, "--tools", ""], input=prompt, capture_output=True,
-                           text=True, timeout=300, env={**os.environ, "MAX_THINKING_TOKENS": "0"})
+        try:
+            r = subprocess.run(["claude", "-p", "--model", model, "--tools", ""], input=prompt, capture_output=True,
+                               text=True, timeout=300, env={**os.environ, "MAX_THINKING_TOKENS": "0"})
+        except (subprocess.TimeoutExpired, OSError):
+            continue
         m = re.search(r"\{.*\}", r.stdout, re.S)
         try:
             out = json.loads(m.group(0))

@@ -39,3 +39,13 @@ def test_canary_log_converts_and_ingests(tmp_path):
                                      end="2026-09-30", out=str(out), no_cache=True))
     ev = read_events(out)
     assert {k: sum(1 for e in ev if e["kind"] == k) for k in want} == want
+
+
+def test_kind_without_kinds_uses_default_kind_names(tmp_path):
+    log = tmp_path / "log.jsonl"
+    log.write_text("\n".join(json.dumps(r) for r in [
+        {"id": "1", "t": "2026-09-01T09:00:00Z", "who": "A", "body": "hello 37.4%", "k": "message"},
+        {"id": "2", "t": "2026-09-01T09:01:00Z", "who": "B", "body": "my notes", "k": "memory"},
+    ]) + "\n")
+    counts = convert(log, {"id": "id", "time": "t", "sender": "who", "text": "body", "kind": "k"}, tmp_path / "swarm")
+    assert counts["chat_messages"] == 1 and counts["agent_memories"] == 1

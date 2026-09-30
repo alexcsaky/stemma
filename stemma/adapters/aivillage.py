@@ -102,8 +102,8 @@ def _line_date(line: bytes) -> bytes:
     i = line.rfind(_CREATED)
     if i >= 0:
         return line[i + len(_CREATED): i + len(_CREATED) + 10]
-    m = _CREATED_LOOSE.search(line)  # non-compact JSON, e.g. '"created_at": "2025-06-10...'
-    return m.group(1) if m else b""
+    found = _CREATED_LOOSE.findall(line)  # non-compact JSON; last match is the top-level field, as above
+    return found[-1] if found else b""
 
 
 def _window_lines(path: Path, start: str, end: str, cache: bool) -> list[bytes]:
@@ -306,10 +306,13 @@ def ingest(args) -> dict[str, int]:
         bump("agent_talk_without_chat_row")
 
     # Optional observed reads (docs/design/Q1_INPUT_FORMAT.md): one kind="read" event per row, targeting the item read.
-    reads_path = src / "reads.jsonl"
+    reads_path = _table(src, "reads")
     if reads_path.exists():
         known = {e["event_id"]: e for e in rows_out}
-        for k, ln in enumerate(reads_path.read_text(encoding="utf-8").splitlines()):
+        opener = gzip.open if reads_path.suffix == ".gz" else open
+        with opener(reads_path, "rt", encoding="utf-8") as fh:
+            read_lines = fh.read().splitlines()
+        for k, ln in enumerate(read_lines):
             if not ln.strip():
                 continue
             r = json.loads(ln)

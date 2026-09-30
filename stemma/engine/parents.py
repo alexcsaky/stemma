@@ -137,7 +137,8 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
         m["cluster"] = cluster[m["mention_id"]]
         # alternatives in the order the choice itself uses (the ranked pool first, then other candidates by score),
         # so "top 3" means the next best by Stemma's own ranking
-        ranked = pool + sorted((c for c in cands if c not in pool), key=lambda c: -c["score"])
+        in_pool = {id(c) for c in pool}
+        ranked = pool + sorted((c for c in cands if id(c) not in in_pool), key=lambda c: -c["score"])
         alts = [{"parent_mention": c["parent"]["mention_id"], "grade": c["grade"], "score": c["score"]}
                 for c in ranked if c is not best][:max_alternatives]
         edges.append({

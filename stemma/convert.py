@@ -54,7 +54,8 @@ def _gz(path: Path, rows: list[dict]) -> None:
 
 def convert(log: Path, mapping: dict, out: Path) -> dict[str, int]:
     rows = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines() if l.strip()]
-    kinds = {k: set(v) for k, v in (mapping.get("kinds") or {"message": []}).items()}
+    default_kinds = {"message": ["message"], "memory": ["memory"], "read": ["read"]}
+    kinds = {k: set(v) for k, v in (mapping.get("kinds") or default_kinds).items()}
     swarm = str(mapping.get("swarm") or log.stem)
 
     def kind_of(r: dict) -> str:
@@ -85,6 +86,8 @@ def convert(log: Path, mapping: dict, out: Path) -> dict[str, int]:
         rooms.add(room)
         messages.append({"id": rid, "room_id": room, "created_at": ts, "content": text,
                          "speaker_type": "agent", "agent_speaker_id": who})
+    if rows and not (messages or memories or reads):
+        print(f"warning: all {len(rows)} rows were skipped; check the mapping's `kind` and `kinds`")
     out.mkdir(parents=True, exist_ok=True)
     _gz(out / "agents.jsonl.gz", [{"id": a, "name": a, "model_string": models.get(a), "village_id": swarm} for a in sorted(senders)])
     _gz(out / "chat_rooms.jsonl.gz", [{"id": r, "name": r, "village_id": swarm} for r in sorted(rooms)])

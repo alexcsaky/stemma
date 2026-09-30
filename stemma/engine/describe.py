@@ -137,7 +137,8 @@ def learned_context(seed: Seed, mention_spans: list[str], corpus: list[str], min
                 in_corpus[w] = in_corpus.get(w, 0) + 1
     have = seed.context_regex or ""
     cands = [(in_mentions[w] / max(1, in_corpus.get(w, 1)), w) for w, c in in_mentions.items()
-             if c >= min_count and in_mentions[w] / max(1, in_corpus.get(w, 1)) >= min_share and not re.search(have, w)]
+             if c >= min_count and in_mentions[w] / max(1, in_corpus.get(w, 1)) >= min_share
+             and not (have and re.search(have, w))]
     return [w for _, w in sorted(cands, reverse=True)[:limit]]
 
 

@@ -17,7 +17,7 @@ _HEX = re.compile(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{6,64}\b", re.I)
 _DOCNAME = re.compile(r"\b[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+){2,}\b")
 _QUOTED = re.compile(r"[\"“'‘]([A-Z][^\"”'’\n]{2,60})[\"”'’]")
 _NUMBER = re.compile(r"(?<![\w.:\-])(\d{1,3}(?:,\d{3})+|\d+\.\d+|\d{2,})(?![\w.:%])")
-_NOT_A_VALUE = re.compile(r"(?i)(?:sha|md|claude|gemini|gpt|o|day|v|version|#)[\s-]*$")  # SHA-256, Claude 3.7, Day 70
+_NOT_A_VALUE = re.compile(r"(?i)(?:\b(?:sha|md|claude|gemini|gpt|o|day|v|version)|#)[\s-]*$")  # SHA-256, Claude 3.7, Day 70
 _ROUND = re.compile(r"^(?:\d0+|1\d?0+|[1-9]0?)$")  # 10, 100, 200, 1000, 5, 50 ...
 
 

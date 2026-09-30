@@ -160,6 +160,8 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
                         continue
                     sent = tu.sentence_around(text, cm.start(), cm.end())
                     if (ctx is None or ctx.search(sent)) and not any(x.search(sent) for x in cexcl):
+                        if anchor is not None and not anchor.search(sent):
+                            continue  # a retraction of some other figure
                         m, is_corr = cm, True
                         break
         span = tu.sentence_around(text, m.start(), m.end())

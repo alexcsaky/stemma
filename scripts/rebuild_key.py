@@ -66,15 +66,15 @@ def rebuild_v2(run: Path) -> dict:
     sw.plan = cfg["plan"]
     sw.events = read_jsonl(run / "events.jsonl")
     by_claim = {c.claim_id: c for c in sw.claims}
-    text_to_eid = {}
-    for e in sw.events:
-        if e.get("text"):
-            text_to_eid.setdefault(e["text"], e["event_id"])
+    # groundtruth.compute calls analyse() once per non-read event with text, in event order; match by that order
+    # (matching by text would confuse events with identical text)
+    call_order = [e["event_id"] for e in sw.events if e["kind"] != "read" and e.get("text")]
+    calls = iter(call_order)
     original = groundtruth.analyse
 
     def analyse_plus(text, claims=None):
         hits = original(text, claims)
-        eid = text_to_eid.get(text)
+        eid = next(calls, None)
         for cid, ss in (extras.get(eid) or {}).items():
             if cid in hits or cid not in by_claim:
                 continue
@@ -91,6 +91,7 @@ def rebuild_v2(run: Path) -> dict:
         gt = groundtruth.compute(sw.events, sw.plan, sw.claims)
     finally:
         groundtruth.analyse = original
+    assert next(calls, None) is None, "analyse() call order no longer matches the events; update rebuild_key.py"
     keep = {k: old[k] for k in ("run_id", "dataset", "config", "dry", "seed", "rounds", "agents") if k in old}
     full = {**keep, **gt, "cost": old.get("cost", {}), "key_version": 2,
             "key_note": "v1 mentions plus LLM-judged mentions carrying the claim's value, correction value, name or source (scripts/rebuild_key.py)"}
