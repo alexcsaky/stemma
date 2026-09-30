@@ -80,3 +80,7 @@ Re-running agents' turns (Q4 note, "Causal test results") showed that most claim
 - Show "effective number of independent sources" per mention: several candidates that all descend from one origin count as one.
 - Evaluate with the lenient key (any plausible source) and the causal sets, not with a single-parent key.
 - Stemma's `edges` already keep scored `alternatives`; the change is to surface them in reports and answers instead of collapsing to the top one.
+
+## Independent sources (30 Sep 2026)
+
+`stemma/engine/sources.py` counts, for each mention, the distinct roots reachable through its candidate sources (chosen parent plus ranked alternatives, each followed back through chosen parents). On the two corroboration runs (rules-only traces with the canary seeds), claims planted from one source gave every mention exactly 1 independent source (152 to 157 mentions per claim); claims planted from two independent sources gave 2 sources for 65 to 80% of mentions (for example 162 of 202 in run s1, group g1). That is the expected pattern; it has not been checked mention by mention against the answer key. Not yet shown in reports.
