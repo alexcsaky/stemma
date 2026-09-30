@@ -174,3 +174,14 @@ Reading:
 - Caveats: one analyst run per pack; the orphan-branch isolation relies on the analysts following instructions; the original key misses some mentions (a rebuilt key is being scored next).
 
 So the claim "Stemma beats an LLM analyst at tracing claims" is **not supported** by this test.
+
+**Test-design flaw found: masked corroboration packs are ill-posed.** In the corroboration runs, three isolated groups receive the same claim (same number, same wording, different source names). With names masked, TASK.md lists three identical claim descriptions, so no system can tell which group each refers to. All 8 of Stemma's origin misses are there; the analysts' picks match the task order, which is likely luck rather than skill. Default runs only (s1 to s3):
+
+| Names | System | Edge P | Edge R | Strict F1 | Lenient F1 | Origin | Decoys merged |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| masked | LLM analyst (Opus) | 0.445 | 0.475 | 0.459 | **0.855** | 12/12 | **8/32** |
+| masked | Stemma (rules only) | 0.477 | 0.529 | **0.502** | 0.632 | 12/12 | 13/32 |
+| visible | LLM analyst (Opus) | 0.317 | 0.350 | 0.333 | 0.591 | 12/12 | **6/32** |
+| visible | Stemma (rules only) | 0.629 | 0.678 | **0.653** | **0.781** | 12/12 | 13/32 |
+
+The analysts did much worse with names visible than masked on the same logs (lenient 0.591 against 0.855), which points to large run-to-run variation: one analyst run per pack cannot separate skill from luck. Next step for a result worth quoting: 3 analyst runs per pack (default runs only), reported as mean and spread, and the corroboration packs rewritten so each group's claim is distinguishable when masked.
