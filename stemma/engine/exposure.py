@@ -21,12 +21,14 @@ class Exposure:
         self.by_id = {e["event_id"]: e for e in events}
         self.reads: dict[str, dict[str, str]] = defaultdict(dict)  # actor -> {event_id: first read ts}
         self.has_reads = False
+        self.read_times: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
         for e in events:
             if e["kind"] == "read":
                 self.has_reads = True
                 for r in e["refs"]:
                     if r.get("type") == "read":
                         self.reads[e["actor"]].setdefault(r["target"], e["ts"])
+                        self.read_times[e["actor"]][r["target"]].append(e["ts"])
             elif e.get("readers"):
                 for a in e["readers"]:
                     self.reads[a].setdefault(e["event_id"], e["ts"])
@@ -36,6 +38,10 @@ class Exposure:
         for e in events:
             if e["kind"] == "revision":
                 self.edits[e["actor"]].append((e["ts"], e["channel"]))
+
+    def last_read(self, actor: str, ev_id: str, before: str) -> str | None:
+        ts = [t for t in self.read_times.get(actor, {}).get(ev_id, []) if t < before]
+        return max(ts) if ts else None
 
     def level(self, actor: str, ts: str, ev_id: str, cited: set[str] | None = None,
               child_channel: str | None = None) -> tuple[str, str]:

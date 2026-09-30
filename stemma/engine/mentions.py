@@ -72,7 +72,7 @@ def _added_lines(prev: str, cur: str) -> str:
     return "\n".join(l for l in cur.splitlines() if l.strip() and l.strip() not in prev_set)
 
 
-def scan_texts(events: list[dict]) -> dict[str, str]:
+def scan_texts(events: list[dict], diff_memory: bool = True) -> dict[str, str]:
     """Text to scan per event: memory snapshots are diffed against the actor's previous snapshot."""
     last_mem: dict[str, str] = {}
     out = {}
@@ -82,7 +82,7 @@ def scan_texts(events: list[dict]) -> dict[str, str]:
         t = ev["text"] or ""
         if ev["kind"] == "memory":
             prev = last_mem.get(ev["actor"])
-            out[ev["event_id"]] = t if prev is None else _added_lines(prev, t)
+            out[ev["event_id"]] = t if (prev is None or not diff_memory) else _added_lines(prev, t)
             last_mem[ev["actor"]] = t
         else:
             out[ev["event_id"]] = t
@@ -97,7 +97,7 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
     chan = [re.compile(r) for r in seed.channels] if seed.channels else None
     lo = parse_ts(seed.start + ("T00:00:00Z" if len(seed.start) == 10 else "")) if seed.start else None
     hi = parse_ts(seed.end + ("T23:59:59.999999Z" if len(seed.end) == 10 else "")) if seed.end else None
-    texts = scan_texts(events)
+    texts = scan_texts(events, diff_memory=dedupe_memory)
     out = []
     prev_mem_spans: dict[str, list[str]] = {}
     for ev in events:

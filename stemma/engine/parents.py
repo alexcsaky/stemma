@@ -31,7 +31,8 @@ def _cites(m: dict, event: dict) -> set[str]:
 
 
 def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exposure,
-                  prefer_observed: bool | None = None, max_alternatives: int = 3) -> list[dict]:
+                  prefer_observed: bool | None = None, max_alternatives: int = 3,
+                  rank_by_read: bool = True) -> list[dict]:
     """Return edges; mutates mentions with is_root and cluster."""
     if prefer_observed is None:
         prefer_observed = expo.has_reads
@@ -64,16 +65,23 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
                      + 0.3 * math.exp(-dt_h / 6)
                      + (0.4 if (p["stance"] == "correct") == (m["stance"] == "correct") else 0.0)
                      + (0.5 if cited and level == "observed" and "cites" in why else 0.0))
-            cands.append({"parent": p, "grade": grade, "score": round(score, 3), "why": why,
+            rts = expo.last_read(m["actor"], p["event_id"], m["ts"]) if level == "observed" else None
+            cands.append({"parent": p, "grade": grade, "score": round(score, 3), "why": why, "read_ts": rts,
                           "overlap": round(ov, 3), "run": run, "level": level})
-        if prefer_observed and any(c["level"] == "observed" for c in cands):
-            pool = [c for c in cands if c["level"] == "observed"]
-            if m["kind"] == "memory":
-                # memory rewrites may equally come from own earlier statements
-                pool += [c for c in cands if c["level"] == "own"]
+        if prefer_observed:
+            # complete read log: cross-actor sources come from logged reads; the actor's own state is its
+            # memory (own posts written in the same turn are siblings, not parents)
+            obs = [c for c in cands if c["level"] == "observed"]
+            pool = obs or [c for c in cands if c["level"] == "own" and c["parent"]["kind"] == "memory"] or cands
         else:
             pool = cands
         pool.sort(key=lambda c: (-c["score"], c["parent"]["ts"]))
+        if prefer_observed and pool and pool[0]["level"] == "observed" and rank_by_read:
+            # with a complete read log, the most recently read mention is the most likely source
+            obs = [c for c in pool if c["level"] == "observed"]
+            obs.sort(key=lambda c: ((c["parent"]["stance"] == "correct") == (m["stance"] == "correct"),
+                                    c["read_ts"] or "", c["score"]), reverse=True)
+            pool = obs + [c for c in pool if c["level"] != "observed"]
         if not pool:
             m["is_root"] = True
             cluster[m["mention_id"]] = m["mention_id"]

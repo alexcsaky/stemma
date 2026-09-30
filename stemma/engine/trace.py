@@ -139,8 +139,9 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
         raise SystemExit(f"unknown seed {seed_id!r}; known: {sorted(seeds)}")
     seed = seeds[seed_id]
     by_id = {e["event_id"]: e for e in events}
-    mentions = find_mentions(events, seed)
     fam = "canary" if ds_name.startswith("canary") else dataset
+    # canary memories are one deliberate write per round, not continuous rewrites: no snapshot diffing
+    mentions = find_mentions(events, seed, dedupe_memory=fam != "canary")
     expo = Exposure(events, fam)
     edges = infer_parents(mentions, by_id, expo)
     mby = {m["mention_id"]: m for m in mentions}
