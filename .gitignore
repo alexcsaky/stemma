@@ -1,8 +1,11 @@
 data/
 local/
 .env
+*.env
 __pycache__/
 *.pyc
 .pytest_cache/
-.venv/
 .cache/
+cache/
+*.egg-info/
+.venv/
