@@ -172,7 +172,9 @@ def llm_identity_veto(edges: list[dict], mentions: dict[str, dict], model: str =
     # only cross-actor edges: an actor's own successive statements of a figure are continuity, and the
     # failure this guards against (someone else's unrelated use of the same figure) is always cross-actor
     todo = [e for e in edges if e.get("ctx", 1.0) < IDENTITY_CTX
-            and mentions[e["child_mention"]]["actor"] != mentions[e["parent_mention"]]["actor"]]
+            and mentions[e["child_mention"]]["actor"] != mentions[e["parent_mention"]]["actor"]
+            # a correction contradicts its parent by design; low context overlap there is expected, not a decoy
+            and "correct" not in (mentions[e["child_mention"]]["stance"], mentions[e["parent_mention"]]["stance"])]
     veto = set()
     for i in range(0, len(todo), batch):
         b = todo[i : i + batch]
