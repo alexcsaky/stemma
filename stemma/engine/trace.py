@@ -83,6 +83,55 @@ def _checks(mentions: list[dict], events: list[dict], edges_by_child: dict[str, 
     return out
 
 
+def redact(mentions: list[dict], edges: list[dict], seed: Seed) -> int:
+    """Scope redaction (brief section 2). With `text_mode: span` only the sentence around the match is kept.
+    Any span or channel matching `redact_regex` is replaced; edges touching it lose their quoted rationale."""
+    import re
+
+    rx = seed.extra.get("redact_regex")
+    span_only = seed.extra.get("text_mode") == "span"
+    if not rx and not span_only:
+        return 0
+    pat = re.compile(rx, re.I) if rx else None
+    red = set()
+    for m in mentions:
+        if span_only:
+            m["text"] = m["span_text"]
+        if pat is None:
+            continue
+        if pat.search(m["channel"] or ""):
+            m["channel"] = "[page title redacted: out of scope]"
+            red.add(m["mention_id"])
+        if pat.search(m["span_text"]):
+            figs = ", ".join(m["unit_values"].get("numbers", [])) or "?"
+            m["span_text"] = m["text"] = f"[redacted: sentence contains out-of-scope material; figure {figs} present]"
+            m["cited_source"] = None
+            red.add(m["mention_id"])
+    # identifiers can embed page names: rewrite them consistently
+    idmap = {}
+    for m in mentions:
+        for k in ("mention_id", "event_id", "raw_ref", "cluster"):
+            v = m.get(k)
+            if pat is not None and isinstance(v, str) and pat.search(v):
+                nv = pat.sub("[r]", v)
+                if k == "mention_id":
+                    idmap[v] = nv
+                m[k] = nv
+    for e in edges:
+        for k in ("child_mention", "parent_mention"):
+            if e[k] in idmap:
+                e[k] = idmap[e[k]]
+        for a in e.get("alternatives", []):
+            a["parent_mention"] = idmap.get(a["parent_mention"], a["parent_mention"])
+        e["evidence"]["raw_refs"] = [pat.sub("[r]", r) if pat is not None else r for r in e["evidence"]["raw_refs"]]
+    red |= {idmap.get(x, x) for x in red}
+    for e in edges:
+        if e["child_mention"] in red or e["parent_mention"] in red:
+            e["label_rationale"] = "[redacted for scope]"
+            e["evidence"]["text"] = e["evidence"]["text"].split(";")[0]
+    return len(red)
+
+
 def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = True, out: Path | None = None,
           quiet: bool = False) -> Path:
     ds_name, events, seeds = load_dataset(dataset, run)
@@ -107,6 +156,8 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
     n_llm = 0
     if use_llm and edges:
         n_llm = llm_label(edges, mby)
+    n_red = redact(mentions, edges, seed)
+    mby = {m["mention_id"]: m for m in mentions}
     edges_by_child = {e["child_mention"]: e for e in edges}
     checks = _checks(mentions, events, edges_by_child, mby)
     audience = sorted({a for e in events for a in (e.get("audience") or [])} | {m["actor"] for m in mentions})
@@ -126,9 +177,14 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
             f"labels: {n_llm} of {len(edges)} edges refined by LLM; rest rule-based",
         ],
     }
-    meta = {"type": "meta", "dataset": ds_name, "seed_id": seed_id, "seed": seed.as_dict(),
+    seed_d = seed.as_dict()
+    if seed.extra.get("redact_regex"):
+        seed_d["extra"] = {**seed_d.get("extra", {}), "redact_regex": "[scope redaction terms; see seeds.yaml]"}
+    meta = {"type": "meta", "dataset": ds_name, "seed_id": seed_id, "seed": seed_d,
             "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "n_events_scanned": len(events),
             "labeller": "llm:haiku+rule" if n_llm else "rule", "run": str(run) if run else None}
+    if n_red:
+        cov["notes"].append(f"{n_red} mention(s) redacted for scope (brief section 2): figure kept, surrounding out-of-scope text removed")
     rows = [meta] + [{"type": "mention", **m} for m in sorted(mentions, key=lambda m: m["ts"])] + \
            [{"type": "edge", **e} for e in edges] + [cr, cov] + checks
     out = out or LEDGERS / f"{ds_name}__{seed_id}.jsonl"

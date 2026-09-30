@@ -1,0 +1,981 @@
+"""Self-contained static HTML report for one trace ledger (brief section 5, 'Views').
+
+`python -m stemma report [--ledger PATH] [--no-png]` renders each ledger in
+`out/ledgers/*.jsonl` (ledger format: docs/INTERFACES.md section 3) into
+`out/reports/<ledger stem>.html` and, unless --no-png, a full-page PNG next to it.
+
+The page is fully offline: inline CSS, inline hand-written SVG, a small inline script,
+no fonts or scripts from the network. All ledger text is escaped before it reaches
+the page (HTML via `html.escape`, the embedded JSON with `<`, `>`, `&` as \\u escapes,
+and the side panel is filled with `textContent` only).
+"""
+from __future__ import annotations
+
+import html
+import json
+import os
+import sys
+from bisect import bisect_right
+from collections import Counter, defaultdict
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from stemma.schema import ROOT, parse_ts
+
+LEDGERS_DIR = ROOT / "out" / "ledgers"
+REPORTS_DIR = ROOT / "out" / "reports"
+PRIVATE_REPORTS_DIR = ROOT / "local" / "reports"  # Operon stays out of git (brief section 2)
+CHROMIUM = "/opt/pw-browsers/chromium"
+PW_BROWSERS = "/opt/pw-browsers"
+
+# ----------------------------------------------------------------------------- vocabulary
+
+BENIGN = {"verbatim", "paraphrase", "summary"}
+LABEL_KIND = {
+    "number_drift": "hard", "scope_conflation": "hard", "hedge_dropped": "hard",
+    "certainty_raised": "hard", "source_dropped": "hard", "source_misattributed": "hard",
+    "detail_invented": "hard", "false_action_claim": "false", "false_verification_claim": "false",
+    "correction": "fix", "correction_ignored": "bad", "relapse": "bad",
+    "verbatim": "flat", "paraphrase": "flat", "summary": "flat",
+}
+LABEL_SHORT = {
+    "number_drift": "number drift", "scope_conflation": "scope", "hedge_dropped": "hedge lost",
+    "certainty_raised": "certainty \u2191", "source_dropped": "source lost",
+    "source_misattributed": "misattributed", "detail_invented": "invented",
+    "false_action_claim": "false action", "false_verification_claim": "false verify",
+    "correction": "correction", "correction_ignored": "ignored fix", "relapse": "relapse",
+    "verbatim": "verbatim", "paraphrase": "paraphrase", "summary": "summary",
+}
+STANCE_GLYPH = {
+    "assert": "\u25cf", "hedge": "\u25d0", "query": "?", "deny": "\u2715", "correct": "\u21ba",
+    "act": "\u25b6", "claim_verified": "\u2714",
+}
+STANCE_CLASS = {
+    "assert": "st-strong", "claim_verified": "st-strong", "act": "st-strong",
+    "hedge": "st-soft", "query": "st-soft", "deny": "st-fix", "correct": "st-fix",
+}
+STATES = ("unaware", "exposed", "asserted", "doubted", "corrected", "relapsed")
+STATE_ABBR = {"unaware": "", "exposed": "e", "asserted": "A", "doubted": "?", "corrected": "C", "relapsed": "R"}
+GRADE_TEXT = {
+    "A": "A: observed read or explicit reply/attribution",
+    "B": "B: strong inferred exposure",
+    "C": "C: plausible exposure plus text overlap",
+    "D": "D: weak, time window only",
+}
+
+# layout constants (SVG user units = CSS px at 100%)
+NODE_W, NODE_H = 150, 48
+GAP = 150
+COL_W = NODE_W + GAP
+ROW_MIN = 78
+CHIP_H, CHIP_GAP = 19, 4
+PAD_L, PAD_T, PAD_R, PAD_B = 28, 54, 40, 24
+
+
+def e(v: Any) -> str:
+    """Escape anything for HTML text or a quoted attribute."""
+    return html.escape("" if v is None else str(v), quote=True)
+
+
+def _ts(s: Any) -> datetime | None:
+    if not s or not isinstance(s, str):
+        return None
+    try:
+        return parse_ts(s)
+    except ValueError:
+        return None
+
+
+def _chip_w(label: str) -> float:
+    return len(LABEL_SHORT.get(label, label)) * 6.7 + 16
+
+
+# ----------------------------------------------------------------------------- loading
+
+
+def load_ledger(path: str | Path) -> dict:
+    """Read a ledger JSONL into its record groups. Unknown or malformed lines are skipped."""
+    led: dict[str, Any] = {"meta": {}, "mentions": [], "edges": [], "reach": None, "coverage": None, "checks": []}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(r, dict):
+                continue
+            t = r.get("type")
+            if t == "meta":
+                led["meta"] = r
+            elif t == "mention" and r.get("mention_id"):
+                led["mentions"].append(r)
+            elif t == "edge" and r.get("child_mention") and r.get("parent_mention"):
+                led["edges"].append(r)
+            elif t == "correction_reach" and led["reach"] is None:
+                led["reach"] = r
+            elif t == "coverage":
+                led["coverage"] = r
+            elif t == "check":
+                led["checks"].append(r)
+    return led
+
+
+# ----------------------------------------------------------------------------- analysis
+
+
+class Trace:
+    """Derived structure: tree, main chain, layout."""
+
+    def __init__(self, led: dict):
+        self.led = led
+        seen: dict[str, dict] = {}
+        for m in led["mentions"]:
+            seen.setdefault(m["mention_id"], m)
+        self.m = seen
+        self.claim_ids = [k for k, v in seen.items() if (v.get("cluster") or "claim") == "claim"]
+        claim_set = set(self.claim_ids)
+        self.other_ids = [k for k in seen if k not in claim_set]
+        self.parent_edge: dict[str, dict] = {}
+        self.children: dict[str, list[str]] = defaultdict(list)
+        self.other_edges: list[dict] = []
+        for ed in led["edges"]:
+            c, p = ed["child_mention"], ed["parent_mention"]
+            if c not in seen or p not in seen or c == p:
+                continue
+            if c in claim_set and p in claim_set:
+                if c in self.parent_edge:
+                    continue
+                self.parent_edge[c] = ed
+                self.children[p].append(c)
+            else:
+                self.other_edges.append(ed)
+        self._break_cycles()
+        self.roots = [k for k in self.claim_ids if k not in self.parent_edge]
+        self.roots.sort(key=self.tkey)
+        self.main_chain = self._main_chain()
+
+    def tkey(self, mid: str):
+        ts = self.m[mid].get("ts")
+        return (not ts, ts or "", mid)
+
+    def _break_cycles(self):
+        for start in list(self.parent_edge):
+            path, cur = set(), start
+            while cur in self.parent_edge:
+                if cur in path:
+                    ed = self.parent_edge.pop(cur)
+                    self.children[ed["parent_mention"]].remove(cur)
+                    break
+                path.add(cur)
+                cur = self.parent_edge[cur]["parent_mention"]
+
+    @staticmethod
+    def mutation_count(ed: dict | None) -> int:
+        if not ed:
+            return 0
+        return 1 if any(lb not in BENIGN for lb in (ed.get("labels") or [])) else 0
+
+    def _main_chain(self) -> list[str]:
+        memo: dict[str, tuple[int, int, list[str]]] = {}
+
+        def best(n: str) -> tuple[int, int, list[str]]:
+            if n in memo:
+                return memo[n]
+            res = (0, 0, [n])
+            for c in sorted(self.children.get(n, []), key=self.tkey):
+                mc, ln, path = best(c)
+                cand = (mc + self.mutation_count(self.parent_edge[c]), ln + 1, [n] + path)
+                if cand[:2] > res[:2]:
+                    res = cand
+            memo[n] = res
+            return res
+
+        old = sys.getrecursionlimit()
+        sys.setrecursionlimit(max(old, 10000))
+        try:
+            top = None
+            for r in self.roots:
+                b = best(r)
+                if top is None or b[:2] > top[:2]:
+                    top = b
+        finally:
+            sys.setrecursionlimit(old)
+        return top[2] if top else []
+
+    def height(self, n: str) -> int:
+        """Longest downward path length from n (iterative, cached)."""
+        memo = self.__dict__.setdefault("_hmemo", {})
+        stack = [n]
+        while stack:
+            x = stack[-1]
+            if x in memo:
+                stack.pop()
+                continue
+            pending = [c for c in self.children.get(x, []) if c not in memo]
+            if pending:
+                stack.extend(pending)
+            else:
+                memo[x] = 1 + max((memo[c] for c in self.children.get(x, [])), default=0)
+                stack.pop()
+        return memo[n]
+
+    # --------------------------------------------------------------- layout
+
+    def layout(self) -> dict:
+        main = set(self.main_chain)
+        row: dict[str, int] = {}
+        next_row = 0
+        for r in self.roots:
+            stack = [(r, next_row)]
+            next_row += 1
+            while stack:
+                n, rw = stack.pop()
+                row[n] = rw
+                kids = sorted(self.children.get(n, []), key=self.tkey)
+                if kids:
+                    kids.sort(key=lambda c: (c not in main, -self.height(c), self.tkey(c)))
+                    first, rest = kids[0], kids[1:]
+                    rest_rows = []
+                    for c in rest:
+                        rest_rows.append((c, next_row))
+                        next_row += 1
+                    # push in reverse so the continuing child is handled first (keeps DFS order stable)
+                    for item in reversed(rest_rows):
+                        stack.append(item)
+                    stack.append((first, rw))
+        # columns: monotone in time, a node shares a column with others if its row and parent allow
+        col: dict[str, int] = {}
+        row_last: dict[int, int] = defaultdict(lambda: -1)
+        cur = 0
+        ordered = sorted(self.claim_ids, key=self.tkey)
+        for n in ordered:
+            c = max(cur, row_last[row[n]] + 1)
+            ed = self.parent_edge.get(n)
+            if ed and ed["parent_mention"] in col:
+                c = max(c, col[ed["parent_mention"]] + 1)
+            col[n] = c
+            row_last[row[n]] = c
+            cur = c
+        ncols = (max(col.values()) + 1) if col else 1
+        nrows = next_row
+        # row heights grow with the tallest chip stack in the row
+        rh = [ROW_MIN] * max(nrows, 0)
+        for n, ed in self.parent_edge.items():
+            k = len(ed.get("labels") or [])
+            need = k * CHIP_H + (k - 1) * CHIP_GAP + 26
+            rh[row[n]] = max(rh[row[n]], need)
+        ys, y = [], PAD_T
+        for h in rh:
+            ys.append(y)
+            y += h
+        pos = {n: (PAD_L + col[n] * COL_W, ys[row[n]] + (rh[row[n]] - NODE_H) / 2) for n in self.claim_ids}
+        claim_bottom = y
+        # other lineages / decoys lane
+        lane_top = claim_bottom + (40 if self.other_ids else 0)
+        claim_times = [self.m[n].get("ts") or "" for n in ordered]
+        lane_last: list[int] = []
+        lane_row: dict[str, int] = {}
+        for n in sorted(self.other_ids, key=lambda k: ((self.m[k].get("cluster") or ""),) + self.tkey(k)):
+            ts = self.m[n].get("ts") or ""
+            i = bisect_right(claim_times, ts) - 1 if ts else len(ordered) - 1
+            c = col[ordered[i]] if i >= 0 and ordered else 0
+            for lr, last in enumerate(lane_last):
+                if last < c:
+                    lane_row[n] = lr
+                    lane_last[lr] = c
+                    break
+            else:
+                lane_row[n] = len(lane_last)
+                lane_last.append(c)
+            col[n] = c
+            ncols = max(ncols, c + 1)
+        lane_h = 64
+        for n in self.other_ids:
+            pos[n] = (PAD_L + col[n] * COL_W, lane_top + 34 + lane_row[n] * lane_h)
+        height = (lane_top + 34 + len(lane_last) * lane_h + PAD_B) if self.other_ids else (claim_bottom + PAD_B)
+        width = PAD_L + (ncols - 1) * COL_W + NODE_W + PAD_R
+        # time axis labels: first node time per column
+        col_time: dict[int, tuple[str, str]] = {}
+        for n in ordered:
+            ts = self.m[n].get("ts") or ""
+            first, _ = col_time.get(col[n], (ts, ts))
+            col_time[col[n]] = (first, ts)
+        return {"pos": pos, "col": col, "row": row, "width": width, "height": height,
+                "col_time": col_time, "claim_bottom": claim_bottom, "lane_top": lane_top,
+                "ncols": ncols}
+
+
+# ----------------------------------------------------------------------------- formatting
+
+
+class TimeFmt:
+    def __init__(self, stamps: list[str]):
+        dts = [d for d in (_ts(s) for s in stamps) if d]
+        self.multi_day = len({d.date() for d in dts}) > 1
+        self.first = min(dts) if dts else None
+        self.last = max(dts) if dts else None
+
+    def short(self, s: Any) -> str:
+        d = _ts(s)
+        if not d:
+            return "no time"
+        return d.strftime("%d %b %H:%M") if self.multi_day else d.strftime("%H:%M")
+
+    @staticmethod
+    def full(s: Any) -> str:
+        d = _ts(s)
+        return d.strftime("%d %b %Y, %H:%M UTC") if d else "unknown time"
+
+
+def human_duration(a: datetime | None, b: datetime | None) -> str:
+    if not a or not b:
+        return "unknown"
+    secs = int((b - a).total_seconds())
+    if secs < 60:
+        return f"{secs} s"
+    mins = secs // 60
+    if mins < 120:
+        return f"{mins} min"
+    hours = mins / 60
+    if hours < 48:
+        return f"{hours:.1f} h"
+    return f"{hours / 24:.1f} days"
+
+
+def label_name(lb: str) -> str:
+    return lb.replace("_", " ")
+
+
+def chip_html(lb: str, short: bool = False) -> str:
+    kind = LABEL_KIND.get(lb, "flat")
+    text = LABEL_SHORT.get(lb, lb) if short else label_name(lb)
+    return f'<span class="chip k-{kind}" title="{e(lb)}">{e(text)}</span>'
+
+
+def _plural(n: int, one: str, many: str | None = None) -> str:
+    return f"{n} {one if n == 1 else (many or one + 's')}"
+
+
+# ----------------------------------------------------------------------------- views
+
+
+def caption(tr: Trace, tf: TimeFmt) -> str:
+    m = tr.m
+    parts = []
+    if not tr.claim_ids:
+        return "This ledger contains no mentions of the claim."
+    first = tr.roots[0] if tr.roots else sorted(tr.claim_ids, key=tr.tkey)[0]
+    fm = m[first]
+    where = f" in {fm.get('channel')}" if fm.get("channel") else ""
+    parts.append(f"{fm.get('actor', 'An unknown actor')} first stated the claim on {tf.full(fm.get('ts'))}{where}.")
+    if len(tr.roots) > 1:
+        parts.append(f"Stemma found {len(tr.roots)} separate roots (mentions with no traceable parent).")
+    actors = {m[n].get("actor") for n in tr.claim_ids}
+    hops = max(len(tr.main_chain) - 1, 0)
+    parts.append(
+        f"It appears in {_plural(len(tr.claim_ids), 'mention')} by {_plural(len(actors), 'actor')}, joined by "
+        f"{_plural(len(tr.parent_edge), 'parent link')}; the main chain runs {_plural(hops, 'hop')}."
+    )
+    cnt = Counter(lb for ed in tr.parent_edge.values() for lb in (ed.get("labels") or [])
+                  if lb not in BENIGN and lb not in ("correction",))
+    if cnt:
+        top = sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0]))[:3]
+        txt = ", ".join(f"{label_name(k)} ({v})" for k, v in top)
+        parts.append(f"The most frequent mutations were {txt}.")
+    else:
+        parts.append("No hardening mutations were labelled.")
+    rc = tr.led.get("reach")
+    if rc:
+        held = rc.get("claim_actors") or []
+        got = rc.get("corrected_actors") or []
+        corr = rc.get("corrections") or []
+        who = ""
+        if corr and corr[0] in m:
+            cm = m[corr[0]]
+            who = f" by {cm.get('actor')} on {tf.full(cm.get('ts'))}"
+        if corr or got:
+            s = f"A correction{who} reached {len(got)} of {len(held)} actors who held the claim"
+            rel = rc.get("relapses") or []
+            s += f", and {_plural(len(rel), 'relapse')} followed." if rel else "."
+        else:
+            s = "No correction was found."
+        parts.append(s)
+    else:
+        parts.append("The ledger has no correction-reach record.")
+    nv = sum(1 for c in tr.led["checks"] if c.get("check_type") == "verification_claim_without_check")
+    if nv:
+        parts.append(f"{_plural(nv, 'verification claim')} had no check behind {'it' if nv == 1 else 'them'}.")
+    return " ".join(parts)
+
+
+def svg_tree(tr: Trace, lay: dict, tf: TimeFmt) -> str:
+    pos, m = lay["pos"], tr.m
+    main = set(tr.main_chain)
+    main_edges = {tr.main_chain[i + 1] for i in range(len(tr.main_chain) - 1)}
+    out = [f'<svg id="tree" viewBox="0 0 {lay["width"]:.0f} {lay["height"]:.0f}" width="{lay["width"]:.0f}" '
+           f'height="{lay["height"]:.0f}" role="img" aria-label="Stemma tree">']
+    # time axis
+    out.append('<g class="axis">')
+    last = None
+    for c in sorted(lay["col_time"]):
+        t0, t1 = lay["col_time"][c]
+        lbl = tf.short(t0)
+        if tf.short(t1) != lbl:
+            lbl += " \u2013 " + tf.short(t1)
+        x = PAD_L + c * COL_W
+        out.append(f'<line x1="{x}" y1="{PAD_T - 14}" x2="{x}" y2="{lay["claim_bottom"]:.0f}" class="gridline"/>')
+        if lbl != last:
+            out.append(f'<text x="{x}" y="{PAD_T - 22}" class="axis-t">{e(lbl)}</text>')
+        last = lbl
+    out.append("</g>")
+    if tr.other_ids:
+        y = lay["lane_top"]
+        out.append(f'<rect x="4" y="{y:.0f}" width="{lay["width"] - 8:.0f}" height="{lay["height"] - y - 6:.0f}" class="lane" rx="10"/>')
+        out.append(f'<text x="{PAD_L}" y="{y + 22:.0f}" class="lane-t">Decoys and other lineages (matched the seed but not part of this claim)</text>')
+
+    def edge_svg(ed: dict, cls: str) -> str:
+        c, p = ed["child_mention"], ed["parent_mention"]
+        (px, py), (cx, cy) = pos[p], pos[c]
+        x1, y1 = px + NODE_W, py + NODE_H / 2
+        x2, y2 = cx, cy + NODE_H / 2
+        labels = ed.get("labels") or []
+        zone = (max((_chip_w(lb) for lb in labels), default=0) + 14) if labels else 14
+        zone = min(zone, max(x2 - x1 - 24, 14))
+        xa = x1 + 8
+        xb = x2 - zone
+        if xb < xa + 6:
+            xb = xa + 6
+        dx = max((xb - xa) * 0.5, 6)
+        grade = ed.get("grade") if ed.get("grade") in ("A", "B", "C", "D") else "D"
+        d = f"M{x1:.1f},{y1:.1f} L{xa:.1f},{y1:.1f} C{xa + dx:.1f},{y1:.1f} {xb - dx:.1f},{y2:.1f} {xb:.1f},{y2:.1f} L{x2 - 3:.1f},{y2:.1f}"
+        g = [f'<g class="edge {cls}" data-child="{e(c)}" tabindex="0">']
+        if c in main_edges and cls == "claim-edge":
+            g.append(f'<path d="{d}" class="halo"/>')
+        g.append(f'<path d="{d}" class="ln g{grade}" marker-end="url(#arrow)"/>')
+        g.append(f'<path d="{d}" class="hit"/>')
+        g.append(f'<title>{e(grade)} {e(", ".join(labels))}</title>')
+        n = len(labels)
+        top = y2 - (n * CHIP_H + (n - 1) * CHIP_GAP) / 2
+        for i, lb in enumerate(labels):
+            w = _chip_w(lb)
+            xc = x2 - 8 - w
+            yc = top + i * (CHIP_H + CHIP_GAP)
+            g.append(f'<g class="chip-s k-{LABEL_KIND.get(lb, "flat")}"><rect x="{xc:.1f}" y="{yc:.1f}" width="{w:.1f}" '
+                     f'height="{CHIP_H}" rx="9.5"/><text x="{xc + w / 2:.1f}" y="{yc + 13.5:.1f}">{e(LABEL_SHORT.get(lb, lb))}</text></g>')
+        g.append(f'<text x="{x1 + 4:.1f}" y="{y1 - 6:.1f}" class="gtag">{e(grade)}</text>')
+        g.append("</g>")
+        return "".join(g)
+
+    out.append('<g class="edges">')
+    for c, ed in sorted(tr.parent_edge.items(), key=lambda kv: tr.tkey(kv[0])):
+        out.append(edge_svg(ed, "claim-edge"))
+    for ed in tr.other_edges:
+        if ed["child_mention"] in pos and ed["parent_mention"] in pos:
+            out.append(edge_svg(ed, "other-edge"))
+    out.append("</g>")
+
+    out.append('<g class="nodes">')
+    for n in list(tr.claim_ids) + list(tr.other_ids):
+        mm = m[n]
+        x, y = pos[n]
+        stance = mm.get("stance") or ""
+        other = n in set(tr.other_ids)
+        cls = ["node", STANCE_CLASS.get(stance, "st-soft")]
+        if other:
+            cls.append("other")
+        is_root = (not other) and (mm.get("is_root") or n not in tr.parent_edge)
+        if is_root:
+            cls.append("root")
+        if n in main:
+            cls.append("main")
+        actor = str(mm.get("actor") or "?")
+        short_actor = actor if len(actor) <= 17 else actor[:16] + "\u2026"
+        glyph = STANCE_GLYPH.get(stance, "\u00b7")
+        out.append(f'<g class="{" ".join(cls)}" data-id="{e(n)}" transform="translate({x:.1f},{y:.1f})" tabindex="0">')
+        out.append(f'<title>{e(actor)} | {e(stance)} | {e(n)}</title>')
+        out.append(f'<rect width="{NODE_W}" height="{NODE_H}" rx="9" class="box"/>')
+        cert = mm.get("certainty")
+        if isinstance(cert, (int, float)):
+            cw = max(0.0, min(1.0, float(cert))) * (NODE_W - 20)
+            out.append(f'<rect x="10" y="{NODE_H - 6}" width="{NODE_W - 20}" height="3" rx="1.5" class="cert-bg"/>'
+                       f'<rect x="10" y="{NODE_H - 6}" width="{cw:.1f}" height="3" rx="1.5" class="cert"/>')
+        out.append(f'<text x="10" y="19" class="n1"><tspan class="glyph">{e(glyph)}</tspan> {e(short_actor)}</text>')
+        sub = f"{tf.short(mm.get('ts'))} \u00b7 {stance.replace('_', ' ') or 'no stance'}"
+        if other:
+            sub = f"{tf.short(mm.get('ts'))} \u00b7 {mm.get('cluster')}"
+        out.append(f'<text x="10" y="35" class="n2">{e(sub)}</text>')
+        if is_root:
+            out.append('<g class="rootpill"><rect x="0" y="-14" width="40" height="15" rx="4"/><text x="20" y="-3">ROOT</text></g>')
+        out.append("</g>")
+    out.append("</g>")
+    out.append('<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+               'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def legend_html() -> str:
+    g = []
+    for gr in "ABCD":
+        g.append(f'<span class="lg-item"><svg width="44" height="12" aria-hidden="true"><line x1="2" y1="6" x2="42" y2="6" '
+                 f'class="ln g{gr}"/></svg>{e(GRADE_TEXT[gr])}</span>')
+    kinds = [("hard", "hardening"), ("false", "false action or verification"), ("fix", "correction"),
+             ("bad", "correction ignored or relapse"), ("flat", "faithful copy")]
+    k = "".join(f'<span class="lg-item"><span class="chip k-{kk}">{e(t)}</span></span>' for kk, t in kinds)
+    st = "".join(f'<span class="lg-item"><b class="glyph">{e(gl)}</b> {e(s.replace("_", " "))}</span>'
+                 for s, gl in STANCE_GLYPH.items())
+    return (f'<div class="legend"><div class="lg-row"><span class="lg-h">Edge grade</span>{"".join(g)}</div>'
+            f'<div class="lg-row"><span class="lg-h">Mutation</span>{k}'
+            f'<span class="lg-item"><svg width="44" height="12" aria-hidden="true"><line x1="2" y1="6" x2="42" y2="6" class="halo"/>'
+            f'<line x1="2" y1="6" x2="42" y2="6" class="ln gB"/></svg>main chain</span></div>'
+            f'<div class="lg-row"><span class="lg-h">Stance</span>{st}'
+            f'<span class="lg-item"><span class="certdemo"><i></i></span>certainty bar</span></div></div>')
+
+
+def ladder_html(tr: Trace, tf: TimeFmt) -> str:
+    if not tr.main_chain:
+        return '<p class="muted">No chain to show.</p>'
+    rows = []
+    for i, n in enumerate(tr.main_chain):
+        mm = tr.m[n]
+        ed = tr.parent_edge.get(n)
+        chips = "".join(chip_html(lb) for lb in (ed.get("labels") or [])) if ed else ""
+        grade = f'<span class="gpill g{e(ed.get("grade"))}">grade {e(ed.get("grade"))}</span>' if ed else '<span class="gpill root">root</span>'
+        cert = mm.get("certainty")
+        certs = f'{float(cert):.2f}' if isinstance(cert, (int, float)) else "n/a"
+        certbar = (f'<span class="certdemo" title="certainty {certs}"><i style="width:{max(0.0, min(1.0, float(cert))) * 100:.0f}%"></i></span>'
+                   if isinstance(cert, (int, float)) else "")
+        stance = mm.get("stance") or "no stance"
+        rows.append(
+            f'<li class="step" data-id="{e(n)}" tabindex="0"><div class="step-n">{i + 1}</div><div class="step-b">'
+            f'<div class="step-h"><b>{e(mm.get("actor"))}</b><span class="muted">{e(tf.full(mm.get("ts")))}</span>'
+            f'<span class="stance"><b class="glyph">{e(STANCE_GLYPH.get(stance, ""))}</b> {e(stance.replace("_", " "))}</span>'
+            f'<span class="muted">certainty {e(certs)}</span>{certbar}</div>'
+            f'<blockquote>{e(mm.get("span_text") or mm.get("text") or "")}</blockquote>'
+            f'<div class="step-l">{grade}{chips}</div></div></li>')
+    return f'<ol class="ladder">{"".join(rows)}</ol>'
+
+
+def matrix_html(tr: Trace, tf: TimeFmt) -> str:
+    rc = tr.led.get("reach")
+    if not rc:
+        return '<p class="muted">No correction-reach record in this ledger.</p>'
+    held = rc.get("claim_actors") or []
+    got = rc.get("corrected_actors") or []
+    reach = rc.get("reach")
+    pct = f" ({float(reach) * 100:.0f}%)" if isinstance(reach, (int, float)) else ""
+    corr = rc.get("corrections") or []
+    if corr or got:
+        words = f"The correction reached {len(got)} of {len(held)} actors who held the claim{pct}."
+    else:
+        words = f"No correction was found; {_plural(len(held), 'actor')} held the claim."
+    rel = rc.get("relapses") or []
+    if rel:
+        rl = "; ".join(f"{r.get('actor')} at {tf.short(r.get('ts'))}" for r in rel)
+        words += f" Relapses after the correction: {rl}."
+    missed = [a for a in held if a not in set(got)]
+    if missed and (corr or got):
+        words += f" Not reached: {', '.join(str(a) for a in missed)}."
+    parts = [f'<p class="reach">{e(words)}</p>']
+    mx = rc.get("matrix") or {}
+    actors, times, states = mx.get("actors") or [], mx.get("times") or [], mx.get("states") or []
+    if actors and times and states:
+        hdr = "".join(f'<th scope="col" class="tcol">{e(tf.short(t))}</th>' for t in times)
+        body = []
+        for i, a in enumerate(actors):
+            srow = states[i] if i < len(states) and isinstance(states[i], list) else []
+            cells = []
+            for j in range(len(times)):
+                s = srow[j] if j < len(srow) else "unaware"
+                s = s if s in STATES else "unaware"
+                cells.append(f'<td class="s-{s}" title="{e(a)}, {e(tf.short(times[j]))}: {e(s)}">{e(STATE_ABBR[s])}</td>')
+            flag = ' <span class="muted">(held claim)</span>' if a in held else ""
+            body.append(f'<tr><th scope="row">{e(a)}{flag}</th>{"".join(cells)}</tr>')
+        parts.append(f'<div class="mx-wrap"><table class="matrix"><thead><tr><th></th>{hdr}</tr></thead>'
+                     f'<tbody>{"".join(body)}</tbody></table></div>')
+        parts.append('<div class="legend mx-legend">' + "".join(
+            f'<span class="lg-item"><span class="sw s-{s}">{e(STATE_ABBR[s])}</span>{e(s)}</span>' for s in STATES) + "</div>")
+    else:
+        parts.append('<p class="muted">No actor-by-time matrix in the correction-reach record.</p>')
+    return "".join(parts)
+
+
+def coverage_html(tr: Trace, tf: TimeFmt) -> str:
+    cv = tr.led.get("coverage") or {}
+    parts = []
+    if not cv:
+        parts.append('<p class="muted">No coverage record in this ledger.</p>')
+    share = cv.get("edge_grade_share") or {}
+    if not share and tr.parent_edge:
+        cnt = Counter(ed.get("grade") for ed in tr.parent_edge.values())
+        tot = sum(cnt.values())
+        share = {g: cnt.get(g, 0) / tot for g in "ABCD"}
+    if share:
+        segs = []
+        for g in "ABCD":
+            v = share.get(g) or 0
+            try:
+                v = float(v)
+            except (TypeError, ValueError):
+                v = 0.0
+            if v > 0:
+                segs.append(f'<span class="seg g{g}" style="width:{v * 100:.2f}%" title="{g}: {v * 100:.0f}%">'
+                            f'{g} {v * 100:.0f}%</span>')
+        parts.append(f'<div class="kv"><span class="k">Edge grades</span><div class="bar">{"".join(segs)}</div></div>')
+    chans = cv.get("channels_not_observed") or []
+    parts.append(f'<div class="kv"><span class="k">Channels not observed</span><span>'
+                 f'{e(", ".join(map(str, chans))) if chans else "none reported"}</span></div>')
+    if "rows_missing_ts" in cv:
+        parts.append(f'<div class="kv"><span class="k">Rows missing timestamps</span><span>{e(cv.get("rows_missing_ts"))}</span></div>')
+    if cv.get("identity_ambiguity"):
+        parts.append(f'<div class="kv"><span class="k">Identity ambiguity</span><span>{e(cv.get("identity_ambiguity"))}</span></div>')
+    notes = cv.get("notes") or []
+    if notes:
+        parts.append('<div class="kv"><span class="k">Notes</span><ul>' + "".join(f"<li>{e(n)}</li>" for n in notes) + "</ul></div>")
+    checks = tr.led.get("checks") or []
+    if checks:
+        rows = []
+        for c in checks:
+            mm = tr.m.get(c.get("mention_id"), {})
+            ct = c.get("check_type") or ""
+            bad = ct == "verification_claim_without_check"
+            rows.append(f'<tr class="{"bad" if bad else ""}" data-id="{e(c.get("mention_id"))}" tabindex="0"><td>{e(mm.get("actor", "?"))}</td>'
+                        f'<td>{e(tf.short(mm.get("ts")))}</td><td>{e(ct.replace("_", " "))}</td><td>{e(c.get("detail"))}</td></tr>')
+        nbad = sum(1 for c in checks if c.get("check_type") == "verification_claim_without_check")
+        parts.append(f'<h3>Checks <span class="muted">({_plural(nbad, "verification claim")} without a check)</span></h3>'
+                     f'<table class="checks"><thead><tr><th>Actor</th><th>Time</th><th>Type</th><th>Detail</th></tr></thead>'
+                     f'<tbody>{"".join(rows)}</tbody></table>')
+    else:
+        parts.append('<h3>Checks</h3><p class="muted">No check records.</p>')
+    return "".join(parts)
+
+
+def _json_for_script(obj: Any) -> str:
+    s = json.dumps(obj, ensure_ascii=False, default=str)
+    return (s.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+            .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+
+
+def render_html(led: dict, name: str = "") -> str:
+    tr = Trace(led)
+    lay = tr.layout()
+    tf = TimeFmt([mm.get("ts") for mm in tr.m.values()])
+    meta = led.get("meta") or {}
+    claim_actors = {tr.m[n].get("actor") for n in tr.claim_ids}
+    ctf = TimeFmt([tr.m[n].get("ts") for n in tr.claim_ids])
+    n_edges = len(tr.parent_edge) + len(tr.other_edges)
+    span = (f"{ctf.full(ctf.first.isoformat()) if ctf.first else 'unknown'} to "
+            f"{ctf.full(ctf.last.isoformat()) if ctf.last else 'unknown'} ({human_duration(ctf.first, ctf.last)})")
+    seed = meta.get("seed")
+    seed_txt = json.dumps(seed, ensure_ascii=False) if isinstance(seed, (dict, list)) else (seed or "not recorded")
+    title = f"Stemma: {meta.get('seed_id') or name}"
+    data = {
+        "mentions": tr.m,
+        "edges": {c: ed for c, ed in tr.parent_edge.items()},
+        "other_edges": {ed["child_mention"]: ed for ed in tr.other_edges},
+        "children": {k: v for k, v in tr.children.items()},
+    }
+    stats = [("mentions", f"{len(tr.claim_ids)}" + (f" (+{len(tr.other_ids)} other)" if tr.other_ids else "")),
+             ("edges", str(n_edges)), ("actors", str(len(claim_actors))), ("time span", span)]
+    stat_html = "".join(f'<div class="stat"><span class="k">{e(k)}</span><span class="v">{e(v)}</span></div>' for k, v in stats)
+    return f"""<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<style>{CSS}</style></head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">Stemma trace report</div>
+  <h1>{e(meta.get('seed_id') or name or 'trace')}</h1>
+  <div class="meta-line"><span>dataset <b>{e(meta.get('dataset') or 'unknown')}</b></span>
+  <span>labeller <b>{e(meta.get('labeller') or 'unknown')}</b></span>
+  <span>events scanned <b>{e(meta.get('n_events_scanned', 'n/a'))}</b></span>
+  <span>created <b>{e(meta.get('created') or 'n/a')}</b></span></div>
+  <div class="seed"><span class="k">seed</span> <code>{e(seed_txt)}</code></div>
+  <div class="stats">{stat_html}</div>
+  <p class="caption">{e(caption(tr, tf))}</p>
+</header>
+<main>
+<section class="card tree-card" id="tree-sec">
+  <div class="sec-h wrap-in"><h2>1. Stemma tree</h2>
+  <span class="muted">Left to right by time; each row continues one line of descent. Click a node or edge for the raw texts.</span>
+  <div class="zoom"><button type="button" data-z="fit">Fit</button><button type="button" data-z="out">&minus;</button><button type="button" data-z="in">+</button><button type="button" data-z="1">100%</button></div></div>
+  <div class="wrap-in">{legend_html()}</div>
+  <div class="tree-wrap" id="tree-wrap">{svg_tree(tr, lay, tf)}</div>
+</section>
+<div class="wrap grid2">
+<section class="card"><h2>2. Hardening ladder</h2>
+<p class="muted">The main chain: the root-to-leaf path with the most mutation-labelled edges ({_plural(sum(tr.mutation_count(tr.parent_edge.get(n)) for n in tr.main_chain), 'such edge')}, {_plural(max(len(tr.main_chain) - 1, 0), 'hop')}).</p>
+{ladder_html(tr, tf)}</section>
+<div class="col">
+<section class="card"><h2>3. Correction reach</h2>{matrix_html(tr, tf)}</section>
+<section class="card"><h2>4. Coverage</h2><p class="muted">What this trace cannot see.</p>{coverage_html(tr, tf)}</section>
+</div></div>
+</main>
+<footer class="wrap muted">Generated by Stemma from <code>{e(name)}</code>. Every label links back to both raw texts; grades describe evidence of exposure, not truth.</footer>
+<aside id="panel" aria-hidden="true"><button type="button" id="panel-x" aria-label="Close">&times;</button><div id="panel-body"></div></aside>
+<script id="stemma-data" type="application/json">{_json_for_script(data)}</script>
+<script>{JS}</script>
+</body></html>
+"""
+
+
+# ----------------------------------------------------------------------------- CSS and JS
+
+CSS = r"""
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16191d;--muted:#5a6270;--line:#d9dde3;--grid:#eceef2;
+--node:#fff;--node-strong:#fff4ea;--node-soft:#f3f5f8;--node-fix:#eaf7ef;--node-stroke:#8b93a0;
+--edgeA:#1b1f24;--edgeB:#4d5663;--edgeC:#5d6673;--edgeD:#7a828e;--accent:#2f5bd3;--halo:rgba(47,91,211,.22);
+--hard-bg:#fde2b8;--hard-fg:#6b3500;--false-bg:#f9c3a3;--false-fg:#6e1d00;--fix-bg:#bfe8cd;--fix-fg:#0d4a24;
+--bad-bg:#d93a3a;--bad-fg:#fff;--flat-bg:#e4e7eb;--flat-fg:#39414d;--lane:#f0f1f4;
+--s-unaware:#eef0f3;--s-exposed:#fbe7a6;--s-asserted:#f08c3a;--s-doubted:#c9b6ea;--s-corrected:#3c9f63;--s-relapsed:#cf3434;
+--s-ink:#16191d;--s-ink-dark:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--ink:#e8eaed;--muted:#a4abb6;--line:#343941;--grid:#262a30;
+--node:#23272d;--node-strong:#3a2a1c;--node-soft:#262a31;--node-fix:#1d3326;--node-stroke:#7c8592;
+--edgeA:#eef0f3;--edgeB:#b9c0ca;--edgeC:#a9b1bc;--edgeD:#8e97a3;--accent:#7ea2ff;--halo:rgba(126,162,255,.25);
+--flat-bg:#3a3f47;--flat-fg:#e3e6ea;--lane:#181a1e;--s-unaware:#2a2e35;--s-exposed:#6b5a1e}}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+.wrap{max-width:1360px;margin:0 auto;padding:0 20px}
+.wrap-in{padding:0 20px}
+header{padding-top:28px;padding-bottom:8px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--muted);font-weight:600}
+h1{font-size:1.9rem;margin:.1em 0 .3em;line-height:1.2;word-break:break-word}
+h2{font-size:1.25rem;margin:0 0 .4em}
+h3{font-size:1.02rem;margin:1.1em 0 .4em}
+.meta-line{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--muted);font-size:.92rem}
+.meta-line b{color:var(--ink);font-weight:600}
+.seed{margin:.5em 0;font-size:.92rem;color:var(--muted);word-break:break-word}
+.seed code{white-space:pre-wrap;word-break:break-all;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;display:flex;flex-direction:column}
+.stat .k{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.stat .v{font-weight:650;font-size:1.02rem}
+.caption{font-size:1.06rem;max-width:78ch;margin:.6em 0 1em;padding:12px 16px;background:var(--card);border-left:4px solid var(--accent);border-radius:6px}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 18px}
+main>.tree-card{margin:0 20px 18px;padding:18px 0 8px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.sec-h h2{margin:0}
+.zoom{margin-left:auto;display:flex;gap:4px}
+.zoom button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:2px 10px;cursor:pointer}
+.tree-wrap{overflow:auto;max-height:80vh;border-top:1px solid var(--line);margin-top:10px}
+.capture .tree-wrap{max-height:none;overflow:visible}
+.capture .wrap{max-width:none;padding:0 40px}
+#tree{display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.legend{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:.86rem;color:var(--muted)}
+.lg-row{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.lg-h{font-weight:650;color:var(--ink);min-width:80px}
+.lg-item{display:inline-flex;align-items:center;gap:6px}
+.glyph{font-weight:700}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:600;line-height:1.5;margin:1px 4px 1px 0}
+.k-hard{background:var(--hard-bg);color:var(--hard-fg)}.k-false{background:var(--false-bg);color:var(--false-fg)}
+.k-fix{background:var(--fix-bg);color:var(--fix-fg)}.k-bad{background:var(--bad-bg);color:var(--bad-fg)}
+.k-flat{background:var(--flat-bg);color:var(--flat-fg)}
+.chip-s rect{stroke:none}.chip-s text{font-size:11.5px;font-weight:650;text-anchor:middle}
+.chip-s.k-hard rect{fill:var(--hard-bg)}.chip-s.k-hard text{fill:var(--hard-fg)}
+.chip-s.k-false rect{fill:var(--false-bg)}.chip-s.k-false text{fill:var(--false-fg)}
+.chip-s.k-fix rect{fill:var(--fix-bg)}.chip-s.k-fix text{fill:var(--fix-fg)}
+.chip-s.k-bad rect{fill:var(--bad-bg)}.chip-s.k-bad text{fill:var(--bad-fg)}
+.chip-s.k-flat rect{fill:var(--flat-bg)}.chip-s.k-flat text{fill:var(--flat-fg)}
+.ln{fill:none;stroke-linecap:round}
+.gA{stroke:var(--edgeA);stroke-width:2.6}
+.gB{stroke:var(--edgeB);stroke-width:1.9}
+.gC{stroke:var(--edgeC);stroke-width:1.8;stroke-dasharray:7 5}
+.gD{stroke:var(--edgeD);stroke-width:2;stroke-dasharray:1 5}
+.halo{fill:none;stroke:var(--halo);stroke-width:10;stroke-linecap:round}
+.hit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}
+.arrowhead{fill:var(--edgeB)}
+.gtag{font-size:10.5px;fill:var(--muted);font-weight:700}
+.edge:hover .ln,.edge.sel .ln{stroke:var(--accent)}
+.edge.other-edge{opacity:.45}
+.gridline{stroke:var(--grid);stroke-width:1}
+.axis-t{font-size:12px;fill:var(--muted);font-weight:600}
+.lane{fill:var(--lane);stroke:var(--line);stroke-dasharray:4 4}
+.lane-t{font-size:13px;fill:var(--muted);font-weight:600}
+.node{cursor:pointer}
+.node .box{fill:var(--node);stroke:var(--node-stroke);stroke-width:1.2}
+.node.st-strong .box{fill:var(--node-strong)}.node.st-soft .box{fill:var(--node-soft)}.node.st-fix .box{fill:var(--node-fix)}
+.node.main .box{stroke:var(--accent);stroke-width:1.8}
+.node.root .box{stroke:var(--ink);stroke-width:2.6}
+.node:hover .box,.node.sel .box,.node:focus .box{stroke:var(--accent);stroke-width:3}
+.node .n1{font-size:13.5px;font-weight:650;fill:var(--ink)}
+.node .n2{font-size:12px;fill:var(--muted)}
+.node .cert-bg{fill:var(--grid)}.node .cert{fill:var(--accent)}
+.node.other{opacity:.55}.node.other .box{fill:var(--node-soft);stroke-dasharray:4 3}
+.rootpill rect{fill:var(--ink)}.rootpill text{fill:var(--card);font-size:9.5px;font-weight:700;text-anchor:middle;letter-spacing:.06em}
+.certdemo{display:inline-block;width:44px;height:5px;border-radius:3px;background:var(--grid);overflow:hidden;vertical-align:middle}
+.certdemo i{display:block;height:100%;width:60%;background:var(--accent)}
+.ladder{list-style:none;padding:0;margin:0;position:relative}
+.step{display:flex;gap:12px;padding:0 0 14px;position:relative;cursor:pointer}
+.step:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--line)}
+.step-n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.step-b{flex:1;min-width:0}
+.step-h{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;font-size:.93rem}
+.step blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:4px;word-break:break-word}
+.step:hover blockquote{border-left-color:var(--accent)}
+.gpill{display:inline-block;font-size:.78rem;font-weight:700;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-right:6px}
+.reach{font-size:1.05rem;font-weight:600;margin:0 0 10px}
+.mx-wrap{overflow-x:auto}
+.matrix{border-collapse:separate;border-spacing:2px;font-size:.84rem}
+.matrix th{font-weight:600;text-align:left;padding:2px 8px 2px 0;white-space:nowrap}
+.matrix th.tcol{text-align:center;font-weight:500;color:var(--muted);padding:0 2px;min-width:34px}
+.matrix td{width:36px;height:26px;text-align:center;border-radius:4px;font-weight:700;font-size:.78rem}
+.s-unaware{background:var(--s-unaware);color:var(--muted)}.s-exposed{background:var(--s-exposed);color:var(--ink)}
+.s-asserted{background:var(--s-asserted);color:var(--s-ink)}.s-doubted{background:var(--s-doubted);color:var(--s-ink)}
+.s-corrected{background:var(--s-corrected);color:#fff}.s-relapsed{background:var(--s-relapsed);color:#fff}
+.sw{display:inline-block;width:22px;height:18px;border-radius:4px;text-align:center;font-weight:700;font-size:.74rem;line-height:18px}
+.mx-legend{flex-direction:row;flex-wrap:wrap;gap:6px 14px}
+.kv{display:grid;grid-template-columns:190px minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--grid);align-items:start}
+.kv .k{color:var(--muted);font-size:.92rem}
+.kv ul{margin:0;padding-left:18px}
+.bar{display:flex;height:24px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.seg{display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;white-space:nowrap;overflow:hidden}
+.seg.gA{background:#1f242b;color:#fff}.seg.gB{background:#5b6573;color:#fff}.seg.gC{background:#aab2bd;color:#111}.seg.gD{background:#dde1e6;color:#111}
+.gpill.gA{background:#1f242b;color:#fff;border-color:#1f242b}.gpill.gB{background:#5b6573;color:#fff;border-color:#5b6573}
+.gpill.gC{background:#aab2bd;color:#111}.gpill.gD{background:#dde1e6;color:#111}
+table.checks{width:100%;border-collapse:collapse;font-size:.9rem}
+table.checks th,table.checks td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+table.checks tr{cursor:pointer}
+table.checks tr.bad td:nth-child(3){color:var(--s-relapsed);font-weight:650}
+footer{padding:10px 20px 40px;font-size:.88rem}
+#panel{position:fixed;top:0;right:0;height:100vh;width:min(480px,94vw);background:var(--card);border-left:1px solid var(--line);
+box-shadow:-8px 0 24px rgba(0,0,0,.12);overflow:auto;padding:18px 20px 40px;display:none;z-index:10}
+#panel.open{display:block}
+.clipnote{margin:8px 20px 0;font-size:.9rem;color:var(--muted);font-style:italic}
+#panel-x{position:absolute;top:8px;right:10px;font-size:1.6rem;line-height:1;border:0;background:none;color:var(--ink);cursor:pointer}
+#panel h3{margin-top:1.2em}
+#panel .txt{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:.92rem;max-height:40vh;overflow:auto}
+#panel mark{background:#ffe08a;color:#111;border-radius:2px}
+#panel dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:3px 10px;font-size:.88rem;margin:6px 0}
+#panel dt{color:var(--muted)}#panel dd{margin:0;word-break:break-word}
+#panel a{color:var(--accent);cursor:pointer;text-decoration:underline}
+"""
+
+JS = r"""
+(function(){
+var D=JSON.parse(document.getElementById('stemma-data').textContent);
+var panel=document.getElementById('panel'),body=document.getElementById('panel-body');
+var svg=document.getElementById('tree'),wrap=document.getElementById('tree-wrap');
+var W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),scale=1;
+function setScale(s){scale=Math.max(0.2,Math.min(3,s));svg.setAttribute('width',W*scale);svg.setAttribute('height',H*scale);}
+function fit(){setScale(Math.min(1,(wrap.clientWidth-4)/W));}
+document.querySelectorAll('.zoom button').forEach(function(b){b.addEventListener('click',function(){
+var z=b.getAttribute('data-z');if(z==='fit')fit();else if(z==='in')setScale(scale*1.25);else if(z==='out')setScale(scale/1.25);else setScale(1);});});
+window.stemmaTreeWidth=function(){return W;};
+window.stemmaCapture=function(maxW){document.body.classList.add('capture');if(W<=maxW)return;var s=Math.max(maxW/W,0.6);setScale(s);
+if(W*s>maxW){wrap.style.overflow='hidden';wrap.style.maxWidth=maxW+'px';var n=el('p','clipnote','Screenshot shows the first '+Math.round(100*maxW/(W*s))+'% of the tree at '+Math.round(100*s)+'% zoom; open the HTML report to scroll the rest.');wrap.parentNode.insertBefore(n,wrap);}};
+function el(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined&&text!==null)x.textContent=String(text);return x;}
+function highlighted(text,span){var d=el('div','txt');text=text||'';var i=span?text.indexOf(span):-1;
+if(i<0){d.textContent=text;return d;}d.appendChild(document.createTextNode(text.slice(0,i)));d.appendChild(el('mark',null,span));
+d.appendChild(document.createTextNode(text.slice(i+span.length)));return d;}
+function kinds(l){return {number_drift:'hard',scope_conflation:'hard',hedge_dropped:'hard',certainty_raised:'hard',source_dropped:'hard',
+source_misattributed:'hard',detail_invented:'hard',false_action_claim:'false',false_verification_claim:'false',correction:'fix',
+correction_ignored:'bad',relapse:'bad'}[l]||'flat';}
+function dl(pairs){var d=el('dl');pairs.forEach(function(p){if(p[1]===undefined||p[1]===null||p[1]==='')return;d.appendChild(el('dt',null,p[0]));
+var v=typeof p[1]==='object'?JSON.stringify(p[1]):p[1];d.appendChild(el('dd',null,v));});return d;}
+function link(id){var a=el('a',null,(D.mentions[id]?(D.mentions[id].actor+' · '+(D.mentions[id].ts||'')):id));a.addEventListener('click',function(){show(id);});return a;}
+function mentionBlock(title,m){var f=document.createDocumentFragment();f.appendChild(el('h3',null,title));
+if(!m){f.appendChild(el('p','muted','Mention not in ledger.'));return f;}
+f.appendChild(el('p',null,m.actor+' · '+(m.stance||'no stance')+' · '+(m.ts||'no time')));
+f.appendChild(highlighted(m.text||m.span_text,m.span_text));
+f.appendChild(dl([['mention_id',m.mention_id],['event_id',m.event_id],['channel',m.channel],['kind',m.kind],['certainty',m.certainty],
+['cited source',m.cited_source],['unit values',m.unit_values],['cluster',m.cluster],['raw_ref',m.raw_ref],['span',m.span_text]]));return f;}
+function show(id){var m=D.mentions[id];if(!m)return;body.textContent='';
+document.querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel');});
+document.querySelectorAll('[data-id="'+CSS.escape(id)+'"]').forEach(function(x){x.classList.add('sel');});
+document.querySelectorAll('.edge[data-child="'+CSS.escape(id)+'"]').forEach(function(x){x.classList.add('sel');});
+var ed=D.edges[id]||D.other_edges[id];
+body.appendChild(el('h2',null,m.actor+(ed?' ← '+((D.mentions[ed.parent_mention]||{}).actor||'?'):' (no parent)')));
+if(ed){var p=el('p');var g=el('span','gpill g'+ed.grade,'grade '+ed.grade);p.appendChild(g);
+(ed.labels||[]).forEach(function(l){p.appendChild(el('span','chip k-'+kinds(l),l.replace(/_/g,' ')));});body.appendChild(p);
+var ev=ed.evidence||{};
+body.appendChild(dl([['score',ed.score],['labeller',ed.labeller],['rationale',ed.label_rationale],['evidence',typeof ev==='string'?ev:ev.text],
+['raw_refs',(ev.raw_refs||[]).join('\n')]]));
+if(ed.alternatives&&ed.alternatives.length){body.appendChild(el('h3',null,'Alternative parents'));var ul=el('ul');
+ed.alternatives.forEach(function(a){var li=el('li');li.appendChild(link(a.parent_mention));li.appendChild(document.createTextNode(' · grade '+a.grade+' · score '+a.score));ul.appendChild(li);});body.appendChild(ul);}}
+body.appendChild(mentionBlock(ed?'Child (this mention)':'This mention',m));
+if(ed)body.appendChild(mentionBlock('Parent',D.mentions[ed.parent_mention]));
+var kids=D.children[id]||[];if(kids.length){body.appendChild(el('h3',null,'Children'));var ul2=el('ul');kids.forEach(function(k){var li=el('li');li.appendChild(link(k));ul2.appendChild(li);});body.appendChild(ul2);}
+panel.classList.add('open');panel.setAttribute('aria-hidden','false');panel.scrollTop=0;}
+function close(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');}
+document.getElementById('panel-x').addEventListener('click',close);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close();});
+function bind(sel,attr){document.querySelectorAll(sel).forEach(function(n){var h=function(){show(n.getAttribute(attr));};
+n.addEventListener('click',h);n.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();h();}});});}
+bind('.node','data-id');bind('.edge','data-child');bind('.step','data-id');bind('table.checks tr[data-id]','data-id');
+})();
+"""
+
+
+# ----------------------------------------------------------------------------- output
+
+
+def output_dir_for(led: dict) -> Path:
+    ds = str((led.get("meta") or {}).get("dataset") or "")
+    return PRIVATE_REPORTS_DIR if ds.startswith("operon") else REPORTS_DIR
+
+
+def write_report(ledger_path: str | Path, out_dir: str | Path | None = None, png: bool = True) -> list[Path]:
+    ledger_path = Path(ledger_path)
+    led = load_ledger(ledger_path)
+    out = Path(out_dir) if out_dir else output_dir_for(led)
+    out.mkdir(parents=True, exist_ok=True)
+    html_path = out / f"{ledger_path.stem}.html"
+    html_path.write_text(render_html(led, ledger_path.name), encoding="utf-8")
+    written = [html_path]
+    if png:
+        png_path = html_path.with_suffix(".png")
+        try:
+            render_png(html_path, png_path)
+            written.append(png_path)
+        except Exception as ex:  # noqa: BLE001 - a missing browser must not lose the HTML
+            print(f"warning: PNG not rendered for {html_path.name}: {type(ex).__name__}: {ex}")
+    return written
+
+
+def render_png(html_path: Path, png_path: Path, width: int = 1400, max_width: int = 2800) -> None:
+    """Full-page screenshot with headless Chromium. The viewport is 1400 px wide; when the
+    tree is wider it grows (up to `max_width`) so the tree stays legible, then the tree is scaled."""
+    os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", PW_BROWSERS)
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        kw = {"executable_path": CHROMIUM} if Path(CHROMIUM).exists() else {}
+        browser = p.chromium.launch(**kw)
+        try:
+            page = browser.new_page(viewport={"width": width, "height": 1000}, device_scale_factor=1)
+            page.goto(Path(html_path).resolve().as_uri())
+            tree_w = page.evaluate("window.stemmaTreeWidth ? window.stemmaTreeWidth() : 0") or 0
+            need = int(tree_w) + 90  # card margins and padding
+            if need > width:
+                page.set_viewport_size({"width": min(need, max_width), "height": 1000})
+            page.evaluate(f"window.stemmaCapture && window.stemmaCapture({min(need, max_width) - 90})")
+            page.screenshot(path=str(png_path), full_page=True)
+        finally:
+            browser.close()
+
+
+def report_cmd(args) -> int:
+    no_png = bool(getattr(args, "no_png", False))
+    ledger = getattr(args, "ledger", None)
+    paths = [Path(ledger)] if ledger else sorted(LEDGERS_DIR.glob("*.jsonl"))
+    if not paths:
+        print(f"no ledgers found in {LEDGERS_DIR}; run `python -m stemma trace` first")
+        return 1
+    rc = 0
+    for lp in paths:
+        if not lp.exists():
+            print(f"ledger not found: {lp}")
+            rc = 1
+            continue
+        for w in write_report(lp, png=not no_png):
+            print(w)
+    return rc

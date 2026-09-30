@@ -89,7 +89,7 @@ def scan_texts(events: list[dict]) -> dict[str, str]:
     return out
 
 
-def find_mentions(events: list[dict], seed: Seed) -> list[dict]:
+def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) -> list[dict]:
     pats = seed.patterns()
     cpats = [re.compile(r, re.I) for r in seed.correction_regexes]
     ctx = re.compile(seed.context_regex, re.I) if seed.context_regex else None
@@ -99,6 +99,7 @@ def find_mentions(events: list[dict], seed: Seed) -> list[dict]:
     hi = parse_ts(seed.end + ("T23:59:59.999999Z" if len(seed.end) == 10 else "")) if seed.end else None
     texts = scan_texts(events)
     out = []
+    prev_mem_spans: dict[str, list[str]] = {}
     for ev in events:
         if ev["kind"] == "read":
             continue
@@ -129,6 +130,14 @@ def find_mentions(events: list[dict], seed: Seed) -> list[dict]:
             continue
         m, is_corr = hit
         span = tu.sentence_around(text, m.start(), m.end())
+        if ev["kind"] in ("memory", "tool_result", "tool_call") and dedupe_memory:
+            # memory rewrites re-state the same belief with small edits: count a snapshot only when the
+            # claim sentence is new or materially changed relative to this actor's earlier snapshots
+            key = f"{ev['actor']}|{ev['kind']}"
+            seen = prev_mem_spans.setdefault(key, [])
+            if any(tu.overlap(s0, span) >= 0.75 for s0 in seen[-40:]):
+                continue
+            seen.append(span)
         # correction language anywhere near the claim also counts
         corr_near = any(p.search(span) for p in cpats) if cpats else False
         st = "correct" if (is_corr or corr_near) else tu.stance(span)
