@@ -89,6 +89,41 @@ API spend is $0 (no API keys). All LLM calls went through the Claude plan via `c
 2. **Cut label noise on real data.** Restrict `relapse` and `correction_ignored` to re-assertions of the figure itself (not follow-on work), make the date-aware number rules the default, and show label precision on a small hand-checked sample of o3 edges.
 3. **Polish the demo.** Rehearse `DEMO_SCRIPT.md` on the four reports above, and decide whether the Environment Matrix episode or the 93 list leads. The new episode is the "real result" judges asked for.
 
-## Final checks
+## Final checks (08:28 PT, 30 Sep)
 
-(Updated at 08:30 PT with the final `pytest -q`, `python -m stemma eval` summary and `git log --oneline -10`.)
+`python -m pytest -q`: 35 passed.
+
+`python -m stemma eval` (full output in `eval/eval_output.md`; per-claim rows omitted here):
+
+### Canary aggregate: real LLM runs (micro over runs and claims; the scripted dry run is excluded)
+
+| system | origin acc | edge P | edge R | edge F1 | label F1 (mean) | reach err (mean) | decoy mentions merged |
+|---|---|---|---|---|---|---|---|
+| stemma | 22/24 | 0.713 | 0.793 | 0.751 | 0.528 | 0.000 | 17/32 |
+| timestamp | 14/24 | 0.006 | 0.010 | 0.007 | 0.000 | 0.024 | 32/32 |
+| stemma_rules_only | 22/24 | 0.739 | 0.822 | 0.778 | 0.579 | 0.000 | 20/32 |
+| llm_analyst | 24/24 | 0.175 | 0.098 | 0.126 | 0.300 | 0.066 | 1/32 |
+
+### Held-out default runs (not used for tuning: seeds 2 and 3)
+
+| system | origin acc | edge P | edge R | edge F1 | label F1 (mean) | reach err (mean) | decoy mentions merged |
+|---|---|---|---|---|---|---|---|
+| stemma | 6/8 | 0.691 | 0.781 | 0.733 | 0.595 | 0.000 | 13/24 |
+| timestamp | 6/8 | 0.013 | 0.015 | 0.014 | 0.000 | 0.014 | 24/24 |
+| stemma_rules_only | 6/8 | 0.718 | 0.811 | 0.762 | 0.623 | 0.000 | 15/24 |
+| llm_analyst | 8/8 | 0.265 | 0.100 | 0.145 | 0.243 | 0.028 | 1/24 |
+
+### Scripted dry run (engine development; partly circular)
+
+| system | origin acc | edge P | edge R | edge F1 | label F1 (mean) | reach err (mean) | decoy mentions merged |
+|---|---|---|---|---|---|---|---|
+| stemma | 4/4 | 0.973 | 0.973 | 0.973 | 0.924 | 0.000 | 0/4 |
+| timestamp | 3/4 | 0.020 | 0.020 | 0.020 | 0.000 | 0.433 | 4/4 |
+| stemma_rules_only | 4/4 | 0.973 | 0.973 | 0.973 | 0.802 | 0.000 | 0/4 |
+
+### Real ground truth
+
+- o3_list: hop recall 0.958 (23/24 rows found); label recall on found rows 0.565 (LLM pass), 0.652 (rules only).
+- Wiki: per-figure drift table in `eval/eval_output.md`.
+
+Last commits: see `git log --oneline -10`.
