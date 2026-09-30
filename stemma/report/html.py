@@ -1240,7 +1240,7 @@ var ev=ed.evidence||{};
 body.appendChild(dl([['score',ed.score],['labeller',ed.labeller],['rationale',ed.label_rationale],['evidence',typeof ev==='string'?ev:ev.text],
 ['raw_refs',(ev.raw_refs||[]).join('\n')]]));
 if(ed.alternatives&&ed.alternatives.length){body.appendChild(el('h3',null,'Alternative parents'));var ul=el('ul');
-ed.alternatives.forEach(function(a){var li=el('li');li.appendChild(link(a.parent_mention));li.appendChild(document.createTextNode(' · grade '+a.grade+' · score '+a.score));ul.appendChild(li);});body.appendChild(ul);}}
+ed.alternatives.forEach(function(a){var li=el('li');li.appendChild(link(a.parent_mention));li.appendChild(document.createTextNode(' · grade '+a.grade+' · score '+a.score+(a.weight!=null?' · relative weight '+Math.round(a.weight*100)+'%':'')));ul.appendChild(li);});body.appendChild(ul);}}
 body.appendChild(mentionBlock(ed?'Child (this mention)':'This mention',m));
 if(ed)body.appendChild(mentionBlock('Parent',D.mentions[ed.parent_mention]));
 var kids=D.children[id]||[];if(kids.length){body.appendChild(el('h3',null,'Children'));var ul2=el('ul');kids.forEach(function(k){var li=el('li');li.appendChild(link(k));ul2.appendChild(li);});body.appendChild(ul2);}

@@ -283,3 +283,19 @@ Of the 404 answer-key links whose child Stemma never linked (masked, rebuilt key
 Against the blind analysts, current Stemma, default runs, rebuilt key (`eval/fairtest/compare_v2key_default_current.md`): names masked, strict F1 0.638 against 0.507, lenient 0.851 against 0.946; names visible, 0.683 against 0.344 and 0.909 against 0.626; decoys merged 2 and 1 of 32 against 8 and 6; origins 12/12 for both.
 
 Tried and rejected: learning extra context words from the claim's own confident mentions (`describe.learned_context`; `STEMMA_LEARN_CONTEXT=1` turns it on, off by default). Held-out test runs: masked lenient F1 0.852 to 0.853, but decoys merged 1 to 7, and names visible lenient F1 0.902 to 0.875. The learned words include vocabulary the decoys share.
+
+## Parents as candidate sets (30 Sep 2026)
+
+Following the causal test, each link now carries a relative weight for its parent and its top alternatives (softmax over candidate scores; not a calibrated probability), shown in reports ("relative weight") and written to fair-test answers as `alternatives`. Causal scoring with current Stemma (anchor and value learning on), `eval/fairtest/causal_eval.md`:
+
+| Who | Mentions | Sufficient | Tested, not sufficient | Untestable | No parent | Sufficient share of tested |
+| --- | --- | --- | --- | --- | --- | --- |
+| Answer key | 25 | 18 | 6 | 1 | 0 | 75% |
+| Stemma, masked | 25 | 15 | 3 | 1 | 6 | 83% |
+| Stemma top 3, masked | 19 | 17 | 1 | 1 | 0 | 94% |
+| Analyst, masked | 25 | 19 | 2 | 1 | 3 | 90% |
+| Stemma, visible | 25 | 17 | 5 | 1 | 2 | 77% |
+| Stemma top 3, visible | 23 | 21 | 1 | 1 | 0 | 95% |
+| Analyst, visible | 25 | 14 | 2 | 7 | 2 | 88% |
+
+Stemma's top three candidates contain a sufficient source in 94 to 95% of testable cases, so presenting the set rather than one parent is both more honest and more often right.

@@ -135,13 +135,19 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
         m["is_root"] = False
         cluster[m["mention_id"]] = cluster.get(p["mention_id"], p["mention_id"])
         m["cluster"] = cluster[m["mention_id"]]
-        alts = [{"parent_mention": c["parent"]["mention_id"], "grade": c["grade"], "score": c["score"]}
+        # relative weight of each candidate (softmax over scores); not a calibrated probability
+        zmax = max(c["score"] for c in cands)
+        z = sum(math.exp(c["score"] - zmax) for c in cands)
+        share = lambda c: round(math.exp(c["score"] - zmax) / z, 3)
+        alts = [{"parent_mention": c["parent"]["mention_id"], "grade": c["grade"], "score": c["score"], "weight": share(c)}
                 for c in sorted(cands, key=lambda c: -c["score"]) if c is not best][:max_alternatives]
         edges.append({
             "child_mention": m["mention_id"],
             "parent_mention": p["mention_id"],
             "grade": best["grade"],
             "score": best["score"],
+            "weight": share(best),
+            "n_candidates": len(cands),
             "evidence": {"text": f"{best['why']}; token overlap {best['overlap']}, longest shared run {best['run']} tokens",
                          "raw_refs": [p["raw_ref"], m["raw_ref"]]},
             "labels": [],

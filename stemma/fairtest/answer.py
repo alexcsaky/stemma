@@ -93,7 +93,10 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
             out["claims"][key] = {
                 "origin_event": roots[0]["event_id"] if roots else None,
                 "edges": [{"child": mby[r["child_mention"]]["event_id"], "parent": mby[r["parent_mention"]]["event_id"],
-                           "labels": r["labels"]} for r in rows if r["type"] == "edge" and r["child_mention"] in sel],
+                           "labels": r["labels"], "weight": r.get("weight"),
+                           "alternatives": [mby[a["parent_mention"]]["event_id"] for a in r.get("alternatives", [])
+                                            if a["parent_mention"] in mby]}
+                          for r in rows if r["type"] == "edge" and r["child_mention"] in sel],
                 "claim_actors": actors, "corrected_actors": corrected}
     finally:
         trace_mod.load_dataset, trace_mod.find_mentions = original, original_find

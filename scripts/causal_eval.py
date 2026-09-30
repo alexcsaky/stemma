@@ -21,6 +21,15 @@ for run in sys.argv[1:]:
             picks = {"answer key": m["key_parent"],
                      f"Stemma ({cond})": next((e["parent"] for e in stemma.get(key, {}).get("edges", []) if e["child"] == m["child"]), None),
                      f"analyst ({cond})": next((e["parent"] for e in analyst.get(key, {}).get("edges", []) if e.get("child") == m["child"]), None)}
+            st_edge = next((e for e in stemma.get(key, {}).get("edges", []) if e["child"] == m["child"]), None)
+            if st_edge:
+                top3 = [st_edge["parent"]] + list(st_edge.get("alternatives") or [])[:2]
+                t3 = tot.setdefault(f"Stemma top 3 ({cond})", [0, 0, 0, 0, 0])
+                t3[0] += 1
+                tested = [x for x in top3 if x in m["candidates"]]
+                if any(x in m["sufficient_parents"] for x in top3): t3[1] += 1
+                elif tested: t3[2] += 1
+                else: t3[3] += 1
             for who, p in picks.items():
                 if who == "answer key" and cond != "masked":
                     continue  # count the key once per mention
