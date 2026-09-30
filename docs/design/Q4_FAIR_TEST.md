@@ -222,3 +222,21 @@ Caveat: the gate was designed after seeing the analysts' results, so this is not
 | visible | Stemma (rules only) | **0.657** | **0.876** | 12/12 | **1/32** |
 
 Same ranking as on the original key. Where it stands: with names masked the analyst's parents are almost always plausible (read before writing) but rarely the key's specific choice; Stemma's are more often the key's choice. Which of those is right is what the causal test addresses.
+
+## Causal test results (30 Sep 2026)
+
+`python -m stemma.fairtest.causal <run> --n-mentions 15 --samples 2` on the held-out runs s2 and s3 (430 re-run calls). For each sampled mention the author's turn is rebuilt from the logs and re-run with all candidate sources, with none, and with each candidate alone. First trial showed removing one candidate at a time never mattered, hence the leave-one-in design.
+
+- 30 mentions: in 25 a sufficient source was found; in 5 the claim appeared even with every candidate removed (from the author's own briefing or knowledge).
+- **83% of candidates were each sufficient on their own**: claims are overdetermined, so "the" parent is usually not a well-defined fact.
+- Parents chosen by each system, scored against the sufficient sets (`scripts/causal_eval.py`, `eval/fairtest/causal_eval.md`):
+
+| Who | Sufficient | Tested, not sufficient | Untestable (item from an earlier round) | No parent given | Sufficient share of tested |
+| --- | --- | --- | --- | --- | --- |
+| Answer key ("most recent read") | 18 | 6 | 1 | 0 | 75% |
+| Stemma, names masked | 10 | 1 | 4 | 10 | 91% |
+| Analyst, names masked | 19 | 2 | 1 | 3 | 90% |
+| Stemma, names visible | 16 | 5 | 2 | 2 | 76% |
+| Analyst, names visible | 14 | 2 | 7 | 2 | 88% |
+
+Reading: every system's tested choices are close to the 83% base rate of a random candidate, and the strict key's own rule does no better (75%). The strict parent metric therefore mostly measures agreement with an arbitrary tie-break; the lenient metric is the fairer one. Stemma's real weakness shows here as recall: with names masked it gives no parent for 10 of 25 mentions because it never found them. Small sample (25 mentions, 2 samples per condition).
