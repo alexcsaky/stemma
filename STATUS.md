@@ -13,10 +13,10 @@ Updated: see git log. Times are PT (29/30 Sep 2026).
 - [x] M1 Data (~21:25): `ingest aivillage` 3,854 rows (8 to 17 Jun 2025, HF dataset); `ingest wiki` 14,591 revisions, all four release counts match; `ingest operon` prints skip notice (not attached); `ingest canary` writes one table per run. Schema test per adapter.
 - [x] M2 Canary swarm (21:47): runs `default-12a-s1` (12 agents, 8 haiku + 4 sonnet, 72 calls), `default-12a-s2` (held-out), `corroboration-15a-s1` (S3), and a scripted dry run. Every read logged; planted ground truth per run.
 - [x] M3 Engine: `trace` for aivillage (`o3_list`, `o3_list_core`, `o3_env_matrix`), wiki (four precision figures, scope-redacted) and canary; ledger with mentions, graded edges, labels, correction reach, coverage, checks.
-- [~] M4 Evaluation: `python -m stemma eval` table over all canary runs vs timestamp and LLM-analyst baselines, plus o3 hop recall and wiki drift. First full numbers (seed 1 + dry): Stemma edge F1 0.804, timestamp 0.016, LLM analyst 0.138. Final run in progress.
+- [x] M4 Evaluation (23:51): real LLM canary runs (14 claims): Stemma edge F1 0.709 (rules only 0.740), timestamp 0.016, LLM analyst 0.127; held-out seed 2: 0.671 / 0.712 / 0.014 / 0.137. o3 hop recall 23/24.
 - [x] M5 Reports: swimlane tree, key-hops view, ladder, correction-reach matrix, coverage, checks; HTML + PNG per ledger in `out/reports/`.
-- [~] M6 Write-up: README drafted; DEMO_SCRIPT drafted; WRITEUP pending final numbers.
-- [ ] M7 Morning report
+- [x] M6 Write-up (23:55): README, WRITEUP (under 800 words), DEMO_SCRIPT.
+- [~] M7 Morning report drafted (final checks at 08:30)
 - [x] S1 discovery scan (`python -m stemma discover`; `docs/DISCOVERY.md`): new episode "Environment Matrix" false action claim (Aug 2025).
 - [x] S2 PROV-JSON + Docent-style export (`python -m stemma export`).
 - [x] S3 corroboration canary config (`--config corroboration`; `docs/CANARY.md`).
@@ -26,4 +26,4 @@ Updated: see git log. Times are PT (29/30 Sep 2026).
 - factwash: not installed (blocked by classifier).
 
 ## Costs
-- LLM via plan: see `python -m stemma status` (costs.jsonl). API spend: $0.
+- LLM via plan (claude -p): 3,691 calls, 7.2M input / 1.3M output tokens, notional $24.62 (plan, not API) at 23:54. API spend: $0.
