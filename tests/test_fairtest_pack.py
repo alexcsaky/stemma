@@ -32,3 +32,14 @@ def test_pack_hides_answer_key_and_perfect_answer_scores_one(tmp_path):
     bad = score_answer(tmp_path / "empty.json", grading)
     assert all(r["edges"]["f1"] == 1.0 for r in good)
     assert all(r["edges"]["tp"] == 0 for r in bad)
+
+
+@pytest.mark.skipif(not RUNS, reason="no canary runs")
+def test_stemma_answers_a_masked_pack(tmp_path):
+    from stemma.fairtest.answer import answer
+    pack = tmp_path / "pack"
+    build(RUNS[0], pack, mask=True)
+    res = answer(pack)
+    assert set(res["claims"]) == {"claim_1", "claim_2", "claim_3", "claim_4"}
+    rows = score_answer(pack / "answer.stemma.json", tmp_path / "pack.grading.json")
+    assert sum(r["edges"]["tp"] for r in rows) > 0

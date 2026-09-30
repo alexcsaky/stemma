@@ -1,0 +1,77 @@
+"""Stemma answers a fair-test task pack from exactly what an LLM analyst gets (docs/design/Q4_FAIR_TEST.md).
+
+Input: the pack (swarm folder + TASK.md). Stemma ingests the folder through the Hugging Face adapter, builds each
+claim's seed from its TASK.md description (no answer-key information), traces it rules-only, and writes answer.json
+in the same format the analyst must use. Its own "claim" lineage is the answer.
+
+    python -m stemma.fairtest.answer out/fairtest/<pack>
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import re
+import tempfile
+from pathlib import Path
+from types import SimpleNamespace
+
+from stemma.adapters import aivillage
+from stemma.engine import trace as trace_mod
+from stemma.engine.describe import seed_from_description
+from stemma.schema import read_events, read_jsonl
+
+_CLAIM = re.compile(r"^- \*\*(claim_\d+)\*\*: (.+)$", re.M)
+
+
+def _village(folder: Path) -> str:
+    with gzip.open(folder / "agents.jsonl.gz", "rt", encoding="utf-8") as f:
+        return json.loads(f.readline())["village_id"]
+
+
+def answer(pack: Path, use_llm: bool = False) -> dict:
+    folder = pack / "swarm"
+    tmp = Path(tempfile.mkdtemp(prefix="stemma_answer_"))
+    parquet = tmp / "events.parquet"
+    aivillage.ingest(SimpleNamespace(source=str(folder), village=_village(folder), start="1900-01-01",
+                                     end="2999-12-31", out=str(parquet), no_cache=True))
+    events = read_events(parquet)
+    corpus = [e.get("text") or "" for e in events]
+    claims = dict(_CLAIM.findall((pack / "TASK.md").read_text()))
+    seeds = {k: seed_from_description(k, "pack", d, corpus) for k, d in claims.items()}
+    # trace() loads its inputs through load_dataset; point it at this pack's events and seeds for the call.
+    original = trace_mod.load_dataset
+    trace_mod.load_dataset = lambda *a, **k: ("pack", events, seeds)
+    out: dict = {"claims": {}}
+    try:
+        for key in claims:
+            led = trace_mod.trace("pack", key, use_llm=use_llm, quiet=True, out=tmp / f"{key}.jsonl")
+            rows = read_jsonl(led)
+            mby = {m["mention_id"]: m for m in rows if m["type"] == "mention"}
+            sel = {k for k, m in mby.items() if m["cluster"] == "claim"}
+            roots = sorted((m for k, m in mby.items() if k in sel and m["is_root"]), key=lambda m: m["ts"])
+            actors = sorted({m["actor"] for k, m in mby.items() if k in sel})
+            corrected = sorted({m["actor"] for k, m in mby.items() if k in sel and m["stance"] == "correct"})
+            out["claims"][key] = {
+                "origin_event": roots[0]["event_id"] if roots else None,
+                "edges": [{"child": mby[r["child_mention"]]["event_id"], "parent": mby[r["parent_mention"]]["event_id"],
+                           "labels": r["labels"]} for r in rows if r["type"] == "edge" and r["child_mention"] in sel],
+                "claim_actors": actors, "corrected_actors": corrected}
+    finally:
+        trace_mod.load_dataset = original
+    (pack / "answer.stemma.json").write_text(json.dumps(out, indent=1))
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description="Stemma's answer to a fair-test task pack")
+    p.add_argument("pack")
+    p.add_argument("--llm", action="store_true", help="also use Stemma's LLM steps (default: rules only)")
+    a = p.parse_args(argv)
+    res = answer(Path(a.pack), use_llm=a.llm)
+    print({k: len(v["edges"]) for k, v in res["claims"].items()})
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
