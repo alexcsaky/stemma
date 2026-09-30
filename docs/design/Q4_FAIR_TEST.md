@@ -93,7 +93,7 @@ Plus Stemma itself (rules only, and with its LLM steps).
    | Coined names masked, every link Stemma outputs | 0.324 | 0.607 | 0.422 | 16/24 | 21/32 |
 
    Reading: with no help from the answer key, rules-only Stemma scores roughly 0.41 to 0.60 edge F1, not 0.78. That is still above the overnight LLM analyst's 0.126, but that analyst was also handicapped (no read times, no thinking), so no fair comparison exists yet. The honest headline today is "about 0.6 edge F1 on its own, 0.4 without distinctive names", until the fair test runs.
-2. Token masking for the masked condition (eval-time only).
+2. Token masking for the masked condition (eval-time only). **Done** (`stemma/canary/mask.py`; `STEMMA_CANARY_MASK=1` for Stemma's traces).
 3. A true paraphrase condition needs a new way to label mentions in the answer key, because today's key finds mentions by the coined names (`stemma/canary/claims.py`, `analyse`). Option: an LLM labels mentions against the planted facts, and a person checks a random sample of its labels.
 4. The causal re-run harness (re-run one agent turn with and without a candidate source item).
-5. The agentic LLM analyst harness (a fresh Claude Code session per run, fixed prompt, fixed output format, time budget).
+5. The agentic LLM analyst harness (a fresh Claude Code session per run, fixed prompt, fixed output format, time budget). **Task packs done** (`python -m stemma.fairtest.pack <run> <out> [--mask]`): the swarm folder in the default layout plus `TASK.md` (plain claim descriptions and the answer format); the answer key and claim mapping are written outside the pack. `score_answer` grades any `answer.json` with the same scorer as `stemma eval` (tested: a perfect answer scores 1.0, an empty one 0). Not done: launching the analyst sessions (needs the owner's go-ahead, since it uses plan usage) and writing Stemma's own answers in the same format.
