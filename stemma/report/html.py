@@ -957,6 +957,11 @@ def render_html(led: dict, name: str = "") -> str:
     else:
         seed_html = f'<div class="seed"><span class="k">seed</span> <code>{e(seed_txt)}</code></div>'
 
+    from stemma.engine.sources import independent_sources
+    ind = independent_sources([{**m, "type": "mention"} for m in tr.m.values()] +
+                              [{**ed, "type": "edge"} for ed in led.get("edges", [])])
+    for mid, mm in tr.m.items():
+        mm["independent_sources"] = ind.get(mid, 1)
     data = {
         "mentions": tr.m,
         "edges": {c: ed for c, ed in tr.parent_edge.items()},
@@ -1227,7 +1232,7 @@ if(!m){f.appendChild(el('p','muted','Mention not in ledger.'));return f;}
 f.appendChild(el('p',null,m.actor+' · '+(m.stance||'no stance')+' · '+(m.ts||'no time')));
 f.appendChild(highlighted(m.text||m.span_text,m.span_text));
 f.appendChild(dl([['mention_id',m.mention_id],['event_id',m.event_id],['channel',m.channel],['kind',m.kind],['certainty',m.certainty],
-['cited source',m.cited_source],['unit values',m.unit_values],['cluster',m.cluster],['raw_ref',m.raw_ref],['span',m.span_text]]));return f;}
+['cited source',m.cited_source],['unit values',m.unit_values],['independent sources',m.independent_sources],['cluster',m.cluster],['raw_ref',m.raw_ref],['span',m.span_text]]));return f;}
 function show(id){var m=D.mentions[id];if(!m)return;body.textContent='';
 document.querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel');});
 document.querySelectorAll('[data-id="'+CSS.escape(id)+'"]').forEach(function(x){x.classList.add('sel');});
