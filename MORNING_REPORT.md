@@ -53,6 +53,8 @@ All figures cover 24 claims across five real LLM canary runs; the scripted dry r
 
 ## Decisions to confirm (from DECISIONS.md)
 
+- **Before making the repo public:** `out/ledgers/`, `out/reports/`, `out/export/` and `ground_truth/` contain verbatim excerpts of the gated AI Village dataset (research use; cite AI Digest). Check its terms, or strip `text`/`span_text` from committed ledgers, before publishing. The LLM cache (`cache/`, gitignored) is not committed, so a fresh clone re-runs LLM calls; `--no-llm` paths reproduce offline.
+
 - **Operon dropped:** all Operon items were skipped.
 - **Wiki scope redaction:** about 35 to 40% of the figure revisions contain bypass material. It is redacted in the ledgers; 0 term hits were found in the final ledgers.
 - **Wiki figure matching is digit-aware:** 9.91 gives 103 revisions, not the brief's 115. The 115 includes "6,939.91" and similar false positives.
