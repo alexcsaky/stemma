@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import re
+import os
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -55,6 +57,14 @@ def load_dataset(dataset: str, run: str | None = None, seed_id: str | None = Non
         for e in events:
             e["refs"] = e.get("refs") or []
         events.sort(key=lambda e: (e["ts"], e["event_id"]))
+        if os.environ.get("STEMMA_CANARY_SEEDS") == "description":  # fair-test mode: seeds from the claim text only
+            from stemma.engine.describe import seed_from_description
+            corpus = [e.get("text") or "" for e in events]
+            ds = f"canary_{gt['run_id']}"
+            seeds = {c["claim_id"]: seed_from_description(
+                c["claim_id"], ds, re.sub(r"^.*?From the client research pack:\s*", "", c["origin_text"]), corpus)
+                for c in gt["claims"]}
+            return ds, events, seeds
         return f"canary_{gt['run_id']}", events, canary_seeds(rd)
     seeds = load_seeds()
     ev_path = seeds[seed_id].extra.get("events") if seed_id in seeds else None  # optional per-seed event table

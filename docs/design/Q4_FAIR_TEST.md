@@ -72,7 +72,14 @@ Plus Stemma itself (rules only, and with its LLM steps).
 
 ## Needed before the test can run
 
-1. `seed_from_description`: Stemma builds its own seed (names, numbers, context words) from the claim description; the canary eval stops passing ground-truth seeds to Stemma.
+1. `seed_from_description`: Stemma builds its own seed (names, numbers, context words) from the claim description; the canary eval stops passing ground-truth seeds to Stemma. **Prototype done** (`stemma/engine/describe.py`, enabled with `STEMMA_CANARY_SEEDS=description`). Measured effect, rules-only Stemma over all 24 claims in the five real runs (`scripts/seed_fairness.py`):
+
+   | Seeds | Edge precision | Edge recall | Edge F1 | Origin | Decoys merged |
+   | --- | --- | --- | --- | --- | --- |
+   | From the answer key (as overnight) | 0.739 | 0.822 | 0.778 | 22/24 | 20/32 |
+   | From the claim sentence only | 0.654 | 0.736 | 0.693 | 22/24 | 21/32 |
+
+   The answer-key seeds were worth about 0.085 edge F1. The first row reproduces the overnight rules-only figures exactly.
 2. Token masking for the masked condition (eval-time only).
 3. A true paraphrase condition needs a new way to label mentions in the answer key, because today's key finds mentions by the coined names (`stemma/canary/claims.py`, `analyse`). Option: an LLM labels mentions against the planted facts, and a person checks a random sample of its labels.
 4. The causal re-run harness (re-run one agent turn with and without a candidate source item).
