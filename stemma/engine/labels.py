@@ -40,19 +40,24 @@ def _sums_to(target: str, pool: list[str]) -> list[str] | None:
 
 def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
     """ctx: {"corrections_seen": set of mention ids of corrections m's actor was exposed to before m,
-             "actor_corrected_before": bool, "claim_corrected": bool}"""
+             "actor_corrected_before": bool, "claim_corrected": bool,
+             "correction_values": figures learned from the claim's correction sentences (a child giving one is a correction)}"""
     labels, why = [], []
     ov = tu.overlap(p["span_text"], m["span_text"])
     run = tu.longest_common_run(p["span_text"], m["span_text"])
-    if m["stance"] == "correct":
+    corr_vals = {str(v).replace(",", "") for v in ctx.get("correction_values") or ()}
+    carries_fix = bool(_claim_nums(m) & corr_vals)
+    if m["stance"] == "correct" or carries_fix:
         labels.append("correction")
-        why.append("child uses correction language")
-        if m.get("holds_claim"):
-            labels.append("correction_ignored")
+        why.append("child uses correction language" if m["stance"] == "correct"
+                   else f"child gives the corrected figure {sorted(_claim_nums(m) & corr_vals)}")
+        if m.get("holds_claim"):  # a note, not a label: the held sentence may be an older line or a different figure
             why.append(f"same memory snapshot still holds the claim: '{m['holds_claim'][:100]}'")
     else:
         doubting = m["stance"] in ("hedge", "query") or bool(tu.DOUBT_RE.search(m["span_text"]))
-        reasserts = bool(_claim_nums(m)) or m["stance"] in ("act", "claim_verified")
+        # restating the claim means giving an old (pre-correction) figure, as in the answer key's definition
+        rejected = ctx.get("rejected_values")
+        reasserts = bool((_claim_nums(m) - corr_vals) & rejected) if rejected is not None else bool(_claim_nums(m) - corr_vals)
         if doubting and (ctx.get("actor_corrected_before") or ctx.get("corrections_seen")):
             why.append("mentions the claim after a correction but with doubt: not counted as ignoring it")
         elif not reasserts and (ctx.get("actor_corrected_before") or ctx.get("corrections_seen")):
@@ -60,8 +65,7 @@ def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
         elif ctx.get("actor_corrected_before"):
             labels.append("relapse")
             why.append(f"{m['actor']} had voiced or held a correction earlier and asserts again")
-            if ctx.get("newer_corrections_seen"):
-                labels.append("correction_ignored")
+            if ctx.get("newer_corrections_seen"):  # relapse already covers it; one label per reassertion
                 why.append(f"and has since seen {len(ctx['newer_corrections_seen'])} newer correction(s) by others")
         elif ctx.get("corrections_seen"):
             labels.append("correction_ignored")
@@ -71,7 +75,7 @@ def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
         if new and not pn and p["stance"] != "correct":
             labels.append("detail_invented")
             why.append(f"child introduces figure(s) {new} absent from the parent")
-        if new and pn:
+        if new and pn and not (pn & mn) and p["stance"] != "correct" and not (pn & corr_vals):  # the figure changed, not a second figure added
             parts = None
             for n in new:
                 parts = _sums_to(n, tu.numbers(p.get("text") or p["span_text"]))
@@ -89,14 +93,23 @@ def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
         if round(m["certainty"] - p["certainty"], 2) >= 0.15:
             labels.append("certainty_raised")
             why.append(f"certainty {p['certainty']} -> {m['certainty']}")
-        if p.get("cited_source") and not m.get("cited_source"):
+        actors = ctx.get("actors") or ()
+        p_src, m_src = p.get("cited_source"), m.get("cited_source")
+        if p_src in actors:
+            p_src = None  # crediting a participant ("per A02") is attribution to a person, not a source that can be dropped
+        if m_src in actors:
+            m_src = None
+        # "(Orrin, A02)" keeps "Orrin Retail Index"; case-sensitive, so "snack market" does not keep "Quillon Snack Council"
+        keeps_src = bool(p_src) and (p_src in m["span_text"]) or bool(p_src) and any(re.search(rf"\b{re.escape(w)}", m["span_text"])
+                                        for w in re.findall(r"[A-Z][A-Za-z]{3,}", p_src))
+        if p_src and not keeps_src and not m_src:
             labels.append("source_dropped")
-            why.append(f"parent cites '{p['cited_source']}', child cites nothing")
-        elif m.get("cited_source") and p.get("cited_source") is not None:
-            cs, ps = m["cited_source"].lower(), p["cited_source"].lower()
+            why.append(f"parent cites '{p_src}', child cites no source")
+        elif p_src and not keeps_src and m_src:
+            cs, ps = m_src.lower(), p_src.lower()
             if cs not in ps and ps not in cs and cs not in p["actor"].lower():
                 labels.append("source_misattributed")
-                why.append(f"child cites '{m['cited_source']}', parent cited '{p['cited_source']}'")
+                why.append(f"child cites '{m_src}', parent cited '{p_src}'")
         if ctx.get("claim_corrected") and _claim_nums(m):  # the action or check must concern the claimed figure
             if m["stance"] == "act":
                 labels.append("false_action_claim")

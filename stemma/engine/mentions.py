@@ -199,7 +199,12 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
             seps = [x.start() for x in CLAUSE_SEP.finditer(text)]
             c_lo = max([i for i in seps if i < m.start()], default=-1) + 1
             c_hi = min([i for i in seps if i >= m.end()], default=len(text))
-            claim_nums = tu.numbers(text[c_lo:c_hi])[:3]
+            clause = text[c_lo:c_hi]
+            if seed.extra.get("value_units") is not None:  # description seed: only figures of the claim's kind (a % claim ignores £412m)
+                from stemma.engine.describe import figures_like
+                claim_nums = figures_like(clause, set(seed.extra["value_units"]))[:3]
+            else:
+                claim_nums = tu.numbers(clause)[:3]
         uv = {"numbers": claim_nums}
         out.append({
             "mention_id": f"{seed.seed_id}:{ev['event_id']}",
@@ -213,7 +218,7 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
             "text": (ev["text"] or "")[:4000],
             "stance": st,
             "certainty": tu.certainty(span),
-            "cited_source": tu.cited_source(span),
+            "cited_source": tu.cited_source(span, near=max(0, span.find(m.group(0)))),
             "unit_values": uv,
             "hedges": tu.hedge_markers(span),
             "holds_claim": holds_claim or None,

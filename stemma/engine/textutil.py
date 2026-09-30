@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'_\-.]*")
-NUM = re.compile(r"(?<![\w.\-])[£$€]?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?:bn|m|k|pp)?(?![\w])")
+NUM = re.compile(r"(?<![\w.\-])[£$€]?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?:[bB][nN]|[mMkK]|pp)?(?![\w])")
 
 HEDGES = [
     r"\bmay\b", r"\bmight\b", r"\bcould\b", r"\bpossibly\b", r"\bperhaps\b", r"\blikely\b", r"\bprobably\b",
@@ -69,11 +69,24 @@ def certainty(text: str) -> float:
     return round(max(0.05, min(0.95, 0.6 + 0.12 * c - 0.15 * h)), 2)
 
 
-def cited_source(text: str) -> str | None:
-    m = ATTRIB_RE.search(text or "")
-    if not m:
+# a named source in brackets: "(Halberd & Pike analyst note)", "(Orrin Retail Index, 2025)"; two or more capitalised words
+# (a masked pack's "[source]" placeholder counts as a named source)
+PAREN_SOURCE_RE = re.compile(r"\(\s*([A-Z][a-z]+(?:\s+(?:&\s+|and\s+|of\s+)?[A-Z][a-z]+)+\b|\[source\])[^()]{0,60}\)")
+
+
+def cited_source(text: str, near: int | None = None) -> str | None:
+    """The source a text credits. With `near` (a position in the text, e.g. the claim's figure), the credit
+    closest to it: "23.8% (Orrin Index), 37.4% (Veltrane Q2)" credits Veltrane for 37.4%."""
+    text = text or ""
+    hits = [(m.start(), (m.group(1) or m.group(2) or "").strip()) for m in ATTRIB_RE.finditer(text)]
+    hits += [(m.start(), m.group(1).strip()) for m in PAREN_SOURCE_RE.finditer(text)]
+    hits = [h for h in hits if h[1]]
+    if not hits:
         return None
-    return (m.group(1) or m.group(2) or "").strip() or None
+    if near is None:  # attribution phrases ("per X") first, as before
+        a = ATTRIB_RE.search(text)
+        return ((a.group(1) or a.group(2) or "").strip() or None) if a else hits[0][1]
+    return min(hits, key=lambda h: abs(h[0] - near))[1]
 
 
 def stance(text: str) -> str:
