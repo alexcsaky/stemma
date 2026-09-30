@@ -49,6 +49,9 @@ def build_parser() -> argparse.ArgumentParser:
     rp.add_argument("--ledger", default=None, help="one ledger file; default: all standard traces")
     rp.add_argument("--no-png", action="store_true")
 
+    ex = sub.add_parser("export", help="PROV-JSON and Docent-style metadata from ledgers (stretch S2)")
+    ex.add_argument("--ledger", default=None)
+
     sub.add_parser("status", help="print environment, data and cost status")
     return p
 
@@ -60,6 +63,7 @@ COMMANDS = {
     "eval": ("stemma.evaluate", "eval_cmd"),
     "report": ("stemma.report.html", "report_cmd"),
     "status": ("stemma.status", "status_cmd"),
+    "export": ("stemma.export", "export_cmd"),
 }
 
 
