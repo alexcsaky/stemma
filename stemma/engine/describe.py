@@ -66,5 +66,6 @@ def seed_from_description(seed_id: str, dataset: str, description: str, corpus: 
         context_regex=ctx,
         numbers=[v[1] for v in values],
         description=description,
-        extra={"lineage_strings": names, "from_description": True},
+        extra={"lineage_strings": names, "from_description": True, "value_patterns": len(values),
+               "value_context_gate": __import__("os").environ.get("STEMMA_VALUE_GATE", "1") == "1"},
     )

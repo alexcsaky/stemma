@@ -121,10 +121,18 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
         if not text:
             continue
         hit = None
-        for p in pats:
-            m = p.search(text)
-            if m and not any(x.search(tu.sentence_around(text, m.start(), m.end())) for x in excl):
+        n_val = seed.extra.get("value_patterns", 0) if seed.extra.get("value_context_gate") else 0
+        for i, p in enumerate(pats):
+            for m in p.finditer(text):
+                sent = tu.sentence_around(text, m.start(), m.end())
+                if any(x.search(sent) for x in excl):
+                    continue
+                # value-only match: optionally require a content word of the claim in the same sentence
+                if i < n_val and ctx is not None and not ctx.search(sent):
+                    continue
                 hit = (m, False)
+                break
+            if hit:
                 break
         if hit is None:
             for p in cpats:

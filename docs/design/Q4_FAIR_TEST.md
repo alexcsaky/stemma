@@ -187,3 +187,25 @@ So the claim "Stemma beats an LLM analyst at tracing claims" is **not supported*
 The analysts did much worse with names visible than masked on the same logs (lenient 0.591 against 0.855), which points to large run-to-run variation: one analyst run per pack cannot separate skill from luck. Next step for a result worth quoting: 3 analyst runs per pack (default runs only), reported as mean and spread, and the corroboration packs rewritten so each group's claim is distinguishable when masked.
 
 **Corroboration packs fixed (not yet re-run with analysts).** `pack.build` now appends "(the claim as it circulates in the team that uses board:gN)" to corroboration claims, which is context visible in the logs, and `fairtest.answer` restricts such a claim's trace to that team's agents (the hint is stripped before seeds are built). Stemma on the rebuilt corroboration packs (original key): s1 masked F1 0.563, visible 0.634; s2 masked 0.600, visible 0.532; origin 6/6 in all four (previously masked F1 about 0.23 with 2/6 origins). The analyst runs on the old corroboration packs are therefore not comparable; re-running them needs new analyst sessions.
+
+## Decoy gate (30 Sep 2026)
+
+Stemma accepted any sentence carrying the claim's number, so "37.4% of tasters picked seaweed" joined the Veltrane claim. New rule in `find_mentions` (on by default for description seeds; `STEMMA_VALUE_GATE=0` turns it off): a match on the value alone needs at least one content word of the claim's description in the same sentence. Development run s1, test runs s2 and s3, original key, Stemma rules only:
+
+| Names | Runs | Gate | Strict F1 | Lenient F1 | Decoys merged |
+| --- | --- | --- | --- | --- | --- |
+| masked | dev (s1) | off / on | 0.499 / 0.494 | 0.633 / 0.653 | 3 / 1 |
+| masked | test (s2, s3) | off / on | 0.503 / 0.495 | 0.632 / 0.617 | 10 / 1 |
+| visible | dev (s1) | off / on | 0.678 / 0.734 | 0.784 / 0.882 | 3 / 1 |
+| visible | test (s2, s3) | off / on | 0.640 / 0.678 | 0.780 / 0.862 | 10 / 0 |
+
+Against the blind analysts, default runs, original key, with the gate on (`eval/fairtest/compare_v1key_default_gate.md`):
+
+| Names | System | Strict F1 | Lenient F1 | Origin | Decoys merged |
+| --- | --- | --- | --- | --- | --- |
+| masked | LLM analyst (Opus) | 0.459 | **0.855** | 12/12 | 8/32 |
+| masked | Stemma (rules only) | **0.495** | 0.630 | 12/12 | **2/32** |
+| visible | LLM analyst (Opus) | 0.333 | 0.591 | 12/12 | 6/32 |
+| visible | Stemma (rules only) | **0.697** | **0.868** | 12/12 | **1/32** |
+
+Caveat: the gate was designed after seeing the analysts' results, so this is not a blind comparison for Stemma; the dev/test split limits but does not remove that.
