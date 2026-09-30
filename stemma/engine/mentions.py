@@ -162,7 +162,13 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
                 if holds_claim:
                     break
         nums = tu.numbers(span)
-        uv = {"numbers": [n for n in nums if not seed.numbers or n in seed.numbers] or nums[:5]}
+        claim_nums = [n for n in nums if not seed.numbers or n in seed.numbers]
+        if not claim_nums:
+            # token-only mention: take the figures in the clause around the match (e.g. a drifted number)
+            c_lo = max(text.rfind(c, 0, m.start()) for c in ",;(\n") + 1
+            c_his = [i for i in (text.find(c, m.end()) for c in ",;)\n") if i != -1]
+            claim_nums = tu.numbers(text[c_lo:min(c_his) if c_his else len(text)])[:3]
+        uv = {"numbers": claim_nums}
         out.append({
             "mention_id": f"{seed.seed_id}:{ev['event_id']}",
             "claim_id": seed.seed_id,

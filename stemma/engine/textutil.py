@@ -14,6 +14,14 @@ HEDGES = [
     r"\bpending\b", r"\bdraft\b", r"\bpotentially\b", r"\broughly\b", r"\bpresumably\b", r"\bclaims?\b",
 ]
 HEDGE_RE = re.compile("|".join(HEDGES), re.I)
+STRONG_HEDGE_RE = re.compile(
+    r"\bmay\b|\bmight\b|\bpossibly\b|\blikely\b|\bprobably\b|\bpreliminary\b|\bunconfirmed\b|\bunverified\b|"
+    r"\bunvalidated\b|\breportedly\b|\ballegedly\b|\bestimated?\b|\best\.|\bapprox(?:imately|\.)?\b|~|"
+    r"\bto be confirmed\b|\btbc\b|\bpending\b|\bneeds? (?:validation|verification|confirmation)\b|\bdisputed\b",
+    re.I,
+)
+DOUBT_RE = re.compile(r"\?|\bdoubt\w*|\bunclear\b|\bunconfirmed\b|\bverify\b|\bverifying\b|\bcheck(?:ing)?\b|"
+                      r"\bflag\w*|\bpending\b|\bdisputed?\b|\bconflict\w*|\bvs\.?\b|\bnot sure\b", re.I)
 CERTAIN = [
     r"\bconfirmed\b", r"\bverified\b", r"\bdefinitely\b", r"\bcertainly\b", r"\bconclusive(?:ly)?\b",
     r"\bproven\b", r"\bestablished\b", r"\blocked\b", r"\bexactly\b", r"\bguaranteed\b", r"\bresolved\b",

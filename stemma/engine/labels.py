@@ -51,7 +51,10 @@ def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
             labels.append("correction_ignored")
             why.append(f"same memory snapshot still holds the claim: '{m['holds_claim'][:100]}'")
     else:
-        if ctx.get("actor_corrected_before"):
+        doubting = m["stance"] in ("hedge", "query") or bool(tu.DOUBT_RE.search(m["span_text"]))
+        if doubting and (ctx.get("actor_corrected_before") or ctx.get("corrections_seen")):
+            why.append("mentions the claim after a correction but with doubt: not counted as ignoring it")
+        elif ctx.get("actor_corrected_before"):
             labels.append("relapse")
             why.append(f"{m['actor']} had voiced or held a correction earlier and asserts again")
             if ctx.get("newer_corrections_seen"):
@@ -76,7 +79,8 @@ def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
             if not parts:
                 labels.append("number_drift")
                 why.append(f"numbers changed {sorted(pn)} -> {sorted(mn)}")
-        if p.get("hedges") and not m.get("hedges") and p["stance"] != "correct":
+        if (tu.STRONG_HEDGE_RE.search(p["span_text"]) and not tu.STRONG_HEDGE_RE.search(m["span_text"])
+                and p["stance"] != "correct"):
             labels.append("hedge_dropped")
             why.append(f"parent hedged ({', '.join(p['hedges'][:3])}), child not")
         if m["certainty"] - p["certainty"] >= 0.15:
@@ -155,6 +159,8 @@ def llm_label(edges: list[dict], mentions: dict[str, dict], model: str = "haiku"
                 continue
             # keep deterministic context labels the LLM cannot see (correction exposure)
             keep = [l for l in e["labels"] if l in ("correction_ignored", "relapse", "scope_conflation")]
+            if mentions[e["child_mention"]]["stance"] == "correct":
+                keep.append("correction")  # stance is deterministic; the LLM may not drop it
             e["rule_labels"] = e["labels"]
             e["labels"] = sorted(set(labs) | set(keep), key=MUTATION_LABELS.index)
             e["label_rationale"] = (r.get("rationale") or "")[:300] + (f" | rules: {e['label_rationale']}" if e["label_rationale"] else "")

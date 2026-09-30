@@ -40,12 +40,17 @@ def score_system(name: str, pred: dict, gt: dict, claim: dict) -> dict:
     origins = claim.get("origin_events") or [claim.get("origin_event")]  # corroborated claims have two roots
     res["origin_correct"] = pred.get("origin_event") in origins
     # label agreement on mentions with planted labels (excluding pure wording labels)
-    pl = {e["child_event"]: set(e.get("labels", [])) - WORDING for e in pred["edges"]}
+    # score only the label types the ground truth can assign (it labels a fixed deterministic subset)
+    scope = set(gt.get("deterministic_labels") or []) - WORDING or None
+    pl = {e["child_event"]: (set(e.get("labels", [])) - WORDING) & (scope or set(e.get("labels", [])))
+          for e in pred["edges"]}
     tp = fp = fn = 0
     jac = []
     for eid, m in gold_mentions.items():
         gl = set(m.get("planted_labels") or []) - WORDING
-        if not gl:
+        if not gl and eid not in pl:
+            continue
+        if not gl and not pl.get(eid):
             continue
         pls = pl.get(eid, set())
         tp += len(gl & pls)
