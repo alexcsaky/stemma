@@ -1,5 +1,7 @@
 # Morning report: Stemma overnight build (29 to 30 Sep 2026)
 
+> **Update (30 Sep 2026, afternoon):** the headline comparison below (Stemma 0.75 against an LLM analyst's 0.13) was not a fair test: Stemma's search terms and the scorer used hints from the answer key, and the analyst was handicapped. The fair test against blind Claude Opus analysts is in `WRITEUP.md` (finding 3) and `docs/design/Q4_FAIR_TEST.md`. The report below is kept as the overnight record.
+
 Branch `overnight/build`. All milestones M0 to M6 and all three stretch goals (S1 to S3) are done. Operon items were dropped because Operon wasn't attached. Final `pytest -q` and `python -m stemma eval` output is at the end of this file.
 
 ## What works, and how to see it
