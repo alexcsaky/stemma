@@ -82,7 +82,8 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
                 grade = "A"
             elif level == "inferred":
                 grade = "B" if verbatim else "C"
-            elif verbatim and p["actor"] != m["actor"]:
+            elif verbatim and p["actor"] != m["actor"] and not expo.has_reads:
+                # (with a complete read log, reuse without a read is shared upstream text, not an edge)
                 grade, why = "D", "verbatim reuse, no known exposure path"
             else:
                 continue

@@ -9,16 +9,17 @@ Updated: see git log. Times are PT (29/30 Sep 2026).
 - Data: HF dataset `aidigestorg/ai-village` downloaded to `data/aivillage/` (2.7 GB); wiki mirror cloned to `data/collusionwiki/`.
 
 ## Milestones
-- [x] M0 Setup, 21:30: package skeleton, CLI, schema + test, `.gitignore`, cached `claude -p` wrapper.
-- [x] M1 Data, ~21:25: `ingest aivillage` 3,854 rows (8 to 17 Jun 2025, HF dataset); `ingest wiki` 14,591 revisions, counts match (13,403 DSEWiki, 3,102 names, 1,741 multi-/16); `ingest operon` prints skip notice (not attached). Schema tests per adapter. `ingest canary` pending the canary module.
-- [ ] M2 Canary swarm
-- [~] M3 Engine: `trace` works for aivillage (o3_list, o3_list_core), wiki (4 precision figures, scope-redacted) and canary; LLM label pass running
-- [~] M4 Evaluation: harness + timestamp baseline + LLM-analyst baseline written; dry canary run: Stemma edge F1 0.951 vs timestamp 0.020 (dry run is scripted and partly circular, see DECISIONS); real run pending
-- [~] M5 Reports: renderer done; readability fixes for large ledgers in progress
-- [ ] M6 Write-up
+- [x] M0 Setup (21:30): package skeleton, CLI, schema + tests, `.gitignore`, cached `claude -p` wrapper.
+- [x] M1 Data (~21:25): `ingest aivillage` 3,854 rows (8 to 17 Jun 2025, HF dataset); `ingest wiki` 14,591 revisions, all four release counts match; `ingest operon` prints skip notice (not attached); `ingest canary` writes one table per run. Schema test per adapter.
+- [x] M2 Canary swarm (21:47): runs `default-12a-s1` (12 agents, 8 haiku + 4 sonnet, 72 calls), `default-12a-s2` (held-out), `corroboration-15a-s1` (S3), and a scripted dry run. Every read logged; planted ground truth per run.
+- [x] M3 Engine: `trace` for aivillage (`o3_list`, `o3_list_core`, `o3_env_matrix`), wiki (four precision figures, scope-redacted) and canary; ledger with mentions, graded edges, labels, correction reach, coverage, checks.
+- [~] M4 Evaluation: `python -m stemma eval` table over all canary runs vs timestamp and LLM-analyst baselines, plus o3 hop recall and wiki drift. First full numbers (seed 1 + dry): Stemma edge F1 0.804, timestamp 0.016, LLM analyst 0.138. Final run in progress.
+- [x] M5 Reports: swimlane tree, key-hops view, ladder, correction-reach matrix, coverage, checks; HTML + PNG per ledger in `out/reports/`.
+- [~] M6 Write-up: README drafted; DEMO_SCRIPT drafted; WRITEUP pending final numbers.
 - [ ] M7 Morning report
-- [x] S2 PROV-JSON + Docent-style export (`python -m stemma export`)
-- [~] S1 discovery scan (subagent running)
+- [x] S1 discovery scan (`python -m stemma discover`; `docs/DISCOVERY.md`): new episode "Environment Matrix" false action claim (Aug 2025).
+- [x] S2 PROV-JSON + Docent-style export (`python -m stemma export`).
+- [x] S3 corroboration canary config (`--config corroboration`; `docs/CANARY.md`).
 
 ## Stubbed / skipped
 - Operon: not attached, skipped (DECISIONS.md).

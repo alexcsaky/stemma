@@ -73,16 +73,28 @@ def score_system(name: str, pred: dict, gt: dict, claim: dict) -> dict:
     return res
 
 
-def stemma_prediction(ledger: Path) -> tuple[dict, list[dict]]:
+def stemma_prediction(ledger: Path, tokens: list[str] | None = None) -> tuple[dict, list[dict]]:
+    """Stemma's answer for one claim. With `tokens` (the seed's canary tokens), only lineages (clusters) that
+    contain the token count as this claim's tree; other lineages sharing the figure are separate claims."""
     rows = read_jsonl(ledger)
     ms = [r for r in rows if r["type"] == "mention"]
     mby = {m["mention_id"]: m for m in ms}
+    keep = None
+    if tokens:
+        toks = [t.lower() for t in tokens if t]
+        keep = {m["cluster"] for m in ms if any(t in (m["span_text"] + " " + m.get("text", "")).lower() for t in toks)}
+    sel = [m for m in ms if keep is None or m["cluster"] in keep]
+    sel_ids = {m["mention_id"] for m in sel}
     edges = [{"child_event": mby[r["child_mention"]]["event_id"], "parent_event": mby[r["parent_mention"]]["event_id"],
-              "labels": r["labels"], "grade": r["grade"]} for r in rows if r["type"] == "edge"]
-    main_roots = sorted((m for m in ms if m["is_root"] and m["cluster"] == "claim"), key=lambda m: m["ts"])
+              "labels": r["labels"], "grade": r["grade"]} for r in rows if r["type"] == "edge"
+             and r["child_mention"] in sel_ids]
+    if keep is None:
+        roots = sorted((m for m in ms if m["is_root"] and m["cluster"] == "claim"), key=lambda m: m["ts"])
+    else:
+        roots = sorted((m for m in sel if m["is_root"]), key=lambda m: m["ts"])
     cr = next((r for r in rows if r["type"] == "correction_reach"), {})
-    return {"origin_event": main_roots[0]["event_id"] if main_roots else None, "edges": edges,
-            "reach": cr.get("reach")}, ms
+    return {"origin_event": roots[0]["event_id"] if roots else None, "edges": edges,
+            "reach": cr.get("reach")}, sel
 
 
 def eval_canary(run_dir: Path, use_llm_labels: bool, use_llm_baseline: bool) -> list[dict]:
@@ -94,7 +106,8 @@ def eval_canary(run_dir: Path, use_llm_labels: bool, use_llm_baseline: bool) -> 
     out = []
     for claim in gt["claims"]:
         led = trace("canary", claim["claim_id"], run=str(run_dir), use_llm=use_llm_labels, quiet=True)
-        pred, ms = stemma_prediction(led)
+        toks = claim.get("tokens") or [claim.get("token")]
+        pred, ms = stemma_prediction(led, toks)
         out.append({"run": gt["run_id"], **score_system("stemma", pred, gt, claim)})
         out.append({"run": gt["run_id"], **score_system("timestamp", timestamp_baseline(ms), gt, claim)})
         if use_llm_baseline:
