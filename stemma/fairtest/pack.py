@@ -89,10 +89,11 @@ def acceptable_parents(gt: dict, events: list[dict], claim_id: str) -> dict[str,
     return out
 
 
-def score_answer(answer_path: Path, grading_path: Path) -> list[dict]:
+def score_answer(answer_path: Path, grading_path: Path, key_file: str = "ground_truth.json") -> list[dict]:
+    """Grade an answer file. `key_file` picks the answer key in the run folder (ground_truth.v2.json: rebuilt key)."""
     from stemma.evaluate import score_system
     g = json.loads(grading_path.read_text())
-    gt = json.loads((Path(g["run_dir"]) / "ground_truth.json").read_text())
+    gt = json.loads((Path(g["run_dir"]) / key_file).read_text())
     by_id = {c["claim_id"]: c for c in gt["claims"]}
     ans = json.loads(answer_path.read_text()).get("claims", {})
     events = [json.loads(l) for l in (Path(g["run_dir"]) / "events.jsonl").read_text().splitlines() if l.strip()]
