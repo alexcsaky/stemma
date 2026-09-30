@@ -136,3 +136,20 @@ Size of the gap (default runs s1 to s3; corroboration runs excluded because thei
 A checklist for the human spot-check is ready: `docs/design/KEY_AUDIT_SAMPLE.md` (40 random sentence-claim pairs from run s1 where the LLM judge and the key disagree; 293 disagreements in total, 188 where only the judge says "mention" and 105 where only the key does). Marking it tells us how far to trust each when rebuilding. Regenerate with `python scripts/key_audit.py [run] [n]` (uses cached judge answers only).
 
 Consequence for the fair test: the answer key itself needs repair before any headline number, in both directions (missed mentions, and messages that mention several claims). Plan: an LLM labels every sentence against the planted facts, a person checks a random sample, and the key is rebuilt from those labels; then re-score everything, Stemma and the analyst alike.
+
+## Bug fix: exposure came before the actual read (30 Sep 2026)
+
+`Exposure` (`stemma/engine/exposure.py`) took an item's `readers` list as exposure at the item's own timestamp. In every canary run each listed reader's logged read comes later (513 of 513 pairs in run s2), so agents counted as having seen an item before they read it, and anything they wrote in between could get it as a parent. Fix: with a read log, only logged read times count; `readers` lists are used only when there is no read log. Tests pass (50 passed, 2 skipped).
+
+Effect (rules only, all 24 claims; earlier tables in this note are from before the fix):
+
+| Condition | Edge F1 before | Edge F1 after | Origin after | Decoys merged after |
+| --- | --- | --- | --- | --- |
+| Answer-key seeds, scorer picks lineage (overnight setting) | 0.778 | 0.805 | 23/24 | 17/32 |
+| Own seeds, scorer picks lineage | 0.693 | 0.715 | 23/24 | 19/32 |
+| Own seeds, Stemma's own "claim" lineage | 0.597 | 0.617 | 20/24 | 13/32 |
+| Names masked, Stemma's own "claim" lineage | 0.412 | 0.422 | 16/24 | 13/32 |
+| Fair-test packs, names visible (strict / lenient) | 0.583 / 0.687 | see `eval/fairtest_stemma.md` | | |
+| Fair-test packs, masked (strict / lenient) | 0.402 / 0.495 | 0.412 / 0.514 | 16/24 | 13/32 |
+
+The overnight `eval/results.json` and `MORNING_REPORT.md` figures predate this fix.

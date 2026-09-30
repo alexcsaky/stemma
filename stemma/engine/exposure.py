@@ -22,6 +22,7 @@ class Exposure:
         self.reads: dict[str, dict[str, str]] = defaultdict(dict)  # actor -> {event_id: first read ts}
         self.has_reads = False
         self.read_times: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+        listed: list[tuple[str, str, str]] = []  # (reader, event_id, event ts) from `readers` lists
         for e in events:
             if e["kind"] == "read":
                 self.has_reads = True
@@ -30,8 +31,13 @@ class Exposure:
                         self.reads[e["actor"]].setdefault(r["target"], e["ts"])
                         self.read_times[e["actor"]][r["target"]].append(e["ts"])
             elif e.get("readers"):
-                for a in e["readers"]:
-                    self.reads[a].setdefault(e["event_id"], e["ts"])
+                listed += [(a, e["event_id"], e["ts"]) for a in e["readers"]]
+        # A `readers` list says who read an item, not when. With a read log, the logged read time is the exposure
+        # time (the item's own timestamp would make agents exposed before they actually read it), so the lists are
+        # used only when there is no read log.
+        if not self.has_reads:
+            for a, ev_id, ts in listed:
+                self.reads[a].setdefault(ev_id, ts)
         self.chat_window = chat_window_hours * 3600
         # identity: cohort nicknames (wiki) link several editor names to one agent
         # (only the cohort embedded in the editor name: signatures and in-text cohorts are too noisy)

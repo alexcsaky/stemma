@@ -4,15 +4,15 @@ Same input an LLM analyst would get: the swarm folder and TASK.md, nothing from 
 
 | run | condition | edge P | edge R | edge F1 | lenient F1 | origin | decoys merged |
 |---|---|---|---|---|---|---|---|
-| corroboration-15a-s1-202609300450 | names visible | 0.532 | 0.463 | 0.495 | 0.512 | 4/6 | 0/0 |
-| corroboration-15a-s1-202609300450 | masked | 0.211 | 0.247 | 0.227 | 0.245 | 2/6 | 0/0 |
-| corroboration-15a-s2-202609300728 | names visible | 0.467 | 0.396 | 0.428 | 0.499 | 4/6 | 0/0 |
-| corroboration-15a-s2-202609300728 | masked | 0.223 | 0.253 | 0.237 | 0.257 | 2/6 | 0/0 |
-| default-12a-s1-202609300427 | names visible | 0.622 | 0.689 | 0.654 | 0.760 | 4/4 | 5/8 |
-| default-12a-s1-202609300427 | masked | 0.428 | 0.552 | 0.482 | 0.615 | 4/4 | 5/8 |
-| default-12a-s2-202609300447 | names visible | 0.592 | 0.653 | 0.621 | 0.779 | 4/4 | 6/9 |
-| default-12a-s2-202609300447 | masked | 0.478 | 0.551 | 0.512 | 0.624 | 4/4 | 6/9 |
-| default-12a-s3-202609300726 | names visible | 0.612 | 0.636 | 0.624 | 0.744 | 4/4 | 4/15 |
-| default-12a-s3-202609300726 | masked | 0.441 | 0.450 | 0.445 | 0.579 | 4/4 | 4/15 |
-| **all runs** | **names visible** | 0.579 | 0.586 | **0.583** | **0.687** | 20/24 | 15/32 |
-| **all runs** | **masked** | 0.376 | 0.433 | **0.402** | **0.495** | 16/24 | 15/32 |
+| corroboration-15a-s1-202609300450 | names visible | 0.650 | 0.419 | 0.510 | 0.540 | 4/6 | 0/0 |
+| corroboration-15a-s1-202609300450 | masked | 0.207 | 0.184 | 0.195 | 0.215 | 2/6 | 0/0 |
+| corroboration-15a-s2-202609300728 | names visible | 0.506 | 0.348 | 0.413 | 0.494 | 4/6 | 0/0 |
+| corroboration-15a-s2-202609300728 | masked | 0.211 | 0.220 | 0.215 | 0.259 | 2/6 | 0/0 |
+| default-12a-s1-202609300427 | names visible | 0.652 | 0.706 | 0.678 | 0.784 | 4/4 | 3/8 |
+| default-12a-s1-202609300427 | masked | 0.446 | 0.564 | 0.499 | 0.633 | 4/4 | 3/8 |
+| default-12a-s2-202609300447 | names visible | 0.608 | 0.672 | 0.638 | 0.798 | 4/4 | 6/9 |
+| default-12a-s2-202609300447 | masked | 0.506 | 0.563 | 0.533 | 0.653 | 4/4 | 6/9 |
+| default-12a-s3-202609300726 | names visible | 0.628 | 0.655 | 0.642 | 0.761 | 4/4 | 4/15 |
+| default-12a-s3-202609300726 | masked | 0.482 | 0.458 | 0.470 | 0.608 | 4/4 | 4/15 |
+| **all runs** | **names visible** | 0.617 | 0.584 | **0.600** | **0.710** | 20/24 | 13/32 |
+| **all runs** | **masked** | 0.400 | 0.426 | **0.412** | **0.514** | 16/24 | 13/32 |
