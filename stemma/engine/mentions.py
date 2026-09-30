@@ -104,6 +104,8 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
     excl = [re.compile(r, re.I) for r in seed.exclude_regexes]
     cexcl = excl + [re.compile(r, re.I) for r in seed.correction_exclude_regexes]
     chan = [re.compile(r) for r in seed.channels] if seed.channels else None
+    # optional: a correction sentence must also carry this claim's own value or name
+    anchor = re.compile(seed.extra["correction_anchor"], re.I) if seed.extra.get("correction_anchor") else None
     lo = parse_ts(seed.start + ("T00:00:00Z" if len(seed.start) == 10 else "")) if seed.start else None
     hi = parse_ts(seed.end + ("T23:59:59.999999Z" if len(seed.end) == 10 else "")) if seed.end else None
     texts = scan_texts(events, diff_memory=dedupe_memory)
@@ -139,6 +141,8 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
                 for m in p.finditer(text):
                     sent = tu.sentence_around(text, m.start(), m.end())
                     if (ctx is None or ctx.search(sent)) and not any(x.search(sent) for x in cexcl):
+                        if anchor is not None and not anchor.search(sent):
+                            continue  # correction wording about some other figure
                         hit = (m, True)
                         break
                 if hit:

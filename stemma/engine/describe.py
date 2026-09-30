@@ -67,5 +67,8 @@ def seed_from_description(seed_id: str, dataset: str, description: str, corpus: 
         numbers=[v[1] for v in values],
         description=description,
         extra={"lineage_strings": names, "from_description": True, "value_patterns": len(values),
+               "correction_anchor": ("|".join(f"(?:{r[4:] if r.startswith('(?i)') else r})" for r in
+                                             [_value_regex(*v) for v in values] + [re.escape(n) for n in names])
+                                     if (values or names) and __import__("os").environ.get("STEMMA_CORR_ANCHOR", "1") == "1" else None),
                "value_context_gate": __import__("os").environ.get("STEMMA_VALUE_GATE", "1") == "1"},
     )

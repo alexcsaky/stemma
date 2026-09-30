@@ -240,3 +240,29 @@ Same ranking as on the original key. Where it stands: with names masked the anal
 | Analyst, names visible | 14 | 2 | 7 | 2 | 88% |
 
 Reading: every system's tested choices are close to the 83% base rate of a random candidate, and the strict key's own rule does no better (75%). The strict parent metric therefore mostly measures agreement with an arbitrary tie-break; the lenient metric is the fairer one. Stemma's real weakness shows here as recall: with names masked it gives no parent for 10 of 25 mentions because it never found them. Small sample (25 mentions, 2 samples per condition).
+
+## Correction anchor (30 Sep 2026)
+
+Breaking down Stemma's unacceptable links on the masked packs (rebuilt key) showed cross-claim confusion: 17% of its links had a child that mentions a different claim and 8% a parent that is not a mention of this claim (the analyst: 2% and 1%). Cause: with seeds built from a description, any sentence with correction wording ("revised", "retracted") and a topic word counted as a correction of every claim, and all claims share the topic. New rule (default on; `STEMMA_CORR_ANCHOR=0` turns it off): a correction sentence must also carry the claim's own value or name. Dev run s1, test runs s2 and s3, rebuilt key, decoy gate on:
+
+| Names | Runs | Anchor | Strict F1 | Lenient precision | Lenient F1 |
+| --- | --- | --- | --- | --- | --- |
+| masked | dev | off / on | 0.536 / 0.639 | 0.683 / 0.967 | 0.727 / 0.869 |
+| masked | test | off / on | 0.590 / 0.643 | 0.778 / 0.962 | 0.720 / 0.797 |
+| visible | dev | off / on | 0.692 / 0.720 | 0.938 / 0.991 | 0.890 / 0.924 |
+| visible | test | off / on | 0.640 / 0.657 | 0.942 / 0.984 | 0.868 / 0.893 |
+
+Against the blind analysts, current Stemma (decoy gate and correction anchor on), default runs (`eval/fairtest/compare_v2key_default_current.md`, `compare_v1key_default_current.md`):
+
+| Key | Names | System | Strict F1 | Lenient F1 | Origin | Decoys merged |
+| --- | --- | --- | --- | --- | --- | --- |
+| rebuilt | masked | LLM analyst (Opus) | 0.507 | **0.946** | 12/12 | 8/32 |
+| rebuilt | masked | Stemma (rules only) | **0.642** | 0.822 | 12/12 | **2/32** |
+| rebuilt | visible | LLM analyst (Opus) | 0.344 | 0.626 | 12/12 | 6/32 |
+| rebuilt | visible | Stemma (rules only) | **0.678** | **0.903** | 12/12 | **1/32** |
+| original | masked | LLM analyst (Opus) | 0.459 | **0.855** | 12/12 | 8/32 |
+| original | masked | Stemma (rules only) | **0.560** | 0.723 | 12/12 | **2/32** |
+| original | visible | LLM analyst (Opus) | 0.333 | 0.591 | 12/12 | 6/32 |
+| original | visible | Stemma (rules only) | **0.720** | **0.904** | 12/12 | **1/32** |
+
+Caveat as before: both rules were designed after seeing the analysts' results; the dev/test split limits that. The remaining masked gap (lenient 0.822 against 0.946) is now mostly recall: mentions Stemma never finds without distinctive names.
