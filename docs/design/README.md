@@ -4,7 +4,9 @@ Four decisions discussed with the owner after the overnight build. Each note say
 
 | Note | Question | Status |
 | --- | --- | --- |
-| [Q1_INPUT_FORMAT.md](Q1_INPUT_FORMAT.md) | Loading any swarm's logs | Decided: the Hugging Face AI Village layout is the default format, plus optional `reads.jsonl` and `reply_to_id`. `--village` option added. |
-| [Q2_CLAIM_MATCHING.md](Q2_CLAIM_MATCHING.md) | Matching reworded claims; are embeddings worthwhile? | Researched and tested: embeddings as one shortlist signal only; an LLM judge decides. |
-| [Q3_SPREAD_MODEL.md](Q3_SPREAD_MODEL.md) | Tracing every claim, per-agent timelines, link probabilities, copying versus independent discovery | Agreed in principle; design written. |
-| [Q4_FAIR_TEST.md](Q4_FAIR_TEST.md) | A fair test against a strong LLM | Design written for review; not run. |
+| [Q1_INPUT_FORMAT.md](Q1_INPUT_FORMAT.md) | Loading any swarm's logs | Decided: the Hugging Face AI Village layout is the default. Built: `--village`, `stemma validate`, `reads.jsonl` support, canary export to this layout with a round-trip test. |
+| [Q2_CLAIM_MATCHING.md](Q2_CLAIM_MATCHING.md) | Matching reworded claims; are embeddings worthwhile? | Researched and tested (4 experiments): embeddings are a weak signal here; exact matching plus an LLM judge is the recommended design. |
+| [Q3_SPREAD_MODEL.md](Q3_SPREAD_MODEL.md) | Tracing every claim, per-agent timelines, link probabilities, copying versus independent discovery | Design written; distinctive-detail markers prototyped (found a missed origin of the fake hash). |
+| [Q4_FAIR_TEST.md](Q4_FAIR_TEST.md) | A fair test against a strong LLM | Design written. Built: task packs, masking, own-seed mode, lenient key, Stemma answering packs. Found: the overnight score relied on answer-key hints (0.778 falls to about 0.58, or 0.40 masked), and the answer key itself misses some mentions. Analyst sessions not launched (needs go-ahead). |
+
+Also: [O3_GROUND_TRUTH_CHECK.md](O3_GROUND_TRUTH_CHECK.md), three re-derived o3 rows confirmed against the raw public API.

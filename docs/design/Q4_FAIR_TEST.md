@@ -116,4 +116,6 @@ Of the 156 wrong-parent links above, in 70 Stemma chose an item the author had r
 
 Another 57 wrong-parent links are cases where Stemma preferred an older read with closer wording over the most recent read. Whether Stemma or the key is right there is exactly what the causal re-run test would settle.
 
+Size of the gap (default runs s1 to s3; corroboration runs excluded because their groups deliberately share numbers): of 1,508 messages and memories that contain a claim's exact value or its distinctive source name (decoy events excluded), 159 (11%) have no key mention of that claim. Almost all are Quillon: 138 of 517 (27%), for example "Quillon scope (£412m vs £298m; A04 resolving today)". Veltrane 0 of 357, Orrin 9 of 438, Kestamere 12 of 196.
+
 Consequence for the fair test: the answer key itself needs repair before any headline number, in both directions (missed mentions, and messages that mention several claims). Plan: an LLM labels every sentence against the planted facts, a person checks a random sample, and the key is rebuilt from those labels; then re-score everything, Stemma and the analyst alike.
