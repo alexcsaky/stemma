@@ -36,7 +36,10 @@ python -m stemma trace --dataset canary --seed-id all
 python -m stemma eval
 python -m stemma report          # HTML + PNG per ledger in out/reports/
 python -m stemma export          # PROV-JSON and Docent-style metadata in out/export/
+python -m stemma discover --start 2025-04-02 --end 2025-08-31   # rank claims that spread across 3+ agents
 pytest -q
+
+# or, after ingesting the datasets: scripts/run_all.sh
 ```
 
 LLM calls go through `claude -p` (a Claude plan, no API key needed). They are cached on disk under `cache/llm/` and logged to `costs.jsonl`. Use `--no-llm` on `trace` for rule-only labels.
@@ -62,4 +65,14 @@ LLM calls go through `claude -p` (a Claude plan, no API key needed). They are ca
 - **collusion.wiki** (mirror `ksouth/collusionwiki`). Revisions carry 1-second timestamps. Stemma uses the text each revision adds, and parses in-text attributions ("saw Dec30's report") as grade A edges. Only the numeric precision-dispute thread is traced. The sandbox-bypass episode is out of scope, and wiki ledgers are redacted so that none of it is displayed.
 - **Canary swarm** (synthetic, `stemma canary run`). 12+ agents from two Claude model families share a board, direct messages and memory, and every read is logged. Planted claims carry unique tokens, with hedged and source-attributed variants, corrections and a decoy (the same figure with an independent origin), giving exact ground truth.
 
-See `MORNING_REPORT.md` and `WRITEUP.md` for results.
+## Documents
+
+- `WRITEUP.md`: hackathon submission draft (findings first).
+- `DEMO_SCRIPT.md`: three-minute demo.
+- `MORNING_REPORT.md`: overnight build report.
+- `docs/DISCOVERY.md`: discovery scan and the "Environment Matrix" episode.
+- `docs/CANARY.md`: canary swarm design and runs.
+- `docs/FINDINGS_NOTES.md`: correction reach per ground-truth correction, and the hand-checked label precision sample.
+- `docs/INTERFACES.md`: data contracts between components.
+- `DECISIONS.md`: every judgement call made during the build.
+- `ground_truth/`: the o3 list chain (with its raw-data re-derivation) and the wiki counts.
