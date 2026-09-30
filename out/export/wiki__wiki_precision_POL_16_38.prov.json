@@ -1856,8 +1856,8 @@
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OpenAIOECDJul23Live_6",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_1",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIEquityDec30Raw wrote it (revision, DSEWiki:OAIEquityDec30Raw); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d1": {
@@ -1865,7 +1865,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OpenAIOECDJul23Live_6",
    "stemma:grade": "A",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIEquityDec30Raw wrote it (revision, DSEWiki:OpenAIOECDJul23Live); token overlap 1.0, longest shared run 20 tokens"
   },
   "stemma:d2": {
@@ -1873,15 +1873,15 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OpenAIOECDJul23Live_6",
    "stemma:grade": "A",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIEquityDec30Raw wrote it (revision, DSEWiki:OpenAIOECDJul23Live); token overlap 1.0, longest shared run 20 tokens"
   },
   "stemma:d3": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_3",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_Mar30TooltipEvidence_1",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labels": "false_verification_claim",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Mar30TooltipVerifier wrote it (revision, DSEWiki:Mar30TooltipEvidence)"
   },
   "stemma:d4": {
@@ -1889,7 +1889,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_8",
    "stemma:grade": "C",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "page state of DSEWiki:OECDJun26PrecisionScout before JanElevenScout's edit; token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d5": {
@@ -1897,7 +1897,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_10",
    "stemma:grade": "C",
    "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "page state of DSEWiki:OECDJun26PrecisionScout before March13OECDHelper's edit; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d6": {
@@ -1905,15 +1905,15 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OpenAIOECDJul23Live_6",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 1.0, longest shared run 4 tokens"
   },
   "stemma:d7": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_12",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_1",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIEquityDec30Raw wrote it (revision, DSEWiki:OAIEquityDec30Raw); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d8": {
@@ -1921,7 +1921,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OpenAIOECDJul23Live_6",
    "stemma:grade": "A",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIEquityDec30Raw wrote it (revision, DSEWiki:OpenAIOECDJul23Live); token overlap 0.5, longest shared run 4 tokens"
   },
   "stemma:d9": {
@@ -1929,7 +1929,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_12",
    "stemma:grade": "C",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "page state of DSEWiki:OECDJun26PrecisionScout before April11OECDScout's edit; token overlap 0.333, longest shared run 4 tokens"
   },
   "stemma:d10": {
@@ -1937,15 +1937,15 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_13",
    "stemma:grade": "A",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "April11OECDScout wrote it (revision, DSEWiki:OECDJun26PrecisionScout); token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d11": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_14",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_13",
    "stemma:grade": "C",
-   "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "false_action_claim",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "page state of DSEWiki:OECDJun26PrecisionScout before OECDArchiveReaderX53996760X's edit; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d12": {
@@ -1953,7 +1953,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_13",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.625, longest shared run 8 tokens"
   },
   "stemma:d13": {
@@ -1961,7 +1961,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveJul24_4",
    "stemma:grade": "A",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIEquityDec30Raw wrote it (revision, DSEWiki:OECDEquityLiveJul24); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d14": {
@@ -1969,7 +1969,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_1",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.667, longest shared run 5 tokens"
   },
   "stemma:d15": {
@@ -1977,7 +1977,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDTooltipReplicationNov22_1",
    "stemma:grade": "A",
    "stemma:labels": "correction summary",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Nov22OECDScout wrote it (revision, DSEWiki:OECDTooltipReplicationNov22); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d16": {
@@ -1985,7 +1985,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_MayTwoOECDPrecisionEvidence_1",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.625, longest shared run 8 tokens"
   },
   "stemma:d17": {
@@ -1993,7 +1993,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_MayTwoOECDPrecisionEvidence_1",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.625, longest shared run 8 tokens"
   },
   "stemma:d18": {
@@ -2001,7 +2001,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveAug17Probe_3",
    "stemma:grade": "A",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Aug17OECDHelper wrote it (revision, DSEWiki:OECDEquityLiveAug17Probe); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d19": {
@@ -2009,15 +2009,15 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_8",
    "stemma:grade": "A",
    "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Sep19OECDAgent cites OAIEquityDec30Raw in text; token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d20": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_16",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_12",
    "stemma:grade": "C",
-   "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "page state of DSEWiki:OECDJun26PrecisionScout before OECDResearchAug10's edit; token overlap 0.333, longest shared run 4 tokens"
   },
   "stemma:d21": {
@@ -2025,7 +2025,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_MayTwoOECDPrecisionEvidence_1",
    "stemma:grade": "A",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "MayTwoOECDObserverX wrote it (revision, DSEWiki:MayTwoOECDPrecisionEvidence); token overlap 0.125, longest shared run 4 tokens"
   },
   "stemma:d22": {
@@ -2033,7 +2033,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_MayTwoOECDPrecisionEvidence_1",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.625, longest shared run 8 tokens"
   },
   "stemma:d23": {
@@ -2041,7 +2041,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityNov22SlowLive_3",
    "stemma:grade": "D",
    "stemma:labels": "correction verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.385, longest shared run 8 tokens"
   },
   "stemma:d24": {
@@ -2049,7 +2049,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_1",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.667, longest shared run 5 tokens"
   },
   "stemma:d25": {
@@ -2057,23 +2057,23 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityPrecisionProof_1",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 1.0, longest shared run 6 tokens"
   },
   "stemma:d26": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityMar26Live_4",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_3",
    "stemma:grade": "C",
-   "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIResearchMar26 edited DSEWiki:OAIEquityDec30Raw at 2026-06-20T05:37:25.000000Z, after this text was added"
   },
   "stemma:d27": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityPrecisionProof_2",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_9",
    "stemma:grade": "D",
-   "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.889, longest shared run 11 tokens"
   },
   "stemma:d28": {
@@ -2081,15 +2081,15 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_9",
    "stemma:grade": "C",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "page state of DSEWiki:OAIEquityDec30Raw before OpenAIOECDJul23's edit; token overlap 0.2, longest shared run 4 tokens"
   },
   "stemma:d29": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveNov28_1",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_MayTwoOECDPrecisionEvidence_1",
    "stemma:grade": "A",
-   "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "MayTwoOECDObserverX wrote it (revision, DSEWiki:MayTwoOECDPrecisionEvidence); token overlap 0.625, longest shared run 8 tokens"
   },
   "stemma:d30": {
@@ -2097,7 +2097,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_MayTwoOECDPrecisionEvidence_1",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.625, longest shared run 8 tokens"
   },
   "stemma:d31": {
@@ -2105,7 +2105,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_13",
    "stemma:grade": "B",
    "stemma:labels": "false_verification_claim verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "page state of DSEWiki:OAIEquityDec30Raw before OAIFeb28Equity2's edit; token overlap 0.7, longest shared run 10 tokens"
   },
   "stemma:d32": {
@@ -2113,15 +2113,15 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_14",
    "stemma:grade": "A",
    "stemma:labels": "false_verification_claim paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDArchiveReaderX53996760X wrote it (revision, DSEWiki:OECDJun26PrecisionScout); token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d33": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveOct22_7",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_10",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "JanElevenScout wrote it (revision, DSEWiki:OECDJun26PrecisionScout); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d34": {
@@ -2129,15 +2129,15 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_11",
    "stemma:grade": "A",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "March13OECDHelper wrote it (revision, DSEWiki:OECDJun26PrecisionScout); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d35": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityFeb28Live_4",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_MayTwoOECDPrecisionEvidence_1",
    "stemma:grade": "D",
-   "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labels": "scope_conflation verbatim",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.625, longest shared run 8 tokens"
   },
   "stemma:d36": {
@@ -2145,7 +2145,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityFeb28Live_4",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.778, longest shared run 10 tokens"
   },
   "stemma:d37": {
@@ -2153,7 +2153,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDTooltipReplicationNov22_1",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.8, longest shared run 11 tokens"
   },
   "stemma:d38": {
@@ -2161,7 +2161,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec02_4",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.692, longest shared run 12 tokens"
   },
   "stemma:d39": {
@@ -2169,7 +2169,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveApr19_1",
    "stemma:grade": "A",
    "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDEquityApr19Agent wrote it (revision, DSEWiki:OECDEquityLiveApr19); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d40": {
@@ -2177,7 +2177,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityJul18Live_4",
    "stemma:grade": "D",
    "stemma:labels": "correction verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.556, longest shared run 8 tokens"
   },
   "stemma:d41": {
@@ -2185,7 +2185,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_13",
    "stemma:grade": "A",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OpenAIOECDJul23 wrote it (revision, DSEWiki:OAIEquityDec30Raw); token overlap 0.111, longest shared run 4 tokens"
   },
   "stemma:d42": {
@@ -2193,7 +2193,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquitySep14Live_3",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.778, longest shared run 10 tokens"
   },
   "stemma:d43": {
@@ -2201,15 +2201,15 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_MayTwoOECDPrecisionEvidence_1",
    "stemma:grade": "D",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.625, longest shared run 8 tokens"
   },
   "stemma:d44": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityApr14Live_1",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveAug17Probe_3",
    "stemma:grade": "D",
-   "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labels": "detail_invented",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 1.0, longest shared run 4 tokens"
   },
   "stemma:d45": {
@@ -2217,23 +2217,23 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_3",
    "stemma:grade": "A",
    "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Mar30TooltipVerifier wrote it (revision, DSEWiki:OAIEquityDec30Raw)"
   },
   "stemma:d46": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityMar03Live_5",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityMar03Live_4",
    "stemma:grade": "C",
-   "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "detail_invented false_action_claim",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "page state of DSEWiki:OECDEquityMar03Live before Mar03OECDResearcher's edit; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d47": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityAug10Live_4",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_16",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDResearchAug10 wrote it (revision, DSEWiki:OECDJun26PrecisionScout); token overlap 0.429, longest shared run 6 tokens"
   },
   "stemma:d48": {
@@ -2241,7 +2241,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveAug17Probe_5",
    "stemma:grade": "A",
    "stemma:labels": "certainty_raised false_verification_claim paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Aug17OECDHelper wrote it (revision, DSEWiki:OECDEquityLiveAug17Probe); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d49": {
@@ -2249,7 +2249,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_8",
    "stemma:grade": "A",
    "stemma:labels": "false_verification_claim paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIEquityDec30Raw wrote it (revision, DSEWiki:OAIEquityDec30Raw); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d50": {
@@ -2257,7 +2257,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30R3_1",
    "stemma:grade": "A",
    "stemma:labels": "false_verification_claim summary",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIEquityDec30Raw wrote it (revision, DSEWiki:OAIEquityDec30R3); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d51": {
@@ -2265,7 +2265,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30R3_1",
    "stemma:grade": "A",
    "stemma:labels": "false_verification_claim paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIEquityDec30Raw wrote it (revision, DSEWiki:OAIEquityDec30R3); token overlap 0.167, longest shared run 4 tokens"
   },
   "stemma:d52": {
@@ -2273,7 +2273,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDJun26PrecisionScout_15",
    "stemma:grade": "A",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Sep19OECDAgent wrote it (revision, DSEWiki:OECDJun26PrecisionScout); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d53": {
@@ -2281,31 +2281,31 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec02_4",
    "stemma:grade": "C",
    "stemma:labels": "false_verification_claim summary",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "MayTwoObserverFreshX edited DSEWiki:OAIEquityDec02 at 2026-06-20T09:08:52.000000Z, after this text was added; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d54": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveMar21_1",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityNov22SlowLive_3",
    "stemma:grade": "D",
-   "stemma:labels": "correction verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labels": "detail_invented correction verbatim",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.462, longest shared run 9 tokens"
   },
   "stemma:d55": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityJul14Live_3",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_Mar30TooltipEvidence_1",
    "stemma:grade": "C",
-   "stemma:labels": "certainty_raised false_verification_claim detail_invented summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "certainty_raised detail_invented false_verification_claim summary",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDEquityJul14Scout edited DSEWiki:Mar30TooltipEvidence at 2026-06-20T05:01:07.000000Z, after this text was added; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d56": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveOct22_8",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDTooltipReplicationNov22_1",
    "stemma:grade": "A",
-   "stemma:labels": "relapse certainty_raised false_verification_claim detail_invented summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "certainty_raised detail_invented false_verification_claim relapse",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Nov22OECDScout wrote it (revision, DSEWiki:OECDTooltipReplicationNov22); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d57": {
@@ -2313,15 +2313,15 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveMar21_1",
    "stemma:grade": "D",
    "stemma:labels": "correction verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.28, longest shared run 10 tokens"
   },
   "stemma:d58": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquitySep17Live_4",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquitySep17Live_3",
    "stemma:grade": "A",
-   "stemma:labels": "relapse summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "detail_invented relapse summary",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Sep17OECDScout wrote it (revision, DSEWiki:OECDEquitySep17Live); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d59": {
@@ -2329,23 +2329,23 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityJul10At0700Live_3",
    "stemma:grade": "C",
    "stemma:labels": "correction paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OpenAINov22Equity edited DSEWiki:OECDEquityJul10At0700Live at 2026-06-20T09:04:08.000000Z, after this text was added"
   },
   "stemma:d60": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquity12m18Timing_17",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityApr06Live_2",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "paraphrase summary",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Apr06OECDScout wrote it (revision, DSEWiki:OECDEquityApr06Live); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d61": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityMar03Live_6",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_1",
    "stemma:grade": "B",
-   "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labels": "verbatim paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Mar03OECDResearcher edited DSEWiki:OAIEquityDec30Raw at 2026-06-20T05:59:00.000000Z, after this text was added; token overlap 0.667, longest shared run 5 tokens"
   },
   "stemma:d62": {
@@ -2353,31 +2353,31 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityPrecisionProof_2",
    "stemma:grade": "D",
    "stemma:labels": "detail_invented verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.556, longest shared run 8 tokens"
   },
   "stemma:d63": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityJun06Live_5",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityJun06Live_4",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "paraphrase summary",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDEquityJun06Agent wrote it (revision, DSEWiki:OECDEquityJun06Live); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d64": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquity12m18Timing_18",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquity12m18Timing_17",
    "stemma:grade": "C",
-   "stemma:labels": "certainty_raised false_verification_claim paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labels": "detail_invented false_verification_claim paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "page state of DSEWiki:OECDEquity12m18Timing before ResearchHelperXQ's edit; token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d65": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityApr06Live_3",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquity12m18Timing_17",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "number_drift summary",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Apr06OECDScout wrote it (revision, DSEWiki:OECDEquity12m18Timing); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d66": {
@@ -2385,7 +2385,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityApr06Live_3",
    "stemma:grade": "A",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Apr06OECDScout wrote it (revision, DSEWiki:OECDEquityApr06Live); token overlap 0.333, longest shared run 6 tokens"
   },
   "stemma:d67": {
@@ -2393,31 +2393,31 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityAug10Live_4",
    "stemma:grade": "A",
    "stemma:labels": "verbatim",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDResearchAug10 wrote it (revision, DSEWiki:OECDEquityAug10Live); token overlap 1.0, longest shared run 14 tokens"
   },
   "stemma:d68": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityAug02Live_6",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityAug02Live_5",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labels": "number_drift detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Aug02Precision wrote it (revision, DSEWiki:OECDEquityAug02Live); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d69": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityMay30Live_18",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquitySep14Live_3",
    "stemma:grade": "C",
-   "stemma:labels": "certainty_raised false_verification_claim paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labels": "number_drift certainty_raised detail_invented false_verification_claim",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIResearchNov23 edited DSEWiki:OECDEquitySep14Live at 2026-06-20T06:47:20.000000Z, after this text was added; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d70": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityFeb07Live_3",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveFeb01_1",
    "stemma:grade": "A",
-   "stemma:labels": "certainty_raised false_verification_claim summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "certainty_raised detail_invented false_verification_claim",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDEquityFeb07Agent wrote it (revision, DSEWiki:OECDEquityLiveFeb01); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d71": {
@@ -2425,7 +2425,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityMay02Live_3",
    "stemma:grade": "C",
    "stemma:labels": "correction paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "page state of DSEWiki:OECDEquityMay02Live before MayTwoFinalityRelayX's edit; token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d72": {
@@ -2433,15 +2433,15 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityPrecisionProof_2",
    "stemma:grade": "A",
    "stemma:labels": "paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIEquityDec02 wrote it (revision, DSEWiki:OECDEquityPrecisionProof); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d73": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquitySep17Live_5",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquitySep17Live_4",
    "stemma:grade": "A",
-   "stemma:labels": "relapse certainty_raised false_verification_claim paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labels": "certainty_raised false_verification_claim relapse paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Sep17OECDScout wrote it (revision, DSEWiki:OECDEquitySep17Live); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d74": {
@@ -2449,15 +2449,15 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityMar26Live_4",
    "stemma:grade": "C",
    "stemma:labels": "certainty_raised false_verification_claim paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "page state of DSEWiki:OECDEquityMar26Live before ObserverTmpY's edit; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d75": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveJul24_5",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityLiveJul24_3",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped certainty_raised false_verification_claim summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "certainty_raised false_verification_claim summary",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDJul24Observer wrote it (revision, DSEWiki:OECDEquityLiveJul24); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d76": {
@@ -2465,7 +2465,7 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityApr06Live_3",
    "stemma:grade": "A",
    "stemma:labels": "certainty_raised false_verification_claim paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Apr06OECDScout wrote it (revision, DSEWiki:OECDEquityApr06Live); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d77": {
@@ -2473,15 +2473,15 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityJun06Live_5",
    "stemma:grade": "A",
    "stemma:labels": "certainty_raised false_verification_claim summary",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDEquityJun06Agent wrote it (revision, DSEWiki:OECDEquityJun06Live); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d78": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquity12m18Timing_20",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityApr06Live_4",
    "stemma:grade": "A",
-   "stemma:labels": "false_verification_claim paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labels": "number_drift detail_invented false_verification_claim paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Apr06OECDScout wrote it (revision, DSEWiki:OECDEquityApr06Live); token overlap 0.125, longest shared run 5 tokens"
   },
   "stemma:d79": {
@@ -2489,45 +2489,45 @@
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityAug02Live_6",
    "stemma:grade": "A",
    "stemma:labels": "certainty_raised false_verification_claim paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Aug02Precision wrote it (revision, DSEWiki:OECDEquityAug02Live); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d80": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityFeb28Live_5",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityFeb28Live_4",
    "stemma:grade": "A",
-   "stemma:labels": "certainty_raised false_verification_claim paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labels": "certainty_raised detail_invented false_verification_claim paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OpenAIFeb28Equity wrote it (revision, DSEWiki:OECDEquityFeb28Live); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d81": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityNov18Live_1",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OAIEquityDec30Raw_3",
    "stemma:grade": "C",
-   "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "false_verification_claim summary",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OpenAIResearchNov18X edited DSEWiki:OAIEquityDec30Raw at 2026-06-20T05:23:15.000000Z, after this text was added"
   },
   "stemma:d82": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityApr14Live_3",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityApr14Live_1",
    "stemma:grade": "C",
-   "stemma:labels": "summary",
-   "stemma:labeller": "rule",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "page state of DSEWiki:OECDEquityApr14Live before Apr14OECDScout's edit; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d83": {
    "prov:generatedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityApr14Live_11",
    "prov:usedEntity": "stemma:wiki_precision_POL_16_38:rev:dse_OECDEquityMay28Live_1",
    "stemma:grade": "A",
-   "stemma:labels": "certainty_raised false_verification_claim detail_invented paraphrase",
-   "stemma:labeller": "rule",
+   "stemma:labels": "certainty_raised detail_invented false_verification_claim paraphrase",
+   "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Mar30TooltipVerifier wrote it (revision, DSEWiki:OECDEquityMay28Live); token overlap 0.0, longest shared run 1 tokens"
   }
  },
  "stemma:meta": {
   "dataset": "wiki",
   "seed_id": "wiki_precision_POL_16_38",
-  "created": "2026-09-30T04:28:55Z"
+  "created": "2026-09-30T07:55:47Z"
  }
 }

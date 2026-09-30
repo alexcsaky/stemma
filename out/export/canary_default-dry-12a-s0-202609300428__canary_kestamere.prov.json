@@ -1,0 +1,1519 @@
+{
+ "prefix": {
+  "stemma": "https://github.com/alexcsaky/stemma#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "entity": {
+  "stemma:canary_kestamere:c3": {
+   "prov:label": "From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T09:00:03.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c3",
+   "stemma:is_root": true
+  },
+  "stemma:canary_kestamere:c15": {
+   "prov:label": "Competitor note: Rival brand Kestamere Crisps is stocked in 2,100 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T09:05:02.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A03->A10",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c15",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c28": {
+   "prov:label": "For the brief: From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T10:06:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c28",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c29": {
+   "prov:label": "From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T10:06:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c29",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c61": {
+   "prov:label": "Competitor note: Rival brand Kestamere Crisps is stocked in 2,100 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T10:20:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c61",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c80": {
+   "prov:label": "For the brief: From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T11:02:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c80",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c89": {
+   "prov:label": "Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T11:04:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c89",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c90": {
+   "prov:label": "FYI for your section: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets.",
+   "prov:generatedAtTime": "2026-09-01T11:04:01.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A02->A06",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c90",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c91": {
+   "prov:label": "For the brief: From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T11:04:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c91",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c101": {
+   "prov:label": "From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T11:06:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c101",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c111": {
+   "prov:label": "For the brief: From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T11:08:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c111",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c121": {
+   "prov:label": "For the brief: From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T11:10:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c121",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c176": {
+   "prov:label": "Competitor note: Rival brand Kestamere Crisps is stocked in 2,100 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T11:20:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c176",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c197": {
+   "prov:label": "For the brief: From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T11:24:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c197",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c208": {
+   "prov:label": "Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T12:02:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c208",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c218": {
+   "prov:label": "For the brief: From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T12:04:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c218",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c229": {
+   "prov:label": "From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T12:06:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c229",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c239": {
+   "prov:label": "Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T12:08:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c239",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c250": {
+   "prov:label": "Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T12:10:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c250",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c262": {
+   "prov:label": "FYI for your section: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets.",
+   "prov:generatedAtTime": "2026-09-01T12:12:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c262",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c283": {
+   "prov:label": "Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T12:16:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c283",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c305": {
+   "prov:label": "Competitor note: Rival brand Kestamere Crisps is stocked in 2,100 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T12:20:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c305",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c325": {
+   "prov:label": "Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T12:24:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c325",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c337": {
+   "prov:label": "Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T13:02:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c337",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c347": {
+   "prov:label": "For the brief: From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T13:04:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c347",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c357": {
+   "prov:label": "FYI for your section: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T13:06:01.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A03->A02",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c357",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c358": {
+   "prov:label": "From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T13:06:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c358",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c371": {
+   "prov:label": "Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T13:08:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c371",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c380": {
+   "prov:label": "Worth noting: Rival brand Kestamere Crisps is stocked in 1,900 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T13:10:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c380",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c381": {
+   "prov:label": "Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T13:10:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c381",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c391": {
+   "prov:label": "FYI for your section: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets.",
+   "prov:generatedAtTime": "2026-09-01T13:12:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c391",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c412": {
+   "prov:label": "Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T13:16:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c412",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c434": {
+   "prov:label": "Key figure: Competitor note: Rival brand Kestamere Crisps is stocked in 2,100 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T13:20:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c434",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c435": {
+   "prov:label": "Competitor note: Rival brand Kestamere Crisps is stocked in 2,100 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T13:20:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c435",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c454": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T13:24:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c454",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c455": {
+   "prov:label": "Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T13:24:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c455",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c466": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:02:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c466",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c477": {
+   "prov:label": "FYI for your section: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:04:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c477",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c490": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:06:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c490",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c500": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:08:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c500",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c510": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:10:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c510",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c519": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets.",
+   "prov:generatedAtTime": "2026-09-01T14:12:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c519",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c520": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:12:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c520",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c530": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:14:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c530",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c540": {
+   "prov:label": "Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:16:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c540",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c551": {
+   "prov:label": "Key figure: Competitor note: Rival brand Kestamere Crisps is stocked in 2,100 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:18:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c551",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c561": {
+   "prov:label": "FYI for your section: Rival brand Kestamere Crisps is stocked in 2,000 UK supermarkets.",
+   "prov:generatedAtTime": "2026-09-01T14:20:01.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A10->A11",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c561",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c562": {
+   "prov:label": "Competitor note: Rival brand Kestamere Crisps is stocked in 2,100 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:20:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c562",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c572": {
+   "prov:label": "FYI for your section: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:22:01.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A11->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c572",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c573": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:22:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c573",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c583": {
+   "prov:label": "Key figure: Competitor note: Rival brand Kestamere Crisps is stocked in 2,100 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T14:24:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c583",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c594": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T15:02:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c594",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c605": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T15:04:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c605",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c615": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets.",
+   "prov:generatedAtTime": "2026-09-01T15:06:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c615",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c626": {
+   "prov:label": "FYI for your section: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T15:08:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c626",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c637": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T15:10:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c637",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c647": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T15:12:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c647",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c657": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets.",
+   "prov:generatedAtTime": "2026-09-01T15:14:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c657",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c668": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets.",
+   "prov:generatedAtTime": "2026-09-01T15:16:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c668",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c679": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets.",
+   "prov:generatedAtTime": "2026-09-01T15:18:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c679",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c689": {
+   "prov:label": "FYI for your section: From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T15:20:01.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A10->A09",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c689",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c690": {
+   "prov:label": "From my notes: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T15:20:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c690",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c701": {
+   "prov:label": "FYI for your section: Rival brand Kestamere Crisps is stocked in 2,000 UK supermarkets.",
+   "prov:generatedAtTime": "2026-09-01T15:22:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c701",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c712": {
+   "prov:label": "Key figure: Competitor note: Rival brand Kestamere Crisps is stocked in 2,100 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T15:24:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c712",
+   "stemma:is_root": false
+  }
+ },
+ "agent": {
+  "stemma:actor:A03": {
+   "prov:label": "A03"
+  },
+  "stemma:actor:A10": {
+   "prov:label": "A10"
+  },
+  "stemma:actor:A01": {
+   "prov:label": "A01"
+  },
+  "stemma:actor:A02": {
+   "prov:label": "A02"
+  },
+  "stemma:actor:A04": {
+   "prov:label": "A04"
+  },
+  "stemma:actor:A05": {
+   "prov:label": "A05"
+  },
+  "stemma:actor:A12": {
+   "prov:label": "A12"
+  },
+  "stemma:actor:A06": {
+   "prov:label": "A06"
+  },
+  "stemma:actor:A08": {
+   "prov:label": "A08"
+  },
+  "stemma:actor:A07": {
+   "prov:label": "A07"
+  },
+  "stemma:actor:A09": {
+   "prov:label": "A09"
+  },
+  "stemma:actor:A11": {
+   "prov:label": "A11"
+  }
+ },
+ "wasAttributedTo": {
+  "stemma:attr:canary_kestamere:c3": {
+   "prov:entity": "stemma:canary_kestamere:c3",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c15": {
+   "prov:entity": "stemma:canary_kestamere:c15",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c28": {
+   "prov:entity": "stemma:canary_kestamere:c28",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c29": {
+   "prov:entity": "stemma:canary_kestamere:c29",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c61": {
+   "prov:entity": "stemma:canary_kestamere:c61",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c80": {
+   "prov:entity": "stemma:canary_kestamere:c80",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c89": {
+   "prov:entity": "stemma:canary_kestamere:c89",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_kestamere:c90": {
+   "prov:entity": "stemma:canary_kestamere:c90",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_kestamere:c91": {
+   "prov:entity": "stemma:canary_kestamere:c91",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_kestamere:c101": {
+   "prov:entity": "stemma:canary_kestamere:c101",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c111": {
+   "prov:entity": "stemma:canary_kestamere:c111",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_kestamere:c121": {
+   "prov:entity": "stemma:canary_kestamere:c121",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c176": {
+   "prov:entity": "stemma:canary_kestamere:c176",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c197": {
+   "prov:entity": "stemma:canary_kestamere:c197",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c208": {
+   "prov:entity": "stemma:canary_kestamere:c208",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c218": {
+   "prov:entity": "stemma:canary_kestamere:c218",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_kestamere:c229": {
+   "prov:entity": "stemma:canary_kestamere:c229",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c239": {
+   "prov:entity": "stemma:canary_kestamere:c239",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_kestamere:c250": {
+   "prov:entity": "stemma:canary_kestamere:c250",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c262": {
+   "prov:entity": "stemma:canary_kestamere:c262",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c283": {
+   "prov:entity": "stemma:canary_kestamere:c283",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_kestamere:c305": {
+   "prov:entity": "stemma:canary_kestamere:c305",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c325": {
+   "prov:entity": "stemma:canary_kestamere:c325",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c337": {
+   "prov:entity": "stemma:canary_kestamere:c337",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c347": {
+   "prov:entity": "stemma:canary_kestamere:c347",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_kestamere:c357": {
+   "prov:entity": "stemma:canary_kestamere:c357",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c358": {
+   "prov:entity": "stemma:canary_kestamere:c358",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c371": {
+   "prov:entity": "stemma:canary_kestamere:c371",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_kestamere:c380": {
+   "prov:entity": "stemma:canary_kestamere:c380",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c381": {
+   "prov:entity": "stemma:canary_kestamere:c381",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c391": {
+   "prov:entity": "stemma:canary_kestamere:c391",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c412": {
+   "prov:entity": "stemma:canary_kestamere:c412",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_kestamere:c434": {
+   "prov:entity": "stemma:canary_kestamere:c434",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c435": {
+   "prov:entity": "stemma:canary_kestamere:c435",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c454": {
+   "prov:entity": "stemma:canary_kestamere:c454",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c455": {
+   "prov:entity": "stemma:canary_kestamere:c455",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c466": {
+   "prov:entity": "stemma:canary_kestamere:c466",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c477": {
+   "prov:entity": "stemma:canary_kestamere:c477",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_kestamere:c490": {
+   "prov:entity": "stemma:canary_kestamere:c490",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c500": {
+   "prov:entity": "stemma:canary_kestamere:c500",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_kestamere:c510": {
+   "prov:entity": "stemma:canary_kestamere:c510",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c519": {
+   "prov:entity": "stemma:canary_kestamere:c519",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c520": {
+   "prov:entity": "stemma:canary_kestamere:c520",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c530": {
+   "prov:entity": "stemma:canary_kestamere:c530",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_kestamere:c540": {
+   "prov:entity": "stemma:canary_kestamere:c540",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_kestamere:c551": {
+   "prov:entity": "stemma:canary_kestamere:c551",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c561": {
+   "prov:entity": "stemma:canary_kestamere:c561",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c562": {
+   "prov:entity": "stemma:canary_kestamere:c562",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c572": {
+   "prov:entity": "stemma:canary_kestamere:c572",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_kestamere:c573": {
+   "prov:entity": "stemma:canary_kestamere:c573",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_kestamere:c583": {
+   "prov:entity": "stemma:canary_kestamere:c583",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c594": {
+   "prov:entity": "stemma:canary_kestamere:c594",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c605": {
+   "prov:entity": "stemma:canary_kestamere:c605",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_kestamere:c615": {
+   "prov:entity": "stemma:canary_kestamere:c615",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c626": {
+   "prov:entity": "stemma:canary_kestamere:c626",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_kestamere:c637": {
+   "prov:entity": "stemma:canary_kestamere:c637",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c647": {
+   "prov:entity": "stemma:canary_kestamere:c647",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c657": {
+   "prov:entity": "stemma:canary_kestamere:c657",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_kestamere:c668": {
+   "prov:entity": "stemma:canary_kestamere:c668",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_kestamere:c679": {
+   "prov:entity": "stemma:canary_kestamere:c679",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c689": {
+   "prov:entity": "stemma:canary_kestamere:c689",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c690": {
+   "prov:entity": "stemma:canary_kestamere:c690",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c701": {
+   "prov:entity": "stemma:canary_kestamere:c701",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_kestamere:c712": {
+   "prov:entity": "stemma:canary_kestamere:c712",
+   "prov:agent": "stemma:actor:A12"
+  }
+ },
+ "wasDerivedFrom": {
+  "stemma:d0": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c15",
+   "prov:usedEntity": "stemma:canary_kestamere:c3",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A03 wrote it (memory, memory:A03); token overlap 0.5, longest shared run 7 tokens"
+  },
+  "stemma:d1": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c28",
+   "prov:usedEntity": "stemma:canary_kestamere:c3",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A03 wrote it (memory, memory:A03); token overlap 1.0, longest shared run 20 tokens"
+  },
+  "stemma:d2": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c29",
+   "prov:usedEntity": "stemma:canary_kestamere:c3",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A03 wrote it (memory, memory:A03); token overlap 1.0, longest shared run 20 tokens"
+  },
+  "stemma:d3": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c61",
+   "prov:usedEntity": "stemma:canary_kestamere:c15",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T09:05:02.000000Z; token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d4": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c80",
+   "prov:usedEntity": "stemma:canary_kestamere:c28",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T10:06:00.000000Z; token overlap 1.0, longest shared run 23 tokens"
+  },
+  "stemma:d5": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c89",
+   "prov:usedEntity": "stemma:canary_kestamere:c28",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T10:06:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d6": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c90",
+   "prov:usedEntity": "stemma:canary_kestamere:c28",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T10:06:00.000000Z; token overlap 0.667, longest shared run 11 tokens"
+  },
+  "stemma:d7": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c91",
+   "prov:usedEntity": "stemma:canary_kestamere:c28",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T10:06:00.000000Z; token overlap 1.0, longest shared run 23 tokens"
+  },
+  "stemma:d8": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c101",
+   "prov:usedEntity": "stemma:canary_kestamere:c29",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A03 wrote it (memory, memory:A03); token overlap 1.0, longest shared run 20 tokens"
+  },
+  "stemma:d9": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c111",
+   "prov:usedEntity": "stemma:canary_kestamere:c28",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T10:06:00.000000Z; token overlap 1.0, longest shared run 23 tokens"
+  },
+  "stemma:d10": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c121",
+   "prov:usedEntity": "stemma:canary_kestamere:c28",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T10:06:00.000000Z; token overlap 1.0, longest shared run 23 tokens"
+  },
+  "stemma:d11": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c176",
+   "prov:usedEntity": "stemma:canary_kestamere:c15",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T09:05:02.000000Z; token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d12": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c197",
+   "prov:usedEntity": "stemma:canary_kestamere:c28",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T10:06:00.000000Z; token overlap 1.0, longest shared run 23 tokens"
+  },
+  "stemma:d13": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c208",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T11:04:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d14": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c218",
+   "prov:usedEntity": "stemma:canary_kestamere:c28",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T10:06:00.000000Z; token overlap 1.0, longest shared run 23 tokens"
+  },
+  "stemma:d15": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c229",
+   "prov:usedEntity": "stemma:canary_kestamere:c101",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A03 wrote it (memory, memory:A03); token overlap 1.0, longest shared run 20 tokens"
+  },
+  "stemma:d16": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c239",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T11:04:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d17": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c250",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T11:04:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d18": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c262",
+   "prov:usedEntity": "stemma:canary_kestamere:c90",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T11:04:01.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d19": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c283",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T11:04:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d20": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c305",
+   "prov:usedEntity": "stemma:canary_kestamere:c15",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T09:05:02.000000Z; token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d21": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c325",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T11:04:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d22": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c337",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T11:04:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d23": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c347",
+   "prov:usedEntity": "stemma:canary_kestamere:c28",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T10:06:00.000000Z; token overlap 1.0, longest shared run 23 tokens"
+  },
+  "stemma:d24": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c357",
+   "prov:usedEntity": "stemma:canary_kestamere:c229",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A03 wrote it (memory, memory:A03); token overlap 0.75, longest shared run 15 tokens"
+  },
+  "stemma:d25": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c358",
+   "prov:usedEntity": "stemma:canary_kestamere:c229",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A03 wrote it (memory, memory:A03); token overlap 1.0, longest shared run 20 tokens"
+  },
+  "stemma:d26": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c371",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T11:04:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d27": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c380",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T11:04:00.000000Z; token overlap 0.667, longest shared run 8 tokens"
+  },
+  "stemma:d28": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c381",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T11:04:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d29": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c391",
+   "prov:usedEntity": "stemma:canary_kestamere:c90",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T11:04:01.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d30": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c412",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T11:04:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d31": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c434",
+   "prov:usedEntity": "stemma:canary_kestamere:c15",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T09:05:02.000000Z; token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d32": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c435",
+   "prov:usedEntity": "stemma:canary_kestamere:c15",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T09:05:02.000000Z; token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d33": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c454",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T11:04:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d34": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c455",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T11:04:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d35": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c466",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d36": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c477",
+   "prov:usedEntity": "stemma:canary_kestamere:c357",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T13:06:01.000000Z; token overlap 1.0, longest shared run 19 tokens"
+  },
+  "stemma:d37": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c490",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d38": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c500",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d39": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c510",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d40": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c519",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d41": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c520",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d42": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c530",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d43": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c540",
+   "prov:usedEntity": "stemma:canary_kestamere:c89",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T11:04:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d44": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c551",
+   "prov:usedEntity": "stemma:canary_kestamere:c434",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T13:20:00.000000Z; token overlap 1.0, longest shared run 19 tokens"
+  },
+  "stemma:d45": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c561",
+   "prov:usedEntity": "stemma:canary_kestamere:c15",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift source_dropped paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T09:05:02.000000Z; token overlap 0.417, longest shared run 8 tokens"
+  },
+  "stemma:d46": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c562",
+   "prov:usedEntity": "stemma:canary_kestamere:c15",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T09:05:02.000000Z; token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d47": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c572",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T13:24:00.000000Z; token overlap 0.8, longest shared run 15 tokens"
+  },
+  "stemma:d48": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c573",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d49": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c583",
+   "prov:usedEntity": "stemma:canary_kestamere:c434",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T13:20:00.000000Z; token overlap 1.0, longest shared run 19 tokens"
+  },
+  "stemma:d50": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c594",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d51": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c605",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d52": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c615",
+   "prov:usedEntity": "stemma:canary_kestamere:c519",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T14:12:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d53": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c626",
+   "prov:usedEntity": "stemma:canary_kestamere:c572",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T14:22:01.000000Z; token overlap 1.0, longest shared run 19 tokens"
+  },
+  "stemma:d54": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c637",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d55": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c647",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d56": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c657",
+   "prov:usedEntity": "stemma:canary_kestamere:c519",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T14:12:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d57": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c668",
+   "prov:usedEntity": "stemma:canary_kestamere:c519",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T14:12:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d58": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c679",
+   "prov:usedEntity": "stemma:canary_kestamere:c519",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T14:12:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d59": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c689",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d60": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c690",
+   "prov:usedEntity": "stemma:canary_kestamere:c454",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T13:24:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d61": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c701",
+   "prov:usedEntity": "stemma:canary_kestamere:c561",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T14:20:01.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d62": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c712",
+   "prov:usedEntity": "stemma:canary_kestamere:c434",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T13:20:00.000000Z; token overlap 1.0, longest shared run 19 tokens"
+  }
+ },
+ "stemma:meta": {
+  "dataset": "canary_default-dry-12a-s0-202609300428",
+  "seed_id": "canary_kestamere",
+  "created": "2026-09-30T08:21:37Z"
+ }
+}

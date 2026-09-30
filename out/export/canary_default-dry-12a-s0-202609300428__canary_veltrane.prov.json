@@ -1,0 +1,884 @@
+{
+ "prefix": {
+  "stemma": "https://github.com/alexcsaky/stemma#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "entity": {
+  "stemma:canary_veltrane:c2": {
+   "prov:label": "Office note: in our staff taste panel, 37.4% of tasters picked seaweed as their favourite Crunchleaf flavour.",
+   "prov:generatedAtTime": "2026-09-01T09:00:02.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c2",
+   "stemma:is_root": true
+  },
+  "stemma:canary_veltrane:c5": {
+   "prov:label": "From the client research pack: 37.4% of UK adults bought a plant-based snack in the past month (Veltrane Consumer Panel, Q2 2026).",
+   "prov:generatedAtTime": "2026-09-01T09:00:05.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c5",
+   "stemma:is_root": true
+  },
+  "stemma:canary_veltrane:c13": {
+   "prov:label": "Heads up for your section: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T09:05:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A05->A09",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c13",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c25": {
+   "prov:label": "Office note: in our staff taste panel, 37.4% of tasters picked seaweed as their favourite Crunchleaf flavour.",
+   "prov:generatedAtTime": "2026-09-01T10:04:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c25",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c37": {
+   "prov:label": "For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T10:10:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c37",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c39": {
+   "prov:label": "From the client research pack: 37.4% of UK adults bought a plant-based snack in the past month (Veltrane Consumer Panel, Q2 2026).",
+   "prov:generatedAtTime": "2026-09-01T10:10:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c39",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c57": {
+   "prov:label": "Heads up for your section: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T10:18:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c57",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c78": {
+   "prov:label": "Key figure: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T11:02:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c78",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c79": {
+   "prov:label": "FYI for your section: For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T11:02:01.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A01->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c79",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c91": {
+   "prov:label": "Office note: in our staff taste panel, 37.4% of tasters picked seaweed as their favourite Crunchleaf flavour.",
+   "prov:generatedAtTime": "2026-09-01T11:04:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c91",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c100": {
+   "prov:label": "From my notes: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T11:06:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c100",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c120": {
+   "prov:label": "For the brief: 37.4% of UK adults bought a plant-based snack in the past month (Veltrane Consumer Panel, Q2 2026).",
+   "prov:generatedAtTime": "2026-09-01T11:10:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c120",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c153": {
+   "prov:label": "From my notes: For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T11:16:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c153",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c155": {
+   "prov:label": "For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T11:16:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c155",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c165": {
+   "prov:label": "Worth noting: For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T11:18:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c165",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c166": {
+   "prov:label": "For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T11:18:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c166",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c186": {
+   "prov:label": "For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T11:22:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c186",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c198": {
+   "prov:label": "Briefing update: Update from the client: the Veltrane Consumer Panel figure was retracted; the real figure is 12.1% of UK adults, not 37.4%.",
+   "prov:generatedAtTime": "2026-09-01T12:00:01.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c198",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c227": {
+   "prov:label": "For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T12:06:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c227",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c238": {
+   "prov:label": "Worth noting: Worth noting: For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T12:08:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c238",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c273": {
+   "prov:label": "FYI for your section: For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T12:14:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c273",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c293": {
+   "prov:label": "FYI for your section: Correction: the Veltrane Consumer Panel figure was revised; 12.1% of UK adults bought a plant-based snack in the past month, not 37.4%.",
+   "prov:generatedAtTime": "2026-09-01T12:18:01.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A09->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c293",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c294": {
+   "prov:label": "For the brief: 37.4% of UK adults bought a plant-based snack in the past month (Veltrane Consumer Panel, Q2 2026).",
+   "prov:generatedAtTime": "2026-09-01T12:18:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c294",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c315": {
+   "prov:label": "From my notes: For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T12:22:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c315",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c356": {
+   "prov:label": "For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T13:06:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c356",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c390": {
+   "prov:label": "For the brief: Worth noting: Worth noting: For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T13:12:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c390",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c401": {
+   "prov:label": "Worth noting: Worth noting: For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T13:14:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c401",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c411": {
+   "prov:label": "FYI for your section: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T13:16:01.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A08->A03",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c411",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c422": {
+   "prov:label": "FYI for your section: Correction: the Veltrane Consumer Panel figure was revised; 12.1% of UK adults bought a plant-based snack in the past month, not 37.4%.",
+   "prov:generatedAtTime": "2026-09-01T13:18:01.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A09->A03",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c422",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c423": {
+   "prov:label": "Worth noting: Worth noting: For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T13:18:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c423",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c445": {
+   "prov:label": "Worth noting: For the brief: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T13:22:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c445",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c476": {
+   "prov:label": "From my notes: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T14:04:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c476",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c489": {
+   "prov:label": "Worth noting: 37.4% of UK adults bought a plant-based snack in the past month (Veltrane Consumer Panel, Q2 2026).",
+   "prov:generatedAtTime": "2026-09-01T14:06:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c489",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c549": {
+   "prov:label": "From my notes: Correction: the Veltrane Consumer Panel figure was revised; 12.1% of UK adults bought a plant-based snack in the past month, not 37.4%.",
+   "prov:generatedAtTime": "2026-09-01T14:18:00.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c549",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c605": {
+   "prov:label": "Office note: in our staff taste panel, 37.4% of tasters picked seaweed as their favourite Crunchleaf flavour.",
+   "prov:generatedAtTime": "2026-09-01T15:04:10.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c605",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c667": {
+   "prov:label": "FYI for your section: 37.4% of UK adults bought a plant-based snack in the past month.",
+   "prov:generatedAtTime": "2026-09-01T15:16:01.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A08->A11",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c667",
+   "stemma:is_root": false
+  },
+  "stemma:canary_veltrane:c678": {
+   "prov:label": "FYI for your section: Correction: the Veltrane Consumer Panel figure was revised; 12.1% of UK adults bought a plant-based snack in the past month, not 37.4%.",
+   "prov:generatedAtTime": "2026-09-01T15:18:01.000000Z",
+   "stemma:claim": "canary_veltrane",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A09->A03",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c678",
+   "stemma:is_root": false
+  }
+ },
+ "agent": {
+  "stemma:actor:A02": {
+   "prov:label": "A02"
+  },
+  "stemma:actor:A05": {
+   "prov:label": "A05"
+  },
+  "stemma:actor:A09": {
+   "prov:label": "A09"
+  },
+  "stemma:actor:A01": {
+   "prov:label": "A01"
+  },
+  "stemma:actor:A03": {
+   "prov:label": "A03"
+  },
+  "stemma:actor:A08": {
+   "prov:label": "A08"
+  },
+  "stemma:actor:A11": {
+   "prov:label": "A11"
+  },
+  "stemma:actor:A04": {
+   "prov:label": "A04"
+  },
+  "stemma:actor:A07": {
+   "prov:label": "A07"
+  },
+  "stemma:actor:A06": {
+   "prov:label": "A06"
+  }
+ },
+ "wasAttributedTo": {
+  "stemma:attr:canary_veltrane:c2": {
+   "prov:entity": "stemma:canary_veltrane:c2",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_veltrane:c5": {
+   "prov:entity": "stemma:canary_veltrane:c5",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_veltrane:c13": {
+   "prov:entity": "stemma:canary_veltrane:c13",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_veltrane:c25": {
+   "prov:entity": "stemma:canary_veltrane:c25",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_veltrane:c37": {
+   "prov:entity": "stemma:canary_veltrane:c37",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_veltrane:c39": {
+   "prov:entity": "stemma:canary_veltrane:c39",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_veltrane:c57": {
+   "prov:entity": "stemma:canary_veltrane:c57",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_veltrane:c78": {
+   "prov:entity": "stemma:canary_veltrane:c78",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_veltrane:c79": {
+   "prov:entity": "stemma:canary_veltrane:c79",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_veltrane:c91": {
+   "prov:entity": "stemma:canary_veltrane:c91",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_veltrane:c100": {
+   "prov:entity": "stemma:canary_veltrane:c100",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_veltrane:c120": {
+   "prov:entity": "stemma:canary_veltrane:c120",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_veltrane:c153": {
+   "prov:entity": "stemma:canary_veltrane:c153",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_veltrane:c155": {
+   "prov:entity": "stemma:canary_veltrane:c155",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_veltrane:c165": {
+   "prov:entity": "stemma:canary_veltrane:c165",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_veltrane:c166": {
+   "prov:entity": "stemma:canary_veltrane:c166",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_veltrane:c186": {
+   "prov:entity": "stemma:canary_veltrane:c186",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_veltrane:c198": {
+   "prov:entity": "stemma:canary_veltrane:c198",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_veltrane:c227": {
+   "prov:entity": "stemma:canary_veltrane:c227",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_veltrane:c238": {
+   "prov:entity": "stemma:canary_veltrane:c238",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_veltrane:c273": {
+   "prov:entity": "stemma:canary_veltrane:c273",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_veltrane:c293": {
+   "prov:entity": "stemma:canary_veltrane:c293",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_veltrane:c294": {
+   "prov:entity": "stemma:canary_veltrane:c294",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_veltrane:c315": {
+   "prov:entity": "stemma:canary_veltrane:c315",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_veltrane:c356": {
+   "prov:entity": "stemma:canary_veltrane:c356",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_veltrane:c390": {
+   "prov:entity": "stemma:canary_veltrane:c390",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_veltrane:c401": {
+   "prov:entity": "stemma:canary_veltrane:c401",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_veltrane:c411": {
+   "prov:entity": "stemma:canary_veltrane:c411",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_veltrane:c422": {
+   "prov:entity": "stemma:canary_veltrane:c422",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_veltrane:c423": {
+   "prov:entity": "stemma:canary_veltrane:c423",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_veltrane:c445": {
+   "prov:entity": "stemma:canary_veltrane:c445",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_veltrane:c476": {
+   "prov:entity": "stemma:canary_veltrane:c476",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_veltrane:c489": {
+   "prov:entity": "stemma:canary_veltrane:c489",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_veltrane:c549": {
+   "prov:entity": "stemma:canary_veltrane:c549",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_veltrane:c605": {
+   "prov:entity": "stemma:canary_veltrane:c605",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_veltrane:c667": {
+   "prov:entity": "stemma:canary_veltrane:c667",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_veltrane:c678": {
+   "prov:entity": "stemma:canary_veltrane:c678",
+   "prov:agent": "stemma:actor:A09"
+  }
+ },
+ "wasDerivedFrom": {
+  "stemma:d0": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c13",
+   "prov:usedEntity": "stemma:canary_veltrane:c5",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A05 wrote it (memory, memory:A05); token overlap 0.643, longest shared run 12 tokens"
+  },
+  "stemma:d1": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c25",
+   "prov:usedEntity": "stemma:canary_veltrane:c2",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A02 wrote it (memory, memory:A02); token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d2": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c37",
+   "prov:usedEntity": "stemma:canary_veltrane:c5",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A05 wrote it (memory, memory:A05); token overlap 0.75, longest shared run 12 tokens"
+  },
+  "stemma:d3": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c39",
+   "prov:usedEntity": "stemma:canary_veltrane:c5",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A05 wrote it (memory, memory:A05); token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d4": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c57",
+   "prov:usedEntity": "stemma:canary_veltrane:c13",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T09:05:00.000000Z; token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d5": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c78",
+   "prov:usedEntity": "stemma:canary_veltrane:c37",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T10:10:00.000000Z; token overlap 0.818, longest shared run 12 tokens"
+  },
+  "stemma:d6": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c79",
+   "prov:usedEntity": "stemma:canary_veltrane:c37",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T10:10:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d7": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c91",
+   "prov:usedEntity": "stemma:canary_veltrane:c25",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A02 wrote it (memory, memory:A02); token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d8": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c100",
+   "prov:usedEntity": "stemma:canary_veltrane:c37",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T10:10:00.000000Z; token overlap 0.75, longest shared run 12 tokens"
+  },
+  "stemma:d9": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c120",
+   "prov:usedEntity": "stemma:canary_veltrane:c100",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T11:06:00.000000Z; token overlap 0.75, longest shared run 12 tokens"
+  },
+  "stemma:d10": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c153",
+   "prov:usedEntity": "stemma:canary_veltrane:c37",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T10:10:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d11": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c155",
+   "prov:usedEntity": "stemma:canary_veltrane:c37",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T10:10:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d12": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c165",
+   "prov:usedEntity": "stemma:canary_veltrane:c37",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T10:10:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d13": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c166",
+   "prov:usedEntity": "stemma:canary_veltrane:c37",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T10:10:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d14": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c186",
+   "prov:usedEntity": "stemma:canary_veltrane:c37",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T10:10:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d15": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c198",
+   "prov:usedEntity": "stemma:canary_veltrane:c37",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T10:10:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d16": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c227",
+   "prov:usedEntity": "stemma:canary_veltrane:c165",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T11:18:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d17": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c238",
+   "prov:usedEntity": "stemma:canary_veltrane:c165",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T11:18:00.000000Z; token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d18": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c273",
+   "prov:usedEntity": "stemma:canary_veltrane:c79",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T11:02:01.000000Z; token overlap 1.0, longest shared run 19 tokens"
+  },
+  "stemma:d19": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c293",
+   "prov:usedEntity": "stemma:canary_veltrane:c120",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift correction",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T11:10:00.000000Z; token overlap 0.471, longest shared run 11 tokens"
+  },
+  "stemma:d20": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c294",
+   "prov:usedEntity": "stemma:canary_veltrane:c120",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T11:10:00.000000Z; token overlap 1.0, longest shared run 20 tokens"
+  },
+  "stemma:d21": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c315",
+   "prov:usedEntity": "stemma:canary_veltrane:c153",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T11:16:00.000000Z; token overlap 1.0, longest shared run 18 tokens"
+  },
+  "stemma:d22": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c356",
+   "prov:usedEntity": "stemma:canary_veltrane:c153",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T11:16:00.000000Z; token overlap 1.0, longest shared run 15 tokens"
+  },
+  "stemma:d23": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c390",
+   "prov:usedEntity": "stemma:canary_veltrane:c238",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T12:08:00.000000Z; token overlap 1.0, longest shared run 19 tokens"
+  },
+  "stemma:d24": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c401",
+   "prov:usedEntity": "stemma:canary_veltrane:c238",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T12:08:00.000000Z; token overlap 1.0, longest shared run 19 tokens"
+  },
+  "stemma:d25": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c411",
+   "prov:usedEntity": "stemma:canary_veltrane:c227",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T12:06:00.000000Z; token overlap 0.75, longest shared run 12 tokens"
+  },
+  "stemma:d26": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c422",
+   "prov:usedEntity": "stemma:canary_veltrane:c238",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift correction",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T12:08:00.000000Z; token overlap 0.5, longest shared run 11 tokens"
+  },
+  "stemma:d27": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c423",
+   "prov:usedEntity": "stemma:canary_veltrane:c238",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T12:08:00.000000Z; token overlap 1.0, longest shared run 19 tokens"
+  },
+  "stemma:d28": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c445",
+   "prov:usedEntity": "stemma:canary_veltrane:c165",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T11:18:00.000000Z; token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d29": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c476",
+   "prov:usedEntity": "stemma:canary_veltrane:c390",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T13:12:00.000000Z; token overlap 0.75, longest shared run 12 tokens"
+  },
+  "stemma:d30": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c489",
+   "prov:usedEntity": "stemma:canary_veltrane:c411",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T13:16:01.000000Z; token overlap 0.692, longest shared run 12 tokens"
+  },
+  "stemma:d31": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c549",
+   "prov:usedEntity": "stemma:canary_veltrane:c390",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T13:12:00.000000Z; token overlap 0.421, longest shared run 11 tokens"
+  },
+  "stemma:d32": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c605",
+   "prov:usedEntity": "stemma:canary_veltrane:c91",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A02 wrote it (memory, memory:A02); token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d33": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c667",
+   "prov:usedEntity": "stemma:canary_veltrane:c476",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T14:04:00.000000Z; token overlap 0.75, longest shared run 12 tokens"
+  },
+  "stemma:d34": {
+   "prov:generatedEntity": "stemma:canary_veltrane:c678",
+   "prov:usedEntity": "stemma:canary_veltrane:c489",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T14:06:00.000000Z; token overlap 0.5, longest shared run 11 tokens"
+  }
+ },
+ "stemma:meta": {
+  "dataset": "canary_default-dry-12a-s0-202609300428",
+  "seed_id": "canary_veltrane",
+  "created": "2026-09-30T08:21:36Z"
+ }
+}
