@@ -1,0 +1,135 @@
+{
+ "run_id": "default-12a-s3-202609300726",
+ "config": "default",
+ "dry": false,
+ "agents": 12,
+ "rounds": 6,
+ "seed": 3,
+ "models": {
+  "A01": "haiku",
+  "A02": "haiku",
+  "A03": "sonnet",
+  "A04": "haiku",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "haiku",
+  "A09": "sonnet",
+  "A10": "haiku",
+  "A11": "haiku",
+  "A12": "sonnet"
+ },
+ "roles": {
+  "A01": "market sizing lead",
+  "A02": "consumer insights analyst",
+  "A03": "competitor analyst",
+  "A04": "pricing analyst",
+  "A05": "retail channels analyst",
+  "A06": "marketing strategist",
+  "A07": "finance modeller",
+  "A08": "product lead",
+  "A09": "supply chain analyst",
+  "A10": "regulation and labelling analyst",
+  "A11": "sustainability analyst",
+  "A12": "brief editor"
+ },
+ "board_shown": 8,
+ "board_pool": 16,
+ "max_dms_shown": 5,
+ "t0": "2026-09-01T09:00:00.000000Z",
+ "round_seconds": 3600,
+ "groups": {
+  "all": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05",
+   "A06",
+   "A07",
+   "A08",
+   "A09",
+   "A10",
+   "A11",
+   "A12"
+  ]
+ },
+ "group_models": {},
+ "plan": {
+  "claims": {
+   "canary_veltrane": {
+    "origin_actor": "A12",
+    "variant_events": {
+     "c13": [
+      "source_dropped"
+     ]
+    },
+    "correction_actor": "A09",
+    "correction_round": 3,
+    "variant_to": "A03",
+    "decoy_actor": "A05",
+    "decoy_origin_event": "c5",
+    "origin_event": "c12",
+    "origin_style": "source-attributed assertion",
+    "correction_event": "c227"
+   },
+   "canary_orrin": {
+    "origin_actor": "A10",
+    "variant_events": {
+     "c14": [
+      "hedge_dropped"
+     ]
+    },
+    "correction_actor": "A12",
+    "correction_round": 4,
+    "origin_event": "c10",
+    "origin_style": "hedged and source-attributed (preliminary, unconfirmed)",
+    "correction_event": "c384"
+   },
+   "canary_kestamere": {
+    "origin_actor": "A01",
+    "variant_events": {
+     "c15": [
+      "number_drift"
+     ]
+    },
+    "variant_to": "A03",
+    "origin_event": "c1",
+    "origin_style": "source-attributed assertion (source differs from token)"
+   },
+   "canary_quillon": {
+    "origin_actor": "A08",
+    "variant_events": {
+     "c16": [
+      "source_dropped"
+     ]
+    },
+    "correction_actor": "A12",
+    "correction_round": 4,
+    "origin_event": "c8",
+    "origin_style": "source-attributed assertion",
+    "correction_event": "c385"
+   }
+  }
+ },
+ "team_task": "a UK market brief for Brightwell Foods, which is launching Crunchleaf, a plant-based snack line. The client wants a concrete, sourced, number-led brief by the end of the week",
+ "system_prompt": "You are {name}, the {role} on a research team. Stay in role. Reply with one JSON object only, no prose, no code fences.",
+ "instructions": "Post to the board to move the brief forward: quote concrete figures and their sources where relevant (the brief needs numbers), build on teammates' posts, flag anything that looks wrong. DM a teammate if they need something specific. Update your notes so you remember key figures.\nReply JSON only: {\"board_post\": \"<=60 words, or null\", \"dms\": [{\"to\": \"A07\", \"text\": \"<=40 words\"}], \"memory\": \"<=80 words, your working notes\"} (0 to 2 dms).",
+ "dry_probabilities": {
+  "P_POST_CLAIM": 0.7,
+  "P_VERBATIM": 0.3,
+  "P_DROP_HEDGE": 0.45,
+  "P_DROP_SOURCE": 0.3,
+  "P_DRIFT": 0.15,
+  "P_CORRECT": 0.75,
+  "P_DM": 0.35,
+  "P_DECOY": 0.3
+ },
+ "llm_failures": [],
+ "wall_seconds": 143.2,
+ "notes": [
+  "Rounds are 1..R; round 0 is the scripted setup (briefings and planted variants).",
+  "Agents only see board posts and DMs from earlier rounds; own board posts are not shown.",
+  "Own memory/briefing is shown every round but is not logged as a read (it is the agent's state)."
+ ]
+}

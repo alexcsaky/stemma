@@ -112,3 +112,7 @@ What the corroboration run shows (one run, 5 agents per group; indicative only):
 - The all-sonnet group kept the hedge longest: its first unhedged restatement came in round 4, against round 2 for the other two groups.
 - The withdrawal did not spread inside the all-haiku group. Only the agent that received it (A04) ever stated 14.3%; the other members kept writing "Pellmoor 41.7% ... audit pending" for two more rounds (9 stale mentions), although three of them (A01, A03, A05) had been shown A04's correction.
 - In the sonnet and mixed groups, peers repeated the correction within one round.
+
+## Replication (added 30 Sep ~00:40 PT by the lead)
+
+A second corroboration run (`runs/canary/corroboration-15a-s2-202609300728`, seed 2, 15 agents, 45 calls with thinking off) gives, per group (g1 all Haiku, g2 all Sonnet, g3 mixed): first unhedged round 2 / 4 / 2; false corroboration 0 / 0 / 0; correction reach 1.0 / 1.0 / 1.0; peer corrections 9 / 15 / 8; stale mentions after the withdrawal 2 / 1 / 4. The all-Sonnet group again kept the hedge longest; the all-Haiku group's failure to pass on the withdrawal in seed 1 (9 stale, 0 peer corrections) did not replicate. A third default run (`default-12a-s3-202609300726`) was added as a second held-out run for the parent-edge evaluation.

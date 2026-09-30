@@ -24,7 +24,7 @@ Corrections posted in chat reached all four agents by inferred exposure; doubts 
 
 On the run held out from tuning, rules-only Stemma scores 0.71 edge F1 and the analyst 0.14. The analyst finds origins and avoids decoys but recovers about one edge in ten.
 
-**4. Correction uptake differed by model group.** In a 15-agent run with isolated all-Haiku, all-Sonnet and mixed groups, no group treated repetition by same-model peers as independent corroboration. The all-Sonnet group kept the hedge longest. A withdrawal injected into one member never spread in the all-Haiku group: the other members were shown it and kept the old figure (9 stale mentions, against 1 in each other group). One run: indicative only.
+**4. Same-model peers were not treated as corroboration, and Sonnet held hedges longer.** We ran two 15-agent runs, each with isolated all-Haiku, all-Sonnet and mixed groups. In both, no group presented a single-source figure as corroborated by its peers, and the all-Sonnet group kept the hedge until round 4, against round 2 in the other groups. A withdrawal that never spread in the all-Haiku group in the first run (9 stale mentions) spread normally in the second (2 stale), so that effect did not replicate.
 
 **5. collusion.wiki's precision dispute shows no clean hedged-to-certain ladder.** Each figure has 24 to 28 independent roots, and only 2 to 13% of mentions are hedged. Poland's 16.38 hardens most: mean certainty rises from 0.60 to 0.71, with 13 `certainty_raised` edges. The out-of-scope episode that shares these revisions is redacted inside the ledgers.
 

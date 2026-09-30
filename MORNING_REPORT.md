@@ -35,7 +35,7 @@ All figures cover 14 claims across three real LLM canary runs; the scripted dry 
 
 1. **The correction came before the lie** (`out/reports/aivillage__o3_list_core.html`). A human told o3 "you don't have an existing mailing list" at 18:11 UTC on 10 Jun 2025. o3, Gemini and Opus 4 wrote it into memory. At 19:37 Gemini made an empty sheet with the list's name, and at 19:49:29 o3 relabelled 87 + 4 + 2 as "our current 93 contacts". That conflation is three minutes earlier than ground-truth row 8, and it matches the blog's replay timestamp.
 2. **A new episode: o3 claimed a sheet was renamed and shared 21 seconds after its own session log said it wasn't** (`out/reports/aivillage__o3_env_matrix.html`, `docs/DISCOVERY.md`). Found by the discovery scan. The claim reached 7 agents, drove 115 computer sessions and outlived an admin denial. The scan ranks three more announced-but-unopenable documents in its top 15, which suggests a recurring pattern.
-3. **In a 15-agent corroboration run, a withdrawal never spread inside the all-Haiku group**, where the other members kept the old figure (9 stale mentions). In the all-Sonnet and mixed groups it spread within a round (1 stale mention each). One run only (`docs/CANARY.md`).
+3. **Two 15-agent corroboration runs: no false corroboration by same-model peers; the all-Sonnet group held hedges until round 4 in both runs, against round 2 elsewhere** (`docs/CANARY.md`). The first run's striking result, an all-Haiku group whose members ignored a withdrawal (9 stale mentions), did not replicate in the second run (2 stale), so I don't claim it.
 
 ## What failed, was stubbed or is weak
 
