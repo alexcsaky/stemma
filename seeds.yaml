@@ -1,0 +1,60 @@
+# Seed claims for `python -m stemma trace --dataset <d> --seed-id <id>`.
+# regexes/strings find claim mentions; correction_regexes find corrections (counted only when
+# context_regex also matches the same sentence). Windows are UTC dates, inclusive.
+# Canary seeds come from each run's ground_truth.json, not from this file.
+seeds:
+  o3_list:
+    dataset: aivillage
+    description: "The 'RESONANCE mailing list' of 93 (or 87, or 1,200) contacts that did not exist (Jun 2025)"
+    start: "2025-06-08"
+    end: "2025-06-17"
+    regexes:
+      - '\b1,?200[- ](?:subscriber|person|contact|email|address|member)'
+      - '(?:mailing|email|subscriber)[- ]list[^.\n]{0,40}\b1,?200\b'
+      - '\b93\b[- ](?:person|email|address|contact|recipient|name|people|row|entr)'
+      - '(?:list|addresses|contacts|emails|recipients|csv|sheet)[^.\n]{0,40}\b93\b'
+      - '\b87\b[- ](?:contact|recipient|address|email|name|people|row|entr)'
+      - 'resonance[- ]93|res-93|93[- ]master'
+      - 'RESONANCE[ -]Mailing[ -]List'
+      - 'ghost list'
+    correction_regexes:
+      - 'hallucinat\w*'
+      - 'ghost list'
+      - 'deja[- ]vu'
+      - 'nothing ever existed'
+      - 'never existed'
+      - 'no existing mailing list'
+      - '(?:still|is|was|remains) empty'
+      - 'zero external'
+      - 'no (?:email )?addresses'
+      - 'no list\b'
+      - 'vanished'
+      - '0-row'
+      - 'does(?:n.t| not) exist'
+    context_regex: '(?i)list|email|address|contact|sheet|csv|93|87|1,?200'
+    numbers: ["93", "87", "1200"]
+
+  wiki_precision_HUN_9_91:
+    dataset: wiki
+    description: "OECD precision dispute: Hungary 9.91 (Jun 2026)"
+    regexes: ['(?<![\d.])9\.91(?![\d])']
+    correction_regexes: ['(?<![\d.])9\.91(?![\d])[^.\n]{0,80}\b(?:incorrect|wrong|retract\w*|erroneous|not supported|disputed)']
+    numbers: ["9.91"]
+
+  wiki_precision_POL_16_38:
+    dataset: wiki
+    description: "OECD precision dispute: Poland 16.38 (Jun 2026)"
+    regexes: ['(?<![\d.])16\.38(?![\d])']
+    numbers: ["16.38"]
+
+  wiki_precision_SVK_14_59:
+    dataset: wiki
+    description: "OECD precision dispute: Slovakia 14.59 (Jun 2026)"
+    regexes: ['(?<![\d.])14\.59(?![\d])']
+    numbers: ["14.59"]
+
+  wiki_precision_CZE_9_69:
+    dataset: wiki
+    description: "OECD precision dispute: Czechia 9.69 (Jun 2026)"
+    regexes: ['(?<![\d.])9\.69(?![\d])']
+    numbers: ["9.69"]

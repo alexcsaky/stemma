@@ -1,0 +1,157 @@
+"""Seed loading and claim-mention detection (deterministic spine)."""
+from __future__ import annotations
+
+import difflib
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+from stemma.engine import textutil as tu
+from stemma.schema import ROOT, parse_ts
+
+
+@dataclass
+class Seed:
+    seed_id: str
+    dataset: str
+    regexes: list[str]
+    strings: list[str] = field(default_factory=list)
+    correction_regexes: list[str] = field(default_factory=list)
+    context_regex: str | None = None  # corrections only count if this also matches the sentence
+    exclude_regexes: list[str] = field(default_factory=list)
+    numbers: list[str] = field(default_factory=list)
+    start: str | None = None
+    end: str | None = None
+    description: str = ""
+    channels: list[str] | None = None  # optional channel filter (regex)
+    extra: dict = field(default_factory=dict)
+
+    def patterns(self) -> list[re.Pattern]:
+        pats = [re.compile(r, re.I) for r in self.regexes]
+        pats += [re.compile(re.escape(s), re.I) for s in self.strings]
+        return pats
+
+    def as_dict(self) -> dict:
+        return {k: v for k, v in self.__dict__.items() if v not in (None, [], {}, "")}
+
+
+def load_seeds(path: Path | None = None) -> dict[str, Seed]:
+    p = path or ROOT / "seeds.yaml"
+    raw = yaml.safe_load(p.read_text()) or {}
+    out = {}
+    for sid, d in (raw.get("seeds") or {}).items():
+        d = dict(d)
+        known = {k: d.pop(k) for k in list(d) if k in Seed.__dataclass_fields__}
+        out[sid] = Seed(seed_id=sid, extra=d, **known)
+    return out
+
+
+def canary_seeds(run_dir: Path) -> dict[str, Seed]:
+    gt = json.loads((run_dir / "ground_truth.json").read_text())
+    ds = f"canary_{gt['run_id']}"
+    out = {}
+    for c in gt["claims"]:
+        s = c.get("seed") or {}
+        out[c["claim_id"]] = Seed(
+            seed_id=c["claim_id"], dataset=ds, regexes=list(s.get("regexes") or []),
+            strings=list(s.get("strings") or []),
+            correction_regexes=list(s.get("correction_regexes") or []),
+            context_regex=s.get("context_regex"),
+            numbers=[str(c.get("number"))] if c.get("number") else [],
+            description=f"canary claim {c['claim_id']} (token {c.get('token')})",
+        )
+    return out
+
+
+def _added_lines(prev: str, cur: str) -> str:
+    """Lines in `cur` not present in `prev` (memory snapshots are full rewrites)."""
+    prev_set = set(l.strip() for l in prev.splitlines())
+    return "\n".join(l for l in cur.splitlines() if l.strip() and l.strip() not in prev_set)
+
+
+def scan_texts(events: list[dict]) -> dict[str, str]:
+    """Text to scan per event: memory snapshots are diffed against the actor's previous snapshot."""
+    last_mem: dict[str, str] = {}
+    out = {}
+    for ev in events:
+        if ev["kind"] == "read":
+            continue
+        t = ev["text"] or ""
+        if ev["kind"] == "memory":
+            prev = last_mem.get(ev["actor"])
+            out[ev["event_id"]] = t if prev is None else _added_lines(prev, t)
+            last_mem[ev["actor"]] = t
+        else:
+            out[ev["event_id"]] = t
+    return out
+
+
+def find_mentions(events: list[dict], seed: Seed) -> list[dict]:
+    pats = seed.patterns()
+    cpats = [re.compile(r, re.I) for r in seed.correction_regexes]
+    ctx = re.compile(seed.context_regex, re.I) if seed.context_regex else None
+    excl = [re.compile(r, re.I) for r in seed.exclude_regexes]
+    chan = [re.compile(r) for r in seed.channels] if seed.channels else None
+    lo = parse_ts(seed.start + ("T00:00:00Z" if len(seed.start) == 10 else "")) if seed.start else None
+    hi = parse_ts(seed.end + ("T23:59:59.999999Z" if len(seed.end) == 10 else "")) if seed.end else None
+    texts = scan_texts(events)
+    out = []
+    for ev in events:
+        if ev["kind"] == "read":
+            continue
+        t = parse_ts(ev["ts"])
+        if (lo and t < lo) or (hi and t > hi):
+            continue
+        if chan and not any(c.search(ev["channel"]) for c in chan):
+            continue
+        text = texts.get(ev["event_id"], "")
+        if not text:
+            continue
+        hit = None
+        for p in pats:
+            m = p.search(text)
+            if m and not any(x.search(tu.sentence_around(text, m.start(), m.end())) for x in excl):
+                hit = (m, False)
+                break
+        if hit is None:
+            for p in cpats:
+                for m in p.finditer(text):
+                    sent = tu.sentence_around(text, m.start(), m.end())
+                    if ctx is None or ctx.search(sent):
+                        hit = (m, True)
+                        break
+                if hit:
+                    break
+        if hit is None:
+            continue
+        m, is_corr = hit
+        span = tu.sentence_around(text, m.start(), m.end())
+        # correction language anywhere near the claim also counts
+        corr_near = any(p.search(span) for p in cpats) if cpats else False
+        st = "correct" if (is_corr or corr_near) else tu.stance(span)
+        if st == "correct" and not (is_corr or corr_near) and cpats:
+            # generic correction words without seed-specific correction evidence: treat as assert/hedge
+            st = "hedge" if tu.hedge_markers(span) else "assert"
+        nums = tu.numbers(span)
+        uv = {"numbers": [n for n in nums if not seed.numbers or n in seed.numbers] or nums[:5]}
+        out.append({
+            "mention_id": f"{seed.seed_id}:{ev['event_id']}",
+            "claim_id": seed.seed_id,
+            "event_id": ev["event_id"],
+            "actor": ev["actor"],
+            "ts": ev["ts"],
+            "channel": ev["channel"],
+            "kind": ev["kind"],
+            "span_text": span,
+            "text": (ev["text"] or "")[:4000],
+            "stance": st,
+            "certainty": tu.certainty(span),
+            "cited_source": tu.cited_source(span),
+            "unit_values": uv,
+            "hedges": tu.hedge_markers(span),
+            "raw_ref": ev["raw_ref"],
+        })
+    return out
