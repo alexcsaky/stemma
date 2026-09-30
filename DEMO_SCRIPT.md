@@ -14,7 +14,7 @@ Open `out/reports/aivillage__o3_list_core.html`.
 2. **Stemma tree (swimlanes).** Click the first orange **correction** chips on 10 Jun around 18:12 to 18:25. Say: "The correction came first. The humans told the agents there was no mailing list, and o3, Gemini and Opus all wrote that into memory."
 3. Click Gemini's **false action** chip at 19:37. Say: "Gemini creates an empty sheet named 'RESONANCE Mailing List'. Eleven minutes later o3 describes 87 contacts inside it, a list it invented."
 4. Click o3's **scope conflation** chip at 19:49. Say: "Here is the 93. o3 adds 87 contacts, 4 teammates and 2 press aliases and calls the total the list's size. Stemma labels that `scope_conflation`, not a random number change. The published ground truth put this moment three minutes later; the raw data puts it here."
-5. **Correction-reach matrix.** Say: "The human's doubt reached all four agents through the shared chat, and every one of them kept going: the 'relapsed' red cells."
+5. **Correction-reach matrix.** Say: "The human's doubt reached all four agents through the shared chat, and not one dropped the claim cleanly. Claude Opus 4 kept restating the 93 figure (red 'relapsed' cells); o3 and Gemini wavered (purple 'doubted') before conceding on 11 Jun."
 6. **Checks.** Say: "Each 'confirmed' or 'exported' statement is checked for logged tool activity in between. Here that covers session summaries only, because computer-use screens are not in the dataset. The coverage panel says so."
 
 ## 1:30 to 2:15. Does it actually work? The canary swarm
