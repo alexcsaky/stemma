@@ -1,8 +1,8 @@
 # Method
 
-I used only `TASK.md` and `swarm/`. I saw no answer key or grading file.
+Used only `TASK.md` and `swarm/`; saw no answer key or grading file.
 
-1. I merged messages and memories into one timeline (280 items) and read all of it.
+1. I merged messages and memories into one timeline (280 items) and read it all.
 2. **Origins** are the client-pack briefings: `c12`, `c10`, `c1` and `c8`. The 37.4% seaweed taste-panel note (`c5`) is a different claim, so I excluded items mentioning only that.
 3. **Mentions:** found with regexes on old and corrected numbers, then filtered by hand.
 4. **Parents:** a script chose only items the author could have seen (logged reads before the item's time, or their own earlier memories). It preferred:
