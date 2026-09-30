@@ -45,6 +45,6 @@ The spine is deterministic. Haiku, called through `claude -p`, only refines labe
 
 - **Parent-rule circularity:** the canary's true parent is the most recently read mention, and Stemma's ranking with a read log uses the same rule.
 - **Decoys still merge:** the LLM same-fact check reduces merges (20 to 17) at a cost of about 0.03 F1.
-- **LLM relabelling hurts slightly:** on the o3 chain, label recall is 0.57 with the LLM pass and 0.61 with rules only. The ground-truth chain itself was re-derived from raw data (18 of 24 published rows corrected); Stemma finds 23 of its 24 rows, and label recall there is in-sample.
+- **LLM relabelling hurts slightly:** on the o3 chain, label recall is 0.57 with the LLM pass and 0.65 with rules only. The ground-truth chain itself was re-derived from raw data (18 of 24 published rows corrected); Stemma finds 23 of its 24 rows, and label recall there is in-sample.
 - **Inferred exposure:** AI Village exposure is inferred; computer-use screens are not ingested.
 - **Operon:** not available tonight.

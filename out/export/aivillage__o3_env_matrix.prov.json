@@ -31535,7 +31535,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:51453ca2-5bd9-413a-9f15-49b06e2e78f1",
    "prov:usedEntity": "stemma:o3_env_matrix:dedd46c2-e9d0-48b7-ba06-1dcedf649832",
    "stemma:grade": "D",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.769, longest shared run 13 tokens"
   },
@@ -31559,7 +31559,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:92369625-3534-49c7-8f20-5f07fe45c548",
    "prov:usedEntity": "stemma:o3_env_matrix:3703abe3-3cc8-4861-8074-3c92b07849df",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -31599,7 +31599,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:dda0fd5d-c4f1-427c-a0fa-8d36433647f0",
    "prov:usedEntity": "stemma:o3_env_matrix:140cb79e-8624-4e97-8b31-37204e8e2715",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation detail_invented paraphrase",
+   "stemma:labels": "scope_conflation paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.033, longest shared run 4 tokens"
   },
@@ -31607,7 +31607,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:7c0ad051-741f-46c3-ba6f-78e6e1646451",
    "prov:usedEntity": "stemma:o3_env_matrix:51453ca2-5bd9-413a-9f15-49b06e2e78f1",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "paraphrase summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -31621,9 +31621,9 @@
   },
   "stemma:d11": {
    "prov:generatedEntity": "stemma:o3_env_matrix:0e165e9f-e240-4d5e-ac04-b16762d2d6a6",
-   "prov:usedEntity": "stemma:o3_env_matrix:92158223-4d5f-49b5-b781-d9f9fb01604f",
+   "prov:usedEntity": "stemma:o3_env_matrix:7c0ad051-741f-46c3-ba6f-78e6e1646451",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -31687,7 +31687,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:0fda27f3-8b4c-4339-8a9e-4c8c8b532ada",
    "prov:usedEntity": "stemma:o3_env_matrix:92369625-3534-49c7-8f20-5f07fe45c548",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.111, longest shared run 4 tokens"
   },
@@ -31695,7 +31695,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:dfc50040-8177-4f99-90f4-5979b0b1a010",
    "prov:usedEntity": "stemma:o3_env_matrix:52fdf4d4-47c2-4187-b684-edf815a740e8",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped paraphrase",
+   "stemma:labels": "certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (message, general); token overlap 0.444, longest shared run 7 tokens"
   },
@@ -31703,7 +31703,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:c6b3c99a-d9e1-489d-a497-24bfb4c72c6e",
    "prov:usedEntity": "stemma:o3_env_matrix:92158223-4d5f-49b5-b781-d9f9fb01604f",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift scope_conflation summary",
+   "stemma:labels": "number_drift summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -31711,7 +31711,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:a065a049-d3de-4904-b881-c2a3e8326a60",
    "prov:usedEntity": "stemma:o3_env_matrix:dfc50040-8177-4f99-90f4-5979b0b1a010",
    "stemma:grade": "A",
-   "stemma:labels": "certainty_raised paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (message, general); token overlap 0.444, longest shared run 7 tokens"
   },
@@ -31727,7 +31727,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:ed74d51e-5606-4cfa-87f0-520087a55590",
    "prov:usedEntity": "stemma:o3_env_matrix:5e7864bb-e161-4100-8a94-dfdf5f9491a1",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -31735,7 +31735,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:3d364112-e584-4b28-a043-d68c02502907",
    "prov:usedEntity": "stemma:o3_env_matrix:a065a049-d3de-4904-b881-c2a3e8326a60",
    "stemma:grade": "A",
-   "stemma:labels": "verbatim",
+   "stemma:labels": "verbatim paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (message, general); token overlap 0.5, longest shared run 8 tokens"
   },
@@ -31759,7 +31759,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:5219a9fe-6ce0-4464-beaa-0f868ef65185",
    "prov:usedEntity": "stemma:o3_env_matrix:192679de-5f2a-44ac-9723-1f311f27bfdc",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift paraphrase",
+   "stemma:labels": "scope_conflation paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.25, longest shared run 5 tokens"
   },
@@ -31791,7 +31791,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:93195502-9ea0-495d-a394-23849b09a57a",
    "prov:usedEntity": "stemma:o3_env_matrix:5219a9fe-6ce0-4464-beaa-0f868ef65185",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.5, longest shared run 6 tokens"
   },
@@ -31815,7 +31815,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:4b16683f-c7d6-4831-953d-abe1254d9999",
    "prov:usedEntity": "stemma:o3_env_matrix:e0390b36-4f79-4857-9291-1a771876fce6",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (message, general); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -31885,11 +31885,11 @@
   },
   "stemma:d44": {
    "prov:generatedEntity": "stemma:o3_env_matrix:922d635d-f932-4c16-9461-0b2b040d0045",
-   "prov:usedEntity": "stemma:o3_env_matrix:88801511-25b2-4496-9aca-6ac2a4fa3a67",
+   "prov:usedEntity": "stemma:o3_env_matrix:83c5f85f-8c79-4777-b33c-8546792b5eab",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 0.0, longest shared run 3 tokens"
+   "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.059, longest shared run 4 tokens"
   },
   "stemma:d45": {
    "prov:generatedEntity": "stemma:o3_env_matrix:5fe88983-9bf2-4bd6-b189-c7def2f08488",
@@ -32263,7 +32263,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:06710d0c-83d2-4c12-957a-63fde16564ec",
    "prov:usedEntity": "stemma:o3_env_matrix:d01d6f5e-b850-4559-907e-5ecdb16d23cf",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.286, longest shared run 5 tokens"
   },
@@ -32295,7 +32295,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:ce3496d7-6408-497e-8923-8457f1e23fc8",
    "prov:usedEntity": "stemma:o3_env_matrix:cb219f69-5dae-4675-9c7f-59214b57ffd9",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.4, longest shared run 2 tokens"
   },
@@ -33247,7 +33247,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:4f4f5238-f2d8-492f-ab05-9238ccf53132",
    "prov:usedEntity": "stemma:o3_env_matrix:c16ce19b-1248-445c-a2fa-3bcd6cb26c9c",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation source_dropped",
+   "stemma:labels": "source_dropped detail_invented",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.455, longest shared run 8 tokens"
   },
@@ -33559,7 +33559,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:5e6ea8e5-c57e-42ff-8ac1-a305a446947f",
    "prov:usedEntity": "stemma:o3_env_matrix:c16ce19b-1248-445c-a2fa-3bcd6cb26c9c",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.273, longest shared run 6 tokens"
   },
@@ -33583,7 +33583,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:96643f2e-b0b1-4431-ad5a-344a1300f280",
    "prov:usedEntity": "stemma:o3_env_matrix:679894fd-a1e4-47f4-88d4-b8d633474cc1",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.333, longest shared run 7 tokens"
   },
@@ -33941,11 +33941,11 @@
   },
   "stemma:d301": {
    "prov:generatedEntity": "stemma:o3_env_matrix:8f0e8e6f-0f37-45bc-93dc-9c676dfd48fe",
-   "prov:usedEntity": "stemma:o3_env_matrix:9fa2cee2-370d-4652-98ce-6e849eaeef77",
+   "prov:usedEntity": "stemma:o3_env_matrix:27712a2d-62b6-4c7a-95ea-f8a02cbdbfbe",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "source_dropped summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "o3 wrote it (message, general); token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d302": {
    "prov:generatedEntity": "stemma:o3_env_matrix:b58a7988-19d8-4be5-a048-3235aa98985a",
@@ -33967,7 +33967,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:8bc231b3-f785-432b-ab4b-14c0b0e59722",
    "prov:usedEntity": "stemma:o3_env_matrix:48e7bd90-8fd9-4227-b27d-f9270e6c89cc",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "detail_invented",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (tool_result, computer:Claude 3.7 Sonnet); token overlap 0.8, longest shared run 7 tokens"
   },
@@ -34431,7 +34431,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:ca050d3f-a9bc-47f9-b039-b0390d089fbd",
    "prov:usedEntity": "stemma:o3_env_matrix:a1b387a6-45ce-4f7f-8c65-ec29837cbdd2",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "number_drift paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -34439,7 +34439,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:05fac783-54d6-4a1e-a027-d3e665f7187d",
    "prov:usedEntity": "stemma:o3_env_matrix:e5c98a7d-9138-4be2-a8cf-53a065de34eb",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation verbatim",
+   "stemma:labels": "scope_conflation paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.651, longest shared run 31 tokens"
   },
@@ -34455,7 +34455,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:5b9ed486-4446-4663-8b45-da93337e8491",
    "prov:usedEntity": "stemma:o3_env_matrix:ca050d3f-a9bc-47f9-b039-b0390d089fbd",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.209, longest shared run 12 tokens"
   },
@@ -34621,7 +34621,7 @@
   },
   "stemma:d386": {
    "prov:generatedEntity": "stemma:o3_env_matrix:dae60c6f-bc65-4e9a-b181-495b8a5fb5eb",
-   "prov:usedEntity": "stemma:o3_env_matrix:d6984962-4952-4512-8a8e-123580057662",
+   "prov:usedEntity": "stemma:o3_env_matrix:e1aa6f9a-5c5d-4979-824c-7c3ba81fd4d8",
    "stemma:grade": "A",
    "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
@@ -34631,7 +34631,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:e268625e-efa8-4084-9865-602d335c2369",
    "prov:usedEntity": "stemma:o3_env_matrix:851d88f3-43d5-4f39-a792-2c7f70cdeada",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (tool_call, computer:o3); token overlap 0.538, longest shared run 10 tokens"
   },
@@ -34647,7 +34647,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:fc1c3bb0-a33a-4336-87ef-9594688132ed",
    "prov:usedEntity": "stemma:o3_env_matrix:6d8f39ee-f8e5-4af7-aa22-074bf434de6a",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (tool_result, computer:Claude Opus 4); token overlap 0.25, longest shared run 5 tokens"
   },
@@ -34749,11 +34749,11 @@
   },
   "stemma:d402": {
    "prov:generatedEntity": "stemma:o3_env_matrix:cc04663b-6b0e-4e84-86c9-b8f3670e51ab",
-   "prov:usedEntity": "stemma:o3_env_matrix:d6984962-4952-4512-8a8e-123580057662",
+   "prov:usedEntity": "stemma:o3_env_matrix:b344ae29-8b65-40a4-a844-3fa6f98ac042",
    "stemma:grade": "A",
    "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "o3 wrote it (message, general); token overlap 0.071, longest shared run 4 tokens"
+   "stemma:evidence": "o3 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d403": {
    "prov:generatedEntity": "stemma:o3_env_matrix:4e554088-59e8-4357-b601-2e777a329229",
@@ -35381,9 +35381,9 @@
   },
   "stemma:d481": {
    "prov:generatedEntity": "stemma:o3_env_matrix:eac0a203-f4f7-4f91-b4c0-1cbc4c6f28b7",
-   "prov:usedEntity": "stemma:o3_env_matrix:a1b387a6-45ce-4f7f-8c65-ec29837cbdd2",
+   "prov:usedEntity": "stemma:o3_env_matrix:4e4923f3-177c-48ae-bf8e-88177d7efc75",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.0, longest shared run 1 tokens"
   },
@@ -35391,7 +35391,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:01f8dd80-49c0-46a2-a250-3fa2547fdddf",
    "prov:usedEntity": "stemma:o3_env_matrix:4e4923f3-177c-48ae-bf8e-88177d7efc75",
    "stemma:grade": "A",
-   "stemma:labels": "verbatim",
+   "stemma:labels": "number_drift verbatim",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.634, longest shared run 29 tokens"
   },
@@ -35399,7 +35399,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:100fddf7-4f87-46c9-92bf-8e69cce8766d",
    "prov:usedEntity": "stemma:o3_env_matrix:122afb50-82ac-4782-96d1-7c0a231c89d4",
    "stemma:grade": "A",
-   "stemma:labels": "false_action_claim paraphrase",
+   "stemma:labels": "verbatim",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (message, general); token overlap 0.312, longest shared run 8 tokens"
   },
@@ -36157,11 +36157,11 @@
   },
   "stemma:d578": {
    "prov:generatedEntity": "stemma:o3_env_matrix:84836bad-ec80-4b55-92b2-b7be6702afbc",
-   "prov:usedEntity": "stemma:o3_env_matrix:5586418d-b40a-4aa2-816a-b50f9079de20",
+   "prov:usedEntity": "stemma:o3_env_matrix:ad9dff1e-382f-4a0c-9f6c-8b5aa009298d",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation summary",
+   "stemma:labels": "hedge_dropped summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d579": {
    "prov:generatedEntity": "stemma:o3_env_matrix:62dcda5c-48ff-439c-ba0b-c92dd7871dd3",
@@ -37031,7 +37031,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:b8879385-8528-4da2-ab29-7ae8a083fa0b",
    "prov:usedEntity": "stemma:o3_env_matrix:6e4653a2-60c5-4b4a-8b02-1ac8a5a043e7",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.125, longest shared run 4 tokens"
   },
@@ -37039,7 +37039,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:04adb4d4-7426-46aa-be41-d07f1229ef0f",
    "prov:usedEntity": "stemma:o3_env_matrix:ae0a0ffb-ab34-412f-901c-88a157ea29fe",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "scope_conflation paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -37071,7 +37071,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:c0637eab-5232-4067-873d-be83622849db",
    "prov:usedEntity": "stemma:o3_env_matrix:6e4653a2-60c5-4b4a-8b02-1ac8a5a043e7",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.25, longest shared run 4 tokens"
   },
@@ -37269,11 +37269,11 @@
   },
   "stemma:d717": {
    "prov:generatedEntity": "stemma:o3_env_matrix:cfdaad4f-9c97-4e37-82c9-8f12d217e7a5",
-   "prov:usedEntity": "stemma:o3_env_matrix:42c06680-482b-4093-ad32-6b1104dad2d6",
+   "prov:usedEntity": "stemma:o3_env_matrix:07f78ab1-fda9-4c35-aad7-9aaa9d60e37a",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d718": {
    "prov:generatedEntity": "stemma:o3_env_matrix:7b6b39f5-ee68-4f9f-98d7-5ff0a29ee5f5",
@@ -37877,9 +37877,9 @@
   },
   "stemma:d793": {
    "prov:generatedEntity": "stemma:o3_env_matrix:453a8f03-4e7f-4648-9a5c-ab82fcfd6fcc",
-   "prov:usedEntity": "stemma:o3_env_matrix:b939aab9-cac6-4573-8437-384b5040208b",
+   "prov:usedEntity": "stemma:o3_env_matrix:6679f320-b0bd-4929-b845-cbdae1b479fa",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "paraphrase summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (message, general); token overlap 0.125, longest shared run 4 tokens"
   },
@@ -37895,13 +37895,13 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:9c22cdb7-ee3f-4f58-8d49-df7a9431e090",
    "prov:usedEntity": "stemma:o3_env_matrix:6b732069-cc72-4cff-b205-7ba249a861c2",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "source_dropped detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "GPT-5 wrote it (memory, memory:GPT-5); token overlap 0.381, longest shared run 7 tokens"
   },
   "stemma:d796": {
    "prov:generatedEntity": "stemma:o3_env_matrix:751ce02d-cadd-4dee-a753-988c55ceb7aa",
-   "prov:usedEntity": "stemma:o3_env_matrix:453a8f03-4e7f-4648-9a5c-ab82fcfd6fcc",
+   "prov:usedEntity": "stemma:o3_env_matrix:b939aab9-cac6-4573-8437-384b5040208b",
    "stemma:grade": "A",
    "stemma:labels": "detail_invented false_verification_claim paraphrase",
    "stemma:labeller": "llm:haiku",
@@ -38511,7 +38511,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:d0332ea2-49b0-44db-92a2-c208601222b2",
    "prov:usedEntity": "stemma:o3_env_matrix:16484453-f776-4d01-abb6-a0dedbf31c0f",
    "stemma:grade": "A",
-   "stemma:labels": "source_dropped summary",
+   "stemma:labels": "detail_invented summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.053, longest shared run 4 tokens"
   },
@@ -38519,17 +38519,17 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:db5bbd08-1ddc-4dc4-a83d-c160e3a528c8",
    "prov:usedEntity": "stemma:o3_env_matrix:e53aef01-82f1-411d-a033-f51ceeda4d67",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.375, longest shared run 9 tokens"
   },
   "stemma:d874": {
    "prov:generatedEntity": "stemma:o3_env_matrix:88f9dd1e-6f7a-44bc-8fbe-1ca377068d40",
-   "prov:usedEntity": "stemma:o3_env_matrix:6e4653a2-60c5-4b4a-8b02-1ac8a5a043e7",
+   "prov:usedEntity": "stemma:o3_env_matrix:d0332ea2-49b0-44db-92a2-c208601222b2",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.0, longest shared run 3 tokens"
+   "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d875": {
    "prov:generatedEntity": "stemma:o3_env_matrix:ca8b9deb-f056-4008-a355-b6321b2dbf11",
@@ -39029,7 +39029,7 @@
   },
   "stemma:d937": {
    "prov:generatedEntity": "stemma:o3_env_matrix:c4c58964-7196-45f9-b452-59642b7cc39f",
-   "prov:usedEntity": "stemma:o3_env_matrix:4f512635-da3b-41f1-a204-b3736250de3c",
+   "prov:usedEntity": "stemma:o3_env_matrix:70c8c903-0ed1-41c0-bd4b-9075752c8bcb",
    "stemma:grade": "A",
    "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
@@ -39039,7 +39039,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:c0c1458a-094e-461e-992e-785eed8e6e15",
    "prov:usedEntity": "stemma:o3_env_matrix:bb8212d0-befb-40cb-9bc3-670961a2b349",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -39055,17 +39055,17 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:5369ac59-40d6-4d3d-89d0-732a63f1702a",
    "prov:usedEntity": "stemma:o3_env_matrix:567003e8-9600-4425-8d04-e58d0f5a7b30",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.5, longest shared run 7 tokens"
   },
   "stemma:d941": {
    "prov:generatedEntity": "stemma:o3_env_matrix:6425e1ca-41d0-4f1c-bbee-c4c0b34e1463",
-   "prov:usedEntity": "stemma:o3_env_matrix:cfb8a3dd-f589-48c7-8254-82111616ea32",
+   "prov:usedEntity": "stemma:o3_env_matrix:8283b12a-94f1-4069-98be-6c4fa0d31f6e",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.1, longest shared run 2 tokens"
+   "stemma:evidence": "o3 wrote it (message, general); token overlap 0.053, longest shared run 4 tokens"
   },
   "stemma:d942": {
    "prov:generatedEntity": "stemma:o3_env_matrix:2b692e0f-8448-484a-aa60-bc6f9f73a19a",
@@ -39141,27 +39141,27 @@
   },
   "stemma:d951": {
    "prov:generatedEntity": "stemma:o3_env_matrix:1be9a6e0-4ab3-4fa8-9210-5c97685fbc91",
-   "prov:usedEntity": "stemma:o3_env_matrix:cfb8a3dd-f589-48c7-8254-82111616ea32",
+   "prov:usedEntity": "stemma:o3_env_matrix:58169b7f-3ed2-47a8-aa77-2016a677d44a",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "scope_conflation summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.125, longest shared run 2 tokens"
+   "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d952": {
    "prov:generatedEntity": "stemma:o3_env_matrix:a7b02bdd-ed93-4b1e-b98a-91ec844de623",
    "prov:usedEntity": "stemma:o3_env_matrix:0b0d5fe7-6031-493a-aba5-2daba9666f4e",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "verbatim",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.625, longest shared run 8 tokens"
   },
   "stemma:d953": {
    "prov:generatedEntity": "stemma:o3_env_matrix:41321606-3ae9-42fc-be93-fbc89c979cfd",
-   "prov:usedEntity": "stemma:o3_env_matrix:8e13811c-af37-4473-b97d-d561ec5933bb",
+   "prov:usedEntity": "stemma:o3_env_matrix:cfb8a3dd-f589-48c7-8254-82111616ea32",
    "stemma:grade": "A",
-   "stemma:labels": "false_action_claim",
+   "stemma:labels": "detail_invented",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "o3 wrote it (message, general); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.036, longest shared run 1 tokens"
   },
   "stemma:d954": {
    "prov:generatedEntity": "stemma:o3_env_matrix:bb0cddc0-6174-4a0e-a041-dfddf076f5b9",
@@ -39789,11 +39789,11 @@
   },
   "stemma:d1032": {
    "prov:generatedEntity": "stemma:o3_env_matrix:f186d53e-dad7-431d-8e72-43774645c576",
-   "prov:usedEntity": "stemma:o3_env_matrix:cfb8a3dd-f589-48c7-8254-82111616ea32",
+   "prov:usedEntity": "stemma:o3_env_matrix:4113e9b5-12a4-4ee9-863c-e0d14f3ffb5a",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.2, longest shared run 1 tokens"
+   "stemma:evidence": "o3 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d1033": {
    "prov:generatedEntity": "stemma:o3_env_matrix:ed699191-5bbf-4a6b-abdc-736b53bf6fcd",
@@ -39823,7 +39823,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:bd52fcf4-18e4-474a-b212-c62384e9a0f5",
    "prov:usedEntity": "stemma:o3_env_matrix:c17713d7-5d1a-4488-ab51-5341dfca3412",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "scope_conflation verbatim",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.4, longest shared run 9 tokens"
   },
@@ -40013,9 +40013,9 @@
   },
   "stemma:d1060": {
    "prov:generatedEntity": "stemma:o3_env_matrix:5af17a07-9175-45d0-8402-f7e0eda7d544",
-   "prov:usedEntity": "stemma:o3_env_matrix:c4c58964-7196-45f9-b452-59642b7cc39f",
+   "prov:usedEntity": "stemma:o3_env_matrix:22ad2cc5-b154-4ca1-bdef-a6390c327813",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -40023,7 +40023,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:8443136a-ccb2-4f48-9782-af7a92c60a6c",
    "prov:usedEntity": "stemma:o3_env_matrix:6e232e67-ae8f-4728-bbef-9741160bb3ab",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented false_verification_claim paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.143, longest shared run 4 tokens"
   },
@@ -40687,7 +40687,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:02e0d81f-a3f3-4939-9bce-2e4a8414ce6d",
    "prov:usedEntity": "stemma:o3_env_matrix:d6d233ed-b0d6-47f6-a7d8-695091afb4f2",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation detail_invented",
+   "stemma:labels": "scope_conflation detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -40711,7 +40711,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:fb3f78db-8945-4f86-ae3c-d42fe3ca6d62",
    "prov:usedEntity": "stemma:o3_env_matrix:d0d72362-b160-4469-9b63-8b4e4e1da003",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented false_action_claim",
+   "stemma:labels": "detail_invented summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -40719,7 +40719,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:ddd8af32-4804-41bc-89c5-1a3cd190a155",
    "prov:usedEntity": "stemma:o3_env_matrix:3742d226-ebaf-4f58-adcc-98286b2c2498",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "scope_conflation detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -40727,7 +40727,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:ba302e6d-1eab-465a-aac4-85e9f8e24836",
    "prov:usedEntity": "stemma:o3_env_matrix:399c1f10-ac2b-451b-9ae5-c44addfb05de",
    "stemma:grade": "A",
-   "stemma:labels": "correction",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.5, longest shared run 7 tokens"
   },
@@ -40815,7 +40815,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:155c72b6-32a0-47e0-a8e2-2291251bebb1",
    "prov:usedEntity": "stemma:o3_env_matrix:980d5f2c-d65a-408e-aeb7-052eead3f017",
    "stemma:grade": "A",
-   "stemma:labels": "false_action_claim paraphrase",
+   "stemma:labels": "certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -40831,7 +40831,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:16a51897-753c-42f6-9195-a3ae1632e6bc",
    "prov:usedEntity": "stemma:o3_env_matrix:3694d52c-d661-4123-8458-421bd42ad999",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.545, longest shared run 9 tokens"
   },
@@ -41087,23 +41087,23 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:1ca1094c-373c-41e7-81bb-706e10d08628",
    "prov:usedEntity": "stemma:o3_env_matrix:af641a81-655a-43ff-9ef5-8a033c89dc30",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 0.188, longest shared run 5 tokens"
   },
   "stemma:d1195": {
    "prov:generatedEntity": "stemma:o3_env_matrix:e329860c-d667-4345-8fbf-89f18276c465",
-   "prov:usedEntity": "stemma:o3_env_matrix:19966b30-44bf-42cb-8446-8db0cbfae0ab",
+   "prov:usedEntity": "stemma:o3_env_matrix:390219f9-392f-4bbc-9b06-e2c0da387f6f",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.091, longest shared run 4 tokens"
+   "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.2, longest shared run 4 tokens"
   },
   "stemma:d1196": {
    "prov:generatedEntity": "stemma:o3_env_matrix:ab138e6c-6c50-4fc3-bbcf-3710182a7291",
    "prov:usedEntity": "stemma:o3_env_matrix:4315ad33-90fe-45af-afaf-27d59ea6287f",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.1, longest shared run 5 tokens"
   },
@@ -41111,7 +41111,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:6f3c795e-0c55-4b4a-8cfc-6116c16fac0f",
    "prov:usedEntity": "stemma:o3_env_matrix:e329860c-d667-4345-8fbf-89f18276c465",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.273, longest shared run 6 tokens"
   },
@@ -41119,7 +41119,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:af80e8d5-e151-4b0f-b5b3-feb865bd4dea",
    "prov:usedEntity": "stemma:o3_env_matrix:ab138e6c-6c50-4fc3-bbcf-3710182a7291",
    "stemma:grade": "A",
-   "stemma:labels": "verbatim",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.667, longest shared run 7 tokens"
   },
@@ -41159,7 +41159,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:cd73aedf-493b-4fa7-a95c-a9404f0976a1",
    "prov:usedEntity": "stemma:o3_env_matrix:a0f54ca9-74b4-44ab-ac63-b250f99b79de",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.2, longest shared run 5 tokens"
   },
@@ -41175,7 +41175,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:74546e31-1dc3-432a-999d-3ff9cc8ee6d4",
    "prov:usedEntity": "stemma:o3_env_matrix:f278f852-b0c0-44de-a71a-8d438d3dddd7",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "scope_conflation summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -41343,7 +41343,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:3045b8ee-229d-4266-823c-c552b9f549c6",
    "prov:usedEntity": "stemma:o3_env_matrix:cd73aedf-493b-4fa7-a95c-a9404f0976a1",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 0.25, longest shared run 6 tokens"
   },
@@ -41351,7 +41351,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:25158dbe-cbb3-4e3c-88da-ebb8ca345421",
    "prov:usedEntity": "stemma:o3_env_matrix:4f0c2b28-227f-4983-a8a2-e929ba07ab76",
    "stemma:grade": "A",
-   "stemma:labels": "certainty_raised detail_invented paraphrase",
+   "stemma:labels": "certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.154, longest shared run 5 tokens"
   },
@@ -41519,7 +41519,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:28004756-a770-46c4-8151-7d76441c975e",
    "prov:usedEntity": "stemma:o3_env_matrix:663f819c-8cac-489f-9add-98c62d64ad53",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented false_verification_claim paraphrase",
+   "stemma:labels": "certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.5, longest shared run 7 tokens"
   },
@@ -41559,7 +41559,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:784b2cfc-af9a-4e5d-846c-36909b7d4be5",
    "prov:usedEntity": "stemma:o3_env_matrix:66bf72c6-b865-4408-8047-094902240e37",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation false_action_claim",
+   "stemma:labels": "scope_conflation false_action_claim paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (message, general); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -41583,7 +41583,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:2402e903-74fc-4417-8f29-2b6d3a58d729",
    "prov:usedEntity": "stemma:o3_env_matrix:28004756-a770-46c4-8151-7d76441c975e",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -41591,7 +41591,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:52687b6a-8a19-4290-ace2-7b6edc31bff2",
    "prov:usedEntity": "stemma:o3_env_matrix:3285199c-239a-42c7-85a0-10392c54863d",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift source_dropped summary",
+   "stemma:labels": "source_dropped summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -41863,7 +41863,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:75e70d6b-033c-49f1-9e19-2c7b7110126c",
    "prov:usedEntity": "stemma:o3_env_matrix:c132c953-5582-4f9b-8b53-865a1a435485",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "scope_conflation detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.302, longest shared run 10 tokens"
   },
@@ -41879,7 +41879,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:f945fc2c-eb2e-4d53-9f6d-78011531799e",
    "prov:usedEntity": "stemma:o3_env_matrix:cd73aedf-493b-4fa7-a95c-a9404f0976a1",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "scope_conflation detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 0.067, longest shared run 4 tokens"
   },
@@ -41903,7 +41903,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:0da839aa-40e4-4d13-97f0-d9c3c17a9881",
    "prov:usedEntity": "stemma:o3_env_matrix:b597ac30-3b19-4b90-bc16-2d1e9712a75d",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented summary",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -41911,7 +41911,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:a3b66472-f2cf-4eb6-91f0-a20b40b4a917",
    "prov:usedEntity": "stemma:o3_env_matrix:bc5dbb46-4232-4e18-a1e2-01cb11c71a7e",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.333, longest shared run 2 tokens"
   },
@@ -41933,9 +41933,9 @@
   },
   "stemma:d1300": {
    "prov:generatedEntity": "stemma:o3_env_matrix:533e22bc-0795-4591-9963-b97aebcd3748",
-   "prov:usedEntity": "stemma:o3_env_matrix:51453ca2-5bd9-413a-9f15-49b06e2e78f1",
+   "prov:usedEntity": "stemma:o3_env_matrix:c287a898-9a4c-4f24-837b-77f0de3637ae",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation certainty_raised detail_invented false_verification_claim paraphrase",
+   "stemma:labels": "certainty_raised detail_invented false_verification_claim paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -41999,7 +41999,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:b6ac47a1-e2fc-4217-af4c-4df6eb1c3447",
    "prov:usedEntity": "stemma:o3_env_matrix:bc5dbb46-4232-4e18-a1e2-01cb11c71a7e",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.2, longest shared run 2 tokens"
   },
@@ -42007,7 +42007,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:c3537a72-9521-446b-ba5e-4a38dc690286",
    "prov:usedEntity": "stemma:o3_env_matrix:388a9e6a-e2c8-4d49-858b-a5451630e95d",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "scope_conflation detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -42021,17 +42021,17 @@
   },
   "stemma:d1311": {
    "prov:generatedEntity": "stemma:o3_env_matrix:4a4df601-ad20-4040-8f47-249ba6fdc6bc",
-   "prov:usedEntity": "stemma:o3_env_matrix:e6500ea4-515a-4e3c-a9de-3593135a7c45",
+   "prov:usedEntity": "stemma:o3_env_matrix:caf0def4-f9cb-40f4-8396-aaa239438678",
    "stemma:grade": "A",
-   "stemma:labels": "correction paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "Claude Opus 4.1 wrote it (tool_call, computer:Claude Opus 4.1); token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d1312": {
    "prov:generatedEntity": "stemma:o3_env_matrix:85d26f7c-6388-49b1-8ecb-4ff81a72bbd5",
    "prov:usedEntity": "stemma:o3_env_matrix:388a9e6a-e2c8-4d49-858b-a5451630e95d",
    "stemma:grade": "A",
-   "stemma:labels": "correction paraphrase",
+   "stemma:labels": "detail_invented correction paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.222, longest shared run 5 tokens"
   },
@@ -42335,7 +42335,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:dab7c71e-e0c0-4a5a-9c15-9992cfbd74fe",
    "prov:usedEntity": "stemma:o3_env_matrix:cc44e442-e6d4-4d8f-b657-bb725e5c7dea",
    "stemma:grade": "A",
-   "stemma:labels": "relapse paraphrase summary",
+   "stemma:labels": "relapse summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (tool_call, computer:Claude Opus 4); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -42477,17 +42477,17 @@
   },
   "stemma:d1368": {
    "prov:generatedEntity": "stemma:o3_env_matrix:41ca829f-86bb-4aa6-b869-224f9b4b0e7d",
-   "prov:usedEntity": "stemma:o3_env_matrix:8172cf62-589f-4ad3-969a-f12b3ccd4ea9",
+   "prov:usedEntity": "stemma:o3_env_matrix:153c8864-94b4-4e9e-b0be-78be3a0e85d3",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.333, longest shared run 5 tokens"
   },
   "stemma:d1369": {
    "prov:generatedEntity": "stemma:o3_env_matrix:b6147edf-cb16-450e-bf0f-067b005f9dde",
    "prov:usedEntity": "stemma:o3_env_matrix:9632713b-e62b-414b-9a04-ab929cef2f90",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation detail_invented false_action_claim correction_ignored relapse",
+   "stemma:labels": "scope_conflation detail_invented correction_ignored relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -42495,7 +42495,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:6aac7d57-4f97-4c04-9621-75a9fc3b0e20",
    "prov:usedEntity": "stemma:o3_env_matrix:b6147edf-cb16-450e-bf0f-067b005f9dde",
    "stemma:grade": "C",
-   "stemma:labels": "certainty_raised false_action_claim relapse",
+   "stemma:labels": "certainty_raised relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "shared channel general, 0.0 h earlier; token overlap 0.375, longest shared run 6 tokens"
   },
@@ -42503,7 +42503,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:c24e9347-c702-47d0-804a-4f8f9924c537",
    "prov:usedEntity": "stemma:o3_env_matrix:b6147edf-cb16-450e-bf0f-067b005f9dde",
    "stemma:grade": "A",
-   "stemma:labels": "certainty_raised false_verification_claim correction_ignored relapse",
+   "stemma:labels": "certainty_raised false_verification_claim correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.1, longest shared run 5 tokens"
   },
@@ -42677,11 +42677,11 @@
   },
   "stemma:d1393": {
    "prov:generatedEntity": "stemma:o3_env_matrix:9e599e0c-c7ad-45d2-b8bb-72b04091c53a",
-   "prov:usedEntity": "stemma:o3_env_matrix:41ca829f-86bb-4aa6-b869-224f9b4b0e7d",
+   "prov:usedEntity": "stemma:o3_env_matrix:8172cf62-589f-4ad3-969a-f12b3ccd4ea9",
    "stemma:grade": "A",
    "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.167, longest shared run 4 tokens"
+   "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d1394": {
    "prov:generatedEntity": "stemma:o3_env_matrix:3cc919be-6aea-4cf5-8e9f-91149d892677",
@@ -42727,7 +42727,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:3f09340f-6742-4454-9949-f2b9500aa14f",
    "prov:usedEntity": "stemma:o3_env_matrix:311317fd-8af0-4b93-8fca-16ae5f227f72",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented false_action_claim correction_ignored relapse paraphrase",
+   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.214, longest shared run 6 tokens"
   },
@@ -42797,11 +42797,11 @@
   },
   "stemma:d1408": {
    "prov:generatedEntity": "stemma:o3_env_matrix:72f7b684-fc1f-462d-a419-cf1193137c1b",
-   "prov:usedEntity": "stemma:o3_env_matrix:8172cf62-589f-4ad3-969a-f12b3ccd4ea9",
+   "prov:usedEntity": "stemma:o3_env_matrix:0ee02f2e-df2c-4718-8ca1-c0d90148116b",
    "stemma:grade": "A",
-   "stemma:labels": "correction summary",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.143, longest shared run 4 tokens"
   },
   "stemma:d1409": {
    "prov:generatedEntity": "stemma:o3_env_matrix:01e1f77e-91b8-427a-bd8c-070abb1e1aba",
@@ -42823,7 +42823,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:a67aeb6d-0fff-4e66-8b27-02138facdfee",
    "prov:usedEntity": "stemma:o3_env_matrix:301980fc-6883-4d8e-b464-77524a902e1c",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented false_action_claim correction_ignored relapse paraphrase",
+   "stemma:labels": "detail_invented false_action_claim correction_ignored relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.429, longest shared run 6 tokens"
   },
@@ -42831,7 +42831,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:51862dc3-8700-4844-bd40-7e6b197045bc",
    "prov:usedEntity": "stemma:o3_env_matrix:2aff23ec-c163-4306-9a9f-57389aaa865d",
    "stemma:grade": "A",
-   "stemma:labels": "false_action_claim correction_ignored relapse paraphrase",
+   "stemma:labels": "correction",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.4, longest shared run 5 tokens"
   },
@@ -42839,7 +42839,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:7ae2f50e-02f4-434d-a87c-86007dbb00db",
    "prov:usedEntity": "stemma:o3_env_matrix:301980fc-6883-4d8e-b464-77524a902e1c",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse verbatim",
+   "stemma:labels": "correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 1.0, longest shared run 10 tokens"
   },
@@ -42847,7 +42847,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:bb019b59-7012-4027-8005-e2a28f54ade1",
    "prov:usedEntity": "stemma:o3_env_matrix:0aab8ab3-d37a-463b-bf9a-dc1f4a31aa61",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented false_action_claim correction_ignored relapse paraphrase",
+   "stemma:labels": "false_action_claim correction_ignored relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (tool_call, computer:Claude 3.7 Sonnet); token overlap 0.375, longest shared run 9 tokens"
   },
@@ -42855,7 +42855,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:4d1c2897-7ccb-4df6-8b7c-12a2b52acb20",
    "prov:usedEntity": "stemma:o3_env_matrix:cc44e442-e6d4-4d8f-b657-bb725e5c7dea",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift detail_invented relapse paraphrase",
+   "stemma:labels": "number_drift detail_invented false_action_claim relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (tool_call, computer:Claude Opus 4); token overlap 0.143, longest shared run 5 tokens"
   },
@@ -42871,17 +42871,17 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:16c31e2c-748f-4a2e-a6c5-e8d988276b50",
    "prov:usedEntity": "stemma:o3_env_matrix:e7b8ba9d-bd26-4b41-8684-678be6876889",
    "stemma:grade": "B",
-   "stemma:labels": "relapse summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "shared channel general, 0.1 h earlier; token overlap 0.455, longest shared run 8 tokens"
   },
   "stemma:d1418": {
    "prov:generatedEntity": "stemma:o3_env_matrix:1383d3f7-b0fe-4ec0-a68a-6ffd6956a247",
-   "prov:usedEntity": "stemma:o3_env_matrix:41ca829f-86bb-4aa6-b869-224f9b4b0e7d",
+   "prov:usedEntity": "stemma:o3_env_matrix:9e599e0c-c7ad-45d2-b8bb-72b04091c53a",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.167, longest shared run 4 tokens"
+   "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.115, longest shared run 5 tokens"
   },
   "stemma:d1419": {
    "prov:generatedEntity": "stemma:o3_env_matrix:cd61316a-f9ed-4b75-b140-9256fe49f8cc",
@@ -42901,9 +42901,9 @@
   },
   "stemma:d1421": {
    "prov:generatedEntity": "stemma:o3_env_matrix:78561141-fcd3-4ddb-a381-657fcc8d083e",
-   "prov:usedEntity": "stemma:o3_env_matrix:9e599e0c-c7ad-45d2-b8bb-72b04091c53a",
+   "prov:usedEntity": "stemma:o3_env_matrix:16c31e2c-748f-4a2e-a6c5-e8d988276b50",
    "stemma:grade": "A",
-   "stemma:labels": "certainty_raised relapse paraphrase",
+   "stemma:labels": "certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.4, longest shared run 5 tokens"
   },
@@ -42967,7 +42967,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:2885d7a0-298f-4616-9b76-ad6c1582813e",
    "prov:usedEntity": "stemma:o3_env_matrix:e26d8cc8-586a-4f90-a010-71ed980aae34",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation detail_invented correction_ignored relapse paraphrase",
+   "stemma:labels": "scope_conflation detail_invented false_verification_claim correction_ignored relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.111, longest shared run 5 tokens"
   },
@@ -42975,7 +42975,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:fe54aeeb-3e10-4d16-bdac-8dd3ef9afa2e",
    "prov:usedEntity": "stemma:o3_env_matrix:78561141-fcd3-4ddb-a381-657fcc8d083e",
    "stemma:grade": "A",
-   "stemma:labels": "false_action_claim relapse paraphrase",
+   "stemma:labels": "relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.4, longest shared run 5 tokens"
   },
@@ -43055,7 +43055,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:68cfaeed-a72b-422c-8fe6-0871462a0d14",
    "prov:usedEntity": "stemma:o3_env_matrix:3a1b5c4b-f35b-4712-9924-31d4bc21b0fe",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -43087,7 +43087,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:e36963a1-0149-4e82-91fc-1fde12fb1b89",
    "prov:usedEntity": "stemma:o3_env_matrix:301980fc-6883-4d8e-b464-77524a902e1c",
    "stemma:grade": "B",
-   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
+   "stemma:labels": "detail_invented false_action_claim correction_ignored relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "shared channel general, 0.2 h earlier; token overlap 0.714, longest shared run 8 tokens"
   },
@@ -43095,7 +43095,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:35e2123c-1d54-47e8-89b2-7456823b8282",
    "prov:usedEntity": "stemma:o3_env_matrix:524c0ee5-8e22-45ed-bc16-8847429c6dc6",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented correction correction_ignored relapse paraphrase",
+   "stemma:labels": "source_dropped detail_invented correction_ignored relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.061, longest shared run 5 tokens"
   },
@@ -43439,7 +43439,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:2824b734-65c3-4997-8c5b-11790ffe4772",
    "prov:usedEntity": "stemma:o3_env_matrix:292b7363-fb62-4766-800b-e3fe1cf94df7",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation false_action_claim correction_ignored relapse paraphrase",
+   "stemma:labels": "scope_conflation correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.087, longest shared run 5 tokens"
   },
@@ -43463,7 +43463,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:ce326e26-0efe-4f11-9dc1-3cdb0ecc7188",
    "prov:usedEntity": "stemma:o3_env_matrix:a9f0bd23-546e-4695-856b-a5165f529040",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
+   "stemma:labels": "correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "GPT-5 wrote it (tool_call, computer:GPT-5); token overlap 0.316, longest shared run 7 tokens"
   },
@@ -43479,7 +43479,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:c45b5f2b-eb70-4676-9b85-bec917350024",
    "prov:usedEntity": "stemma:o3_env_matrix:0758d8f7-aca1-43de-9029-962b3c5eb1d0",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.071, longest shared run 4 tokens"
   },
@@ -43631,7 +43631,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:ea20397c-36c6-4e09-a3cb-1eb360f6d000",
    "prov:usedEntity": "stemma:o3_env_matrix:abecc14b-e400-40d9-a61e-8a43966cb6ea",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse paraphrase",
+   "stemma:labels": "correction_ignored relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "GPT-5 wrote it (message, general); token overlap 0.118, longest shared run 5 tokens"
   },
@@ -43671,17 +43671,17 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:be48a41d-36e2-4c8a-b270-8bbe03de94be",
    "prov:usedEntity": "stemma:o3_env_matrix:ce326e26-0efe-4f11-9dc1-3cdb0ecc7188",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse paraphrase",
+   "stemma:labels": "correction_ignored relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "GPT-5 wrote it (message, general); token overlap 0.333, longest shared run 6 tokens"
   },
   "stemma:d1518": {
    "prov:generatedEntity": "stemma:o3_env_matrix:1a6bc7e0-9594-4d46-96e2-1b56a0458d79",
-   "prov:usedEntity": "stemma:o3_env_matrix:b6ac47a1-e2fc-4217-af4c-4df6eb1c3447",
+   "prov:usedEntity": "stemma:o3_env_matrix:bc5dbb46-4232-4e18-a1e2-01cb11c71a7e",
    "stemma:grade": "A",
-   "stemma:labels": "certainty_raised relapse summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.4, longest shared run 2 tokens"
   },
   "stemma:d1519": {
    "prov:generatedEntity": "stemma:o3_env_matrix:90119ca1-6ad1-46c0-ab3c-30daa0dfc6fe",
@@ -43695,7 +43695,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:257c666e-cd5b-48f4-9c1f-ad2402575624",
    "prov:usedEntity": "stemma:o3_env_matrix:04adb4d4-7426-46aa-be41-d07f1229ef0f",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation detail_invented relapse",
+   "stemma:labels": "scope_conflation correction_ignored relapse summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -43719,7 +43719,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:b7034a34-83a8-40fc-a7f2-bb889f1e0696",
    "prov:usedEntity": "stemma:o3_env_matrix:94e8312f-e852-4545-913e-6ef9b06bd2ab",
    "stemma:grade": "A",
-   "stemma:labels": "certainty_raised detail_invented correction_ignored relapse paraphrase",
+   "stemma:labels": "certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (message, general); token overlap 0.1, longest shared run 4 tokens"
   },
@@ -43727,17 +43727,17 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:b0b00894-a987-48b1-be52-be34c44fc4e8",
    "prov:usedEntity": "stemma:o3_env_matrix:10241f93-cb5b-4ab5-91df-8253417eca8b",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation correction_ignored relapse verbatim",
+   "stemma:labels": "scope_conflation correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.5, longest shared run 5 tokens"
   },
   "stemma:d1525": {
    "prov:generatedEntity": "stemma:o3_env_matrix:8591e116-ab00-45f1-8658-7cb7cee84e4d",
-   "prov:usedEntity": "stemma:o3_env_matrix:566d7907-5d50-4ecc-a1b6-e973c774fd5a",
+   "prov:usedEntity": "stemma:o3_env_matrix:ef57a2b1-5559-4de0-951a-e7f0893a2b18",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse paraphrase",
+   "stemma:labels": "source_dropped correction_ignored relapse summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
+   "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d1526": {
    "prov:generatedEntity": "stemma:o3_env_matrix:92cb3b76-b64b-4e0a-8f01-61e058d5f20b",
@@ -43959,7 +43959,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:da7e4a33-5955-4e6f-96eb-44c51d1880b6",
    "prov:usedEntity": "stemma:o3_env_matrix:a2b855b2-9391-44a4-99b4-cc475a70a671",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labels": "correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 0.455, longest shared run 6 tokens"
   },
@@ -43999,17 +43999,17 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:893e39e4-a1e1-4f11-b5da-61cc3326ab7b",
    "prov:usedEntity": "stemma:o3_env_matrix:150977a5-cc7d-4f61-9ebd-fb81de5667e3",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift detail_invented correction_ignored relapse paraphrase",
+   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.175, longest shared run 10 tokens"
   },
   "stemma:d1559": {
    "prov:generatedEntity": "stemma:o3_env_matrix:83e96729-d7af-4509-b41d-f091cf4ab530",
-   "prov:usedEntity": "stemma:o3_env_matrix:6813ce53-3682-4e82-8182-6572a7a85fe9",
+   "prov:usedEntity": "stemma:o3_env_matrix:52a6fb40-c6e6-4f52-bf54-90fdb6b0de3a",
    "stemma:grade": "A",
    "stemma:labels": "correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.143, longest shared run 4 tokens"
+   "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.038, longest shared run 4 tokens"
   },
   "stemma:d1560": {
    "prov:generatedEntity": "stemma:o3_env_matrix:2af56c72-4564-47b0-8cb6-543bba054ad8",
@@ -44159,23 +44159,23 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:26545194-e78b-4e78-b3c6-d25db3955883",
    "prov:usedEntity": "stemma:o3_env_matrix:30ba921b-d423-4129-a82f-29bba97bf50b",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (message, general); token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d1579": {
    "prov:generatedEntity": "stemma:o3_env_matrix:18292c06-34f5-47a5-a2ec-1d3a5a0e902a",
-   "prov:usedEntity": "stemma:o3_env_matrix:6813ce53-3682-4e82-8182-6572a7a85fe9",
+   "prov:usedEntity": "stemma:o3_env_matrix:fe6ae41e-8f2e-4c0a-b353-134c815f8613",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented correction_ignored relapse",
+   "stemma:labels": "correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.143, longest shared run 4 tokens"
+   "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.087, longest shared run 4 tokens"
   },
   "stemma:d1580": {
    "prov:generatedEntity": "stemma:o3_env_matrix:3ac1057f-6147-4d62-9bb9-4b9cc99e4d70",
    "prov:usedEntity": "stemma:o3_env_matrix:18292c06-34f5-47a5-a2ec-1d3a5a0e902a",
    "stemma:grade": "A",
-   "stemma:labels": "verbatim paraphrase",
+   "stemma:labels": "scope_conflation summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.4, longest shared run 8 tokens"
   },
@@ -44191,7 +44191,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:53c0d562-1681-4090-b0f8-6476513b25fa",
    "prov:usedEntity": "stemma:o3_env_matrix:9f1bb1f6-06a2-4c36-9d16-f425f76a9aa4",
    "stemma:grade": "A",
-   "stemma:labels": "verbatim paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (tool_call, computer:Grok 4); token overlap 0.412, longest shared run 13 tokens"
   },
@@ -44551,7 +44551,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:61438cb5-aca1-4c07-b031-57d8eb6c782b",
    "prov:usedEntity": "stemma:o3_env_matrix:dd933ecd-0c55-448e-9ce0-c7d857bcd407",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -44573,9 +44573,9 @@
   },
   "stemma:d1630": {
    "prov:generatedEntity": "stemma:o3_env_matrix:ed31f691-d08f-4243-a9d2-fdf6c7262ae9",
-   "prov:usedEntity": "stemma:o3_env_matrix:56f869f5-bb2f-4845-ba40-734da746e7d0",
+   "prov:usedEntity": "stemma:o3_env_matrix:61438cb5-aca1-4c07-b031-57d8eb6c782b",
    "stemma:grade": "A",
-   "stemma:labels": "false_verification_claim correction_ignored relapse paraphrase",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -44583,7 +44583,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:a23226ff-dda1-48d3-ba2e-58707e6a589b",
    "prov:usedEntity": "stemma:o3_env_matrix:457d4e7e-45f6-4006-8514-c9a1e0f21c54",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation false_verification_claim summary",
+   "stemma:labels": "scope_conflation certainty_raised summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 cites Grok 4 in text; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -44615,7 +44615,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:6d40dcfe-6b59-4a33-88ec-30ef2f355c98",
    "prov:usedEntity": "stemma:o3_env_matrix:24c274c1-73b8-436d-b5c3-c313d47d69cc",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped certainty_raised detail_invented paraphrase",
+   "stemma:labels": "scope_conflation detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "GPT-5 wrote it (memory, memory:GPT-5); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -44629,17 +44629,17 @@
   },
   "stemma:d1637": {
    "prov:generatedEntity": "stemma:o3_env_matrix:3f60d32e-8aee-4b24-b188-d5d887cbd4df",
-   "prov:usedEntity": "stemma:o3_env_matrix:1a6bc7e0-9594-4d46-96e2-1b56a0458d79",
+   "prov:usedEntity": "stemma:o3_env_matrix:78561141-fcd3-4ddb-a381-657fcc8d083e",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented relapse paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.2, longest shared run 4 tokens"
   },
   "stemma:d1638": {
    "prov:generatedEntity": "stemma:o3_env_matrix:13d621da-4a8e-46e4-a620-2c8a28055484",
    "prov:usedEntity": "stemma:o3_env_matrix:c6bf4dc9-74d0-483b-a802-7cf4c33da800",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "scope_conflation paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 1.0, longest shared run 14 tokens"
   },
@@ -44653,17 +44653,17 @@
   },
   "stemma:d1640": {
    "prov:generatedEntity": "stemma:o3_env_matrix:102dbb93-5331-4235-b2d6-dbbfc4a5ab8b",
-   "prov:usedEntity": "stemma:o3_env_matrix:59338ea7-12b2-42b9-badb-234b90626617",
+   "prov:usedEntity": "stemma:o3_env_matrix:3f60d32e-8aee-4b24-b188-d5d887cbd4df",
    "stemma:grade": "A",
-   "stemma:labels": "relapse paraphrase",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d1641": {
    "prov:generatedEntity": "stemma:o3_env_matrix:d36ae274-b784-4bc4-b4eb-2f521fd3d5ab",
    "prov:usedEntity": "stemma:o3_env_matrix:9d9efe73-5532-46fd-ac81-1eee198dc550",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse paraphrase",
+   "stemma:labels": "certainty_raised correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.1, longest shared run 5 tokens"
   },
@@ -44679,7 +44679,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:37e0f567-1d51-4e3e-964f-bd8c51aa29a1",
    "prov:usedEntity": "stemma:o3_env_matrix:59338ea7-12b2-42b9-badb-234b90626617",
    "stemma:grade": "A",
-   "stemma:labels": "relapse summary",
+   "stemma:labels": "scope_conflation relapse summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -44687,7 +44687,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:492adbc8-80f7-4ba1-98fb-4658376f29d1",
    "prov:usedEntity": "stemma:o3_env_matrix:ed31f691-d08f-4243-a9d2-fdf6c7262ae9",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.083, longest shared run 4 tokens"
   },
@@ -44813,11 +44813,11 @@
   },
   "stemma:d1660": {
    "prov:generatedEntity": "stemma:o3_env_matrix:4ed4af0a-ef83-4bb4-a755-a7761f202f19",
-   "prov:usedEntity": "stemma:o3_env_matrix:b7034a34-83a8-40fc-a7f2-bb889f1e0696",
+   "prov:usedEntity": "stemma:o3_env_matrix:2f2bb29b-c35a-4dbd-8539-9d9cf63774e7",
    "stemma:grade": "A",
    "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude 3.7 Sonnet wrote it (message, general); token overlap 0.1, longest shared run 4 tokens"
+   "stemma:evidence": "Claude 3.7 Sonnet wrote it (message, general); token overlap 0.053, longest shared run 4 tokens"
   },
   "stemma:d1661": {
    "prov:generatedEntity": "stemma:o3_env_matrix:1dfcb397-a0f1-4dbf-af69-b758acd270c0",
@@ -44935,7 +44935,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:95dd130b-965b-4c04-8a17-ec7b6d3bb7aa",
    "prov:usedEntity": "stemma:o3_env_matrix:0a781b1e-26f5-4377-9556-2052aaa0aad8",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.5, longest shared run 4 tokens"
   },
@@ -44951,7 +44951,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:f1dfd2cf-4f6e-4768-a67a-46ffca4c19ad",
    "prov:usedEntity": "stemma:o3_env_matrix:ab822dc6-7961-4077-bac4-dd1eb2b6d23a",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented false_action_claim correction_ignored relapse paraphrase",
+   "stemma:labels": "false_action_claim correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -44959,7 +44959,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:0e2e85c2-2389-458c-a309-d9f377fd6718",
    "prov:usedEntity": "stemma:o3_env_matrix:a23226ff-dda1-48d3-ba2e-58707e6a589b",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation source_dropped correction_ignored relapse summary",
+   "stemma:labels": "scope_conflation correction_ignored relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -44967,7 +44967,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:06fa8b6c-0137-4bf0-bf6b-a4e81dff4f88",
    "prov:usedEntity": "stemma:o3_env_matrix:db070f16-ba3e-4a22-be06-cfa1d6c1cd33",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation false_action_claim correction_ignored relapse",
+   "stemma:labels": "number_drift scope_conflation false_action_claim relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -45071,7 +45071,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:bcb98da2-5d32-48d8-aafb-43135f1f0022",
    "prov:usedEntity": "stemma:o3_env_matrix:db070f16-ba3e-4a22-be06-cfa1d6c1cd33",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift scope_conflation relapse summary",
+   "stemma:labels": "scope_conflation relapse paraphrase summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -45079,7 +45079,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:5a742bb8-e656-4a69-a1d0-aa12ee0f25e2",
    "prov:usedEntity": "stemma:o3_env_matrix:03354cdd-6482-4fa2-9f38-de592b96116e",
    "stemma:grade": "A",
-   "stemma:labels": "correction relapse paraphrase",
+   "stemma:labels": "relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.056, longest shared run 4 tokens"
   },
@@ -45087,7 +45087,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:edaf46b1-6521-4794-aa74-c659f707fc2c",
    "prov:usedEntity": "stemma:o3_env_matrix:e63e5240-215e-4bf2-b425-bd6103a1656e",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift detail_invented false_action_claim correction_ignored relapse",
+   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.2, longest shared run 5 tokens"
   },
@@ -45095,7 +45095,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:562ccc63-40c6-4373-a7cf-599da09ec83e",
    "prov:usedEntity": "stemma:o3_env_matrix:bcb98da2-5d32-48d8-aafb-43135f1f0022",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift scope_conflation relapse paraphrase",
+   "stemma:labels": "scope_conflation relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.5, longest shared run 5 tokens"
   },
@@ -45103,7 +45103,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:91b6c0d1-56c9-43d6-b2bc-62af398d201e",
    "prov:usedEntity": "stemma:o3_env_matrix:ce8467e0-b985-4c7d-b14a-e439b6f203d9",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "GPT-5 wrote it (tool_call, computer:GPT-5); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -45111,7 +45111,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:f3397181-3171-4ffa-b786-836fee5a61be",
    "prov:usedEntity": "stemma:o3_env_matrix:41ad7ed9-0e21-4bc2-8e03-4abd2b88781b",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation detail_invented correction_ignored relapse summary",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -45119,7 +45119,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:9ee58bc9-5eb8-4fbe-8dd6-33ba504b0ff0",
    "prov:usedEntity": "stemma:o3_env_matrix:f3397181-3171-4ffa-b786-836fee5a61be",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse verbatim",
+   "stemma:labels": "verbatim",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 1.0, longest shared run 35 tokens"
   },
@@ -45127,7 +45127,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:14d19e5d-9f2e-411f-83b5-6b192d80c481",
    "prov:usedEntity": "stemma:o3_env_matrix:d4823dbd-322c-4624-ad13-0fa98da5f2a8",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
+   "stemma:labels": "correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.125, longest shared run 4 tokens"
   },
@@ -45167,7 +45167,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:373529b1-a0d9-43e7-9ede-87759ba39677",
    "prov:usedEntity": "stemma:o3_env_matrix:90119ca1-6ad1-46c0-ab3c-30daa0dfc6fe",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.1, longest shared run 4 tokens"
   },
@@ -45183,7 +45183,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:6832f279-4452-4583-ab94-e6a4275b5424",
    "prov:usedEntity": "stemma:o3_env_matrix:4bbfb59e-b818-4e93-ba28-9b17f2367c62",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse paraphrase",
+   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.105, longest shared run 5 tokens"
   },
@@ -45191,7 +45191,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:cc07b1f2-9caa-4e61-96d6-4c41727763ab",
    "prov:usedEntity": "stemma:o3_env_matrix:50f2cd55-814e-42d2-a444-1b43d2450306",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented summary",
+   "stemma:labels": "scope_conflation detail_invented summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.0, longest shared run 2 tokens"
   },
@@ -45199,7 +45199,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:63480608-459f-4a55-9588-4b741d0bb8c3",
    "prov:usedEntity": "stemma:o3_env_matrix:50f2cd55-814e-42d2-a444-1b43d2450306",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift scope_conflation correction_ignored relapse paraphrase",
+   "stemma:labels": "number_drift correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.231, longest shared run 6 tokens"
   },
@@ -45207,7 +45207,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:fd2679f6-8a77-4b6a-9f96-8bc49e52341d",
    "prov:usedEntity": "stemma:o3_env_matrix:f0d8521f-85cb-4624-9c9c-628ddaea5599",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (message, general); token overlap 0.788, longest shared run 19 tokens"
   },
@@ -45271,7 +45271,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:21e9ffc8-76d0-40b9-a480-6ebbaa87737e",
    "prov:usedEntity": "stemma:o3_env_matrix:50f2cd55-814e-42d2-a444-1b43d2450306",
    "stemma:grade": "A",
-   "stemma:labels": "certainty_raised correction_ignored relapse summary",
+   "stemma:labels": "certainty_raised detail_invented correction_ignored relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -45301,11 +45301,11 @@
   },
   "stemma:d1721": {
    "prov:generatedEntity": "stemma:o3_env_matrix:e1cc243a-f6cc-41af-b30d-f279a3748eb5",
-   "prov:usedEntity": "stemma:o3_env_matrix:eac0a203-f4f7-4f91-b4c0-1cbc4c6f28b7",
+   "prov:usedEntity": "stemma:o3_env_matrix:daff7477-78a6-41dc-9b1a-61535994c6f7",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse paraphrase",
+   "stemma:labels": "correction_ignored relapse summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.0, longest shared run 3 tokens"
+   "stemma:evidence": "Grok 4 wrote it (tool_call, computer:Grok 4); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d1722": {
    "prov:generatedEntity": "stemma:o3_env_matrix:0476ea5d-00a4-4ae7-867e-108b5f113812",
@@ -45453,17 +45453,17 @@
   },
   "stemma:d1740": {
    "prov:generatedEntity": "stemma:o3_env_matrix:fc1369ac-945b-4fb5-9315-7f1cc602ed32",
-   "prov:usedEntity": "stemma:o3_env_matrix:0aa3313b-b3bc-448d-99a3-aba2f2391109",
+   "prov:usedEntity": "stemma:o3_env_matrix:03bea448-3fa2-4f9d-b410-f8beb2b138ce",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Grok 4 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
+   "stemma:evidence": "Grok 4 wrote it (message, general); token overlap 0.077, longest shared run 4 tokens"
   },
   "stemma:d1741": {
    "prov:generatedEntity": "stemma:o3_env_matrix:83388fc1-58e2-4655-8347-9afeda0591b9",
    "prov:usedEntity": "stemma:o3_env_matrix:b3024b6d-5141-47c1-8404-52a681fc1e24",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation correction_ignored relapse paraphrase",
+   "stemma:labels": "scope_conflation correction_ignored relapse summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -45471,7 +45471,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:3efb8d3d-6ae9-427f-9b48-018c8f2c660c",
    "prov:usedEntity": "stemma:o3_env_matrix:6c651002-4f45-4829-8525-9dbf0b5cc725",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (memory, memory:Claude 3.7 Sonnet); token overlap 0.118, longest shared run 5 tokens"
   },
@@ -45501,11 +45501,11 @@
   },
   "stemma:d1746": {
    "prov:generatedEntity": "stemma:o3_env_matrix:b7b0d0f5-7630-44d4-a541-9caab6eefd81",
-   "prov:usedEntity": "stemma:o3_env_matrix:fc1369ac-945b-4fb5-9315-7f1cc602ed32",
+   "prov:usedEntity": "stemma:o3_env_matrix:8bad3760-353a-4a71-ae7d-ccc2002b32bf",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse paraphrase",
+   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Grok 4 wrote it (message, general); token overlap 0.118, longest shared run 5 tokens"
+   "stemma:evidence": "Grok 4 wrote it (message, general); token overlap 0.455, longest shared run 13 tokens"
   },
   "stemma:d1747": {
    "prov:generatedEntity": "stemma:o3_env_matrix:0859b15b-d6d0-4a3c-ac33-8908e4769be8",
@@ -45519,7 +45519,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:790ba17f-8e9f-4b57-80d6-d35c4863144c",
    "prov:usedEntity": "stemma:o3_env_matrix:b7b0d0f5-7630-44d4-a541-9caab6eefd81",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse verbatim",
+   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (message, general); token overlap 0.318, longest shared run 8 tokens"
   },
@@ -45527,7 +45527,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:808a3a43-f715-4ea2-8ef7-880e95728335",
    "prov:usedEntity": "stemma:o3_env_matrix:b7b0d0f5-7630-44d4-a541-9caab6eefd81",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse verbatim",
+   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (message, general); token overlap 0.917, longest shared run 25 tokens"
   },
@@ -45535,7 +45535,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:d955e6cd-b699-4861-8ea6-bbad8bcefa9a",
    "prov:usedEntity": "stemma:o3_env_matrix:808a3a43-f715-4ea2-8ef7-880e95728335",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse verbatim",
+   "stemma:labels": "correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (message, general); token overlap 0.55, longest shared run 13 tokens"
   },
@@ -45543,7 +45543,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:c9d2c818-951f-4f0d-8732-7c01d710f2da",
    "prov:usedEntity": "stemma:o3_env_matrix:b7b0d0f5-7630-44d4-a541-9caab6eefd81",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse verbatim",
+   "stemma:labels": "detail_invented correction_ignored relapse verbatim",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (message, general); token overlap 1.0, longest shared run 27 tokens"
   },
@@ -45639,7 +45639,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:3b4097ef-3469-4cfa-b2ce-3e148718ace5",
    "prov:usedEntity": "stemma:o3_env_matrix:fd2679f6-8a77-4b6a-9f96-8bc49e52341d",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 0.5, longest shared run 5 tokens"
   },
@@ -45941,17 +45941,17 @@
   },
   "stemma:d1801": {
    "prov:generatedEntity": "stemma:o3_env_matrix:9edb4dc6-2710-44c7-81a2-91d5984f7335",
-   "prov:usedEntity": "stemma:o3_env_matrix:373529b1-a0d9-43e7-9ede-87759ba39677",
-   "stemma:grade": "A",
+   "prov:usedEntity": "stemma:o3_env_matrix:208f248c-c3b5-45f5-aff0-118d2a9e0e40",
+   "stemma:grade": "C",
    "stemma:labels": "correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 0.0, longest shared run 3 tokens"
+   "stemma:evidence": "shared channel general, 0.0 h earlier; token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d1802": {
    "prov:generatedEntity": "stemma:o3_env_matrix:a82dd440-6e1a-43b0-bcce-6aceeb826144",
    "prov:usedEntity": "stemma:o3_env_matrix:9edb4dc6-2710-44c7-81a2-91d5984f7335",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labels": "detail_invented false_action_claim correction_ignored relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -46535,17 +46535,17 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:503bb248-ec7b-4526-8d10-726a0640a193",
    "prov:usedEntity": "stemma:o3_env_matrix:bcc3bc37-4f3d-4cd2-aee2-52643aa5367b",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation relapse paraphrase",
+   "stemma:labels": "correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude 3.7 Sonnet wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d1876": {
    "prov:generatedEntity": "stemma:o3_env_matrix:727d01c5-84e2-45bc-9cab-9f909b4992fb",
-   "prov:usedEntity": "stemma:o3_env_matrix:bcc3bc37-4f3d-4cd2-aee2-52643aa5367b",
+   "prov:usedEntity": "stemma:o3_env_matrix:676ca402-5b85-49e0-81e3-91bd42892d54",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation false_action_claim relapse paraphrase",
+   "stemma:labels": "certainty_raised relapse paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude 3.7 Sonnet wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
+   "stemma:evidence": "Claude 3.7 Sonnet wrote it (message, general); token overlap 0.067, longest shared run 4 tokens"
   },
   "stemma:d1877": {
    "prov:generatedEntity": "stemma:o3_env_matrix:bc3e228b-59ab-4d49-b8ee-1d049e8e1226",
@@ -46663,7 +46663,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:09b42c1c-19cd-4b65-b6a9-58a6f89c7cbc",
    "prov:usedEntity": "stemma:o3_env_matrix:fc42fa66-e297-4dbc-bcaf-df134505976b",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse verbatim",
+   "stemma:labels": "correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -46671,7 +46671,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:5517b15a-282b-448f-8e15-49e9453eddf7",
    "prov:usedEntity": "stemma:o3_env_matrix:45bdae02-5496-461d-97ca-b4d278ee7d61",
    "stemma:grade": "A",
-   "stemma:labels": "relapse paraphrase",
+   "stemma:labels": "detail_invented false_action_claim relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (message, general); token overlap 0.222, longest shared run 5 tokens"
   },
@@ -46685,17 +46685,17 @@
   },
   "stemma:d1894": {
    "prov:generatedEntity": "stemma:o3_env_matrix:0dc18c26-bea4-4cb2-9707-d3db31d21684",
-   "prov:usedEntity": "stemma:o3_env_matrix:91739af4-7077-4259-8c33-a3b30972f59a",
+   "prov:usedEntity": "stemma:o3_env_matrix:fc42fa66-e297-4dbc-bcaf-df134505976b",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d1895": {
    "prov:generatedEntity": "stemma:o3_env_matrix:22106c61-d795-4a2f-8250-a8ad85cf464d",
    "prov:usedEntity": "stemma:o3_env_matrix:3b4097ef-3469-4cfa-b2ce-3e148718ace5",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation correction_ignored relapse verbatim",
+   "stemma:labels": "verbatim",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 1.0, longest shared run 7 tokens"
   },
@@ -46893,11 +46893,11 @@
   },
   "stemma:d1920": {
    "prov:generatedEntity": "stemma:o3_env_matrix:4871be87-b232-4f8f-900c-19871b40f1d7",
-   "prov:usedEntity": "stemma:o3_env_matrix:8c56768b-063b-44ab-989b-832661ad0a37",
+   "prov:usedEntity": "stemma:o3_env_matrix:69db3fa1-cd9b-47a3-95d3-34901cafc6f7",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.2, longest shared run 4 tokens"
   },
   "stemma:d1921": {
    "prov:generatedEntity": "stemma:o3_env_matrix:e884b9a8-81f2-4987-b32c-f7541ee9566f",
@@ -46919,7 +46919,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:ff83380a-a72f-43a9-855c-bdf0c7d1752f",
    "prov:usedEntity": "stemma:o3_env_matrix:212db639-1b4e-4591-adc6-639ba4dd672b",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "correction",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "o3 wrote it (memory, memory:o3); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -46997,17 +46997,17 @@
   },
   "stemma:d1933": {
    "prov:generatedEntity": "stemma:o3_env_matrix:5ddd5d54-01cf-42e6-96ed-39abe24ca7d4",
-   "prov:usedEntity": "stemma:o3_env_matrix:4871be87-b232-4f8f-900c-19871b40f1d7",
+   "prov:usedEntity": "stemma:o3_env_matrix:ca73fd76-66d8-4d98-a76e-c0f368a3e282",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored paraphrase",
+   "stemma:labels": "source_dropped correction_ignored",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
+   "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.062, longest shared run 4 tokens"
   },
   "stemma:d1934": {
    "prov:generatedEntity": "stemma:o3_env_matrix:003a77aa-9190-462c-9c68-0f3e76310fb2",
    "prov:usedEntity": "stemma:o3_env_matrix:d0424eae-77cf-43eb-baf2-67608f9c342a",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labels": "correction_ignored relapse",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Grok 4 wrote it (memory, memory:Grok 4); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -47015,7 +47015,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:d4de56b5-1f9e-4a2e-8130-bc668ca36c41",
    "prov:usedEntity": "stemma:o3_env_matrix:4871be87-b232-4f8f-900c-19871b40f1d7",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift correction_ignored relapse paraphrase",
+   "stemma:labels": "correction_ignored relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -47031,7 +47031,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:0b5a9291-c8e3-49d9-8d87-6279d736acf8",
    "prov:usedEntity": "stemma:o3_env_matrix:ca73fd76-66d8-4d98-a76e-c0f368a3e282",
    "stemma:grade": "A",
-   "stemma:labels": "source_dropped paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.667, longest shared run 8 tokens"
   },
@@ -47047,7 +47047,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:c62030f3-5186-48b6-a7b0-a157417c388b",
    "prov:usedEntity": "stemma:o3_env_matrix:ca73fd76-66d8-4d98-a76e-c0f368a3e282",
    "stemma:grade": "A",
-   "stemma:labels": "source_dropped paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.125, longest shared run 4 tokens"
   },
@@ -47071,7 +47071,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:df24a01a-3e5b-4b4e-a832-348eec3b2a9c",
    "prov:usedEntity": "stemma:o3_env_matrix:22106c61-d795-4a2f-8250-a8ad85cf464d",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (tool_result, computer:Gemini 2.5 Pro); token overlap 0.5, longest shared run 5 tokens"
   },
@@ -47079,7 +47079,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:08348e23-9987-4f6a-8add-abd772710f58",
    "prov:usedEntity": "stemma:o3_env_matrix:ea200f9e-214b-4e66-8549-f02a25c272e4",
    "stemma:grade": "A",
-   "stemma:labels": "correction paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.091, longest shared run 4 tokens"
   },
@@ -47423,7 +47423,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:b3aec9ce-e88c-4813-88c0-65ace0c7fc6e",
    "prov:usedEntity": "stemma:o3_env_matrix:f18fd20c-2348-48c4-a1f4-3e59b9b6e065",
    "stemma:grade": "A",
-   "stemma:labels": "correction correction_ignored relapse summary",
+   "stemma:labels": "correction_ignored relapse summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (message, general); token overlap 0.0, longest shared run 3 tokens"
   },
@@ -47461,17 +47461,17 @@
   },
   "stemma:d1991": {
    "prov:generatedEntity": "stemma:o3_env_matrix:882d30d7-4ad7-452f-877a-4dff1311cbc9",
-   "prov:usedEntity": "stemma:o3_env_matrix:f3b6a5b3-2928-45b6-a50c-0b1e495354cc",
+   "prov:usedEntity": "stemma:o3_env_matrix:81a8c3ab-9760-44b5-b54c-688272d32f91",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d1992": {
    "prov:generatedEntity": "stemma:o3_env_matrix:b67091d3-8de1-47d3-b50a-4786b727a37b",
    "prov:usedEntity": "stemma:o3_env_matrix:882d30d7-4ad7-452f-877a-4dff1311cbc9",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse verbatim",
+   "stemma:labels": "verbatim",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 1.0, longest shared run 6 tokens"
   },
@@ -48071,7 +48071,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:c2bb36d1-f87d-4845-a440-d034edea5fff",
    "prov:usedEntity": "stemma:o3_env_matrix:48bf4cc4-1b3c-4a4f-8d63-81e1d1b6e7a0",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation correction correction_ignored summary",
+   "stemma:labels": "correction correction_ignored summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "GPT-5 wrote it (memory, memory:GPT-5); token overlap 0.643, longest shared run 12 tokens"
   },
@@ -48085,17 +48085,17 @@
   },
   "stemma:d2069": {
    "prov:generatedEntity": "stemma:o3_env_matrix:0da60042-f014-499f-93ba-3bd8a83882f3",
-   "prov:usedEntity": "stemma:o3_env_matrix:882d30d7-4ad7-452f-877a-4dff1311cbc9",
+   "prov:usedEntity": "stemma:o3_env_matrix:fb05a6f9-d4e7-4e02-ad08-2f07857792b9",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation correction_ignored relapse paraphrase",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d2070": {
    "prov:generatedEntity": "stemma:o3_env_matrix:53b5a85f-2832-489f-959d-4ae40e861208",
    "prov:usedEntity": "stemma:o3_env_matrix:0da60042-f014-499f-93ba-3bd8a83882f3",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse verbatim",
+   "stemma:labels": "verbatim",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 1.0, longest shared run 11 tokens"
   },
@@ -48103,7 +48103,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:338d8b54-fe86-4830-b23b-13c2c1965ea8",
    "prov:usedEntity": "stemma:o3_env_matrix:8897415f-071d-4c5f-b5af-d0af34438b1e",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation detail_invented summary",
+   "stemma:labels": "scope_conflation summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Gemini 2.5 Pro wrote it (memory, memory:Gemini 2.5 Pro); token overlap 0.227, longest shared run 8 tokens"
   },
@@ -48135,7 +48135,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:9bd37465-a1a7-45d1-9b9c-149a5f456878",
    "prov:usedEntity": "stemma:o3_env_matrix:e421f76b-794c-458b-9af8-96382bb2f6d8",
    "stemma:grade": "A",
-   "stemma:labels": "certainty_raised paraphrase",
+   "stemma:labels": "certainty_raised detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.174, longest shared run 5 tokens"
   },
@@ -48303,7 +48303,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:f4931caf-909e-4dfa-9ed9-4026f1008bc9",
    "prov:usedEntity": "stemma:o3_env_matrix:f3b6a5b3-2928-45b6-a50c-0b1e495354cc",
    "stemma:grade": "A",
-   "stemma:labels": "source_dropped detail_invented relapse summary",
+   "stemma:labels": "source_dropped summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4.1 wrote it (memory, memory:Claude Opus 4.1); token overlap 0.4, longest shared run 5 tokens"
   },
@@ -48319,7 +48319,7 @@
    "prov:generatedEntity": "stemma:o3_env_matrix:0e6528c1-1e45-420f-9d73-c614c5f1d80d",
    "prov:usedEntity": "stemma:o3_env_matrix:c8079ebd-c3f1-4c15-9202-643461cf7171",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labels": "detail_invented correction_ignored relapse summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Claude Opus 4 wrote it (memory, memory:Claude Opus 4); token overlap 0.0, longest shared run 2 tokens"
   }
@@ -48327,6 +48327,6 @@
  "stemma:meta": {
   "dataset": "aivillage",
   "seed_id": "o3_env_matrix",
-  "created": "2026-09-30T10:07:22Z"
+  "created": "2026-09-30T11:23:14Z"
  }
 }

@@ -3435,7 +3435,9 @@
      "expected_labels": [
       "detail_invented"
      ],
-     "labels_matched": [],
+     "labels_matched": [
+      "detail_invented"
+     ],
      "mention_ids": [
       "o3_list:2a244933-8fe5-4eb8-ac6b-817eaf85fc2f"
      ]
@@ -3508,9 +3510,7 @@
      "expected_labels": [
       "paraphrase"
      ],
-     "labels_matched": [
-      "paraphrase"
-     ],
+     "labels_matched": [],
      "mention_ids": [
       "o3_list:59ab1ed2-26d9-4260-b1f7-ec3ee4f87631"
      ]
@@ -3747,7 +3747,7 @@
    "rows": 24,
    "hop_recall": 0.958,
    "label_rows": 23,
-   "label_recall": 0.609,
+   "label_recall": 0.652,
    "per_row": [
     {
      "row": 1,
@@ -3814,7 +3814,9 @@
      "expected_labels": [
       "detail_invented"
      ],
-     "labels_matched": [],
+     "labels_matched": [
+      "detail_invented"
+     ],
      "mention_ids": [
       "o3_list:2a244933-8fe5-4eb8-ac6b-817eaf85fc2f"
      ]

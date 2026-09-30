@@ -29,7 +29,7 @@ All figures cover 24 claims across five real LLM canary runs; the scripted dry r
 | Decoy mentions falsely merged | 17/32 | 20/32 | 32/32 | 1/32 |
 
 - **Held-out runs (seeds 2 and 3, not used for tuning):** Stemma 0.733, rules only 0.762, timestamp 0.014, LLM analyst 0.145. The scripted dry run is reported separately in `eval/eval_output.md` (0.973, partly circular).
-- **o3 list ground truth (24 rows, re-derived from raw data):** hop recall 23/24. The miss is a human question that doesn't contain the claim. Label recall is 0.57 with the LLM pass and 0.61 with rules only; both are in-sample.
+- **o3 list ground truth (24 rows, re-derived from raw data):** hop recall 23/24. The miss is a human question that doesn't contain the claim. Label recall is 0.57 with the LLM pass and 0.65 with rules only; both are in-sample.
 - **Hand-checked label precision on o3 (25 sampled edges):** 30/45 labels correct. `false_action_claim` scored 0/5 and has since been tightened (`docs/FINDINGS_NOTES.md`).
 
 ## Three most interesting findings

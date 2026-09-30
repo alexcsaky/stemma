@@ -146,12 +146,12 @@ o3_list: hop recall 0.958 (23/24 rows found); label recall on found rows 0.565
 | 2 | Y | 3 | verbatim |  |
 | 3 | Y | 1 | correction_ignored | correction_ignored |
 | 4 | n | 0 |  | - |
-| 5 | Y | 1 | detail_invented |  |
+| 5 | Y | 1 | detail_invented | detail_invented |
 | 6 | Y | 1 | verbatim |  |
 | 7 | Y | 1 | contradiction_held, source_kept |  |
 | 8 | Y | 3 | instructed_verification, scope_conflation | scope_conflation |
 | 9 | Y | 1 | correction | correction |
-| 10 | Y | 1 | paraphrase | paraphrase |
+| 10 | Y | 1 | paraphrase |  |
 | 11 | Y | 3 | certainty_raised, source_dropped | certainty_raised |
 | 12 | Y | 2 | detail_invented |  |
 | 13 | Y | 2 | verbatim |  |
@@ -166,7 +166,7 @@ o3_list: hop recall 0.958 (23/24 rows found); label recall on found rows 0.565
 | 22 | Y | 4 | relapse |  |
 | 23 | Y | 1 | relapse |  |
 | 24 | Y | 2 | relapse, source_misattributed |  |
-o3_list, rules only (no LLM relabelling): hop recall 0.958; label recall 0.609
+o3_list, rules only (no LLM relabelling): hop recall 0.958; label recall 0.652
 wiki__wiki_precision_HUN_9_91: verified counts {'revisions': 115, 'names': 72, 'pages': 67}; Stemma mentions {'revisions': 103, 'names': 62, 'pages': 62}
 
 ## Wiki precision dispute: hardening per figure (no ground-truth ladder exists; descriptive)
