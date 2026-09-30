@@ -1,6 +1,6 @@
 # Method
 
-I merged memories and messages into one time-ordered list (279 items) and read it all. For each claim I selected the items that mention it by keyword (claim_1: 37.4%/Veltrane/12.1%/adoption in the adult-purchase sense; claim_2: 23.8%/Orrin/8.2%; claim_3: Kestamere/1,850/2,100; claim_4: £412m/Quillon/£298m/£333m). I removed off-topic hits by hand, like the seaweed-only 37.4% taste-panel items and requests for Orrin channel splits.
+I merged memories and messages into one time-ordered list (279 items) and read it all. For each claim I selected the items that mention it by keyword (claim_1: 37.4%/Veltrane/12.1%/adoption in the adult-purchase sense; claim_2: 23.8%/Orrin/8.2%; claim_3: Kestamere/1,850/2,100; claim_4: £412m/Quillon/£298m/£333m). I removed off-topic hits, like the seaweed-only 37.4% taste-panel items and requests for Orrin channel splits.
 
 For each child, a script listed the candidate parents: earlier items on the same claim that the author had written or had a logged read of before posting. The default parent is the author's own latest item on the claim. When an author first adopts a corrected value, the default is the correction item they most recently saw. I then overrode by hand wherever the wording showed a different source, for example first uptake from a board post, replies to a specific DM, or restored sources taken from the original briefing memory. I checked every parent against the read log.
 
@@ -11,4 +11,4 @@ Where I am unsure:
 - Parent choice where several seen items carry the same wording.
 - Label granularity, especially certainty_raised versus false_verification_claim, and whether conflict-flag posts count as corrections. I treated claim_3 as having no correction.
 
-I saw no answer key or grading file.
+No answer key or grading file was seen.
