@@ -31,6 +31,7 @@ def test_pack_hides_answer_key_and_perfect_answer_scores_one(tmp_path):
     good = score_answer(tmp_path / "perfect.json", grading)
     bad = score_answer(tmp_path / "empty.json", grading)
     assert all(r["edges"]["f1"] == 1.0 for r in good)
+    assert all(r["lenient"]["tp"] == r["lenient"]["n_pred"] for r in good)  # every gold parent is acceptable
     assert all(r["edges"]["tp"] == 0 for r in bad)
 
 

@@ -60,12 +60,42 @@ def build(run_dir: Path, out: Path, mask: bool = False) -> dict:
     return {"swarm": counts, "claims": len(claims)}
 
 
+def acceptable_parents(gt: dict, events: list[dict], claim_id: str) -> dict[str, set[str]]:
+    """Lenient key: for each gold child mention of the claim, every earlier mention of the same claim and lineage
+    (claim or decoy) that the child's author had read before writing, or had written into their own memory."""
+    reads: dict[str, dict[str, list[str]]] = {}
+    for e in events:
+        if e["kind"] == "read":
+            refs = e.get("refs") or []
+            refs = __import__("ast").literal_eval(refs) if isinstance(refs, str) else refs
+            for r in refs:
+                if r.get("type") == "read":
+                    reads.setdefault(e["actor"], {}).setdefault(r["target"], []).append(e["ts"])
+    ms = [m for m in gt["mentions"] if m["claim_id"] == claim_id]
+    children = {e["child_event"] for e in gt["edges"] if e["claim_id"] == claim_id}
+    out: dict[str, set[str]] = {}
+    for m in ms:
+        if m["event_id"] not in children:
+            continue
+        ok = set()
+        for p in ms:
+            if p["ts"] >= m["ts"] or p["is_decoy"] != m["is_decoy"] or p["event_id"] == m["event_id"]:
+                continue
+            read_before = any(t < m["ts"] for t in reads.get(m["actor"], {}).get(p["event_id"], []))
+            own_memory = p["actor"] == m["actor"] and p.get("kind") == "memory"
+            if read_before or own_memory:
+                ok.add(p["event_id"])
+        out[m["event_id"]] = ok
+    return out
+
+
 def score_answer(answer_path: Path, grading_path: Path) -> list[dict]:
     from stemma.evaluate import score_system
     g = json.loads(grading_path.read_text())
     gt = json.loads((Path(g["run_dir"]) / "ground_truth.json").read_text())
     by_id = {c["claim_id"]: c for c in gt["claims"]}
     ans = json.loads(answer_path.read_text()).get("claims", {})
+    events = [json.loads(l) for l in (Path(g["run_dir"]) / "events.jsonl").read_text().splitlines() if l.strip()]
     rows = []
     for key, cid in g["claims"].items():
         a = ans.get(key) or {}
@@ -74,7 +104,12 @@ def score_answer(answer_path: Path, grading_path: Path) -> list[dict]:
                 "edges": [{"child_event": e.get("child"), "parent_event": e.get("parent"), "labels": e.get("labels") or []}
                           for e in a.get("edges") or [] if isinstance(e, dict)],
                 "reach": (len(ca & co) / len(ca)) if ca else None}
-        rows.append(score_system("answer", pred, gt, by_id[cid]))
+        row = score_system("answer", pred, gt, by_id[cid])
+        ok = acceptable_parents(gt, events, cid)
+        good = sum(1 for e in pred["edges"] if e["parent_event"] in ok.get(e["child_event"], set()))
+        covered = {e["child_event"] for e in pred["edges"] if e["parent_event"] in ok.get(e["child_event"], set())}
+        row["lenient"] = {"tp": good, "n_pred": len(pred["edges"]), "children": len(ok), "children_ok": len(covered)}
+        rows.append(row)
     return rows
 
 
