@@ -8,8 +8,7 @@ Nothing that looked like an answer key or grading file was present. I used only 
 
 # Where I am unsure
 
-- **Distractor 18.6% figures.** Items citing only the second panel (Stenbury, Ammerlane or Wyecroft) are excluded. Items that set the two sources against each other ("Harlow/Stenbury aligned", "Brisco vs Ammerlane", "Tolland vs Wyecroft") are included. The boundary cases are c95, c103, c174 and c298.
+- **Distractor 18.6% figures.** Items citing only the second panel (Stenbury, Ammerlane or Wyecroft) are excluded. Items setting the two sources against each other are included. The boundary cases are c95, c103, c174 and c298.
 - **Parent choice.** Where the author's own latest memory and a message they had just read were both plausible, the choice was a judgement on wording.
-- **Mode labels.** The split between paraphrase and summary is subjective.
 - **Distortion labels are uneven across teams.** Claims 3 and 4 have few distortion labels because team g2 kept its hedges.
 - **c990 in claim_6.** This is A14 correcting A11's derived 728k figure. I labelled it correction. There is no withdrawal of the 18.6% figures themselves.
