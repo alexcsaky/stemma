@@ -117,3 +117,32 @@ def with_values(seed: Seed, values: list[tuple]) -> Seed:
     if anchor:
         extra["correction_anchor"] = anchor + "|" + "|".join(f"(?:{_value_regex(*v)[4:]})" for v in values)
     return Seed(**{**seed.__dict__, "regexes": regexes, "numbers": seed.numbers + [v[1] for v in values], "extra": extra})
+
+
+def learned_context(seed: Seed, mention_spans: list[str], corpus: list[str], min_count: int = 3, min_share: float = 0.3,
+                    limit: int = 12) -> list[str]:
+    """Words the claim's own confident mentions use that its description does not ("growth", "yoy" for a claim
+    described as "sales grew"): at least `min_count` mention spans contain the word, and at least `min_share` of all
+    corpus texts containing it are mention spans. Returns up to `limit` words, most specific first."""
+    def words(t: str) -> set[str]:
+        return {w.lower() for w in _WORD.findall(t) if len(w) >= 3 and w.lower() not in STOP}
+    in_mentions: dict[str, int] = {}
+    for sp in mention_spans:
+        for w in words(sp):
+            in_mentions[w] = in_mentions.get(w, 0) + 1
+    in_corpus: dict[str, int] = {}
+    for t in corpus:
+        for w in words(t):
+            if w in in_mentions:
+                in_corpus[w] = in_corpus.get(w, 0) + 1
+    have = seed.context_regex or ""
+    cands = [(in_mentions[w] / max(1, in_corpus.get(w, 1)), w) for w, c in in_mentions.items()
+             if c >= min_count and in_mentions[w] / max(1, in_corpus.get(w, 1)) >= min_share and not re.search(have, w)]
+    return [w for _, w in sorted(cands, reverse=True)[:limit]]
+
+
+def with_context(seed: Seed, extra_words: list[str]) -> Seed:
+    if not extra_words:
+        return seed
+    ctx = (seed.context_regex or "(?i)") + ("|" if seed.context_regex else "") + "|".join(re.escape(w[:6]) for w in extra_words)
+    return Seed(**{**seed.__dict__, "context_regex": ctx, "extra": {**seed.extra, "learned_context": extra_words}})

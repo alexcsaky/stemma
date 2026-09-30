@@ -281,3 +281,5 @@ Of the 404 answer-key links whose child Stemma never linked (masked, rebuilt key
 | visible | test | off / on | 0.657 / 0.670 | 0.984 / 0.979 | 0.817 / 0.836 | 0.893 / 0.902 |
 
 Against the blind analysts, current Stemma, default runs, rebuilt key (`eval/fairtest/compare_v2key_default_current.md`): names masked, strict F1 0.638 against 0.507, lenient 0.851 against 0.946; names visible, 0.683 against 0.344 and 0.909 against 0.626; decoys merged 2 and 1 of 32 against 8 and 6; origins 12/12 for both.
+
+Tried and rejected: learning extra context words from the claim's own confident mentions (`describe.learned_context`; `STEMMA_LEARN_CONTEXT=1` turns it on, off by default). Held-out test runs: masked lenient F1 0.852 to 0.853, but decoys merged 1 to 7, and names visible lenient F1 0.902 to 0.875. The learned words include vocabulary the decoys share.

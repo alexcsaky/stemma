@@ -74,11 +74,15 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
             led = trace_mod.trace("pack", key, use_llm=use_llm, quiet=True, out=tmp / f"{key}.jsonl")
             rows = read_jsonl(led)
             if os.environ.get("STEMMA_LEARN_VALUES", "1") == "1":  # second pass with values learned from corrections
-                from stemma.engine.describe import learned_values, with_values
+                from stemma.engine.describe import learned_context, learned_values, with_context, with_values
                 spans = [r.get("span_text") or "" for r in rows if r["type"] == "mention" and r.get("stance") == "correct"]
                 learned = learned_values(seeds[key], spans)
-                if learned:
-                    seeds[key] = with_values(seeds[key], learned)
+                ctx_words = []
+                if os.environ.get("STEMMA_LEARN_CONTEXT", "0") == "1":
+                    confident = [r.get("span_text") or "" for r in rows if r["type"] == "mention"]
+                    ctx_words = learned_context(seeds[key], confident, [e.get("text") or "" for e in ev_k])
+                if learned or ctx_words:
+                    seeds[key] = with_context(with_values(seeds[key], learned), ctx_words)
                     led = trace_mod.trace("pack", key, use_llm=use_llm, quiet=True, out=tmp / f"{key}.jsonl")
                     rows = read_jsonl(led)
             mby = {m["mention_id"]: m for m in rows if m["type"] == "mention"}
