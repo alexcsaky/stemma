@@ -21,6 +21,8 @@ def build_parser() -> argparse.ArgumentParser:
     ing.add_argument("--start", default="2025-06-08", help="aivillage: first UTC date (inclusive)")
     ing.add_argument("--end", default="2025-06-17", help="aivillage: last UTC date (inclusive)")
     ing.add_argument("--source", default=None, help="override the raw data location")
+    ing.add_argument("--village", default=None,
+                     help="aivillage: village id to load (default: the 2025 village 00ebc425-...)")
     ing.add_argument("--run", default=None, help="canary: run folder (default: all runs)")
 
     can = sub.add_parser("canary", help="synthetic swarm with planted claims and exact ground truth")

@@ -1,0 +1,69 @@
+# Q4: A fair test of Stemma against an LLM
+
+Status: design, 30 Sep 2026. Not yet run. Written so that someone can check it is fair before any results exist.
+
+## The question
+
+"Does Stemma trace how a claim spreads and changes better than simply giving the logs to a strong LLM?" If the answer is no, the pitch changes to "as accurate, but reproducible, cheaper and auditable", which is only credible if this test is fair too.
+
+## What was unfair about the overnight comparison
+
+1. The answer key defined a claim's parent as "the most recent item the agent read before writing", and Stemma ranks parents by the same rule. Stemma was partly graded on its own definition.
+2. The LLM was shown who read each item but not when, so it could not apply that rule.
+3. The LLM had thinking switched off and one attempt, with no way to search the log.
+4. The test swarm plants a unique coined word in every claim, so exact string matching (Stemma's strength) was enough to find mentions.
+5. The code was tuned on the same kind of runs it was scored on (only 2 held-out runs, same scenario).
+6. There was no comparison at all on real data.
+
+## Fixes
+
+### 1. An answer key neither system is built around
+
+- **Causal parents (new).** For a random sample of mentions in the test swarm, re-run the writing agent's turn with the same inputs, once with and once without each candidate source item. If removing an item makes the claim disappear or change, that item was a cause. This measures what actually caused the claim, not a rule. Cost: a few re-runs per sampled mention; sample about 60 mentions per run.
+- **Lenient key.** A predicted parent also counts as acceptable if it is any item with the same claim that the agent read before writing. We report strict (causal) and lenient scores side by side.
+- **Real data, marked up blind.** For two or three real chains (the o3 mailing list, the new o3 sheet episode, one wiki figure), a person marks up origin, parent links and changes from the raw rows before seeing either system's output. The owner's original Appendix A table counts as independent (written before Stemma existed); the overnight session's "corrected" version does not, because it was produced while building Stemma.
+
+### 2. Test swarms that do not favour exact matching
+
+- Keep the current style (claims carry a unique coined name) as one condition.
+- Add a **paraphrase condition**: claims have no coined name, and agents are told to write in their own words. Only the grader knows which statements belong to which claim (from the planted facts and the read log).
+- Use a **different scenario** for the held-out test (not UK plant-based snacks), so that neither system's prompts or rules were tuned on it.
+
+### 3. Identical inputs for both
+
+- Both systems get the same swarm folder (Hugging Face layout plus `reads.jsonl` with read times; see Q1) and the same one-paragraph description of the claim.
+- Neither gets hand-written search patterns. Stemma must build its own from the description (by rule or LLM), as the LLM must.
+
+### 4. A strong opponent, in three forms
+
+1. **Agentic LLM analyst**: a fresh Claude Code session with the strongest available model, thinking on, the swarm folder, and permission to search and run scripts over it. Same question, same output format, a fixed time budget. This is the realistic competitor: "just point Claude at the logs".
+2. **Long-context LLM analyst**: the same model given the whole log in one prompt (where it fits), thinking on.
+3. **LLM with Stemma as a tool**: the agentic analyst can also run Stemma. This may well be the strongest system, and is worth reporting either way.
+
+Plus Stemma itself (rules only, and with its LLM steps).
+
+### 5. Rules fixed before any test data exists
+
+- Freeze Stemma's code and the analyst prompts, and record the commit hash, **before** generating the held-out runs.
+- Metrics, decided now:
+  - finding mentions (precision, recall)
+  - origin (correct or not)
+  - parent links, strict and lenient (precision, recall, F1)
+  - change labels against planted changes (per-label precision and recall)
+  - correction reach error
+  - decoys wrongly merged
+  - cost, wall-clock time
+  - consistency: run every system 3 times and report how often it gives the same answer
+- Scoring is automatic against the keys. No LLM grades anything.
+- Every result is reported, including ones where Stemma loses.
+
+### 6. Size
+
+- Held-out: at least 3 swarm runs × 2 conditions (coined name, paraphrase) × about 5 claims each = about 30 claims, plus 2 or 3 blind-marked real chains.
+- Each system × 3 repeats. The agentic analyst is the expensive part: roughly 30 claims × 3 repeats = 90 sessions, which could be cut to one session per run answering all its claims.
+
+## What we can honestly claim afterwards
+
+- If Stemma wins on the strict and blind keys: "beats a strong LLM analyst at tracing claims, on held-out swarms and blind-marked real episodes".
+- If it ties: "as accurate, fully reproducible, N times cheaper, and every link cites its evidence".
+- If it loses: use the combined system if that wins, and say so plainly.

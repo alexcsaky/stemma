@@ -149,10 +149,11 @@ def ingest(args) -> dict[str, int]:
     src = Path(src_arg) if src_arg else DEFAULT_SOURCE
     use_cache = src_arg is None and not getattr(args, "no_cache", False)
     out = Path(getattr(args, "out", None) or events_path(DATASET))
+    village = getattr(args, "village", None) or VILLAGE_ID
 
     # Small tables.
-    agents = {a["id"]: a for a in _load_all(src / "agents.jsonl.gz") if a.get("village_id") == VILLAGE_ID}
-    rooms = {r["id"]: r for r in _load_all(src / "chat_rooms.jsonl.gz") if r.get("village_id") == VILLAGE_ID}
+    agents = {a["id"]: a for a in _load_all(src / "agents.jsonl.gz") if a.get("village_id") == village}
+    rooms = {r["id"]: r for r in _load_all(src / "chat_rooms.jsonl.gz") if r.get("village_id") == village}
     agent_names = {a["name"] for a in agents.values()}
 
     def agent_name(aid: str | None) -> str:
@@ -175,7 +176,7 @@ def ingest(args) -> dict[str, int]:
     rows_out: list[dict] = []
     for ln in _window_lines(src / "events.jsonl.gz", start, end, use_cache):
         r = json.loads(ln)
-        if r.get("village_id") != VILLAGE_ID or not _in_window(r.get("created_at"), start, end):
+        if r.get("village_id") != village or not _in_window(r.get("created_at"), start, end):
             continue
         d = r.get("data") or {}
         at = d.get("actionType")

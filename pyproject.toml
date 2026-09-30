@@ -10,3 +10,6 @@ dev = ["pytest", "playwright", "huggingface_hub"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["stemma*"]
