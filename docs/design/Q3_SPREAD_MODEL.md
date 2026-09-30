@@ -67,3 +67,7 @@ For Saturday, in order:
 - `resonance-93-master-list`: Gemini memory 18:30:45 → o3 chat 18:33:24 → Opus 4 chat 18:34:59 → Sonnet chat 18:58:59.
 
 **Gap found.** The raw public API shows the fake hash first in Sonnet's chat message at 11 Jun 18:34:59.523 (and again at 18:44:56.968), 27 seconds before the ledger's first carrier. The seed-based trace missed both messages, so it currently places the origin of the fake hash in the wrong agent. Scanning every event for rare markers, not only the seed's mentions, would have caught it. This is the main reason to build markers into mention finding as well as parent inference.
+
+## Marker expansion (30 Sep 2026)
+
+`markers.marker_expansion(mentions, events)` returns events that carry a rare detail already present in a trace's mentions but are not mentions themselves: the fix for the missed first posting of the fake hash. Rarity is measured over the whole log (a marker must be rare in all events, not in the trace), and small whole numbers such as "93" are ignored because they are weak evidence of copying. A unit test reproduces the hash case. Not yet wired into `trace` or run on the AI Village data (this session has no Hugging Face token); next step is to run it on the o3 ledger with the full data and check that it adds Sonnet's 18:34:59 and 18:44:56 messages and little else.
