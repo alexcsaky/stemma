@@ -69,6 +69,7 @@ VILLAGE_ID = "00ebc425-074c-466f-ab2d-5aa2efa445aa"
 DEFAULT_SOURCE = ROOT / "data" / "aivillage"
 CACHE_DIR = DATA / "cache" / "aivillage"
 _CREATED = b'"created_at":"'
+_CREATED_LOOSE = re.compile(rb'"created_at"\s*:\s*"(\d{4}-\d{2}-\d{2})')
 
 
 # ---------------------------------------------------------------- streaming helpers
@@ -95,13 +96,17 @@ def _raw_lines(path: Path) -> Iterator[bytes]:
 def _line_date(line: bytes) -> bytes:
     """Date (b'YYYY-MM-DD') of the row's top-level created_at, or b'' if absent."""
     i = line.rfind(_CREATED)
-    if i < 0:
-        return b""
-    return line[i + len(_CREATED): i + len(_CREATED) + 10]
+    if i >= 0:
+        return line[i + len(_CREATED): i + len(_CREATED) + 10]
+    m = _CREATED_LOOSE.search(line)  # non-compact JSON, e.g. '"created_at": "2025-06-10...'
+    return m.group(1) if m else b""
 
 
 def _window_lines(path: Path, start: str, end: str, cache: bool) -> list[bytes]:
-    """Raw lines whose created_at date is within [start, end], optionally disk-cached."""
+    """Raw lines whose created_at date is within [start, end], optionally disk-cached.
+    A missing file yields no lines: events and agent_memories are optional (docs/design/Q1_INPUT_FORMAT.md)."""
+    if not path.exists():
+        return []
     lo, hi = start.encode(), end.encode()
     cpath = None
     if cache:
@@ -288,11 +293,30 @@ def ingest(args) -> dict[str, int]:
                             f"events.jsonl.gz:{r['id']}"))
         bump("agent_talk_without_chat_row")
 
+    # Optional observed reads (docs/design/Q1_INPUT_FORMAT.md): one kind="read" event per row, targeting the item read.
+    reads_path = src / "reads.jsonl"
+    if reads_path.exists():
+        known = {e["event_id"]: e for e in rows_out}
+        for k, ln in enumerate(reads_path.read_text(encoding="utf-8").splitlines()):
+            if not ln.strip():
+                continue
+            r = json.loads(ln)
+            if not _in_window(r.get("read_at"), start, end) or r.get("reader_id") not in agents:
+                continue
+            reader = agent_name(r["reader_id"])
+            item = known.get(r.get("item_id"))
+            rows_out.append(_ev(f"read:{k}", r["read_at"], reader, agent_model(r["reader_id"]),
+                                item["channel"] if item else "unknown", "read", "", [reader],
+                                [{"type": "read", "target": r.get("item_id")}], f"reads.jsonl:{k + 1}"))
+            if item is not None:
+                item["readers"] = sorted(set(item.get("readers") or []) | {reader})
+            bump("reads")
+
     rows_out.sort(key=lambda e: (e["ts"], e["event_id"]))
     counts["active_agents"] = len(active)
     counts["total"] = write_events(rows_out, out)
     counts["seconds"] = int(round(time.time() - t0))
-    order = ["chat_messages", "user_messages", "memories", "computer_session_goals",
+    order = ["chat_messages", "user_messages", "memories", "reads", "computer_session_goals",
              "computer_session_summaries", "search_history", "total"]
     return {k: counts.get(k, 0) for k in order} | {k: v for k, v in counts.items() if k not in order}
 

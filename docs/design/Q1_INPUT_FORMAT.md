@@ -31,6 +31,14 @@ The Hugging Face release does not record who read what, or what a message replie
 1. `reads.jsonl`: one row per read, `{"reader_id", "item_id", "item_type": "message|memory|file|tool_result", "read_at"}`. Swarms that log reads (our canary swarm, Operon's Slack reads) supply this. With it, parent links can be grade A; without it, they are inferred from timing and shared channels, and the report says so.
 2. An optional `reply_to_id` field on `chat_messages` rows.
 
+## Progress (30 Sep 2026, branch `design/v2`)
+
+- Done: `ingest aivillage --village <id>`.
+- Done: `stemma validate <folder>` checks a folder against this spec and says what each gap costs.
+- Done: the adapter reads the optional `reads.jsonl` (as `kind="read"` events, and fills `readers` on the item read), treats `events` and `agent_memories` as optional, and tolerates non-compact JSON.
+- Done: `python -m stemma.canary.export_hf <run> <folder> [--mask]` writes a canary run in this layout (without the answer key). A round-trip test checks that message, memory and read counts survive export and ingest.
+- Not done: `reply_to_id` as link evidence; renaming the adapter to `hf`; plain `.jsonl` in ingest; the mapping file and importers.
+
 ## Changes needed in code
 
 - `stemma/adapters/aivillage.py` hardcodes the 2025 village id (`VILLAGE_ID`, line 68). Replace it with `--village <id>` (default: the only village present, or error listing the ids found).
