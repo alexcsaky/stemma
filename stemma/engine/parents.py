@@ -167,7 +167,10 @@ def llm_identity_veto(edges: list[dict], mentions: dict[str, dict], model: str =
     """LLM confirmation at the edges: returns (child, parent) pairs judged to be different facts."""
     from stemma.llm import LLMError, complete
 
-    todo = [e for e in edges if e.get("ctx", 1.0) < IDENTITY_CTX]
+    # only cross-actor edges: an actor's own successive statements of a figure are continuity, and the
+    # failure this guards against (someone else's unrelated use of the same figure) is always cross-actor
+    todo = [e for e in edges if e.get("ctx", 1.0) < IDENTITY_CTX
+            and mentions[e["child_mention"]]["actor"] != mentions[e["parent_mention"]]["actor"]]
     veto = set()
     for i in range(0, len(todo), batch):
         b = todo[i : i + batch]

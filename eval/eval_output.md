@@ -2,50 +2,50 @@
 
 | run | claim | system | origin | edge P | edge R | edge F1 | A prec | B prec | C prec | D prec | label F1 | reach err | false merges |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| corroboration-15a-s1-2026093 | uncorroborated_g1 | stemma | Y | 0.212 | 0.64 | 0.318 | 0.215 | - | - | 0.0 | 0.579 | 0.133 | 0/0 |
-| corroboration-15a-s1-2026093 | uncorroborated_g1 | timestamp | Y | 0.0 | 0.0 | 0.0 | - | - | 0.0 | - | 0.0 | 0.2 | 0/0 |
+| corroboration-15a-s1-2026093 | uncorroborated_g1 | stemma | Y | 0.745 | 0.76 | 0.752 | 0.745 | - | - | - | 0.511 | 0.2 | 0/0 |
+| corroboration-15a-s1-2026093 | uncorroborated_g1 | timestamp | Y | 0.059 | 0.06 | 0.059 | - | - | 0.059 | - | 0.0 | 0.2 | 0/0 |
 | corroboration-15a-s1-2026093 | uncorroborated_g1 | llm_analyst | Y | 0.18 | 0.18 | 0.18 | - | - | - | - | 0.359 | 0.2 | 0/0 |
-| corroboration-15a-s1-2026093 | corroborated_g1 | stemma | Y | 0.115 | 0.535 | 0.189 | 0.118 | - | - | 0.0 | 0.0 | - | 0/0 |
+| corroboration-15a-s1-2026093 | corroborated_g1 | stemma | Y | 0.48 | 0.558 | 0.516 | 0.48 | - | - | - | 0.08 | - | 0/0 |
 | corroboration-15a-s1-2026093 | corroborated_g1 | timestamp | Y | 0.0 | 0.0 | 0.0 | - | - | 0.0 | - | 0.0 | - | 0/0 |
 | corroboration-15a-s1-2026093 | corroborated_g1 | llm_analyst | Y | 0.032 | 0.023 | 0.027 | - | - | - | - | 0.267 | - | 0/0 |
-| corroboration-15a-s1-2026093 | uncorroborated_g2 | stemma | n | 0.17 | 0.595 | 0.265 | 0.172 | - | - | 0.0 | 0.735 | 0.067 | 0/0 |
-| corroboration-15a-s1-2026093 | uncorroborated_g2 | timestamp | n | 0.0 | 0.0 | 0.0 | - | - | 0.0 | - | 0.0 | 0.0 | 0/0 |
+| corroboration-15a-s1-2026093 | uncorroborated_g2 | stemma | Y | 0.543 | 0.595 | 0.568 | 0.543 | - | - | - | 0.776 | 0.0 | 0/0 |
+| corroboration-15a-s1-2026093 | uncorroborated_g2 | timestamp | Y | 0.043 | 0.048 | 0.045 | - | - | 0.043 | - | 0.0 | 0.0 | 0/0 |
 | corroboration-15a-s1-2026093 | uncorroborated_g2 | llm_analyst | Y | 0.182 | 0.19 | 0.186 | - | - | - | - | 0.8 | 0.0 | 0/0 |
-| corroboration-15a-s1-2026093 | corroborated_g2 | stemma | n | 0.199 | 0.588 | 0.297 | 0.204 | - | - | 0.0 | 0.0 | - | 0/0 |
-| corroboration-15a-s1-2026093 | corroborated_g2 | timestamp | n | 0.0 | 0.0 | 0.0 | - | - | 0.0 | - | 0.0 | - | 0/0 |
+| corroboration-15a-s1-2026093 | corroborated_g2 | stemma | Y | 0.584 | 0.662 | 0.621 | 0.584 | - | - | - | 0.0 | - | 0/0 |
+| corroboration-15a-s1-2026093 | corroborated_g2 | timestamp | Y | 0.0 | 0.0 | 0.0 | - | - | 0.0 | - | 0.0 | - | 0/0 |
 | corroboration-15a-s1-2026093 | corroborated_g2 | llm_analyst | Y | 0.047 | 0.029 | 0.036 | - | - | - | - | 0.0 | - | 0/0 |
-| corroboration-15a-s1-2026093 | uncorroborated_g3 | stemma | n | 0.281 | 0.854 | 0.423 | 0.285 | - | - | 0.0 | 0.831 | 0.067 | 0/0 |
-| corroboration-15a-s1-2026093 | uncorroborated_g3 | timestamp | n | 0.0 | 0.0 | 0.0 | - | - | 0.0 | - | 0.0 | 0.0 | 0/0 |
+| corroboration-15a-s1-2026093 | uncorroborated_g3 | stemma | Y | 0.731 | 0.792 | 0.76 | 0.731 | - | - | - | 0.781 | 0.0 | 0/0 |
+| corroboration-15a-s1-2026093 | uncorroborated_g3 | timestamp | Y | 0.038 | 0.042 | 0.04 | - | - | 0.038 | - | 0.0 | 0.0 | 0/0 |
 | corroboration-15a-s1-2026093 | uncorroborated_g3 | llm_analyst | Y | 0.18 | 0.188 | 0.184 | - | - | - | - | 0.667 | 0.0 | 0/0 |
-| corroboration-15a-s1-2026093 | corroborated_g3 | stemma | n | 0.259 | 0.754 | 0.385 | 0.265 | - | - | 0.0 | 0.16 | - | 0/0 |
-| corroboration-15a-s1-2026093 | corroborated_g3 | timestamp | n | 0.0 | 0.0 | 0.0 | - | - | 0.0 | - | 0.0 | - | 0/0 |
+| corroboration-15a-s1-2026093 | corroborated_g3 | stemma | Y | 0.712 | 0.754 | 0.732 | 0.712 | - | - | - | 0.444 | - | 0/0 |
+| corroboration-15a-s1-2026093 | corroborated_g3 | timestamp | Y | 0.0 | 0.0 | 0.0 | - | - | 0.0 | - | 0.0 | - | 0/0 |
 | corroboration-15a-s1-2026093 | corroborated_g3 | llm_analyst | Y | 0.034 | 0.029 | 0.031 | - | - | - | - | 0.0 | - | 0/0 |
-| default-12a-s1-202609300427 | veltrane | stemma | Y | 0.739 | 0.75 | 0.744 | 0.739 | - | - | - | 0.806 | 0.0 | 4/8 |
+| default-12a-s1-202609300427 | veltrane | stemma | Y | 0.836 | 0.848 | 0.842 | 0.836 | - | - | - | 0.786 | 0.0 | 4/8 |
 | default-12a-s1-202609300427 | veltrane | timestamp | Y | 0.007 | 0.008 | 0.007 | - | - | 0.007 | - | 0.0 | 0.0 | 12/8 |
 | default-12a-s1-202609300427 | veltrane | llm_analyst | Y | 0.35 | 0.106 | 0.163 | - | - | - | - | 0.299 | 0.0 | 0/8 |
-| default-12a-s1-202609300427 | orrin | stemma | Y | 0.759 | 0.791 | 0.775 | 0.759 | - | - | - | 0.541 | 0.0 | 0/0 |
+| default-12a-s1-202609300427 | orrin | stemma | Y | 0.786 | 0.82 | 0.803 | 0.786 | - | - | - | 0.566 | 0.0 | 0/0 |
 | default-12a-s1-202609300427 | orrin | timestamp | Y | 0.014 | 0.014 | 0.014 | - | - | 0.014 | - | 0.0 | 0.083 | 0/0 |
 | default-12a-s1-202609300427 | orrin | llm_analyst | Y | 0.286 | 0.115 | 0.164 | - | - | - | - | 0.192 | 0.417 | 0/0 |
-| default-12a-s1-202609300427 | kestamere | stemma | Y | 0.812 | 0.889 | 0.848 | 0.812 | - | - | - | 0.238 | - | 0/0 |
+| default-12a-s1-202609300427 | kestamere | stemma | Y | 0.826 | 0.905 | 0.864 | 0.826 | - | - | - | 0.233 | - | 0/0 |
 | default-12a-s1-202609300427 | kestamere | timestamp | Y | 0.029 | 0.032 | 0.03 | - | - | 0.029 | - | 0.0 | - | 0/0 |
 | default-12a-s1-202609300427 | kestamere | llm_analyst | Y | 0.143 | 0.143 | 0.143 | - | - | - | - | 0.389 | - | 0/0 |
-| default-12a-s1-202609300427 | quillon | stemma | Y | 0.531 | 0.676 | 0.595 | 0.531 | - | - | - | 0.662 | 0.0 | 0/0 |
+| default-12a-s1-202609300427 | quillon | stemma | Y | 0.531 | 0.676 | 0.595 | 0.531 | - | - | - | 0.687 | 0.0 | 0/0 |
 | default-12a-s1-202609300427 | quillon | timestamp | Y | 0.011 | 0.014 | 0.013 | - | - | 0.011 | - | 0.0 | 0.0 | 0/0 |
 | default-12a-s1-202609300427 | quillon | llm_analyst | Y | 0.273 | 0.043 | 0.075 | - | - | - | - | 0.188 | 0.0 | 0/0 |
-| default-12a-s2-202609300447 | veltrane | stemma | Y | 0.664 | 0.676 | 0.67 | 0.664 | - | - | - | 0.713 | 0.0 | 9/9 |
+| default-12a-s2-202609300447 | veltrane | stemma | n | 0.772 | 0.793 | 0.782 | 0.772 | - | - | - | 0.694 | 0.0 | 7/9 |
 | default-12a-s2-202609300447 | veltrane | timestamp | n | 0.009 | 0.009 | 0.009 | - | - | 0.009 | - | 0.0 | 0.0 | 13/9 |
 | default-12a-s2-202609300447 | veltrane | llm_analyst | Y | 0.225 | 0.081 | 0.119 | - | - | - | - | 0.295 | 0.0 | 1/9 |
-| default-12a-s2-202609300447 | orrin | stemma | Y | 0.728 | 0.738 | 0.733 | 0.728 | - | - | - | 0.567 | 0.0 | 0/0 |
+| default-12a-s2-202609300447 | orrin | stemma | Y | 0.735 | 0.745 | 0.74 | 0.735 | - | - | - | 0.574 | 0.0 | 0/0 |
 | default-12a-s2-202609300447 | orrin | timestamp | Y | 0.014 | 0.014 | 0.014 | - | - | 0.014 | - | 0.0 | 0.083 | 0/0 |
 | default-12a-s2-202609300447 | orrin | llm_analyst | Y | 0.354 | 0.117 | 0.176 | - | - | - | - | 0.31 | 0.167 | 0/0 |
-| default-12a-s2-202609300447 | kestamere | stemma | Y | 0.591 | 0.611 | 0.601 | 0.591 | - | - | - | 0.055 | - | 0/0 |
+| default-12a-s2-202609300447 | kestamere | stemma | Y | 0.624 | 0.644 | 0.634 | 0.624 | - | - | - | 0.043 | - | 0/0 |
 | default-12a-s2-202609300447 | kestamere | timestamp | Y | 0.022 | 0.022 | 0.022 | - | - | 0.022 | - | 0.0 | - | 0/0 |
 | default-12a-s2-202609300447 | kestamere | llm_analyst | Y | 0.134 | 0.122 | 0.128 | - | - | - | - | 0.0 | - | 0/0 |
-| default-12a-s2-202609300447 | quillon | stemma | Y | 0.462 | 0.622 | 0.53 | 0.462 | - | - | - | 0.675 | 0.0 | 0/0 |
+| default-12a-s2-202609300447 | quillon | stemma | Y | 0.478 | 0.644 | 0.549 | 0.478 | - | - | - | 0.636 | 0.0 | 0/0 |
 | default-12a-s2-202609300447 | quillon | timestamp | Y | 0.011 | 0.015 | 0.013 | - | - | 0.011 | - | 0.0 | 0.0 | 0/0 |
 | default-12a-s2-202609300447 | quillon | llm_analyst | Y | 0.22 | 0.081 | 0.119 | - | - | - | - | 0.309 | 0.0 | 0/0 |
-| default-dry-12a-s0-202609300 | veltrane | stemma | Y | 0.8 | 0.824 | 0.812 | 0.8 | - | - | - | 0.769 | 0.0 | 0/4 |
-| default-dry-12a-s0-202609300 | veltrane | timestamp | n | 0.028 | 0.029 | 0.029 | - | - | 0.028 | - | 0.0 | 0.383 | 7/4 |
+| default-dry-12a-s0-202609300 | veltrane | stemma | Y | 0.781 | 0.735 | 0.758 | 0.781 | - | - | - | 0.8 | 0.0 | 0/4 |
+| default-dry-12a-s0-202609300 | veltrane | timestamp | Y | 0.031 | 0.029 | 0.03 | - | - | 0.031 | - | 0.0 | 0.383 | 0/4 |
 | default-dry-12a-s0-202609300 | orrin | stemma | Y | 0.99 | 1.0 | 0.995 | 0.99 | - | - | - | 0.909 | 0.0 | 0/0 |
 | default-dry-12a-s0-202609300 | orrin | timestamp | Y | 0.021 | 0.021 | 0.021 | - | - | 0.021 | - | 0.0 | 0.917 | 0/0 |
 | default-dry-12a-s0-202609300 | kestamere | stemma | Y | 1.0 | 1.0 | 1.0 | 1.0 | - | - | - | 0.923 | - | 0/0 |
@@ -57,8 +57,8 @@
 
 | system | origin acc | edge P | edge R | edge F1 | label F1 (mean) | reach err (mean) | false merges |
 |---|---|---|---|---|---|---|---|
-| stemma | 14/18 | 0.490 | 0.750 | 0.593 | 0.556 | 0.022 | 13 (decoy mentions 21) |
-| timestamp | 12/18 | 0.008 | 0.013 | 0.010 | 0.000 | 0.139 | 32 (decoy mentions 21) |
+| stemma | 17/18 | 0.716 | 0.778 | 0.746 | 0.572 | 0.017 | 11 (decoy mentions 21) |
+| timestamp | 17/18 | 0.016 | 0.017 | 0.016 | 0.000 | 0.139 | 25 (decoy mentions 21) |
 | llm_analyst | 14/14 | 0.183 | 0.097 | 0.127 | 0.291 | 0.087 | 1 (decoy mentions 17) |
 
 ## Real ground truth

@@ -110,6 +110,11 @@ def eval_canary(run_dir: Path, use_llm_labels: bool, use_llm_baseline: bool) -> 
         pred, ms = stemma_prediction(led, toks)
         out.append({"run": gt["run_id"], **score_system("stemma", pred, gt, claim)})
         out.append({"run": gt["run_id"], **score_system("timestamp", timestamp_baseline(ms), gt, claim)})
+        if use_llm_labels:
+            tmp = ROOT / "out" / "ledgers_rules_only" / f"canary_{gt['run_id']}__{claim['claim_id']}.jsonl"
+            led_r = trace("canary", claim["claim_id"], run=str(run_dir), use_llm=False, quiet=True, out=tmp)
+            pred_r, _ = stemma_prediction(led_r, toks)
+            out.append({"run": gt["run_id"], **score_system("stemma_rules_only", pred_r, gt, claim)})
         if use_llm_baseline:
             s = claim.get("seed") or {}
             ana = llm_analyst(events, f"the figure {claim.get('number')} associated with '{claim.get('token')}'",
