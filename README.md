@@ -63,9 +63,12 @@ python -m stemma convert log.jsonl stemma-map.yaml path/to/swarm
 python -m stemma validate path/to/swarm
 python -m stemma ingest aivillage --source path/to/swarm --village <village_id> --start 2026-09-01 --end 2026-09-30
 
-# fair-test task pack for one canary run (swarm folder + TASK.md, answer key kept outside), and Stemma's answer
-python -m stemma.fairtest.pack runs/canary/<run> out/fairtest/<run>-masked --mask
-python -m stemma.fairtest.answer out/fairtest/<run>-masked
+# fair test: task pack for one canary run (swarm folder + TASK.md, answer key kept outside), Stemma's answer, its score
+python -m stemma fairtest pack runs/canary/<run> out/fairtest/<run>-masked --mask
+python -m stemma fairtest answer out/fairtest/<run>-masked
+python -m stemma fairtest score out/fairtest/<run>-masked/answer.stemma.json --grading out/fairtest/<run>-masked.grading.json --key ground_truth.v2.json
+python -m stemma fairtest causal runs/canary/<run>     # causal re-runs (uses claude -p)
+python scripts/fairtest_compare.py eval/fairtest ground_truth.v2.json default   # blind analysts vs Stemma
 python scripts/fairtest_stemma.py        # all runs, masked and unmasked -> eval/fairtest_stemma.md
 ```
 

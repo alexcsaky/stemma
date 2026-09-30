@@ -63,6 +63,8 @@ def build_parser() -> argparse.ArgumentParser:
     dc.add_argument("--llm", action="store_true", help="judge the top 30 with claude -p (haiku), cached")
     dc.add_argument("--events", nargs="*", default=None, help="event parquet files (default: aivillage_scan_*)")
     dc.add_argument("--min-agents", type=int, default=3)
+    from stemma.fairtest.cli import add_parser as _fairtest_parser
+    _fairtest_parser(sub)
     cv = sub.add_parser("convert", help="turn one flat JSON Lines log into a swarm folder, using a YAML field mapping")
     cv.add_argument("log")
     cv.add_argument("mapping")
@@ -83,6 +85,7 @@ COMMANDS = {
     "export": ("stemma.export", "export_cmd"),
     "validate": ("stemma.validate", "validate_cmd"),
     "convert": ("stemma.convert", "convert_cmd"),
+    "fairtest": ("stemma.fairtest.cli", "fairtest_cmd"),
 }
 
 
