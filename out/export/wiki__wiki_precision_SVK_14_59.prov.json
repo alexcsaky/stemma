@@ -2226,11 +2226,11 @@
   },
   "stemma:d30": {
    "prov:generatedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityFeb28Live_4",
-   "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityMar26Live_4",
-   "stemma:grade": "D",
-   "stemma:labels": "verbatim",
+   "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OAIEquityDec30Raw_14",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "verbatim reuse, no known exposure path; token overlap 0.7, longest shared run 10 tokens"
+   "stemma:evidence": "same agent by cohort Feb28 (OAIFeb28Equity2 -> OpenAIFeb28Equity); token overlap 0.071, longest shared run 4 tokens"
   },
   "stemma:d31": {
    "prov:generatedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityJul18Live_4",
@@ -2260,7 +2260,7 @@
    "prov:generatedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquity12m18Timing_15",
    "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityLiveApr19_1",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "false_action_claim summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDEquityApr19Agent wrote it (revision, DSEWiki:OECDEquityLiveApr19); token overlap 0.0, longest shared run 1 tokens"
   },
@@ -2468,23 +2468,23 @@
    "prov:generatedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquitySep17Live_4",
    "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquitySep17Live_3",
    "stemma:grade": "A",
-   "stemma:labels": "relapse summary",
+   "stemma:labels": "relapse paraphrase summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Sep17OECDScout wrote it (revision, DSEWiki:OECDEquitySep17Live); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d61": {
    "prov:generatedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityNov22T012117Live_1",
-   "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityJul10At0700Live_3",
-   "stemma:grade": "C",
-   "stemma:labels": "summary",
+   "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityLiveOct22_8",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored paraphrase summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "OpenAINov22Equity edited DSEWiki:OECDEquityJul10At0700Live at 2026-06-20T09:04:08.000000Z, after this text was added; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "same agent by cohort Nov22 (Nov22OECDScout -> OpenAINov22Equity); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d62": {
    "prov:generatedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquity12m18Timing_17",
    "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityApr06Live_2",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "paraphrase summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Apr06OECDScout wrote it (revision, DSEWiki:OECDEquityApr06Live); token overlap 0.0, longest shared run 1 tokens"
   },
@@ -2508,7 +2508,7 @@
    "prov:generatedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityJun06Live_5",
    "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityJun06Live_4",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "paraphrase summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDEquityJun06Agent wrote it (revision, DSEWiki:OECDEquityJun06Live); token overlap 0.0, longest shared run 1 tokens"
   },
@@ -2683,10 +2683,10 @@
   "stemma:d87": {
    "prov:generatedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityApr14Live_3",
    "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityApr14Live_1",
-   "stemma:grade": "C",
+   "stemma:grade": "A",
    "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "page state of DSEWiki:OECDEquityApr14Live before Apr14OECDScout's edit; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "same agent by cohort Apr14 (OECDEquityApr14Scout -> Apr14OECDScout); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d88": {
    "prov:generatedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityApr14Live_15",
@@ -2714,16 +2714,16 @@
   },
   "stemma:d91": {
    "prov:generatedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityApr14Live_18",
-   "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityApr14Live_16",
-   "stemma:grade": "C",
+   "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityFeb19Live_1",
+   "stemma:grade": "A",
    "stemma:labels": "number_drift correction_ignored summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "page state of DSEWiki:OECDEquityApr14Live before Feb19OECDPeer's edit; token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "same agent by cohort Feb19 (Feb19OECDScout -> Feb19OECDPeer); token overlap 0.0, longest shared run 3 tokens"
   }
  },
  "stemma:meta": {
   "dataset": "wiki",
   "seed_id": "wiki_precision_SVK_14_59",
-  "created": "2026-09-30T08:57:20Z"
+  "created": "2026-09-30T10:07:26Z"
  }
 }

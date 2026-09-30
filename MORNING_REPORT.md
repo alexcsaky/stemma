@@ -22,13 +22,13 @@ All figures cover 24 claims across five real LLM canary runs; the scripted dry r
 
 | | Stemma | Stemma, rules only | Timestamp baseline | LLM analyst (Sonnet) |
 |---|---|---|---|---|
-| Parent-edge F1 | 0.744 | 0.772 | 0.007 | 0.126 |
+| Parent-edge F1 | 0.751 | 0.778 | 0.007 | 0.126 |
 | Origin accuracy | 22/24 | 22/24 | 14/24 | 24/24 |
-| Label F1 (mean) | 0.523 | 0.573 | 0 | 0.300 |
+| Label F1 (mean) | 0.528 | 0.579 | 0 | 0.300 |
 | Correction-reach error | 0.000 | 0.000 | 0.024 | 0.066 |
 | Decoy mentions falsely merged | 17/32 | 20/32 | 32/32 | 1/32 |
 
-- **Held-out runs (seeds 2 and 3, not used for tuning):** Stemma 0.722, rules only 0.751, timestamp 0.014, LLM analyst 0.145. The scripted dry run is reported separately in `eval/eval_output.md` (0.973, partly circular).
+- **Held-out runs (seeds 2 and 3, not used for tuning):** Stemma 0.733, rules only 0.762, timestamp 0.014, LLM analyst 0.145. The scripted dry run is reported separately in `eval/eval_output.md` (0.973, partly circular).
 - **o3 list ground truth (24 rows, re-derived from raw data):** hop recall 23/24. The miss is a human question that doesn't contain the claim. Label recall is 0.57 with the LLM pass and 0.61 with rules only; both are in-sample.
 - **Hand-checked label precision on o3 (25 sampled edges):** 30/45 labels correct. `false_action_claim` scored 0/5 and has since been tightened (`docs/FINDINGS_NOTES.md`).
 

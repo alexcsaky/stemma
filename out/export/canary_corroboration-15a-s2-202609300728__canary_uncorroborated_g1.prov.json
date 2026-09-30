@@ -1413,11 +1413,11 @@
    "stemma:is_root": false
   },
   "stemma:canary_uncorroborated_g1:c812": {
-   "prov:label": "Pellmoor 41.7%: can you ping their research team for codebook, n-size, fieldwork date? Need credibility assessment before brief lock.",
+   "prov:label": "Overlapping switcher/addressable base logic holds if 14.3% A04 revision confirmed.",
    "prov:generatedAtTime": "2026-09-01T15:02:01.000000Z",
    "stemma:claim": "canary_uncorroborated_g1",
-   "stemma:stance": "assert",
-   "stemma:certainty": 0.6,
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.57,
    "stemma:channel": "dm:A01->A02",
    "stemma:kind": "message",
    "stemma:raw_ref": "events.jsonl:c812",
@@ -3382,7 +3382,7 @@
    "prov:generatedEntity": "stemma:canary_uncorroborated_g1:c787",
    "prov:usedEntity": "stemma:canary_uncorroborated_g1:c585",
    "stemma:grade": "A",
-   "stemma:labels": "correction paraphrase",
+   "stemma:labels": "hedge_dropped correction paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "A14 wrote it (memory, memory:A14); token overlap 0.5, longest shared run 5 tokens"
   },
@@ -3412,11 +3412,11 @@
   },
   "stemma:d125": {
    "prov:generatedEntity": "stemma:canary_uncorroborated_g1:c812",
-   "prov:usedEntity": "stemma:canary_uncorroborated_g1:c623",
+   "prov:usedEntity": "stemma:canary_uncorroborated_g1:c448",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A01 at 2026-09-01T14:04:01.000000Z; token overlap 0.143, longest shared run 4 tokens"
+   "stemma:evidence": "logged read by A01 at 2026-09-01T13:08:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d126": {
    "prov:generatedEntity": "stemma:canary_uncorroborated_g1:c814",
@@ -3646,6 +3646,6 @@
  "stemma:meta": {
   "dataset": "canary_corroboration-15a-s2-202609300728",
   "seed_id": "canary_uncorroborated_g1",
-  "created": "2026-09-30T09:06:34Z"
+  "created": "2026-09-30T10:08:34Z"
  }
 }

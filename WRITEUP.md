@@ -17,12 +17,12 @@ Corrections posted in chat reached all four agents (inferred exposure); doubts k
 
 | | Stemma | Stemma, rules only | Timestamp order | LLM analyst (Sonnet, same log) |
 |---|---|---|---|---|
-| Parent-edge F1 | 0.74 | 0.77 | 0.007 | 0.13 |
+| Parent-edge F1 | 0.75 | 0.78 | 0.007 | 0.13 |
 | Origin correct | 22/24 | 22/24 | 14/24 | 24/24 |
 | Correction-reach error | 0.00 | 0.00 | 0.02 | 0.07 |
 | Decoy mentions falsely merged | 17/32 | 20/32 | 32/32 | 1/32 |
 
-On the two runs held out from tuning, Stemma scores 0.72 (rules only 0.75) and the analyst 0.15. The analyst finds origins and avoids decoys but recovers about one edge in ten.
+On the two runs held out from tuning, Stemma scores 0.73 (rules only 0.76) and the analyst 0.15. The analyst finds origins and avoids decoys but recovers about one edge in ten.
 
 **4. Same-model peers were not treated as corroboration, and Sonnet held hedges longer.** We ran two 15-agent runs, each with isolated all-Haiku, all-Sonnet and mixed groups. In both, no group presented a single-source figure as corroborated by its peers, and the all-Sonnet group kept the hedge until round 4, against round 2 in the other groups. A withdrawal that never spread in the all-Haiku group in the first run (9 stale mentions) spread normally in the second (2 stale), so that effect did not replicate.
 

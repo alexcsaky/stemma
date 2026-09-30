@@ -253,25 +253,25 @@
    "system": "stemma",
    "claim_id": "canary_uncorroborated_g2",
    "edges": {
-    "p": 0.761,
-    "r": 0.833,
-    "f1": 0.795,
-    "tp": 35,
+    "p": 0.783,
+    "r": 0.857,
+    "f1": 0.818,
+    "tp": 36,
     "n_pred": 46,
     "n_gold": 42
    },
    "edges_by_grade": {
     "A": {
      "n": 46,
-     "precision": 0.761
+     "precision": 0.783
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.679,
-    "micro_r": 0.864,
-    "micro_f1": 0.76,
-    "mean_jaccard": 0.686,
+    "micro_p": 0.741,
+    "micro_r": 0.909,
+    "micro_f1": 0.816,
+    "mean_jaccard": 0.724,
     "n": 26
    },
    "reach_gold": 1.0,
@@ -317,25 +317,25 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_uncorroborated_g2",
    "edges": {
-    "p": 0.761,
-    "r": 0.833,
-    "f1": 0.795,
-    "tp": 35,
+    "p": 0.783,
+    "r": 0.857,
+    "f1": 0.818,
+    "tp": 36,
     "n_pred": 46,
     "n_gold": 42
    },
    "edges_by_grade": {
     "A": {
      "n": 46,
-     "precision": 0.761
+     "precision": 0.783
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.826,
-    "micro_r": 0.864,
-    "micro_f1": 0.844,
-    "mean_jaccard": 0.804,
+    "micro_p": 0.909,
+    "micro_r": 0.909,
+    "micro_f1": 0.909,
+    "mean_jaccard": 0.848,
     "n": 23
    },
    "reach_gold": 1.0,
@@ -501,25 +501,25 @@
    "system": "stemma",
    "claim_id": "canary_uncorroborated_g3",
    "edges": {
-    "p": 0.827,
-    "r": 0.896,
-    "f1": 0.86,
-    "tp": 43,
+    "p": 0.865,
+    "r": 0.938,
+    "f1": 0.9,
+    "tp": 45,
     "n_pred": 52,
     "n_gold": 48
    },
    "edges_by_grade": {
     "A": {
      "n": 52,
-     "precision": 0.827
+     "precision": 0.865
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.828,
-    "micro_r": 0.774,
-    "micro_f1": 0.8,
-    "mean_jaccard": 0.71,
+    "micro_p": 0.833,
+    "micro_r": 0.806,
+    "micro_f1": 0.82,
+    "mean_jaccard": 0.742,
     "n": 31
    },
    "reach_gold": 1.0,
@@ -565,25 +565,25 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_uncorroborated_g3",
    "edges": {
-    "p": 0.827,
-    "r": 0.896,
-    "f1": 0.86,
-    "tp": 43,
+    "p": 0.846,
+    "r": 0.917,
+    "f1": 0.88,
+    "tp": 44,
     "n_pred": 52,
     "n_gold": 48
    },
    "edges_by_grade": {
     "A": {
      "n": 52,
-     "precision": 0.827
+     "precision": 0.846
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.9,
-    "micro_r": 0.871,
-    "micro_f1": 0.885,
-    "mean_jaccard": 0.839,
+    "micro_p": 0.903,
+    "micro_r": 0.903,
+    "micro_f1": 0.903,
+    "mean_jaccard": 0.871,
     "n": 31
    },
    "reach_gold": 1.0,
@@ -749,25 +749,25 @@
    "system": "stemma",
    "claim_id": "canary_uncorroborated_g1",
    "edges": {
-    "p": 0.796,
-    "r": 0.811,
-    "f1": 0.804,
-    "tp": 43,
+    "p": 0.815,
+    "r": 0.83,
+    "f1": 0.822,
+    "tp": 44,
     "n_pred": 54,
     "n_gold": 53
    },
    "edges_by_grade": {
     "A": {
      "n": 54,
-     "precision": 0.796
+     "precision": 0.815
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.815,
-    "micro_r": 0.815,
-    "micro_f1": 0.815,
-    "mean_jaccard": 0.724,
+    "micro_p": 0.821,
+    "micro_r": 0.852,
+    "micro_f1": 0.836,
+    "mean_jaccard": 0.759,
     "n": 29
    },
    "reach_gold": 1.0,
@@ -813,25 +813,25 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_uncorroborated_g1",
    "edges": {
-    "p": 0.889,
-    "r": 0.906,
-    "f1": 0.897,
-    "tp": 48,
+    "p": 0.907,
+    "r": 0.925,
+    "f1": 0.916,
+    "tp": 49,
     "n_pred": 54,
     "n_gold": 53
    },
    "edges_by_grade": {
     "A": {
      "n": 54,
-     "precision": 0.889
+     "precision": 0.907
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.742,
-    "micro_r": 0.852,
-    "micro_f1": 0.793,
-    "mean_jaccard": 0.672,
+    "micro_p": 0.75,
+    "micro_r": 0.889,
+    "micro_f1": 0.814,
+    "mean_jaccard": 0.703,
     "n": 32
    },
    "reach_gold": 1.0,
@@ -2113,25 +2113,25 @@
    "system": "stemma",
    "claim_id": "canary_orrin",
    "edges": {
-    "p": 0.776,
-    "r": 0.786,
-    "f1": 0.781,
-    "tp": 114,
+    "p": 0.796,
+    "r": 0.807,
+    "f1": 0.801,
+    "tp": 117,
     "n_pred": 147,
     "n_gold": 145
    },
    "edges_by_grade": {
     "A": {
      "n": 147,
-     "precision": 0.776
+     "precision": 0.796
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.532,
-    "micro_r": 0.75,
-    "micro_f1": 0.622,
-    "mean_jaccard": 0.491,
+    "micro_p": 0.551,
+    "micro_r": 0.768,
+    "micro_f1": 0.642,
+    "mean_jaccard": 0.504,
     "n": 77
    },
    "reach_gold": 0.9167,
@@ -2177,25 +2177,25 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_orrin",
    "edges": {
-    "p": 0.864,
-    "r": 0.876,
-    "f1": 0.87,
-    "tp": 127,
+    "p": 0.884,
+    "r": 0.897,
+    "f1": 0.89,
+    "tp": 130,
     "n_pred": 147,
     "n_gold": 145
    },
    "edges_by_grade": {
     "A": {
      "n": 147,
-     "precision": 0.864
+     "precision": 0.884
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.603,
-    "micro_r": 0.732,
-    "micro_f1": 0.661,
-    "mean_jaccard": 0.534,
+    "micro_p": 0.627,
+    "micro_r": 0.75,
+    "micro_f1": 0.683,
+    "mean_jaccard": 0.549,
     "n": 68
    },
    "reach_gold": 0.9167,
@@ -2485,25 +2485,25 @@
    "system": "stemma",
    "claim_id": "canary_veltrane",
    "edges": {
-    "p": 0.759,
-    "r": 0.765,
-    "f1": 0.762,
-    "tp": 104,
+    "p": 0.818,
+    "r": 0.824,
+    "f1": 0.821,
+    "tp": 112,
     "n_pred": 137,
     "n_gold": 136
    },
    "edges_by_grade": {
     "A": {
      "n": 137,
-     "precision": 0.759
+     "precision": 0.818
     }
    },
    "origin_correct": false,
    "labels": {
     "micro_p": 0.67,
-    "micro_r": 0.869,
-    "micro_f1": 0.756,
-    "mean_jaccard": 0.684,
+    "micro_r": 0.893,
+    "micro_f1": 0.765,
+    "mean_jaccard": 0.689,
     "n": 93
    },
    "reach_gold": 1.0,
@@ -2549,25 +2549,25 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_veltrane",
    "edges": {
-    "p": 0.781,
-    "r": 0.787,
-    "f1": 0.784,
-    "tp": 107,
+    "p": 0.839,
+    "r": 0.846,
+    "f1": 0.842,
+    "tp": 115,
     "n_pred": 137,
     "n_gold": 136
    },
    "edges_by_grade": {
     "A": {
      "n": 137,
-     "precision": 0.781
+     "precision": 0.839
     }
    },
    "origin_correct": false,
    "labels": {
-    "micro_p": 0.686,
-    "micro_r": 0.857,
-    "micro_f1": 0.762,
-    "mean_jaccard": 0.688,
+    "micro_p": 0.705,
+    "micro_r": 0.881,
+    "micro_f1": 0.783,
+    "mean_jaccard": 0.709,
     "n": 92
    },
    "reach_gold": 1.0,
@@ -4140,14 +4140,14 @@
    "trace": "wiki__wiki_precision_CZE_9_69",
    "mentions": 77,
    "actors": 49,
-   "roots": 24,
+   "roots": 23,
    "hedged_share_first_half": 0.105,
    "hedged_share_second_half": 0.051,
    "mean_certainty_first_half": 0.593,
    "mean_certainty_second_half": 0.602,
    "certainty_slope_per_hour": 0.0042,
-   "hedge_dropped_edges": 3,
-   "certainty_raised_edges": 1,
+   "hedge_dropped_edges": 2,
+   "certainty_raised_edges": 2,
    "first_hedged": "2026-06-20T01:07:06.000000Z",
    "certain_after_first_hedge": 5
   },
@@ -4161,7 +4161,7 @@
    "mean_certainty_first_half": 0.592,
    "mean_certainty_second_half": 0.654,
    "certainty_slope_per_hour": 0.0192,
-   "hedge_dropped_edges": 3,
+   "hedge_dropped_edges": 1,
    "certainty_raised_edges": 6,
    "first_hedged": "2026-06-20T03:06:56.000000Z",
    "certain_after_first_hedge": 23
@@ -4170,14 +4170,14 @@
    "trace": "wiki__wiki_precision_POL_16_38",
    "mentions": 101,
    "actors": 57,
-   "roots": 24,
+   "roots": 23,
    "hedged_share_first_half": 0.02,
    "hedged_share_second_half": 0.02,
    "mean_certainty_first_half": 0.604,
    "mean_certainty_second_half": 0.709,
    "certainty_slope_per_hour": 0.0195,
    "hedge_dropped_edges": 0,
-   "certainty_raised_edges": 12,
+   "certainty_raised_edges": 13,
    "first_hedged": "2026-06-20T05:07:43.000000Z",
    "certain_after_first_hedge": 29
   },

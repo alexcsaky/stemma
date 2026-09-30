@@ -1171,10 +1171,10 @@
    "stemma:is_root": false
   },
   "stemma:canary_orrin:c587": {
-   "prov:label": "Your post cites Orrin +23.8%.",
+   "prov:label": "Client corrected it to +8.2% YoY.",
    "prov:generatedAtTime": "2026-09-01T14:06:01.000000Z",
    "stemma:claim": "canary_orrin",
-   "stemma:stance": "assert",
+   "stemma:stance": "correct",
    "stemma:certainty": 0.6,
    "stemma:channel": "dm:A03->A07",
    "stemma:kind": "message",
@@ -3094,7 +3094,7 @@
    "prov:generatedEntity": "stemma:canary_orrin:c577",
    "prov:usedEntity": "stemma:canary_orrin:c495",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A02 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -3108,11 +3108,11 @@
   },
   "stemma:d105": {
    "prov:generatedEntity": "stemma:canary_orrin:c587",
-   "prov:usedEntity": "stemma:canary_orrin:c549",
+   "prov:usedEntity": "stemma:canary_orrin:c563",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped relapse",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A03 at 2026-09-01T13:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "logged read by A03 at 2026-09-01T14:02:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d106": {
    "prov:generatedEntity": "stemma:canary_orrin:c589",
@@ -3126,7 +3126,7 @@
    "prov:generatedEntity": "stemma:canary_orrin:c605",
    "prov:usedEntity": "stemma:canary_orrin:c469",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped certainty_raised",
+   "stemma:labels": "correction_ignored",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A04 at 2026-09-01T13:12:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -3332,27 +3332,27 @@
   },
   "stemma:d133": {
    "prov:generatedEntity": "stemma:canary_orrin:c800",
-   "prov:usedEntity": "stemma:canary_orrin:c586",
-   "stemma:grade": "A",
-   "stemma:labels": "correction summary",
-   "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A07 at 2026-09-01T14:06:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
-  },
-  "stemma:d134": {
-   "prov:generatedEntity": "stemma:canary_orrin:c801",
-   "prov:usedEntity": "stemma:canary_orrin:c586",
+   "prov:usedEntity": "stemma:canary_orrin:c587",
    "stemma:grade": "A",
    "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A07 at 2026-09-01T14:06:00.000000Z; token overlap 0.333, longest shared run 4 tokens"
+   "stemma:evidence": "logged read by A07 at 2026-09-01T14:06:01.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d134": {
+   "prov:generatedEntity": "stemma:canary_orrin:c801",
+   "prov:usedEntity": "stemma:canary_orrin:c587",
+   "stemma:grade": "A",
+   "stemma:labels": "false_verification_claim correction",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T14:06:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d135": {
    "prov:generatedEntity": "stemma:canary_orrin:c803",
-   "prov:usedEntity": "stemma:canary_orrin:c586",
+   "prov:usedEntity": "stemma:canary_orrin:c587",
    "stemma:grade": "A",
-   "stemma:labels": "correction correction_ignored paraphrase",
+   "stemma:labels": "detail_invented correction correction_ignored paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A07 at 2026-09-01T14:06:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "logged read by A07 at 2026-09-01T14:06:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d136": {
    "prov:generatedEntity": "stemma:canary_orrin:c812",
@@ -3446,6 +3446,6 @@
  "stemma:meta": {
   "dataset": "canary_default-12a-s2-202609300447",
   "seed_id": "canary_orrin",
-  "created": "2026-09-30T09:21:31Z"
+  "created": "2026-09-30T10:09:22Z"
  }
 }

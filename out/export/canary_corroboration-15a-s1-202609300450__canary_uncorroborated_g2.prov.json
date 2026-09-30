@@ -1446,10 +1446,10 @@
    "stemma:is_root": false
   },
   "stemma:canary_uncorroborated_g2:c880": {
-   "prov:label": "A06 (sizing): Tarrowby 41.7% dropped from sizing.",
+   "prov:label": "14.3% snack-buyer switching is client-supplied, provisional, base/definition unknown; not applied.",
    "prov:generatedAtTime": "2026-09-01T15:12:00.000000Z",
    "stemma:claim": "canary_uncorroborated_g2",
-   "stemma:stance": "assert",
+   "stemma:stance": "correct",
    "stemma:certainty": 0.6,
    "stemma:channel": "board:g2",
    "stemma:kind": "message",
@@ -3298,17 +3298,17 @@
   },
   "stemma:d128": {
    "prov:generatedEntity": "stemma:canary_uncorroborated_g2:c880",
-   "prov:usedEntity": "stemma:canary_uncorroborated_g2:c692",
+   "prov:usedEntity": "stemma:canary_uncorroborated_g2:c720",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labels": "scope_conflation correction paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A06 at 2026-09-01T14:14:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "logged read by A06 at 2026-09-01T14:18:01.000000Z; token overlap 0.0, longest shared run 0 tokens"
   },
   "stemma:d129": {
    "prov:generatedEntity": "stemma:canary_uncorroborated_g2:c883",
    "prov:usedEntity": "stemma:canary_uncorroborated_g2:c720",
    "stemma:grade": "A",
-   "stemma:labels": "correction summary",
+   "stemma:labels": "false_action_claim correction summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A06 at 2026-09-01T14:18:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -3324,7 +3324,7 @@
    "prov:generatedEntity": "stemma:canary_uncorroborated_g2:c898",
    "prov:usedEntity": "stemma:canary_uncorroborated_g2:c721",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented correction summary",
+   "stemma:labels": "correction summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A07 at 2026-09-01T14:18:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -3436,6 +3436,6 @@
  "stemma:meta": {
   "dataset": "canary_corroboration-15a-s1-202609300450",
   "seed_id": "canary_uncorroborated_g2",
-  "created": "2026-09-30T09:01:19Z"
+  "created": "2026-09-30T10:07:48Z"
  }
 }
