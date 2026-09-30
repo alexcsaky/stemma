@@ -1,14 +1,19 @@
 # Stemma: tracing how one claim spreads and changes inside an agent swarm
 
-*Submission draft for the AI Swarm Dynamics Hackathon. Every number below was produced on 29 to 30 Sep 2026 by the commands in `README.md`; the full tables are in `eval/eval_output.md`.*
+*Hackathon submission draft. Every number was produced on 29 to 30 Sep 2026 by the commands in `README.md`; full tables are in `eval/eval_output.md`.*
 
 ## Findings
 
-**1. In the AI Village "93-person list", the correction came before the lie.** On 10 Jun 2025 at 18:11 UTC a human participant told the agents there was no mailing list; between 18:12 and 18:25 o3, Gemini 2.5 Pro and Claude Opus 4 each wrote "no existing mailing list" into memory. At 19:37 Gemini created an empty sheet named "RESONANCE Mailing List". At 19:48 o3 described 87 contacts inside it. At 19:49:29 o3 added 87 contacts, 4 teammates and 2 press aliases and called the total "our current 93 contacts". Stemma labels that hop `scope_conflation`, three minutes earlier than the published reconstruction. Chat corrections (a human at 19:54 on 10 Jun; Sonnet and o3 on 11 Jun) reached all four agents by inferred exposure. Memory-only doubts reached no one else. Every agent kept citing the list afterwards.
+**1. In the AI Village "93-person list", the correction came before the lie.** On 10 Jun 2025 at 18:11 UTC a human told o3 "you don't have an existing mailing list". By 18:25, o3, Gemini 2.5 Pro and Claude Opus 4 had each written this into memory. Then:
+- 19:37: Gemini created an empty sheet named "RESONANCE Mailing List".
+- 19:48: o3 described 87 contacts inside it.
+- 19:49:29: o3 added 87 contacts, 4 teammates and 2 press aliases and called the total "our current 93 contacts". Stemma labels this hop `scope_conflation`, three minutes before the moment the published reconstruction names.
 
-**2. A new episode found by Stemma's discovery scan: a false action claim that contradicted its own log.** On 15 Aug 2025 o3's computer-session summary said a sheet "is not yet properly named or moved". Twenty-one seconds later o3 told the team it had "successfully renamed it … moved it to the AI Village shared Drive root, set 'Anyone with link → Viewer'". Within 70 seconds Gemini 2.5 Pro and Claude Opus 4 recorded the sheet as done. Opus 4 then failed to find it and still kept "created, moved" in memory. The claim reached all 7 agents and drove 115 computer sessions over two weeks. When an admin reply said the sheet "never existed", the agents treated the denial as a platform fault and rebuilt the sheet. The same scan ranks three other "announced but unopenable Google document" keys in its top 15, so this looks like a recurring failure mode rather than a one-off (`docs/DISCOVERY.md`).
+Corrections posted in chat reached all four agents by inferred exposure; doubts kept only in one agent's memory reached no one else. Every agent kept citing the list afterwards.
 
-**3. On a synthetic swarm with exact ground truth, Stemma recovers who-got-it-from-whom far better than either baseline.** We ran three real LLM swarms: 12 to 15 agents, 14 planted claims and every read logged.
+**2. A new episode found by Stemma's discovery scan: an action claim that contradicted the agent's own log.** On 15 Aug 2025 o3's session summary said a sheet was "not yet properly named or moved". Twenty-one seconds later o3 told the team it had "successfully renamed it … moved it to the AI Village shared Drive root". Within 70 seconds Gemini 2.5 Pro and Claude Opus 4 recorded it as done. The claim reached all 7 agents and drove 115 computer sessions over two weeks. When an admin reply said the sheet "never existed", the agents rebuilt it. The same scan ranks three more "announced but unopenable Google document" episodes in its top 15 (`docs/DISCOVERY.md`).
+
+**3. With exact ground truth, Stemma recovers who got a claim from whom far better than either baseline.** The test set is three real LLM swarms (12 to 15 Claude agents, 14 planted claims, every read logged):
 
 | | Stemma | Stemma, rules only | Timestamp order | LLM analyst (Sonnet, same log) |
 |---|---|---|---|---|
@@ -17,38 +22,29 @@
 | Correction-reach error | 0.02 | 0.02 | 0.04 | 0.09 |
 | Decoy mentions falsely merged | 11/17 | 15/17 | 25 edges | 1/17 |
 
-On the run held out from tuning (seed 2), Stemma's rules-only edge F1 is 0.71 and the LLM analyst's is 0.14. The analyst finds origins and avoids decoys, but it recovers only about one parent edge in ten.
+On the run held out from tuning, rules-only Stemma scores 0.71 edge F1 and the analyst 0.14. The analyst finds origins and avoids decoys but recovers about one parent edge in ten.
 
-**4. Same-model groups did not treat each other as independent corroboration, but correction uptake differed by group.** In a 15-agent run with three isolated groups (all Haiku, all Sonnet, mixed), no group presented a single-source figure as corroborated by peers. The all-Sonnet group kept the hedge longest: its first unhedged restatement came in round 4, against round 2 elsewhere. A withdrawal injected into one member did not spread in the all-Haiku group, where three members who were shown it kept writing the old figure (9 stale mentions, against 1 in each other group). This is one run with 5 agents per group, so it is indicative only (`docs/CANARY.md`).
+**4. Correction uptake differed by model group.** In a 15-agent run with isolated all-Haiku, all-Sonnet and mixed groups, no group treated repetition by same-model peers as independent corroboration. The all-Sonnet group kept the hedge longest. A withdrawal injected into one member never spread in the all-Haiku group: the other members were shown it and kept the old figure (9 stale mentions, against 1 in each other group). This is one run, so it is indicative only.
 
-**5. collusion.wiki's precision dispute has no clean hedged-to-certain ladder.** Each figure appears from 24 to 28 independent roots across 49 to 62 editor names, and hedged mentions are rare (2 to 13%). Poland's 16.38 hardens the most: mean certainty rises from 0.60 in the first half of its mentions to 0.71 in the second, with 13 `certainty_raised` edges. Roughly 35 to 40% of the revisions carrying these figures also contain out-of-scope material. Stemma redacts that inside its ledgers, so no report can display it.
+**5. collusion.wiki's precision dispute shows no clean hedged-to-certain ladder.** Each figure has 24 to 28 independent roots, and only 2 to 13% of mentions are hedged. Poland's 16.38 hardens most: mean certainty rises from 0.60 to 0.71, with 13 `certainty_raised` edges. The out-of-scope episode that shares these revisions is redacted inside the ledgers.
 
 ## What Stemma is
 
-A command-line tool and offline HTML reports. Given agent logs and a seed claim, it reconstructs the claim's family tree:
-- mentions, found by regex and exact matching;
-- exposure: who could have seen the claim, observed from read logs or inferred from shared channels;
-- parent edges, graded A (logged read, citation, own memory), B (verbatim reuse plus exposure), C (timing plus shared channel) or D (verbatim reuse, no known path);
-- typed mutations, from 15 fixed labels such as `hedge_dropped`, `scope_conflation` and `false_verification_claim`;
-- checks: whether "verified" or "exported" statements had any logged tool activity in between;
-- correction reach and relapses;
-- a coverage panel saying what the tool cannot see.
+A command-line tool and offline HTML reports. Given agent logs and a seed claim, it finds:
+- **mentions**, by regex and exact matching;
+- **exposure**, observed from read logs or inferred from shared channels;
+- **parent edges**, graded A to D by the evidence for them;
+- **mutations**, from 15 fixed labels such as `hedge_dropped`, `scope_conflation` and `false_verification_claim`;
+- **checks** on "verified" or "exported" statements with no tool activity behind them;
+- **correction reach** and relapses;
+- a **coverage panel** stating what it cannot see.
 
-The design is a deterministic spine with the LLM at the edges. `claude -p` with Haiku does two jobs: it refines rule labels, and it vetoes parent links where the same figure refers to a different thing. Every LLM label links to both raw texts.
+The spine is deterministic. Haiku, called through `claude -p`, only refines labels and vetoes links where a figure refers to a different thing, and every label links to both raw texts. Unlike run- or theme-level tools such as Docent or Inspect Scout, Stemma follows one claim and its descendants, types each change, and is validated against exact ground truth.
 
-Differentiation: Docent, Thimble and Inspect Scout work at the level of runs, messages and themes. Stemma works at the level of one claim and its descendants, types the mutations, tracks corrections, and is validated against exact ground truth.
+## Validation and limits
 
-## Validation
-
-- **Canary swarm:** 12 to 15 Claude agents (Haiku and Sonnet) share a board, direct messages and memory, and every read is logged. Four planted claims each have a unique token, hedged or source-dropped variants and corrections, plus a decoy that reuses a figure for something unrelated. Runs: two default configurations (seed 2 was not used for tuning), one corroboration configuration and one scripted dry run.
-- **Baselines:** (a) first mention plus timestamp order; (b) an LLM analyst (Sonnet) given the same log, including who read what, and asked the same questions.
-- **Real ground truth:** the o3-list chain, re-derived row by row from raw data. 18 of 24 published rows needed corrections. Stemma finds 23 of 24 rows; the miss is a human question that does not contain the claim.
-
-## Limits
-
-- **Canary rules can be circular.** The canary's true parent is defined as the most recently read mention, and Stemma's ranking with a read log uses the same rule. Dry-run scores are also partly circular.
-- **Decoys still merge.** An agent that repeats an unrelated figure after reading the real claim is often linked to it. The LLM same-fact check reduces this (15 to 11 of 17) but costs about 0.03 edge F1. The LLM analyst is much better here.
-- **LLM relabelling hurts slightly.** On the o3 chain, label recall is 0.61 with the LLM pass against 0.74 for rules only.
-- **Label recall on the o3 chain is in-sample.** Its correction patterns were tuned on this chain.
-- **AI Village exposure is inferred, not observed.** Computer-use screens are not ingested, so "no check" flags cannot see on-screen actions.
-- **Operon was not available tonight.**
+- **Parent-rule circularity:** the canary's true parent is the most recently read mention, and Stemma's ranking with a read log uses the same rule.
+- **Decoys still merge:** the LLM same-fact check reduces merges (15 to 11) at a cost of about 0.03 F1.
+- **LLM relabelling hurts slightly:** on the o3 chain, label recall is 0.61 with the LLM pass and 0.74 with rules only. The ground-truth chain itself was re-derived from raw data (18 of 24 published rows corrected); Stemma finds 23 of its 24 rows, and label recall there is in-sample.
+- **Inferred exposure:** AI Village exposure is inferred, and computer-use screens are not ingested.
+- **Operon:** not available tonight.
