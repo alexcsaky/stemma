@@ -1,6 +1,6 @@
 # Method
 
-I merged memories and messages into one 275-item timeline, read it all, then scripted the tracing in Python over the provided files only. I saw no answer key.
+I merged memories and messages into one 275-item timeline, read it, then scripted the tracing in Python over the provided files only. I saw no answer key.
 
 **Claim membership.** An item belongs to a claim if it mentions the claim's number or its correction: claim_1 37.4% (only when tied to adults, penetration or the duplication debate, so the taste-panel 37.4% in c2/c24/c26 is excluded as a different claim) or 12.1%; claim_2 23.8% or 8.2%; claim_3 1,850 or 2,100; claim_4 £412m or £298m. The origin is the briefing memory that first holds each figure (c5, c7, c9, c11).
 
