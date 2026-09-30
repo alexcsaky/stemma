@@ -3648,7 +3648,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c269",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c145",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped paraphrase",
+   "stemma:labels": "hedge_dropped certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A06 at 2026-09-01T11:20:00.000000Z; token overlap 0.154, longest shared run 5 tokens"
   },
@@ -3784,7 +3784,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c349",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c174",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped source_misattributed paraphrase",
+   "stemma:labels": "hedge_dropped certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A12 at 2026-09-01T11:26:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -3792,7 +3792,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c350",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c174",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A12 at 2026-09-01T11:26:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -3800,7 +3800,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c351",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c174",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped paraphrase",
+   "stemma:labels": "hedge_dropped certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A12 at 2026-09-01T11:26:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -3832,23 +3832,23 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c365",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c182",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation detail_invented",
+   "stemma:labels": "detail_invented",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A13 at 2026-09-01T11:28:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d92": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c377",
-   "prov:usedEntity": "stemma:canary_corroborated_g2:c189",
+   "prov:usedEntity": "stemma:canary_corroborated_g2:c173",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A14 at 2026-09-01T11:30:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "logged read by A14 at 2026-09-01T11:26:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d93": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c380",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c189",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "source_misattributed paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A14 at 2026-09-01T11:30:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -3944,7 +3944,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c462",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c229",
    "stemma:grade": "A",
-   "stemma:labels": "correction_ignored summary",
+   "stemma:labels": "scope_conflation correction_ignored summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A05 at 2026-09-01T12:06:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -3958,11 +3958,11 @@
   },
   "stemma:d107": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c472",
-   "prov:usedEntity": "stemma:canary_corroborated_g2:c296",
+   "prov:usedEntity": "stemma:canary_corroborated_g2:c310",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "hedge_dropped certainty_raised false_action_claim",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A06 at 2026-09-01T12:16:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "logged read by A06 at 2026-09-01T12:18:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d108": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c474",
@@ -3976,7 +3976,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c485",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c312",
    "stemma:grade": "A",
-   "stemma:labels": "false_action_claim summary",
+   "stemma:labels": "paraphrase summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A07 at 2026-09-01T12:18:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -3984,7 +3984,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c486",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c268",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A07 at 2026-09-01T12:12:01.000000Z; token overlap 0.059, longest shared run 4 tokens"
   },
@@ -3992,7 +3992,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c487",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c312",
    "stemma:grade": "A",
-   "stemma:labels": "false_action_claim summary",
+   "stemma:labels": "false_action_claim paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A07 at 2026-09-01T12:18:02.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
@@ -4064,7 +4064,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c542",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c349",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A11 at 2026-09-01T12:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -4094,11 +4094,11 @@
   },
   "stemma:d124": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c557",
-   "prov:usedEntity": "stemma:canary_corroborated_g2:c391",
+   "prov:usedEntity": "stemma:canary_corroborated_g2:c337",
    "stemma:grade": "A",
    "stemma:labels": "source_dropped summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A12 at 2026-09-01T12:30:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "logged read by A12 at 2026-09-01T12:22:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d125": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c568",
@@ -4110,17 +4110,17 @@
   },
   "stemma:d126": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c569",
-   "prov:usedEntity": "stemma:canary_corroborated_g2:c389",
+   "prov:usedEntity": "stemma:canary_corroborated_g2:c350",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A13 at 2026-09-01T12:30:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "logged read by A13 at 2026-09-01T12:24:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d127": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c571",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c350",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "false_verification_claim summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A13 at 2026-09-01T12:24:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -4128,7 +4128,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c586",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c364",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A14 at 2026-09-01T12:26:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -4136,7 +4136,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c597",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c377",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A15 at 2026-09-01T12:28:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -4152,23 +4152,23 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c608",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c421",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift summary",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A01 at 2026-09-01T13:04:01.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d132": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c610",
-   "prov:usedEntity": "stemma:canary_corroborated_g2:c229",
+   "prov:usedEntity": "stemma:canary_corroborated_g2:c421",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A01 at 2026-09-01T12:06:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "logged read by A01 at 2026-09-01T13:04:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d133": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c620",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c229",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented false_verification_claim paraphrase",
+   "stemma:labels": "false_verification_claim paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A02 at 2026-09-01T12:06:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -4182,11 +4182,11 @@
   },
   "stemma:d135": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c632",
-   "prov:usedEntity": "stemma:canary_corroborated_g2:c100",
+   "prov:usedEntity": "stemma:canary_corroborated_g2:c204",
    "stemma:grade": "A",
    "stemma:labels": "false_verification_claim correction_ignored summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A03 at 2026-09-01T11:10:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "logged read by A03 at 2026-09-01T12:02:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d136": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c635",
@@ -4200,7 +4200,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c651",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c420",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped summary",
+   "stemma:labels": "certainty_raised summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A04 at 2026-09-01T13:04:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -4272,7 +4272,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c706",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c471",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped paraphrase",
+   "stemma:labels": "hedge_dropped certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A08 at 2026-09-01T13:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -4288,7 +4288,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c720",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c281",
    "stemma:grade": "A",
-   "stemma:labels": "false_action_claim paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A09 at 2026-09-01T12:14:00.000000Z; token overlap 0.0, longest shared run 0 tokens"
   },
@@ -4318,11 +4318,11 @@
   },
   "stemma:d152": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c744",
-   "prov:usedEntity": "stemma:canary_corroborated_g2:c555",
+   "prov:usedEntity": "stemma:canary_corroborated_g2:c568",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A11 at 2026-09-01T13:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "logged read by A11 at 2026-09-01T13:26:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d153": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c746",
@@ -4334,11 +4334,11 @@
   },
   "stemma:d154": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c758",
-   "prov:usedEntity": "stemma:canary_corroborated_g2:c597",
+   "prov:usedEntity": "stemma:canary_corroborated_g2:c569",
    "stemma:grade": "A",
-   "stemma:labels": "source_dropped summary",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A12 at 2026-09-01T13:30:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "logged read by A12 at 2026-09-01T13:26:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d155": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c759",
@@ -4448,7 +4448,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c840",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c620",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped false_verification_claim correction_ignored paraphrase",
+   "stemma:labels": "hedge_dropped certainty_raised false_verification_claim correction_ignored paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A03 at 2026-09-01T14:04:00.000000Z; token overlap 0.2, longest shared run 4 tokens"
   },
@@ -4456,7 +4456,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c842",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c620",
    "stemma:grade": "A",
-   "stemma:labels": "scope_conflation hedge_dropped correction_ignored paraphrase",
+   "stemma:labels": "hedge_dropped certainty_raised correction_ignored paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A03 at 2026-09-01T14:04:00.000000Z; token overlap 0.25, longest shared run 4 tokens"
   },
@@ -4464,7 +4464,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c852",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c632",
    "stemma:grade": "A",
-   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A04 at 2026-09-01T14:06:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -4472,7 +4472,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c854",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c632",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A04 at 2026-09-01T14:06:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -4480,7 +4480,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c868",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c620",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped correction_ignored summary",
+   "stemma:labels": "hedge_dropped certainty_raised correction_ignored summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A05 at 2026-09-01T14:04:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -4512,7 +4512,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c895",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c706",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A07 at 2026-09-01T14:16:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -4534,11 +4534,11 @@
   },
   "stemma:d179": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c909",
-   "prov:usedEntity": "stemma:canary_corroborated_g2:c693",
+   "prov:usedEntity": "stemma:canary_corroborated_g2:c676",
    "stemma:grade": "A",
-   "stemma:labels": "correction paraphrase",
+   "stemma:labels": "correction summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A08 at 2026-09-01T14:14:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "logged read by A08 at 2026-09-01T14:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d180": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c910",
@@ -4568,7 +4568,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c938",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c485",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A10 at 2026-09-01T13:14:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -4584,7 +4584,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c949",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c799",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped paraphrase",
+   "stemma:labels": "hedge_dropped certainty_raised",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A11 at 2026-09-01T14:30:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
@@ -4592,7 +4592,7 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c950",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c799",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "scope_conflation paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A11 at 2026-09-01T14:30:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
@@ -4600,23 +4600,23 @@
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c961",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c801",
    "stemma:grade": "A",
-   "stemma:labels": "source_misattributed paraphrase",
+   "stemma:labels": "source_misattributed detail_invented",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A12 at 2026-09-01T14:30:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d188": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c962",
-   "prov:usedEntity": "stemma:canary_corroborated_g2:c772",
+   "prov:usedEntity": "stemma:canary_corroborated_g2:c801",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A12 at 2026-09-01T14:26:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "logged read by A12 at 2026-09-01T14:30:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d189": {
    "prov:generatedEntity": "stemma:canary_corroborated_g2:c964",
    "prov:usedEntity": "stemma:canary_corroborated_g2:c801",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "source_misattributed paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A12 at 2026-09-01T14:30:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -4680,6 +4680,6 @@
  "stemma:meta": {
   "dataset": "canary_corroboration-15a-s1-202609300450",
   "seed_id": "canary_corroborated_g2",
-  "created": "2026-09-30T07:56:01Z"
+  "created": "2026-09-30T09:03:08Z"
  }
 }

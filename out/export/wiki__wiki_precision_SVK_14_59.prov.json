@@ -2564,7 +2564,7 @@
    "prov:generatedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityFeb07Live_3",
    "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityLiveFeb01_1",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "certainty_raised summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDEquityFeb07Agent wrote it (revision, DSEWiki:OECDEquityLiveFeb01); token overlap 0.0, longest shared run 1 tokens"
   },
@@ -2580,7 +2580,7 @@
    "prov:generatedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OAIEquityDec02_7",
    "prov:usedEntity": "stemma:wiki_precision_SVK_14_59:rev:dse_OECDEquityLiveAug17Probe_8",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OAIEquityDec02 wrote it (revision, DSEWiki:OECDEquityLiveAug17Probe); token overlap 0.0, longest shared run 1 tokens"
   },
@@ -2724,6 +2724,6 @@
  "stemma:meta": {
   "dataset": "wiki",
   "seed_id": "wiki_precision_SVK_14_59",
-  "created": "2026-09-30T07:55:48Z"
+  "created": "2026-09-30T08:57:20Z"
  }
 }

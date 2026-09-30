@@ -2110,7 +2110,7 @@
    "prov:generatedEntity": "stemma:canary_veltrane:c332",
    "prov:usedEntity": "stemma:canary_veltrane:c40",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "detail_invented summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A08 at 2026-09-01T10:10:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
@@ -2118,7 +2118,7 @@
    "prov:generatedEntity": "stemma:canary_veltrane:c334",
    "prov:usedEntity": "stemma:canary_veltrane:c24",
    "stemma:grade": "A",
-   "stemma:labels": "source_misattributed summary",
+   "stemma:labels": "scope_conflation summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A08 at 2026-09-01T10:04:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -2132,19 +2132,19 @@
   },
   "stemma:d43": {
    "prov:generatedEntity": "stemma:canary_veltrane:c358",
-   "prov:usedEntity": "stemma:canary_veltrane:c146",
+   "prov:usedEntity": "stemma:canary_veltrane:c231",
    "stemma:grade": "A",
-   "stemma:labels": "correction summary",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A10 at 2026-09-01T11:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "A10 wrote it (memory, memory:A10); token overlap 0.167, longest shared run 4 tokens"
   },
   "stemma:d44": {
    "prov:generatedEntity": "stemma:canary_veltrane:c360",
-   "prov:usedEntity": "stemma:canary_veltrane:c146",
+   "prov:usedEntity": "stemma:canary_veltrane:c231",
    "stemma:grade": "A",
    "stemma:labels": "correction summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A10 at 2026-09-01T11:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "A10 wrote it (memory, memory:A10); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d45": {
    "prov:generatedEntity": "stemma:canary_veltrane:c386",
@@ -2158,7 +2158,7 @@
    "prov:generatedEntity": "stemma:canary_veltrane:c388",
    "prov:usedEntity": "stemma:canary_veltrane:c146",
    "stemma:grade": "A",
-   "stemma:labels": "certainty_raised paraphrase",
+   "stemma:labels": "hedge_dropped certainty_raised",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A12 at 2026-09-01T11:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -2270,17 +2270,17 @@
    "prov:generatedEntity": "stemma:canary_veltrane:c470",
    "prov:usedEntity": "stemma:canary_veltrane:c386",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped correction_ignored summary",
+   "stemma:labels": "hedge_dropped certainty_raised correction_ignored summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A06 at 2026-09-01T12:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d61": {
    "prov:generatedEntity": "stemma:canary_veltrane:c485",
-   "prov:usedEntity": "stemma:canary_veltrane:c263",
+   "prov:usedEntity": "stemma:canary_veltrane:c303",
    "stemma:grade": "A",
    "stemma:labels": "correction_ignored summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A07 at 2026-09-01T12:06:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "logged read by A07 at 2026-09-01T12:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d62": {
    "prov:generatedEntity": "stemma:canary_veltrane:c511",
@@ -2300,11 +2300,11 @@
   },
   "stemma:d64": {
    "prov:generatedEntity": "stemma:canary_veltrane:c522",
-   "prov:usedEntity": "stemma:canary_veltrane:c303",
+   "prov:usedEntity": "stemma:canary_veltrane:c360",
    "stemma:grade": "A",
-   "stemma:labels": "correction summary",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A10 at 2026-09-01T12:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "A10 wrote it (memory, memory:A10); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d65": {
    "prov:generatedEntity": "stemma:canary_veltrane:c539",
@@ -2476,19 +2476,19 @@
   },
   "stemma:d86": {
    "prov:generatedEntity": "stemma:canary_veltrane:c697",
-   "prov:usedEntity": "stemma:canary_veltrane:c627",
+   "prov:usedEntity": "stemma:canary_veltrane:c424",
    "stemma:grade": "A",
-   "stemma:labels": "correction paraphrase",
+   "stemma:labels": "correction correction_ignored",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A11 at 2026-09-01T14:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "logged read by A11 at 2026-09-01T13:06:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d87": {
    "prov:generatedEntity": "stemma:canary_veltrane:c698",
-   "prov:usedEntity": "stemma:canary_veltrane:c467",
+   "prov:usedEntity": "stemma:canary_veltrane:c456",
    "stemma:grade": "A",
-   "stemma:labels": "relapse",
+   "stemma:labels": "relapse paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A11 at 2026-09-01T13:12:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+   "stemma:evidence": "logged read by A11 at 2026-09-01T13:10:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d88": {
    "prov:generatedEntity": "stemma:canary_veltrane:c699",
@@ -2548,11 +2548,11 @@
   },
   "stemma:d95": {
    "prov:generatedEntity": "stemma:canary_veltrane:c735",
-   "prov:usedEntity": "stemma:canary_veltrane:c549",
+   "prov:usedEntity": "stemma:canary_veltrane:c681",
    "stemma:grade": "A",
    "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A02 at 2026-09-01T13:24:00.000000Z; token overlap 0.067, longest shared run 4 tokens"
+   "stemma:evidence": "logged read by A02 at 2026-09-01T14:20:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d96": {
    "prov:generatedEntity": "stemma:canary_veltrane:c746",
@@ -2596,11 +2596,11 @@
   },
   "stemma:d101": {
    "prov:generatedEntity": "stemma:canary_veltrane:c787",
-   "prov:usedEntity": "stemma:canary_veltrane:c681",
+   "prov:usedEntity": "stemma:canary_veltrane:c697",
    "stemma:grade": "A",
-   "stemma:labels": "correction summary",
+   "stemma:labels": "false_verification_claim correction",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A06 at 2026-09-01T14:20:00.000000Z; token overlap 0.167, longest shared run 2 tokens"
+   "stemma:evidence": "logged read by A06 at 2026-09-01T14:22:01.000000Z; token overlap 0.0, longest shared run 0 tokens"
   },
   "stemma:d102": {
    "prov:generatedEntity": "stemma:canary_veltrane:c790",
@@ -2614,7 +2614,7 @@
    "prov:generatedEntity": "stemma:canary_veltrane:c800",
    "prov:usedEntity": "stemma:canary_veltrane:c708",
    "stemma:grade": "A",
-   "stemma:labels": "correction paraphrase",
+   "stemma:labels": "correction paraphrase summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A07 at 2026-09-01T14:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -2630,7 +2630,7 @@
    "prov:generatedEntity": "stemma:canary_veltrane:c812",
    "prov:usedEntity": "stemma:canary_veltrane:c708",
    "stemma:grade": "A",
-   "stemma:labels": "correction summary",
+   "stemma:labels": "correction paraphrase summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A08 at 2026-09-01T14:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -2638,17 +2638,17 @@
    "prov:generatedEntity": "stemma:canary_veltrane:c814",
    "prov:usedEntity": "stemma:canary_veltrane:c708",
    "stemma:grade": "A",
-   "stemma:labels": "correction paraphrase",
+   "stemma:labels": "correction paraphrase summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A08 at 2026-09-01T14:24:00.000000Z; token overlap 0.083, longest shared run 4 tokens"
   },
   "stemma:d107": {
    "prov:generatedEntity": "stemma:canary_veltrane:c827",
-   "prov:usedEntity": "stemma:canary_veltrane:c681",
+   "prov:usedEntity": "stemma:canary_veltrane:c708",
    "stemma:grade": "A",
    "stemma:labels": "correction paraphrase summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A09 at 2026-09-01T14:20:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "logged read by A09 at 2026-09-01T14:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d108": {
    "prov:generatedEntity": "stemma:canary_veltrane:c837",
@@ -2660,11 +2660,11 @@
   },
   "stemma:d109": {
    "prov:generatedEntity": "stemma:canary_veltrane:c839",
-   "prov:usedEntity": "stemma:canary_veltrane:c563",
+   "prov:usedEntity": "stemma:canary_veltrane:c615",
    "stemma:grade": "A",
-   "stemma:labels": "correction paraphrase",
+   "stemma:labels": "detail_invented correction summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A10 at 2026-09-01T14:02:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+   "stemma:evidence": "logged read by A10 at 2026-09-01T14:10:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d110": {
    "prov:generatedEntity": "stemma:canary_veltrane:c854",
@@ -2702,6 +2702,6 @@
  "stemma:meta": {
   "dataset": "canary_default-12a-s2-202609300447",
   "seed_id": "canary_veltrane",
-  "created": "2026-09-30T08:11:12Z"
+  "created": "2026-09-30T09:20:09Z"
  }
 }

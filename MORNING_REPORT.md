@@ -22,14 +22,14 @@ All figures cover 24 claims across five real LLM canary runs; the scripted dry r
 
 | | Stemma | Stemma, rules only | Timestamp baseline | LLM analyst (Sonnet) |
 |---|---|---|---|---|
-| Parent-edge F1 | 0.714 | 0.746 | 0.016 | 0.126 |
-| Origin accuracy | 22/24 | 22/24 | 22/24 | 24/24 |
-| Label F1 (mean) | 0.527 | 0.571 | 0 | 0.300 |
-| Correction-reach error | 0.013 | 0.013 | 0.024 | 0.066 |
-| Decoy mentions falsely merged | 18/32 | 23/32 | 44 edges | 1/32 |
+| Parent-edge F1 | 0.744 | 0.772 | 0.007 | 0.126 |
+| Origin accuracy | 22/24 | 22/24 | 14/24 | 24/24 |
+| Label F1 (mean) | 0.523 | 0.573 | 0 | 0.300 |
+| Correction-reach error | 0.000 | 0.000 | 0.024 | 0.066 |
+| Decoy mentions falsely merged | 17/32 | 20/32 | 32/32 | 1/32 |
 
-- **Held-out runs (seeds 2 and 3, not used for tuning):** Stemma 0.696, rules only 0.731, timestamp 0.014, LLM analyst 0.145.
-- **o3 list ground truth (24 rows, re-derived from raw data):** hop recall 23/24. The miss is a human question that doesn't contain the claim. Label recall is 0.61 with the LLM pass and 0.65 with rules only; both are in-sample.
+- **Held-out runs (seeds 2 and 3, not used for tuning):** Stemma 0.722, rules only 0.751, timestamp 0.014, LLM analyst 0.145. The scripted dry run is reported separately in `eval/eval_output.md` (0.973, partly circular).
+- **o3 list ground truth (24 rows, re-derived from raw data):** hop recall 23/24. The miss is a human question that doesn't contain the claim. Label recall is 0.57 with the LLM pass and 0.61 with rules only; both are in-sample.
 - **Hand-checked label precision on o3 (25 sampled edges):** 30/45 labels correct. `false_action_claim` scored 0/5 and has since been tightened (`docs/FINDINGS_NOTES.md`).
 
 ## Three most interesting findings
@@ -42,7 +42,7 @@ All figures cover 24 claims across five real LLM canary runs; the scripted dry r
 
 - **Operon:** not attached, so it was skipped entirely.
 - **factwash and no-key provider probes:** blocked by the auto-mode classifier in the preflight; not retried.
-- **Decoys:** they still merge often. The LLM same-fact check helps (23 to 18 of 32) but costs about 0.03 edge F1. A mention-level lineage check and a relative gate were tried and rejected (DECISIONS.md).
+- **Decoys:** they still merge often. The LLM same-fact check helps (20 to 17 of 32) but costs about 0.03 edge F1. A mention-level lineage check and a relative gate were tried and rejected (DECISIONS.md).
 - **LLM label pass:** it slightly lowers label scores against both kinds of ground truth. The rule labels are the stronger component tonight.
 - **Label noise on real data:**
   - `relapse` and `correction_ignored` dominate AI Village ledgers, because any later mention counts, including the rebuild effort.
@@ -50,6 +50,20 @@ All figures cover 24 claims across five real LLM canary runs; the scripted dry r
   - Canary label F1 is modest (0.49 to 0.55).
 - **Wiki identity:** weak. Per figure, there are 24 to 28 roots and many D-grade edges, and "verification" checks can't be evaluated because there is no tool log.
 - **Mojibake:** 74 wiki revisions still contain it after repair.
+
+## Independent code review (01:30 PT)
+
+A review subagent found 9 bugs in the engine and evaluation. Seven are fixed, and the numbers above come after the fixes (DECISIONS.md, 02:05):
+- **Reach on the wrong lineage:** correction reach was computed on the wrong lineage for the corroboration runs.
+- **Mixed aggregate:** the dry run was mixed into the aggregate.
+- **Baseline flattered:** the timestamp baseline was given Stemma's filtered mentions. Its origin accuracy was 22/24 before the fix and is 14/24 after.
+- **Number parsing:** "£412m" and "1,850" were mis-parsed.
+- **Correction fallback:** the correction fallback in parent ranking was wrong.
+- **Relapse overcount:** the reach matrix counted more relapses than the labels did.
+- **Float threshold:** a floating-point comparison in `certainty_raised` failed at the threshold.
+- **Redaction order:** wiki redaction now also runs before the LLM pass.
+
+Left as is: a correction in a later sentence of the same message is missed (13 of 567 canary corrections), and non-correction children prefer non-correction reads (a design choice; following the ground truth's rule would add about 2.5 points).
 
 ## Decisions to confirm (from DECISIONS.md)
 

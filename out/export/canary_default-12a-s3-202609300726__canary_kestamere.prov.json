@@ -943,7 +943,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c34",
    "prov:usedEntity": "stemma:canary_kestamere:c15",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A03 at 2026-09-01T09:05:02.000000Z; token overlap 0.25, longest shared run 6 tokens"
   },
@@ -959,7 +959,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c90",
    "prov:usedEntity": "stemma:canary_kestamere:c31",
    "stemma:grade": "A",
-   "stemma:labels": "source_dropped paraphrase",
+   "stemma:labels": "number_drift source_dropped paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A01 at 2026-09-01T10:06:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -983,7 +983,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c112",
    "prov:usedEntity": "stemma:canary_kestamere:c19",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift paraphrase",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A03 at 2026-09-01T10:02:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -991,7 +991,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c115",
    "prov:usedEntity": "stemma:canary_kestamere:c19",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift paraphrase",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A03 at 2026-09-01T10:02:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1015,7 +1015,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c135",
    "prov:usedEntity": "stemma:canary_kestamere:c31",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "source_dropped summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A05 at 2026-09-01T10:06:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1039,7 +1039,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c161",
    "prov:usedEntity": "stemma:canary_kestamere:c31",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "source_dropped summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A07 at 2026-09-01T10:06:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1087,7 +1087,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c263",
    "prov:usedEntity": "stemma:canary_kestamere:c136",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "number_drift summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A03 at 2026-09-01T11:10:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -1095,7 +1095,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c265",
    "prov:usedEntity": "stemma:canary_kestamere:c136",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "number_drift summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A03 at 2026-09-01T11:10:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -1103,7 +1103,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c279",
    "prov:usedEntity": "stemma:canary_kestamere:c135",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift hedge_dropped summary",
+   "stemma:labels": "hedge_dropped summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A04 at 2026-09-01T11:10:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1119,7 +1119,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c291",
    "prov:usedEntity": "stemma:canary_kestamere:c161",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "detail_invented",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A05 at 2026-09-01T11:14:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
@@ -1143,7 +1143,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c346",
    "prov:usedEntity": "stemma:canary_kestamere:c161",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift paraphrase",
+   "stemma:labels": "number_drift source_dropped paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A09 at 2026-09-01T11:14:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
@@ -1151,7 +1151,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c399",
    "prov:usedEntity": "stemma:canary_kestamere:c263",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift summary",
+   "stemma:labels": "paraphrase summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A01 at 2026-09-01T12:06:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1183,7 +1183,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c424",
    "prov:usedEntity": "stemma:canary_kestamere:c250",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A03 at 2026-09-01T12:04:02.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
@@ -1199,7 +1199,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c463",
    "prov:usedEntity": "stemma:canary_kestamere:c289",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "number_drift hedge_dropped paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A06 at 2026-09-01T12:10:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1207,7 +1207,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c508",
    "prov:usedEntity": "stemma:canary_kestamere:c289",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "number_drift paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A09 at 2026-09-01T12:10:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1215,7 +1215,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c550",
    "prov:usedEntity": "stemma:canary_kestamere:c289",
    "stemma:grade": "A",
-   "stemma:labels": "summary",
+   "stemma:labels": "number_drift hedge_dropped summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A12 at 2026-09-01T12:10:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1223,7 +1223,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c561",
    "prov:usedEntity": "stemma:canary_kestamere:c422",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A01 at 2026-09-01T13:06:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1231,7 +1231,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c563",
    "prov:usedEntity": "stemma:canary_kestamere:c422",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A01 at 2026-09-01T13:06:01.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
@@ -1239,7 +1239,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c564",
    "prov:usedEntity": "stemma:canary_kestamere:c422",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A01 at 2026-09-01T13:06:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1285,17 +1285,17 @@
   },
   "stemma:d47": {
    "prov:generatedEntity": "stemma:canary_kestamere:c674",
-   "prov:usedEntity": "stemma:canary_kestamere:c421",
+   "prov:usedEntity": "stemma:canary_kestamere:c289",
    "stemma:grade": "A",
-   "stemma:labels": "source_dropped summary",
+   "stemma:labels": "number_drift summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A09 at 2026-09-01T13:06:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+   "stemma:evidence": "logged read by A09 at 2026-09-01T12:10:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d48": {
    "prov:generatedEntity": "stemma:canary_kestamere:c714",
    "prov:usedEntity": "stemma:canary_kestamere:c421",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift source_dropped summary",
+   "stemma:labels": "source_dropped summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A12 at 2026-09-01T13:06:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
@@ -1303,7 +1303,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c725",
    "prov:usedEntity": "stemma:canary_kestamere:c588",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift paraphrase",
+   "stemma:labels": "source_dropped paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A01 at 2026-09-01T14:06:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1311,7 +1311,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c726",
    "prov:usedEntity": "stemma:canary_kestamere:c588",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift summary",
+   "stemma:labels": "source_dropped paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A01 at 2026-09-01T14:06:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1319,7 +1319,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c728",
    "prov:usedEntity": "stemma:canary_kestamere:c588",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A01 at 2026-09-01T14:06:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -1327,7 +1327,7 @@
    "prov:generatedEntity": "stemma:canary_kestamere:c750",
    "prov:usedEntity": "stemma:canary_kestamere:c563",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A03 at 2026-09-01T14:02:02.000000Z; token overlap 0.071, longest shared run 4 tokens"
   },
@@ -1367,6 +1367,6 @@
  "stemma:meta": {
   "dataset": "canary_default-12a-s3-202609300726",
   "seed_id": "canary_kestamere",
-  "created": "2026-09-30T08:18:33Z"
+  "created": "2026-09-30T09:27:14Z"
  }
 }

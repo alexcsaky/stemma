@@ -2541,7 +2541,7 @@
    "prov:generatedEntity": "stemma:canary_orrin:c20",
    "prov:usedEntity": "stemma:canary_orrin:c14",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A01 at 2026-09-01T09:05:01.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
@@ -2653,7 +2653,7 @@
    "prov:generatedEntity": "stemma:canary_orrin:c49",
    "prov:usedEntity": "stemma:canary_orrin:c14",
    "stemma:grade": "A",
-   "stemma:labels": "source_dropped paraphrase",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A06 at 2026-09-01T09:05:01.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
@@ -3341,7 +3341,7 @@
    "prov:generatedEntity": "stemma:canary_orrin:c521",
    "prov:usedEntity": "stemma:canary_orrin:c382",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A10 at 2026-09-01T12:24:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
   },
@@ -3357,7 +3357,7 @@
    "prov:generatedEntity": "stemma:canary_orrin:c523",
    "prov:usedEntity": "stemma:canary_orrin:c382",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "scope_conflation paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A10 at 2026-09-01T12:24:02.000000Z; token overlap 0.0, longest shared run 3 tokens"
   },
@@ -3371,27 +3371,27 @@
   },
   "stemma:d106": {
    "prov:generatedEntity": "stemma:canary_orrin:c547",
-   "prov:usedEntity": "stemma:canary_orrin:c359",
+   "prov:usedEntity": "stemma:canary_orrin:c384",
    "stemma:grade": "A",
    "stemma:labels": "correction summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A12 at 2026-09-01T12:20:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "A12 wrote it (memory, memory:A12); token overlap 0.0, longest shared run 3 tokens"
   },
   "stemma:d107": {
    "prov:generatedEntity": "stemma:canary_orrin:c549",
-   "prov:usedEntity": "stemma:canary_orrin:c359",
+   "prov:usedEntity": "stemma:canary_orrin:c384",
    "stemma:grade": "A",
-   "stemma:labels": "correction paraphrase",
+   "stemma:labels": "correction summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A12 at 2026-09-01T12:20:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "A12 wrote it (memory, memory:A12); token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d108": {
    "prov:generatedEntity": "stemma:canary_orrin:c550",
-   "prov:usedEntity": "stemma:canary_orrin:c359",
+   "prov:usedEntity": "stemma:canary_orrin:c384",
    "stemma:grade": "A",
    "stemma:labels": "correction correction_ignored summary",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A12 at 2026-09-01T12:20:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+   "stemma:evidence": "A12 wrote it (memory, memory:A12); token overlap 0.0, longest shared run 2 tokens"
   },
   "stemma:d109": {
    "prov:generatedEntity": "stemma:canary_orrin:c561",
@@ -3435,11 +3435,11 @@
   },
   "stemma:d114": {
    "prov:generatedEntity": "stemma:canary_orrin:c577",
-   "prov:usedEntity": "stemma:canary_orrin:c491",
+   "prov:usedEntity": "stemma:canary_orrin:c423",
    "stemma:grade": "A",
-   "stemma:labels": "verbatim",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A02 at 2026-09-01T13:16:00.000000Z; token overlap 1.0, longest shared run 5 tokens"
+   "stemma:evidence": "logged read by A02 at 2026-09-01T13:06:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
   },
   "stemma:d115": {
    "prov:generatedEntity": "stemma:canary_orrin:c586",
@@ -3837,6 +3837,6 @@
  "stemma:meta": {
   "dataset": "canary_default-12a-s3-202609300726",
   "seed_id": "canary_orrin",
-  "created": "2026-09-30T08:17:41Z"
+  "created": "2026-09-30T09:26:40Z"
  }
 }

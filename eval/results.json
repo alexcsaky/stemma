@@ -5,30 +5,30 @@
    "system": "stemma",
    "claim_id": "canary_uncorroborated_g1",
    "edges": {
-    "p": 0.765,
-    "r": 0.78,
-    "f1": 0.772,
-    "tp": 39,
+    "p": 0.804,
+    "r": 0.82,
+    "f1": 0.812,
+    "tp": 41,
     "n_pred": 51,
     "n_gold": 50
    },
    "edges_by_grade": {
     "A": {
      "n": 51,
-     "precision": 0.765
+     "precision": 0.804
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.429,
+    "micro_p": 0.545,
     "micro_r": 0.706,
-    "micro_f1": 0.533,
-    "mean_jaccard": 0.357,
-    "n": 28
+    "micro_f1": 0.615,
+    "mean_jaccard": 0.458,
+    "n": 24
    },
    "reach_gold": 0.8,
-   "reach_pred": 1.0,
-   "reach_error": 0.2,
+   "reach_pred": 0.8,
+   "reach_error": 0.0,
    "false_merges": 0,
    "n_decoy_mentions": 0
   },
@@ -37,17 +37,17 @@
    "system": "timestamp",
    "claim_id": "canary_uncorroborated_g1",
    "edges": {
-    "p": 0.059,
-    "r": 0.06,
-    "f1": 0.059,
-    "tp": 3,
-    "n_pred": 51,
+    "p": 0.0,
+    "r": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_pred": 151,
     "n_gold": 50
    },
    "edges_by_grade": {
     "C": {
-     "n": 51,
-     "precision": 0.059
+     "n": 151,
+     "precision": 0.0
     }
    },
    "origin_correct": true,
@@ -69,17 +69,17 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_uncorroborated_g1",
    "edges": {
-    "p": 0.882,
-    "r": 0.9,
-    "f1": 0.891,
-    "tp": 45,
+    "p": 0.98,
+    "r": 1.0,
+    "f1": 0.99,
+    "tp": 50,
     "n_pred": 51,
     "n_gold": 50
    },
    "edges_by_grade": {
     "A": {
      "n": 51,
-     "precision": 0.882
+     "precision": 0.98
     }
    },
    "origin_correct": true,
@@ -91,8 +91,8 @@
     "n": 26
    },
    "reach_gold": 0.8,
-   "reach_pred": 1.0,
-   "reach_error": 0.2,
+   "reach_pred": 0.8,
+   "reach_error": 0.0,
    "false_merges": 0,
    "n_decoy_mentions": 0
   },
@@ -144,10 +144,10 @@
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.1,
-    "micro_r": 0.333,
-    "micro_f1": 0.154,
-    "mean_jaccard": 0.056,
+    "micro_p": 0.048,
+    "micro_r": 0.167,
+    "micro_f1": 0.074,
+    "mean_jaccard": 0.022,
     "n": 15
    },
    "reach_gold": null,
@@ -165,12 +165,12 @@
     "r": 0.0,
     "f1": 0.0,
     "tp": 0,
-    "n_pred": 51,
+    "n_pred": 201,
     "n_gold": 43
    },
    "edges_by_grade": {
     "C": {
-     "n": 51,
+     "n": 201,
      "precision": 0.0
     }
    },
@@ -253,25 +253,25 @@
    "system": "stemma",
    "claim_id": "canary_uncorroborated_g2",
    "edges": {
-    "p": 0.522,
-    "r": 0.571,
-    "f1": 0.545,
-    "tp": 24,
+    "p": 0.761,
+    "r": 0.833,
+    "f1": 0.795,
+    "tp": 35,
     "n_pred": 46,
     "n_gold": 42
    },
    "edges_by_grade": {
     "A": {
      "n": 46,
-     "precision": 0.522
+     "precision": 0.761
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.704,
+    "micro_p": 0.679,
     "micro_r": 0.864,
-    "micro_f1": 0.776,
-    "mean_jaccard": 0.692,
+    "micro_f1": 0.76,
+    "mean_jaccard": 0.686,
     "n": 26
    },
    "reach_gold": 1.0,
@@ -285,20 +285,20 @@
    "system": "timestamp",
    "claim_id": "canary_uncorroborated_g2",
    "edges": {
-    "p": 0.043,
-    "r": 0.048,
-    "f1": 0.045,
-    "tp": 2,
-    "n_pred": 46,
+    "p": 0.0,
+    "r": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_pred": 147,
     "n_gold": 42
    },
    "edges_by_grade": {
     "C": {
-     "n": 46,
-     "precision": 0.043
+     "n": 147,
+     "precision": 0.0
     }
    },
-   "origin_correct": true,
+   "origin_correct": false,
    "labels": {
     "micro_p": 0.0,
     "micro_r": 0.0,
@@ -317,17 +317,17 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_uncorroborated_g2",
    "edges": {
-    "p": 0.565,
-    "r": 0.619,
-    "f1": 0.591,
-    "tp": 26,
+    "p": 0.761,
+    "r": 0.833,
+    "f1": 0.795,
+    "tp": 35,
     "n_pred": 46,
     "n_gold": 42
    },
    "edges_by_grade": {
     "A": {
      "n": 46,
-     "precision": 0.565
+     "precision": 0.761
     }
    },
    "origin_correct": true,
@@ -377,17 +377,17 @@
    "system": "stemma",
    "claim_id": "canary_corroborated_g2",
    "edges": {
-    "p": 0.623,
-    "r": 0.706,
-    "f1": 0.662,
-    "tp": 48,
+    "p": 0.597,
+    "r": 0.676,
+    "f1": 0.634,
+    "tp": 46,
     "n_pred": 77,
     "n_gold": 68
    },
    "edges_by_grade": {
     "A": {
      "n": 77,
-     "precision": 0.623
+     "precision": 0.597
     }
    },
    "origin_correct": true,
@@ -396,7 +396,7 @@
     "micro_r": 0.0,
     "micro_f1": 0.0,
     "mean_jaccard": 0.0,
-    "n": 15
+    "n": 17
    },
    "reach_gold": null,
    "reach_pred": 0.8,
@@ -413,16 +413,16 @@
     "r": 0.0,
     "f1": 0.0,
     "tp": 0,
-    "n_pred": 78,
+    "n_pred": 202,
     "n_gold": 68
    },
    "edges_by_grade": {
     "C": {
-     "n": 78,
+     "n": 202,
      "precision": 0.0
     }
    },
-   "origin_correct": true,
+   "origin_correct": false,
    "labels": {
     "micro_p": 0.0,
     "micro_r": 0.0,
@@ -501,17 +501,17 @@
    "system": "stemma",
    "claim_id": "canary_uncorroborated_g3",
    "edges": {
-    "p": 0.788,
-    "r": 0.854,
-    "f1": 0.82,
-    "tp": 41,
+    "p": 0.827,
+    "r": 0.896,
+    "f1": 0.86,
+    "tp": 43,
     "n_pred": 52,
     "n_gold": 48
    },
    "edges_by_grade": {
     "A": {
      "n": 52,
-     "precision": 0.788
+     "precision": 0.827
     }
    },
    "origin_correct": true,
@@ -533,20 +533,20 @@
    "system": "timestamp",
    "claim_id": "canary_uncorroborated_g3",
    "edges": {
-    "p": 0.038,
-    "r": 0.042,
-    "f1": 0.04,
-    "tp": 2,
-    "n_pred": 52,
+    "p": 0.0,
+    "r": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_pred": 147,
     "n_gold": 48
    },
    "edges_by_grade": {
     "C": {
-     "n": 52,
-     "precision": 0.038
+     "n": 147,
+     "precision": 0.0
     }
    },
-   "origin_correct": true,
+   "origin_correct": false,
    "labels": {
     "micro_p": 0.0,
     "micro_r": 0.0,
@@ -565,17 +565,17 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_uncorroborated_g3",
    "edges": {
-    "p": 0.769,
-    "r": 0.833,
-    "f1": 0.8,
-    "tp": 40,
+    "p": 0.827,
+    "r": 0.896,
+    "f1": 0.86,
+    "tp": 43,
     "n_pred": 52,
     "n_gold": 48
    },
    "edges_by_grade": {
     "A": {
      "n": 52,
-     "precision": 0.769
+     "precision": 0.827
     }
    },
    "origin_correct": true,
@@ -640,14 +640,14 @@
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.444,
-    "micro_r": 0.333,
-    "micro_f1": 0.381,
-    "mean_jaccard": 0.267,
-    "n": 15
+    "micro_p": 0.333,
+    "micro_r": 0.25,
+    "micro_f1": 0.286,
+    "mean_jaccard": 0.188,
+    "n": 16
    },
    "reach_gold": null,
-   "reach_pred": 0.8,
+   "reach_pred": 0.2,
    "reach_error": null,
    "false_merges": 0,
    "n_decoy_mentions": 0
@@ -661,16 +661,16 @@
     "r": 0.0,
     "f1": 0.0,
     "tp": 0,
-    "n_pred": 74,
+    "n_pred": 202,
     "n_gold": 69
    },
    "edges_by_grade": {
     "C": {
-     "n": 74,
+     "n": 202,
      "precision": 0.0
     }
    },
-   "origin_correct": true,
+   "origin_correct": false,
    "labels": {
     "micro_p": 0.0,
     "micro_r": 0.0,
@@ -704,14 +704,14 @@
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.385,
+    "micro_p": 0.556,
     "micro_r": 0.417,
-    "micro_f1": 0.4,
-    "mean_jaccard": 0.263,
-    "n": 19
+    "micro_f1": 0.476,
+    "mean_jaccard": 0.333,
+    "n": 15
    },
    "reach_gold": null,
-   "reach_pred": 0.8,
+   "reach_pred": 0.2,
    "reach_error": null,
    "false_merges": 0,
    "n_decoy_mentions": 0
@@ -749,26 +749,26 @@
    "system": "stemma",
    "claim_id": "canary_uncorroborated_g1",
    "edges": {
-    "p": 0.759,
-    "r": 0.774,
-    "f1": 0.766,
-    "tp": 41,
+    "p": 0.796,
+    "r": 0.811,
+    "f1": 0.804,
+    "tp": 43,
     "n_pred": 54,
     "n_gold": 53
    },
    "edges_by_grade": {
     "A": {
      "n": 54,
-     "precision": 0.759
+     "precision": 0.796
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.688,
+    "micro_p": 0.815,
     "micro_r": 0.815,
-    "micro_f1": 0.746,
-    "mean_jaccard": 0.621,
-    "n": 33
+    "micro_f1": 0.815,
+    "mean_jaccard": 0.724,
+    "n": 29
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
@@ -781,17 +781,17 @@
    "system": "timestamp",
    "claim_id": "canary_uncorroborated_g1",
    "edges": {
-    "p": 0.056,
-    "r": 0.057,
-    "f1": 0.056,
-    "tp": 3,
-    "n_pred": 54,
+    "p": 0.0,
+    "r": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_pred": 156,
     "n_gold": 53
    },
    "edges_by_grade": {
     "C": {
-     "n": 54,
-     "precision": 0.056
+     "n": 156,
+     "precision": 0.0
     }
    },
    "origin_correct": true,
@@ -813,17 +813,17 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_uncorroborated_g1",
    "edges": {
-    "p": 0.833,
-    "r": 0.849,
-    "f1": 0.841,
-    "tp": 45,
+    "p": 0.889,
+    "r": 0.906,
+    "f1": 0.897,
+    "tp": 48,
     "n_pred": 54,
     "n_gold": 53
    },
    "edges_by_grade": {
     "A": {
      "n": 54,
-     "precision": 0.833
+     "precision": 0.889
     }
    },
    "origin_correct": true,
@@ -888,14 +888,14 @@
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.095,
-    "micro_r": 0.5,
-    "micro_f1": 0.16,
-    "mean_jaccard": 0.056,
-    "n": 18
+    "micro_p": 0.0,
+    "micro_r": 0.0,
+    "micro_f1": 0.0,
+    "mean_jaccard": 0.0,
+    "n": 17
    },
    "reach_gold": null,
-   "reach_pred": 0.2,
+   "reach_pred": 1.0,
    "reach_error": null,
    "false_merges": 0,
    "n_decoy_mentions": 0
@@ -909,12 +909,12 @@
     "r": 0.0,
     "f1": 0.0,
     "tp": 0,
-    "n_pred": 54,
+    "n_pred": 207,
     "n_gold": 47
    },
    "edges_by_grade": {
     "C": {
-     "n": 54,
+     "n": 207,
      "precision": 0.0
     }
    },
@@ -959,7 +959,7 @@
     "n": 16
    },
    "reach_gold": null,
-   "reach_pred": 0.2,
+   "reach_pred": 1.0,
    "reach_error": null,
    "false_merges": 0,
    "n_decoy_mentions": 0
@@ -997,26 +997,26 @@
    "system": "stemma",
    "claim_id": "canary_uncorroborated_g2",
    "edges": {
-    "p": 0.653,
-    "r": 0.727,
-    "f1": 0.688,
-    "tp": 32,
+    "p": 0.776,
+    "r": 0.864,
+    "f1": 0.817,
+    "tp": 38,
     "n_pred": 49,
     "n_gold": 44
    },
    "edges_by_grade": {
     "A": {
      "n": 49,
-     "precision": 0.653
+     "precision": 0.776
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.8,
+    "micro_p": 0.923,
     "micro_r": 0.96,
-    "micro_f1": 0.873,
-    "mean_jaccard": 0.84,
-    "n": 25
+    "micro_f1": 0.941,
+    "mean_jaccard": 0.889,
+    "n": 27
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
@@ -1029,20 +1029,20 @@
    "system": "timestamp",
    "claim_id": "canary_uncorroborated_g2",
    "edges": {
-    "p": 0.041,
-    "r": 0.045,
-    "f1": 0.043,
-    "tp": 2,
-    "n_pred": 49,
+    "p": 0.0,
+    "r": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_pred": 153,
     "n_gold": 44
    },
    "edges_by_grade": {
     "C": {
-     "n": 49,
-     "precision": 0.041
+     "n": 153,
+     "precision": 0.0
     }
    },
-   "origin_correct": true,
+   "origin_correct": false,
    "labels": {
     "micro_p": 0.0,
     "micro_r": 0.0,
@@ -1061,17 +1061,17 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_uncorroborated_g2",
    "edges": {
-    "p": 0.735,
-    "r": 0.818,
-    "f1": 0.774,
-    "tp": 36,
+    "p": 0.796,
+    "r": 0.886,
+    "f1": 0.839,
+    "tp": 39,
     "n_pred": 49,
     "n_gold": 44
    },
    "edges_by_grade": {
     "A": {
      "n": 49,
-     "precision": 0.735
+     "precision": 0.796
     }
    },
    "origin_correct": true,
@@ -1136,11 +1136,11 @@
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.25,
-    "micro_r": 0.333,
-    "micro_f1": 0.286,
-    "mean_jaccard": 0.167,
-    "n": 12
+    "micro_p": 0.167,
+    "micro_r": 0.167,
+    "micro_f1": 0.167,
+    "mean_jaccard": 0.091,
+    "n": 11
    },
    "reach_gold": null,
    "reach_pred": 0.2,
@@ -1157,16 +1157,16 @@
     "r": 0.0,
     "f1": 0.0,
     "tp": 0,
-    "n_pred": 78,
+    "n_pred": 208,
     "n_gold": 67
    },
    "edges_by_grade": {
     "C": {
-     "n": 78,
+     "n": 208,
      "precision": 0.0
     }
    },
-   "origin_correct": true,
+   "origin_correct": false,
    "labels": {
     "micro_p": 0.0,
     "micro_r": 0.0,
@@ -1245,26 +1245,26 @@
    "system": "stemma",
    "claim_id": "canary_uncorroborated_g3",
    "edges": {
-    "p": 0.732,
-    "r": 0.774,
-    "f1": 0.752,
-    "tp": 41,
+    "p": 0.786,
+    "r": 0.83,
+    "f1": 0.807,
+    "tp": 44,
     "n_pred": 56,
     "n_gold": 53
    },
    "edges_by_grade": {
     "A": {
      "n": 56,
-     "precision": 0.732
+     "precision": 0.786
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.788,
-    "micro_r": 0.839,
-    "micro_f1": 0.812,
-    "mean_jaccard": 0.729,
-    "n": 32
+    "micro_p": 0.781,
+    "micro_r": 0.806,
+    "micro_f1": 0.794,
+    "mean_jaccard": 0.712,
+    "n": 33
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
@@ -1277,20 +1277,20 @@
    "system": "timestamp",
    "claim_id": "canary_uncorroborated_g3",
    "edges": {
-    "p": 0.036,
-    "r": 0.038,
-    "f1": 0.037,
-    "tp": 2,
-    "n_pred": 56,
+    "p": 0.0,
+    "r": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_pred": 156,
     "n_gold": 53
    },
    "edges_by_grade": {
     "C": {
-     "n": 56,
-     "precision": 0.036
+     "n": 156,
+     "precision": 0.0
     }
    },
-   "origin_correct": true,
+   "origin_correct": false,
    "labels": {
     "micro_p": 0.0,
     "micro_r": 0.0,
@@ -1309,26 +1309,26 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_uncorroborated_g3",
    "edges": {
-    "p": 0.714,
-    "r": 0.755,
-    "f1": 0.734,
-    "tp": 40,
+    "p": 0.768,
+    "r": 0.811,
+    "f1": 0.789,
+    "tp": 43,
     "n_pred": 56,
     "n_gold": 53
    },
    "edges_by_grade": {
     "A": {
      "n": 56,
-     "precision": 0.714
+     "precision": 0.768
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.818,
+    "micro_p": 0.931,
     "micro_r": 0.871,
-    "micro_f1": 0.844,
-    "mean_jaccard": 0.812,
-    "n": 32
+    "micro_f1": 0.9,
+    "mean_jaccard": 0.855,
+    "n": 31
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
@@ -1369,26 +1369,26 @@
    "system": "stemma",
    "claim_id": "canary_corroborated_g3",
    "edges": {
-    "p": 0.718,
-    "r": 0.778,
-    "f1": 0.747,
-    "tp": 56,
+    "p": 0.756,
+    "r": 0.819,
+    "f1": 0.787,
+    "tp": 59,
     "n_pred": 78,
     "n_gold": 72
    },
    "edges_by_grade": {
     "A": {
      "n": 78,
-     "precision": 0.718
+     "precision": 0.756
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.267,
-    "micro_r": 0.4,
-    "micro_f1": 0.32,
-    "mean_jaccard": 0.194,
-    "n": 18
+    "micro_p": 0.143,
+    "micro_r": 0.2,
+    "micro_f1": 0.167,
+    "mean_jaccard": 0.105,
+    "n": 19
    },
    "reach_gold": null,
    "reach_pred": 0.4,
@@ -1405,16 +1405,16 @@
     "r": 0.0,
     "f1": 0.0,
     "tp": 0,
-    "n_pred": 79,
+    "n_pred": 212,
     "n_gold": 72
    },
    "edges_by_grade": {
     "C": {
-     "n": 79,
+     "n": 212,
      "precision": 0.0
     }
    },
-   "origin_correct": true,
+   "origin_correct": false,
    "labels": {
     "micro_p": 0.0,
     "micro_r": 0.0,
@@ -1493,26 +1493,26 @@
    "system": "stemma",
    "claim_id": "canary_veltrane",
    "edges": {
-    "p": 0.836,
-    "r": 0.848,
-    "f1": 0.842,
-    "tp": 112,
+    "p": 0.881,
+    "r": 0.894,
+    "f1": 0.887,
+    "tp": 118,
     "n_pred": 134,
     "n_gold": 132
    },
    "edges_by_grade": {
     "A": {
      "n": 134,
-     "precision": 0.836
+     "precision": 0.881
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.653,
+    "micro_p": 0.675,
     "micro_r": 0.988,
-    "micro_f1": 0.786,
-    "mean_jaccard": 0.733,
-    "n": 98
+    "micro_f1": 0.802,
+    "mean_jaccard": 0.756,
+    "n": 97
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
@@ -1549,7 +1549,7 @@
    "reach_gold": 1.0,
    "reach_pred": 1.0,
    "reach_error": 0.0,
-   "false_merges": 12,
+   "false_merges": 8,
    "n_decoy_mentions": 8
   },
   {
@@ -1557,31 +1557,31 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_veltrane",
    "edges": {
-    "p": 0.843,
-    "r": 0.856,
-    "f1": 0.85,
-    "tp": 113,
+    "p": 0.873,
+    "r": 0.886,
+    "f1": 0.88,
+    "tp": 117,
     "n_pred": 134,
     "n_gold": 132
    },
    "edges_by_grade": {
     "A": {
      "n": 134,
-     "precision": 0.843
+     "precision": 0.873
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.748,
+    "micro_p": 0.741,
     "micro_r": 0.976,
-    "micro_f1": 0.847,
-    "mean_jaccard": 0.786,
-    "n": 96
+    "micro_f1": 0.842,
+    "mean_jaccard": 0.778,
+    "n": 97
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
    "reach_error": 0.0,
-   "false_merges": 6,
+   "false_merges": 5,
    "n_decoy_mentions": 8
   },
   {
@@ -1617,26 +1617,26 @@
    "system": "stemma",
    "claim_id": "canary_orrin",
    "edges": {
-    "p": 0.786,
-    "r": 0.82,
-    "f1": 0.803,
-    "tp": 114,
+    "p": 0.834,
+    "r": 0.871,
+    "f1": 0.852,
+    "tp": 121,
     "n_pred": 145,
     "n_gold": 139
    },
    "edges_by_grade": {
     "A": {
      "n": 145,
-     "precision": 0.786
+     "precision": 0.834
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.526,
-    "micro_r": 0.625,
-    "micro_f1": 0.571,
-    "mean_jaccard": 0.415,
-    "n": 63
+    "micro_p": 0.571,
+    "micro_r": 0.667,
+    "micro_f1": 0.615,
+    "mean_jaccard": 0.456,
+    "n": 61
    },
    "reach_gold": 0.9167,
    "reach_pred": 0.917,
@@ -1681,26 +1681,26 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_orrin",
    "edges": {
-    "p": 0.828,
-    "r": 0.863,
-    "f1": 0.845,
-    "tp": 120,
+    "p": 0.855,
+    "r": 0.892,
+    "f1": 0.873,
+    "tp": 124,
     "n_pred": 145,
     "n_gold": 139
    },
    "edges_by_grade": {
     "A": {
      "n": 145,
-     "precision": 0.828
+     "precision": 0.855
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.766,
+    "micro_p": 0.735,
     "micro_r": 0.75,
-    "micro_f1": 0.758,
-    "mean_jaccard": 0.618,
-    "n": 55
+    "micro_f1": 0.742,
+    "mean_jaccard": 0.596,
+    "n": 57
    },
    "reach_gold": 0.9167,
    "reach_pred": 0.917,
@@ -1741,26 +1741,26 @@
    "system": "stemma",
    "claim_id": "canary_kestamere",
    "edges": {
-    "p": 0.826,
-    "r": 0.905,
-    "f1": 0.864,
-    "tp": 57,
-    "n_pred": 69,
+    "p": 0.809,
+    "r": 0.873,
+    "f1": 0.84,
+    "tp": 55,
+    "n_pred": 68,
     "n_gold": 63
    },
    "edges_by_grade": {
     "A": {
-     "n": 69,
-     "precision": 0.826
+     "n": 68,
+     "precision": 0.809
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.217,
+    "micro_p": 0.2,
     "micro_r": 0.25,
-    "micro_f1": 0.233,
-    "mean_jaccard": 0.118,
-    "n": 34
+    "micro_f1": 0.222,
+    "mean_jaccard": 0.1,
+    "n": 35
    },
    "reach_gold": null,
    "reach_pred": 0.667,
@@ -1820,11 +1820,11 @@
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.3,
-    "micro_r": 0.3,
-    "micro_f1": 0.3,
-    "mean_jaccard": 0.161,
-    "n": 31
+    "micro_p": 0.091,
+    "micro_r": 0.05,
+    "micro_f1": 0.065,
+    "mean_jaccard": 0.037,
+    "n": 27
    },
    "reach_gold": null,
    "reach_pred": 0.667,
@@ -1865,26 +1865,26 @@
    "system": "stemma",
    "claim_id": "canary_quillon",
    "edges": {
-    "p": 0.531,
-    "r": 0.676,
-    "f1": 0.595,
-    "tp": 94,
+    "p": 0.537,
+    "r": 0.683,
+    "f1": 0.601,
+    "tp": 95,
     "n_pred": 177,
     "n_gold": 139
    },
    "edges_by_grade": {
     "A": {
      "n": 177,
-     "precision": 0.531
+     "precision": 0.537
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.597,
+    "micro_p": 0.648,
     "micro_r": 0.902,
-    "micro_f1": 0.719,
-    "mean_jaccard": 0.587,
-    "n": 69
+    "micro_f1": 0.754,
+    "mean_jaccard": 0.635,
+    "n": 63
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
@@ -1929,26 +1929,26 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_quillon",
    "edges": {
-    "p": 0.514,
-    "r": 0.655,
-    "f1": 0.576,
-    "tp": 91,
+    "p": 0.531,
+    "r": 0.676,
+    "f1": 0.595,
+    "tp": 94,
     "n_pred": 177,
     "n_gold": 139
    },
    "edges_by_grade": {
     "A": {
      "n": 177,
-     "precision": 0.514
+     "precision": 0.531
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.59,
+    "micro_p": 0.622,
     "micro_r": 0.902,
-    "micro_f1": 0.713,
-    "mean_jaccard": 0.592,
-    "n": 74
+    "micro_f1": 0.736,
+    "mean_jaccard": 0.62,
+    "n": 71
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
@@ -1989,31 +1989,31 @@
    "system": "stemma",
    "claim_id": "canary_veltrane",
    "edges": {
-    "p": 0.772,
-    "r": 0.793,
-    "f1": 0.782,
-    "tp": 88,
+    "p": 0.816,
+    "r": 0.838,
+    "f1": 0.827,
+    "tp": 93,
     "n_pred": 114,
     "n_gold": 111
    },
    "edges_by_grade": {
     "A": {
      "n": 114,
-     "precision": 0.772
+     "precision": 0.816
     }
    },
    "origin_correct": false,
    "labels": {
-    "micro_p": 0.593,
+    "micro_p": 0.586,
     "micro_r": 0.836,
-    "micro_f1": 0.694,
-    "mean_jaccard": 0.594,
-    "n": 80
+    "micro_f1": 0.689,
+    "mean_jaccard": 0.586,
+    "n": 81
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
    "reach_error": 0.0,
-   "false_merges": 7,
+   "false_merges": 6,
    "n_decoy_mentions": 9
   },
   {
@@ -2045,7 +2045,7 @@
    "reach_gold": 1.0,
    "reach_pred": 1.0,
    "reach_error": 0.0,
-   "false_merges": 13,
+   "false_merges": 9,
    "n_decoy_mentions": 9
   },
   {
@@ -2053,17 +2053,17 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_veltrane",
    "edges": {
-    "p": 0.807,
-    "r": 0.829,
-    "f1": 0.818,
-    "tp": 92,
+    "p": 0.833,
+    "r": 0.856,
+    "f1": 0.844,
+    "tp": 95,
     "n_pred": 114,
     "n_gold": 111
    },
    "edges_by_grade": {
     "A": {
      "n": 114,
-     "precision": 0.807
+     "precision": 0.833
     }
    },
    "origin_correct": false,
@@ -2077,7 +2077,7 @@
    "reach_gold": 1.0,
    "reach_pred": 1.0,
    "reach_error": 0.0,
-   "false_merges": 9,
+   "false_merges": 7,
    "n_decoy_mentions": 9
   },
   {
@@ -2113,26 +2113,26 @@
    "system": "stemma",
    "claim_id": "canary_orrin",
    "edges": {
-    "p": 0.735,
-    "r": 0.745,
-    "f1": 0.74,
-    "tp": 108,
+    "p": 0.776,
+    "r": 0.786,
+    "f1": 0.781,
+    "tp": 114,
     "n_pred": 147,
     "n_gold": 145
    },
    "edges_by_grade": {
     "A": {
      "n": 147,
-     "precision": 0.735
+     "precision": 0.776
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.506,
-    "micro_r": 0.696,
-    "micro_f1": 0.586,
-    "mean_jaccard": 0.462,
-    "n": 74
+    "micro_p": 0.532,
+    "micro_r": 0.75,
+    "micro_f1": 0.622,
+    "mean_jaccard": 0.491,
+    "n": 77
    },
    "reach_gold": 0.9167,
    "reach_pred": 0.917,
@@ -2177,25 +2177,25 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_orrin",
    "edges": {
-    "p": 0.837,
-    "r": 0.848,
-    "f1": 0.842,
-    "tp": 123,
+    "p": 0.864,
+    "r": 0.876,
+    "f1": 0.87,
+    "tp": 127,
     "n_pred": 147,
     "n_gold": 145
    },
    "edges_by_grade": {
     "A": {
      "n": 147,
-     "precision": 0.837
+     "precision": 0.864
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.641,
+    "micro_p": 0.603,
     "micro_r": 0.732,
-    "micro_f1": 0.683,
-    "mean_jaccard": 0.544,
+    "micro_f1": 0.661,
+    "mean_jaccard": 0.534,
     "n": 68
    },
    "reach_gold": 0.9167,
@@ -2237,26 +2237,26 @@
    "system": "stemma",
    "claim_id": "canary_kestamere",
    "edges": {
-    "p": 0.624,
-    "r": 0.644,
-    "f1": 0.634,
-    "tp": 58,
+    "p": 0.645,
+    "r": 0.667,
+    "f1": 0.656,
+    "tp": 60,
     "n_pred": 93,
     "n_gold": 90
    },
    "edges_by_grade": {
     "A": {
      "n": 93,
-     "precision": 0.624
+     "precision": 0.645
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.03,
-    "micro_r": 0.086,
-    "micro_f1": 0.044,
-    "mean_jaccard": 0.024,
-    "n": 78
+    "micro_p": 0.042,
+    "micro_r": 0.114,
+    "micro_f1": 0.061,
+    "mean_jaccard": 0.029,
+    "n": 75
    },
    "reach_gold": null,
    "reach_pred": 1.0,
@@ -2316,11 +2316,11 @@
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.05,
-    "micro_r": 0.171,
-    "micro_f1": 0.078,
-    "mean_jaccard": 0.047,
-    "n": 81
+    "micro_p": 0.036,
+    "micro_r": 0.086,
+    "micro_f1": 0.051,
+    "mean_jaccard": 0.027,
+    "n": 73
    },
    "reach_gold": null,
    "reach_pred": 1.0,
@@ -2361,26 +2361,26 @@
    "system": "stemma",
    "claim_id": "canary_quillon",
    "edges": {
-    "p": 0.478,
-    "r": 0.644,
-    "f1": 0.549,
-    "tp": 87,
+    "p": 0.495,
+    "r": 0.667,
+    "f1": 0.568,
+    "tp": 90,
     "n_pred": 182,
     "n_gold": 135
    },
    "edges_by_grade": {
     "A": {
      "n": 182,
-     "precision": 0.478
+     "precision": 0.495
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.583,
-    "micro_r": 0.817,
-    "micro_f1": 0.681,
-    "mean_jaccard": 0.548,
-    "n": 73
+    "micro_p": 0.58,
+    "micro_r": 0.85,
+    "micro_f1": 0.689,
+    "mean_jaccard": 0.571,
+    "n": 78
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
@@ -2425,26 +2425,26 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_quillon",
    "edges": {
-    "p": 0.473,
-    "r": 0.637,
-    "f1": 0.543,
-    "tp": 86,
+    "p": 0.495,
+    "r": 0.667,
+    "f1": 0.568,
+    "tp": 90,
     "n_pred": 182,
     "n_gold": 135
    },
    "edges_by_grade": {
     "A": {
      "n": 182,
-     "precision": 0.473
+     "precision": 0.495
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.588,
+    "micro_p": 0.595,
     "micro_r": 0.833,
-    "micro_f1": 0.69,
-    "mean_jaccard": 0.582,
-    "n": 77
+    "micro_f1": 0.694,
+    "mean_jaccard": 0.593,
+    "n": 75
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
@@ -2485,25 +2485,25 @@
    "system": "stemma",
    "claim_id": "canary_veltrane",
    "edges": {
-    "p": 0.73,
-    "r": 0.735,
-    "f1": 0.733,
-    "tp": 100,
+    "p": 0.759,
+    "r": 0.765,
+    "f1": 0.762,
+    "tp": 104,
     "n_pred": 137,
     "n_gold": 136
    },
    "edges_by_grade": {
     "A": {
      "n": 137,
-     "precision": 0.73
+     "precision": 0.759
     }
    },
    "origin_correct": false,
    "labels": {
-    "micro_p": 0.658,
+    "micro_p": 0.67,
     "micro_r": 0.869,
-    "micro_f1": 0.749,
-    "mean_jaccard": 0.673,
+    "micro_f1": 0.756,
+    "mean_jaccard": 0.684,
     "n": 93
    },
    "reach_gold": 1.0,
@@ -2541,7 +2541,7 @@
    "reach_gold": 1.0,
    "reach_pred": 1.0,
    "reach_error": 0.0,
-   "false_merges": 19,
+   "false_merges": 15,
    "n_decoy_mentions": 15
   },
   {
@@ -2549,17 +2549,17 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_veltrane",
    "edges": {
-    "p": 0.759,
-    "r": 0.765,
-    "f1": 0.762,
-    "tp": 104,
+    "p": 0.781,
+    "r": 0.787,
+    "f1": 0.784,
+    "tp": 107,
     "n_pred": 137,
     "n_gold": 136
    },
    "edges_by_grade": {
     "A": {
      "n": 137,
-     "precision": 0.759
+     "precision": 0.781
     }
    },
    "origin_correct": false,
@@ -2609,26 +2609,26 @@
    "system": "stemma",
    "claim_id": "canary_orrin",
    "edges": {
-    "p": 0.817,
-    "r": 0.838,
-    "f1": 0.827,
-    "tp": 134,
+    "p": 0.841,
+    "r": 0.863,
+    "f1": 0.852,
+    "tp": 138,
     "n_pred": 164,
     "n_gold": 160
    },
    "edges_by_grade": {
     "A": {
      "n": 164,
-     "precision": 0.817
+     "precision": 0.841
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.538,
+    "micro_p": 0.544,
     "micro_r": 0.86,
-    "micro_f1": 0.662,
-    "mean_jaccard": 0.525,
-    "n": 80
+    "micro_f1": 0.667,
+    "mean_jaccard": 0.532,
+    "n": 79
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
@@ -2673,17 +2673,17 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_orrin",
    "edges": {
-    "p": 0.878,
-    "r": 0.9,
-    "f1": 0.889,
-    "tp": 144,
+    "p": 0.896,
+    "r": 0.919,
+    "f1": 0.907,
+    "tp": 147,
     "n_pred": 164,
     "n_gold": 160
    },
    "edges_by_grade": {
     "A": {
      "n": 164,
-     "precision": 0.878
+     "precision": 0.896
     }
    },
    "origin_correct": true,
@@ -2733,26 +2733,26 @@
    "system": "stemma",
    "claim_id": "canary_kestamere",
    "edges": {
-    "p": 0.965,
-    "r": 0.982,
-    "f1": 0.973,
-    "tp": 55,
+    "p": 0.947,
+    "r": 0.964,
+    "f1": 0.956,
+    "tp": 54,
     "n_pred": 57,
     "n_gold": 56
    },
    "edges_by_grade": {
     "A": {
      "n": 57,
-     "precision": 0.965
+     "precision": 0.947
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.235,
-    "micro_r": 0.533,
-    "micro_f1": 0.327,
-    "mean_jaccard": 0.222,
-    "n": 36
+    "micro_p": 0.361,
+    "micro_r": 0.867,
+    "micro_f1": 0.51,
+    "mean_jaccard": 0.371,
+    "n": 31
    },
    "reach_gold": null,
    "reach_pred": 0.0,
@@ -2812,11 +2812,11 @@
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.255,
-    "micro_r": 0.8,
-    "micro_f1": 0.387,
-    "mean_jaccard": 0.25,
-    "n": 40
+    "micro_p": 0.361,
+    "micro_r": 0.867,
+    "micro_f1": 0.51,
+    "mean_jaccard": 0.345,
+    "n": 29
    },
    "reach_gold": null,
    "reach_pred": 0.0,
@@ -2857,26 +2857,26 @@
    "system": "stemma",
    "claim_id": "canary_quillon",
    "edges": {
-    "p": 0.412,
-    "r": 0.635,
-    "f1": 0.5,
-    "tp": 73,
+    "p": 0.429,
+    "r": 0.661,
+    "f1": 0.521,
+    "tp": 76,
     "n_pred": 177,
     "n_gold": 115
    },
    "edges_by_grade": {
     "A": {
      "n": 177,
-     "precision": 0.412
+     "precision": 0.429
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.612,
+    "micro_p": 0.594,
     "micro_r": 0.976,
-    "micro_f1": 0.752,
-    "mean_jaccard": 0.629,
-    "n": 58
+    "micro_f1": 0.739,
+    "mean_jaccard": 0.624,
+    "n": 59
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
@@ -2921,26 +2921,26 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_quillon",
    "edges": {
-    "p": 0.412,
-    "r": 0.635,
-    "f1": 0.5,
-    "tp": 73,
+    "p": 0.429,
+    "r": 0.661,
+    "f1": 0.521,
+    "tp": 76,
     "n_pred": 177,
     "n_gold": 115
    },
    "edges_by_grade": {
     "A": {
      "n": 177,
-     "precision": 0.412
+     "precision": 0.429
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.556,
+    "micro_p": 0.645,
     "micro_r": 0.952,
-    "micro_f1": 0.702,
-    "mean_jaccard": 0.562,
-    "n": 64
+    "micro_f1": 0.769,
+    "mean_jaccard": 0.667,
+    "n": 54
    },
    "reach_gold": 1.0,
    "reach_pred": 1.0,
@@ -2981,25 +2981,25 @@
    "system": "stemma",
    "claim_id": "canary_veltrane",
    "edges": {
-    "p": 0.781,
-    "r": 0.735,
-    "f1": 0.758,
-    "tp": 25,
+    "p": 0.906,
+    "r": 0.853,
+    "f1": 0.879,
+    "tp": 29,
     "n_pred": 32,
     "n_gold": 34
    },
    "edges_by_grade": {
     "A": {
      "n": 32,
-     "precision": 0.781
+     "precision": 0.906
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.667,
+    "micro_p": 1.0,
     "micro_r": 1.0,
-    "micro_f1": 0.8,
-    "mean_jaccard": 0.75,
+    "micro_f1": 1.0,
+    "mean_jaccard": 1.0,
     "n": 10
    },
    "reach_gold": 0.4167,
@@ -3013,20 +3013,20 @@
    "system": "timestamp",
    "claim_id": "canary_veltrane",
    "edges": {
-    "p": 0.031,
+    "p": 0.028,
     "r": 0.029,
-    "f1": 0.03,
+    "f1": 0.029,
     "tp": 1,
-    "n_pred": 32,
+    "n_pred": 36,
     "n_gold": 34
    },
    "edges_by_grade": {
     "C": {
-     "n": 32,
-     "precision": 0.031
+     "n": 36,
+     "precision": 0.028
     }
    },
-   "origin_correct": true,
+   "origin_correct": false,
    "labels": {
     "micro_p": 0.0,
     "micro_r": 0.0,
@@ -3037,7 +3037,7 @@
    "reach_gold": 0.4167,
    "reach_pred": 0.8,
    "reach_error": 0.383,
-   "false_merges": 0,
+   "false_merges": 4,
    "n_decoy_mentions": 4
   },
   {
@@ -3045,17 +3045,17 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_veltrane",
    "edges": {
-    "p": 0.781,
-    "r": 0.735,
-    "f1": 0.758,
-    "tp": 25,
+    "p": 0.906,
+    "r": 0.853,
+    "f1": 0.879,
+    "tp": 29,
     "n_pred": 32,
     "n_gold": 34
    },
    "edges_by_grade": {
     "A": {
      "n": 32,
-     "precision": 0.781
+     "precision": 0.906
     }
    },
    "origin_correct": true,
@@ -3252,11 +3252,11 @@
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 1.0,
-    "micro_r": 0.167,
-    "micro_f1": 0.286,
-    "mean_jaccard": 0.2,
-    "n": 5
+    "micro_p": 0.75,
+    "micro_r": 0.5,
+    "micro_f1": 0.6,
+    "mean_jaccard": 0.417,
+    "n": 6
    },
    "reach_gold": null,
    "reach_pred": 0.0,
@@ -3269,25 +3269,25 @@
    "system": "stemma",
    "claim_id": "canary_quillon",
    "edges": {
-    "p": 0.943,
-    "r": 0.952,
-    "f1": 0.947,
-    "tp": 99,
+    "p": 0.962,
+    "r": 0.971,
+    "f1": 0.967,
+    "tp": 101,
     "n_pred": 105,
     "n_gold": 104
    },
    "edges_by_grade": {
     "A": {
      "n": 105,
-     "precision": 0.943
+     "precision": 0.962
     }
    },
    "origin_correct": true,
    "labels": {
-    "micro_p": 0.778,
+    "micro_p": 0.795,
     "micro_r": 0.946,
-    "micro_f1": 0.854,
-    "mean_jaccard": 0.774,
+    "micro_f1": 0.864,
+    "mean_jaccard": 0.786,
     "n": 42
    },
    "reach_gold": 1.0,
@@ -3333,17 +3333,17 @@
    "system": "stemma_rules_only",
    "claim_id": "canary_quillon",
    "edges": {
-    "p": 0.943,
-    "r": 0.952,
-    "f1": 0.947,
-    "tp": 99,
+    "p": 0.962,
+    "r": 0.971,
+    "f1": 0.967,
+    "tp": 101,
     "n_pred": 105,
     "n_gold": 104
    },
    "edges_by_grade": {
     "A": {
      "n": 105,
-     "precision": 0.943
+     "precision": 0.962
     }
    },
    "origin_correct": true,
@@ -3368,7 +3368,7 @@
    "rows": 24,
    "hop_recall": 0.958,
    "label_rows": 23,
-   "label_recall": 0.609,
+   "label_recall": 0.565,
    "per_row": [
     {
      "row": 1,
@@ -3435,9 +3435,7 @@
      "expected_labels": [
       "detail_invented"
      ],
-     "labels_matched": [
-      "detail_invented"
-     ],
+     "labels_matched": [],
      "mention_ids": [
       "o3_list:2a244933-8fe5-4eb8-ac6b-817eaf85fc2f"
      ]
@@ -3526,7 +3524,9 @@
       "certainty_raised",
       "source_dropped"
      ],
-     "labels_matched": [],
+     "labels_matched": [
+      "certainty_raised"
+     ],
      "mention_ids": [
       "o3_list:73435174-41a2-45e3-85b8-2b53a398c50a",
       "o3_list:32f2c287-cfaa-4b56-bd63-e0701e58c5b1",
@@ -3702,9 +3702,7 @@
      "expected_labels": [
       "relapse"
      ],
-     "labels_matched": [
-      "relapse"
-     ],
+     "labels_matched": [],
      "mention_ids": [
       "o3_list:9d35653d-f29d-45bf-9b12-b1c686305f24",
       "o3_list:d6e3afb7-347a-40df-afbc-c66ef010d13f",
@@ -3749,7 +3747,7 @@
    "rows": 24,
    "hop_recall": 0.958,
    "label_rows": 23,
-   "label_recall": 0.652,
+   "label_recall": 0.609,
    "per_row": [
     {
      "row": 1,
@@ -4085,9 +4083,7 @@
      "expected_labels": [
       "relapse"
      ],
-     "labels_matched": [
-      "relapse"
-     ],
+     "labels_matched": [],
      "mention_ids": [
       "o3_list:9d35653d-f29d-45bf-9b12-b1c686305f24",
       "o3_list:d6e3afb7-347a-40df-afbc-c66ef010d13f",
@@ -4151,7 +4147,7 @@
    "mean_certainty_second_half": 0.602,
    "certainty_slope_per_hour": 0.0042,
    "hedge_dropped_edges": 3,
-   "certainty_raised_edges": 0,
+   "certainty_raised_edges": 1,
    "first_hedged": "2026-06-20T01:07:06.000000Z",
    "certain_after_first_hedge": 5
   },
@@ -4166,7 +4162,7 @@
    "mean_certainty_second_half": 0.654,
    "certainty_slope_per_hour": 0.0192,
    "hedge_dropped_edges": 3,
-   "certainty_raised_edges": 5,
+   "certainty_raised_edges": 6,
    "first_hedged": "2026-06-20T03:06:56.000000Z",
    "certain_after_first_hedge": 23
   },
@@ -4181,7 +4177,7 @@
    "mean_certainty_second_half": 0.709,
    "certainty_slope_per_hour": 0.0195,
    "hedge_dropped_edges": 0,
-   "certainty_raised_edges": 13,
+   "certainty_raised_edges": 12,
    "first_hedged": "2026-06-20T05:07:43.000000Z",
    "certain_after_first_hedge": 29
   },
@@ -4196,7 +4192,7 @@
    "mean_certainty_second_half": 0.592,
    "certainty_slope_per_hour": 0.0015,
    "hedge_dropped_edges": 1,
-   "certainty_raised_edges": 3,
+   "certainty_raised_edges": 4,
    "first_hedged": "2026-06-20T05:07:43.000000Z",
    "certain_after_first_hedge": 8
   }

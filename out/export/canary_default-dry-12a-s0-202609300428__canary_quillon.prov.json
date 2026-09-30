@@ -2174,11 +2174,11 @@
   },
   "stemma:d67": {
    "prov:generatedEntity": "stemma:canary_quillon:c444",
-   "prov:usedEntity": "stemma:canary_quillon:c304",
+   "prov:usedEntity": "stemma:canary_quillon:c327",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift correction paraphrase",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A11 at 2026-09-01T12:20:00.000000Z; token overlap 0.444, longest shared run 7 tokens"
+   "stemma:evidence": "A11 wrote it (memory, memory:A11); token overlap 0.526, longest shared run 12 tokens"
   },
   "stemma:d68": {
    "prov:generatedEntity": "stemma:canary_quillon:c445",
@@ -2200,7 +2200,7 @@
    "prov:generatedEntity": "stemma:canary_quillon:c464",
    "prov:usedEntity": "stemma:canary_quillon:c444",
    "stemma:grade": "A",
-   "stemma:labels": "correction verbatim",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A01 at 2026-09-01T13:22:00.000000Z; token overlap 0.895, longest shared run 20 tokens"
   },
@@ -2208,7 +2208,7 @@
    "prov:generatedEntity": "stemma:canary_quillon:c465",
    "prov:usedEntity": "stemma:canary_quillon:c346",
    "stemma:grade": "A",
-   "stemma:labels": "relapse verbatim",
+   "stemma:labels": "relapse paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A01 at 2026-09-01T13:04:00.000000Z; token overlap 0.75, longest shared run 9 tokens"
   },
@@ -2454,11 +2454,11 @@
   },
   "stemma:d102": {
    "prov:generatedEntity": "stemma:canary_quillon:c700",
-   "prov:usedEntity": "stemma:canary_quillon:c421",
+   "prov:usedEntity": "stemma:canary_quillon:c327",
    "stemma:grade": "A",
-   "stemma:labels": "number_drift correction paraphrase",
+   "stemma:labels": "correction paraphrase",
    "stemma:labeller": "llm:haiku",
-   "stemma:evidence": "logged read by A11 at 2026-09-01T13:18:00.000000Z; token overlap 0.364, longest shared run 7 tokens"
+   "stemma:evidence": "A11 wrote it (memory, memory:A11); token overlap 0.526, longest shared run 12 tokens"
   },
   "stemma:d103": {
    "prov:generatedEntity": "stemma:canary_quillon:c701",
@@ -2472,7 +2472,7 @@
    "prov:generatedEntity": "stemma:canary_quillon:c712",
    "prov:usedEntity": "stemma:canary_quillon:c465",
    "stemma:grade": "A",
-   "stemma:labels": "relapse verbatim",
+   "stemma:labels": "correction_ignored relapse verbatim",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "logged read by A12 at 2026-09-01T14:02:01.000000Z; token overlap 1.0, longest shared run 13 tokens"
   }
@@ -2480,6 +2480,6 @@
  "stemma:meta": {
   "dataset": "canary_default-dry-12a-s0-202609300428",
   "seed_id": "canary_quillon",
-  "created": "2026-09-30T08:21:38Z"
+  "created": "2026-09-30T09:29:01Z"
  }
 }

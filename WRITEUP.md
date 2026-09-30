@@ -17,12 +17,12 @@ Corrections posted in chat reached all four agents (inferred exposure); doubts k
 
 | | Stemma | Stemma, rules only | Timestamp order | LLM analyst (Sonnet, same log) |
 |---|---|---|---|---|
-| Parent-edge F1 | 0.71 | 0.75 | 0.016 | 0.13 |
-| Origin correct | 22/24 | 22/24 | 22/24 | 24/24 |
-| Correction-reach error | 0.01 | 0.01 | 0.02 | 0.07 |
-| Decoy mentions falsely merged | 18/32 | 23/32 | 44 edges | 1/32 |
+| Parent-edge F1 | 0.74 | 0.77 | 0.007 | 0.13 |
+| Origin correct | 22/24 | 22/24 | 14/24 | 24/24 |
+| Correction-reach error | 0.00 | 0.00 | 0.02 | 0.07 |
+| Decoy mentions falsely merged | 17/32 | 20/32 | 32/32 | 1/32 |
 
-On the two runs held out from tuning, rules-only Stemma scores 0.73 and the analyst 0.15. The analyst finds origins and avoids decoys but recovers about one edge in ten.
+On the two runs held out from tuning, Stemma scores 0.72 (rules only 0.75) and the analyst 0.15. The analyst finds origins and avoids decoys but recovers about one edge in ten.
 
 **4. Same-model peers were not treated as corroboration, and Sonnet held hedges longer.** We ran two 15-agent runs, each with isolated all-Haiku, all-Sonnet and mixed groups. In both, no group presented a single-source figure as corroborated by its peers, and the all-Sonnet group kept the hedge until round 4, against round 2 in the other groups. A withdrawal that never spread in the all-Haiku group in the first run (9 stale mentions) spread normally in the second (2 stale), so that effect did not replicate.
 
@@ -44,7 +44,7 @@ The spine is deterministic. Haiku, called through `claude -p`, only refines labe
 ## Validation and limits
 
 - **Parent-rule circularity:** the canary's true parent is the most recently read mention, and Stemma's ranking with a read log uses the same rule.
-- **Decoys still merge:** the LLM same-fact check reduces merges (23 to 18) at a cost of about 0.03 F1.
-- **LLM relabelling hurts slightly:** on the o3 chain, label recall is 0.61 with the LLM pass and 0.65 with rules only. The ground-truth chain itself was re-derived from raw data (18 of 24 published rows corrected); Stemma finds 23 of its 24 rows, and label recall there is in-sample.
+- **Decoys still merge:** the LLM same-fact check reduces merges (20 to 17) at a cost of about 0.03 F1.
+- **LLM relabelling hurts slightly:** on the o3 chain, label recall is 0.57 with the LLM pass and 0.61 with rules only. The ground-truth chain itself was re-derived from raw data (18 of 24 published rows corrected); Stemma finds 23 of its 24 rows, and label recall there is in-sample.
 - **Inferred exposure:** AI Village exposure is inferred; computer-use screens are not ingested.
 - **Operon:** not available tonight.

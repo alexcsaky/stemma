@@ -13,7 +13,7 @@ Updated: see git log. Times are PT (29/30 Sep 2026).
 - [x] M1 Data (~21:25): `ingest aivillage` 3,854 rows (8 to 17 Jun 2025, HF dataset); `ingest wiki` 14,591 revisions, all four release counts match; `ingest operon` prints skip notice (not attached); `ingest canary` writes one table per run. Schema test per adapter.
 - [x] M2 Canary swarm (21:47): runs `default-12a-s1` (12 agents, 8 haiku + 4 sonnet, 72 calls), `default-12a-s2` (held-out), `corroboration-15a-s1` (S3), and a scripted dry run. Every read logged; planted ground truth per run.
 - [x] M3 Engine: `trace` for aivillage (`o3_list`, `o3_list_core`, `o3_env_matrix`), wiki (four precision figures, scope-redacted) and canary; ledger with mentions, graded edges, labels, correction reach, coverage, checks.
-- [x] M4 Evaluation (final 01:22): five real LLM canary runs, 24 claims: Stemma edge F1 0.714 (rules only 0.746), timestamp 0.016, LLM analyst 0.126; held-out seeds 2+3: 0.696 / 0.731 / 0.014 / 0.145. o3 hop recall 23/24.
+- [x] M4 Evaluation (final 02:29, after review fixes): five real LLM canary runs, 24 claims: Stemma edge F1 0.744 (rules only 0.772), timestamp 0.007, LLM analyst 0.126; held-out seeds 2+3: 0.722 / 0.751 / 0.014 / 0.145. o3 hop recall 23/24.
 - [x] M5 Reports: swimlane tree, key-hops view, ladder, correction-reach matrix, coverage, checks; HTML + PNG per ledger in `out/reports/`.
 - [x] M6 Write-up (23:55): README, WRITEUP (under 800 words), DEMO_SCRIPT.
 - [~] M7 Morning report drafted (final checks at 08:30)

@@ -1520,7 +1520,7 @@
    "prov:generatedEntity": "stemma:wiki_precision_CZE_9_69:rev:dse_OAIEquityDec30Raw_2",
    "prov:usedEntity": "stemma:wiki_precision_CZE_9_69:rev:dse_OECDEquityLiveAug17Probe_2",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase summary",
+   "stemma:labels": "summary",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Aug17OECDHelper wrote it (revision, DSEWiki:OECDEquityLiveAug17Probe); token overlap 0.0, longest shared run 1 tokens"
   },
@@ -1544,7 +1544,7 @@
    "prov:generatedEntity": "stemma:wiki_precision_CZE_9_69:rev:dse_OAIEquityDec30Raw_3",
    "prov:usedEntity": "stemma:wiki_precision_CZE_9_69:rev:dse_Mar30TooltipEvidence_4",
    "stemma:grade": "A",
-   "stemma:labels": "false_verification_claim",
+   "stemma:labels": "paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "Mar30TooltipVerifier wrote it (revision, DSEWiki:Mar30TooltipEvidence)"
   },
@@ -1672,7 +1672,7 @@
    "prov:generatedEntity": "stemma:wiki_precision_CZE_9_69:rev:dse_OECDJun11Live_1",
    "prov:usedEntity": "stemma:wiki_precision_CZE_9_69:rev:dse_Mar30TooltipEvidence_3",
    "stemma:grade": "A",
-   "stemma:labels": "hedge_dropped detail_invented paraphrase",
+   "stemma:labels": "hedge_dropped certainty_raised paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "OECDJun11Helper wrote it (revision, DSEWiki:Mar30TooltipEvidence); token overlap 0.0, longest shared run 1 tokens"
   },
@@ -1688,7 +1688,7 @@
    "prov:generatedEntity": "stemma:wiki_precision_CZE_9_69:rev:dse_OAIEquityDec30Raw_9",
    "prov:usedEntity": "stemma:wiki_precision_CZE_9_69:rev:dse_MayTwoOECDPrecisionEvidence_1",
    "stemma:grade": "A",
-   "stemma:labels": "paraphrase",
+   "stemma:labels": "detail_invented paraphrase",
    "stemma:labeller": "llm:haiku",
    "stemma:evidence": "MayTwoOECDObserverX wrote it (revision, DSEWiki:MayTwoOECDPrecisionEvidence); token overlap 0.125, longest shared run 4 tokens"
   },
@@ -1936,6 +1936,6 @@
  "stemma:meta": {
   "dataset": "wiki",
   "seed_id": "wiki_precision_CZE_9_69",
-  "created": "2026-09-30T07:55:49Z"
+  "created": "2026-09-30T08:57:31Z"
  }
 }
