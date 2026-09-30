@@ -153,9 +153,12 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
     return edges
 
 
-SAME_PROMPT = """Each pair below quotes two agents' messages that contain the same figure. Decide whether the figure
-refers to the SAME fact (same quantity of the same thing, even if reworded, hedged, corrected or mis-sourced) or a
-DIFFERENT fact that merely shares the number. Reply with JSON: a list of {{"id": <id>, "same": true|false}}.
+SAME_PROMPT = """Each pair below quotes two agents' messages. Decide whether B is talking about the SAME THING as A:
+the same list, dataset, survey, market or object being described or counted. Say same=true even when the figure
+changed, was rounded, merged with other figures, hedged, corrected, disputed or credited to a different source:
+those are mutations of one claim. Say same=false only when B uses a similar figure for an unrelated thing
+(e.g. A: "12% of the test runs failed", B: "a 12% discount on tickets").
+Reply with JSON: a list of {{"id": <id>, "same": true|false}}.
 
 {pairs}"""
 
