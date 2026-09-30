@@ -286,16 +286,16 @@ Tried and rejected: learning extra context words from the claim's own confident 
 
 ## Parents as candidate sets (30 Sep 2026)
 
-Following the causal test, each link now carries a relative weight for its parent and its top alternatives (softmax over candidate scores; not a calibrated probability), shown in reports ("relative weight") and written to fair-test answers as `alternatives`. Causal scoring with current Stemma (anchor and value learning on), `eval/fairtest/causal_eval.md`:
+Following the causal test, each link's `alternatives` now list the next candidates in the same order Stemma uses to choose (read candidates by recency first, then the rest by score), so "top 3" means Stemma's own next best. They appear in reports (on click) and in fair-test answers. A first version attached softmax "weights" over scores; it was withdrawn because the choice is not made by score (a lower-scoring read candidate can win), so the weights contradicted the choice. Causal scoring with current Stemma, `eval/fairtest/causal_eval.md`:
 
 | Who | Mentions | Sufficient | Tested, not sufficient | Untestable | No parent | Sufficient share of tested |
 | --- | --- | --- | --- | --- | --- | --- |
 | Answer key | 25 | 18 | 6 | 1 | 0 | 75% |
 | Stemma, masked | 25 | 15 | 3 | 1 | 6 | 83% |
-| Stemma top 3, masked | 19 | 17 | 1 | 1 | 0 | 94% |
+| Stemma top 3, masked | 19 | 18 | 0 | 1 | 0 | 100% |
 | Analyst, masked | 25 | 19 | 2 | 1 | 3 | 90% |
 | Stemma, visible | 25 | 17 | 5 | 1 | 2 | 77% |
 | Stemma top 3, visible | 23 | 21 | 1 | 1 | 0 | 95% |
 | Analyst, visible | 25 | 14 | 2 | 7 | 2 | 88% |
 
-Stemma's top three candidates contain a sufficient source in 94 to 95% of testable cases, so presenting the set rather than one parent is both more honest and more often right.
+Stemma's top three candidates contain a sufficient source in 18 of 18 (masked) and 21 of 22 (visible) testable cases, so presenting the set rather than one parent is both more honest and more often right. Small sample (25 mentions).
