@@ -209,3 +209,16 @@ Against the blind analysts, default runs, original key, with the gate on (`eval/
 | visible | Stemma (rules only) | **0.697** | **0.868** | 12/12 | **1/32** |
 
 Caveat: the gate was designed after seeing the analysts' results, so this is not a blind comparison for Stemma; the dev/test split limits but does not remove that.
+
+## Rebuilt key (v2), default runs
+
+`scripts/rebuild_key.py` added 40, 43 and 59 missed event-claim mentions to runs s1, s2 and s3 (mentions 481/490/475 to 521/533/534). Same comparison against the rebuilt key, decoy gate on (`eval/fairtest/compare_v2key_default_gate.md`):
+
+| Names | System | Strict F1 | Lenient F1 | Origin | Decoys merged |
+| --- | --- | --- | --- | --- | --- |
+| masked | LLM analyst (Opus) | 0.507 | **0.946** | 12/12 | 8/32 |
+| masked | Stemma (rules only) | **0.571** | 0.723 | 12/12 | **2/32** |
+| visible | LLM analyst (Opus) | 0.344 | 0.626 | 12/12 | 6/32 |
+| visible | Stemma (rules only) | **0.657** | **0.876** | 12/12 | **1/32** |
+
+Same ranking as on the original key. Where it stands: with names masked the analyst's parents are almost always plausible (read before writing) but rarely the key's specific choice; Stemma's are more often the key's choice. Which of those is right is what the causal test addresses.
