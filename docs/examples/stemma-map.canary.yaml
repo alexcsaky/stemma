@@ -1,0 +1,14 @@
+# Mapping for a canary run's raw events.jsonl (see stemma/convert.py)
+id: event_id
+time: ts
+sender: actor
+text: text
+channel: channel
+model: actor_model
+kind: kind
+kinds:
+  message: [message]
+  memory: [memory]
+  read: [read]
+read_target: refs[0].target
+swarm: canary-converted

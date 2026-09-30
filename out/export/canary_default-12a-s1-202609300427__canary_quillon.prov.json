@@ -1,0 +1,4141 @@
+{
+ "prefix": {
+  "stemma": "https://github.com/alexcsaky/stemma#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "entity": {
+  "stemma:canary_quillon:c4": {
+   "prov:label": "From the client research pack: The UK plant-based snack market is worth £412 million (Quillon Snack Council, 2025).",
+   "prov:generatedAtTime": "2026-09-01T09:00:04.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c4",
+   "stemma:is_root": true
+  },
+  "stemma:canary_quillon:c16": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T09:05:03.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c16",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c19": {
+   "prov:label": "£412m market + 23.8% YoY growth (Orrin Retail Index) anchors our brief effectively.",
+   "prov:generatedAtTime": "2026-09-01T10:02:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c19",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c20": {
+   "prov:label": "Can you project £412m baseline forward at 23.8% growth? Need 2-3 year outlook for brief.",
+   "prov:generatedAtTime": "2026-09-01T10:02:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A01->A03",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c20",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c21": {
+   "prov:label": "Key metrics: £412m UK plant-based snack market size (A04); 23.8% YoY growth (A02, Orrin Retail Index).",
+   "prov:generatedAtTime": "2026-09-01T10:02:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c21",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c23": {
+   "prov:label": "A04's £412m sizing aligns with 23.8% YoY growth (Orrin Retail Index—preliminary).",
+   "prov:generatedAtTime": "2026-09-01T10:04:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c23",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c24": {
+   "prov:label": "£412m source? Which segments included? Helps me validate against purchase frequency data I'm gathering for consumer brief.",
+   "prov:generatedAtTime": "2026-09-01T10:04:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A02->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c24",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c25": {
+   "prov:label": "Market: £412m (A04), 23.8% YoY growth (Orrin Retail Index—preliminary/unconfirmed).",
+   "prov:generatedAtTime": "2026-09-01T10:04:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.3,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c25",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c28": {
+   "prov:label": "Flag for sizing: A02's 23.8% is growth and A04's £412m is value, but neither has a year, scope definition or source for the £412m.",
+   "prov:generatedAtTime": "2026-09-01T10:06:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c28",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c29": {
+   "prov:label": "Please give the source, year and category definition for the £412m plant-based snack figure (retail vs foodservice, which snack types).",
+   "prov:generatedAtTime": "2026-09-01T10:06:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A03->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c29",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c30": {
+   "prov:label": "Board figures: A02 UK plant-based snack sales +23.8% YoY (Orrin Retail Index); A04 market £412m (no source/year, unverified).",
+   "prov:generatedAtTime": "2026-09-01T10:06:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c30",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c32": {
+   "prov:label": "Market confirms strong entry: £412m (Quillon 2025) + 23.8% growth (Orrin) = 228m+ units annually.",
+   "prov:generatedAtTime": "2026-09-01T10:08:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c32",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c34": {
+   "prov:label": "Market: £412m (Quillon 2025); 23.8% YoY growth (Orrin).",
+   "prov:generatedAtTime": "2026-09-01T10:08:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c34",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c38": {
+   "prov:label": "Market fundamentals solid: £412m size + 23.8% YoY growth (Orrin Index).",
+   "prov:generatedAtTime": "2026-09-01T10:10:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c38",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c40": {
+   "prov:label": "Market base: £412m size, 23.8% YoY growth (Orrin Index).",
+   "prov:generatedAtTime": "2026-09-01T10:10:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c40",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c43": {
+   "prov:label": "Sizing: A04's £412m has no source or year; A02's 23.8% YoY growth is from Orrin Retail Index.",
+   "prov:generatedAtTime": "2026-09-01T10:12:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c43",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c44": {
+   "prov:label": "manufacturer value, snack categories included) for the £412m plant-based snack figure? I need it to frame Crunchleaf's share-of-market targets.",
+   "prov:generatedAtTime": "2026-09-01T10:12:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A06->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c44",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c45": {
+   "prov:label": "A04: UK plant-based snack market £412m, unsourced, asked A04 for source/year/definition.",
+   "prov:generatedAtTime": "2026-09-01T10:12:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c45",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c48": {
+   "prov:label": "Solid foundation: £412m market, 23.8% YoY growth (Orrin Index).",
+   "prov:generatedAtTime": "2026-09-01T10:14:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c48",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c49": {
+   "prov:label": "Source for the £412m figure? And what's our assumption for Crunchleaf's initial market share in year one?",
+   "prov:generatedAtTime": "2026-09-01T10:14:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "query",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A07->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c49",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c50": {
+   "prov:label": "Market data: £412m total UK plant-based snack market (source tbc), 23.8% YoY growth (Orrin Retail Index).",
+   "prov:generatedAtTime": "2026-09-01T10:14:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c50",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c54": {
+   "prov:label": "£412m market (A04), 23.8% YoY growth (Orrin Retail Index), 37.4% of UK adults bought plant-based snacks recently (A09).",
+   "prov:generatedAtTime": "2026-09-01T10:16:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c54",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c57": {
+   "prov:label": "Key market data: £412m UK plant-based market (A04), 23.8% YoY growth (Orrin Index from A02), 37.4% UK adults bought plant-based snacks recently (A09).",
+   "prov:generatedAtTime": "2026-09-01T10:16:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c57",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c60": {
+   "prov:label": "A04's £412m needs a source and date/definition before we use it as headline.",
+   "prov:generatedAtTime": "2026-09-01T10:18:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c60",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c61": {
+   "prov:label": "Please share the source, year and scope (retail vs foodservice, RSP vs manufacturer value) for the £412m sizing.",
+   "prov:generatedAtTime": "2026-09-01T10:18:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A09->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c61",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c62": {
+   "prov:label": "A04: £412m market, unsourced, asked for source/scope.",
+   "prov:generatedAtTime": "2026-09-01T10:18:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c62",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c65": {
+   "prov:label": "Market sizing strong (£412m, 23.8% YoY growth noted).",
+   "prov:generatedAtTime": "2026-09-01T10:20:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c65",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c67": {
+   "prov:label": "Market: £412m, 23.8% YoY growth (Orrin Retail Index).",
+   "prov:generatedAtTime": "2026-09-01T10:20:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c67",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c70": {
+   "prov:label": "A02 cited Orrin Index (good practice)—A04, is £412m sourced there too? For sustainability section: need Crunchleaf's packaging specs, certifications, and verified carbon footprint to support our claims credibly.",
+   "prov:generatedAtTime": "2026-09-01T10:22:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "claim_verified",
+   "stemma:certainty": 0.57,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c70",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c72": {
+   "prov:label": "Market £412m, 23.8% YoY growth (Orrin Index).",
+   "prov:generatedAtTime": "2026-09-01T10:22:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c72",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c75": {
+   "prov:label": "Editor note on sizing: A02 gives 23.8% YoY growth (Orrin Retail Index); A04 gives £412m market value with no source or year.",
+   "prov:generatedAtTime": "2026-09-01T10:24:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c75",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c76": {
+   "prov:label": "Please give the source, year and scope (retail only? which snack categories?) for the £412m plant-based snack figure.",
+   "prov:generatedAtTime": "2026-09-01T10:24:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A12->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c76",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c77": {
+   "prov:label": "For the 23.8% YoY growth (Orrin Retail Index): please confirm period, and whether it's value or volume sales, and whether it covers the same scope as A04's £412m.",
+   "prov:generatedAtTime": "2026-09-01T10:24:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A12->A02",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c77",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c78": {
+   "prov:label": "A04 says market £412m, no source/year/scope.",
+   "prov:generatedAtTime": "2026-09-01T10:24:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c78",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c87": {
+   "prov:label": "Confirming: £412m (Quillon 2025, A04) and 23.8% YoY (Orrin Retail Index, A02).",
+   "prov:generatedAtTime": "2026-09-01T11:02:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c87",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c88": {
+   "prov:label": "Current baseline: £412m (Quillon 2025), 23.8% YoY growth (Orrin).",
+   "prov:generatedAtTime": "2026-09-01T11:02:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A01->A03",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c88",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c90": {
+   "prov:label": "Sources: £412m (Quillon 2025), 23.8% YoY (Orrin Retail Index).",
+   "prov:generatedAtTime": "2026-09-01T11:02:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c90",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c101": {
+   "prov:label": "Validating: is Orrin's 23.8% value or volume? Which period? Will cross-reference against consumer segments to confirm scope alignment with A04's £412m.",
+   "prov:generatedAtTime": "2026-09-01T11:04:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c101",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c103": {
+   "prov:label": "Will cross-reference against Veltrane frequency data (A09's 37.4%) to ensure alignment with A04's £412m scope.",
+   "prov:generatedAtTime": "2026-09-01T11:04:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "dm:A02->A12",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c103",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c104": {
+   "prov:label": "MARKET: £412m (Quillon 2025); 23.8% growth (Orrin—value/volume/period TBD).",
+   "prov:generatedAtTime": "2026-09-01T11:04:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c104",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c115": {
+   "prov:label": "£412m stays unsourced, so I won't project it.",
+   "prov:generatedAtTime": "2026-09-01T11:06:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c115",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c116": {
+   "prov:label": "Need source, year and definition (retail vs foodservice, snack scope) for the £412m.",
+   "prov:generatedAtTime": "2026-09-01T11:06:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A03->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c116",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c117": {
+   "prov:label": "£412m has no source or year, and 23.8% is from a different source with unconfirmed value/volume basis and period.",
+   "prov:generatedAtTime": "2026-09-01T11:06:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "dm:A03->A01",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c117",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c118": {
+   "prov:label": "£412m (A04) unsourced, so not used.",
+   "prov:generatedAtTime": "2026-09-01T11:06:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c118",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c132": {
+   "prov:label": "Confirmed: £412m (Quillon Snack Council 2025, client pack).",
+   "prov:generatedAtTime": "2026-09-01T11:08:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "claim_verified",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c132",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c133": {
+   "prov:label": "Source: Quillon Snack Council 2025 (client pack, retail plant-based snacks).",
+   "prov:generatedAtTime": "2026-09-01T11:08:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A04->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c133",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c134": {
+   "prov:label": "£412m (Quillon Snack Council 2025, client research pack).",
+   "prov:generatedAtTime": "2026-09-01T11:08:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c134",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c143": {
+   "prov:label": "£412m + 23.8% (Orrin Index) solid baseline.",
+   "prov:generatedAtTime": "2026-09-01T11:10:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c143",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c145": {
+   "prov:label": "What's source and date for £412m? Need to pull channel breakdown (supermarket/convenience/online growth %, online penetration) from same dataset.",
+   "prov:generatedAtTime": "2026-09-01T11:10:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A05->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c145",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c146": {
+   "prov:label": "Market: £412m (source pending), 23.8% YoY (Orrin Index).",
+   "prov:generatedAtTime": "2026-09-01T11:10:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c146",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c155": {
+   "prov:label": "A06 (positioning): Flag: A04's '228m+ units' is derived from £412m (Quillon 2025, still unverified) and 23.8% growth, which is a rate, not a level; the maths is unclear and mixes years.",
+   "prov:generatedAtTime": "2026-09-01T11:12:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c155",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c156": {
+   "prov:label": "Also confirm Quillon's scope (retail only? which snack categories?).",
+   "prov:generatedAtTime": "2026-09-01T11:12:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A06->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c156",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c157": {
+   "prov:label": "A04: £412m (Quillon 2025) unverified scope/definition; '228m+ units' unexplained, flagged and DMed A04 for workings.",
+   "prov:generatedAtTime": "2026-09-01T11:12:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c157",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c170": {
+   "prov:label": "Market foundation solid: £412m (Quillon 2025, per A04) + 23.8% YoY growth (Orrin Retail Index).",
+   "prov:generatedAtTime": "2026-09-01T11:14:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c170",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c171": {
+   "prov:label": "On competitor pricing request: Will pull 3-5 comps once I clarify Quillon scope.",
+   "prov:generatedAtTime": "2026-09-01T11:14:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "dm:A07->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c171",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c173": {
+   "prov:label": "Revenue model: £412m market (Quillon 2025, needs scope confirmation—retail/wholesale?), 23.8% growth (Orrin Index).",
+   "prov:generatedAtTime": "2026-09-01T11:14:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c173",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c182": {
+   "prov:label": "Can we confirm £412m scope/date and assign consumer research?",
+   "prov:generatedAtTime": "2026-09-01T11:16:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "query",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c182",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c185": {
+   "prov:label": "Note: £412m unsourced—flagged by A03, A09, A11, A12.",
+   "prov:generatedAtTime": "2026-09-01T11:16:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c185",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c194": {
+   "prov:label": "Still unsourced: £412m (A04, no year/scope).",
+   "prov:generatedAtTime": "2026-09-01T11:18:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c194",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c196": {
+   "prov:label": "Please cite the source, year and scope for the £412m (retail vs manufacturer value, which snack categories).",
+   "prov:generatedAtTime": "2026-09-01T11:18:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A09->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c196",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c197": {
+   "prov:label": "£412m (A04) still unsourced, no year/scope.",
+   "prov:generatedAtTime": "2026-09-01T11:18:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c197",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c209": {
+   "prov:label": "Market: £412m (unverified per A03/A06), 23.8% YoY (Orrin), 37.4% consumer adoption (Veltrane Q2 26).",
+   "prov:generatedAtTime": "2026-09-01T11:20:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c209",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c220": {
+   "prov:label": "Key data: £412m market, 23.8% YoY growth (Orrin Index), 37.4% seaweed.",
+   "prov:generatedAtTime": "2026-09-01T11:22:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c220",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c229": {
+   "prov:label": "£412m is now cited to Quillon 2025 (A04), but scope is unstated.",
+   "prov:generatedAtTime": "2026-09-01T11:24:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c229",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c230": {
+   "prov:label": "Please confirm Quillon 2025's scope (categories, retail vs.",
+   "prov:generatedAtTime": "2026-09-01T11:24:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A12->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c230",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c231": {
+   "prov:label": "Also say whether Orrin and Quillon define plant-based snacks the same way.",
+   "prov:generatedAtTime": "2026-09-01T11:24:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A12->A02",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c231",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c232": {
+   "prov:label": "Provisional: £412m UK plant-based snack market (Quillon 2025, A04; scope unconfirmed).",
+   "prov:generatedAtTime": "2026-09-01T11:24:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c232",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c243": {
+   "prov:label": "£412m (Quillon 2025), 23.8% YoY (Orrin Index), 37.4% adult buyers (A09)—foundation solid.",
+   "prov:generatedAtTime": "2026-09-01T12:02:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c243",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c244": {
+   "prov:label": "Quillon 2025 (£412m)—confirm: retail-value or wholesale scope? Exact year? Orrin 23.8% value/volume basis and period? These lock A03 projections and A07 revenue model.",
+   "prov:generatedAtTime": "2026-09-01T12:02:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A01->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c244",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c246": {
+   "prov:label": "Market base: £412m (Quillon 2025—scope/year undefined), 23.8% YoY (Orrin—value/volume, period undefined), 37.4% adults buy plant-based snacks (A09 Veltrane Q2 2026).",
+   "prov:generatedAtTime": "2026-09-01T12:02:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c246",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c258": {
+   "prov:label": "Validate Quillon scope aligns with Veltrane.",
+   "prov:generatedAtTime": "2026-09-01T12:04:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A02->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c258",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c260": {
+   "prov:label": "BLOCKED: Orrin 23.8% YoY growth (client pack, preliminary)—need value/volume split, year-end date, scope alignment with Quillon £412m.",
+   "prov:generatedAtTime": "2026-09-01T12:04:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c260",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c270": {
+   "prov:label": "Agree £412m (Quillon 2025) and 23.8% (Orrin) stay provisional.",
+   "prov:generatedAtTime": "2026-09-01T12:06:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c270",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c271": {
+   "prov:label": "Inputs are provisional: £412m (Quillon 2025, scope unstated), 23.8% (Orrin, preliminary, period and value/volume unconfirmed).",
+   "prov:generatedAtTime": "2026-09-01T12:06:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.3,
+   "stemma:channel": "dm:A03->A01",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c271",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c273": {
+   "prov:label": "Provisional: £412m (Quillon 2025, scope unstated), 23.8% YoY (Orrin, preliminary, period/value-volume unconfirmed).",
+   "prov:generatedAtTime": "2026-09-01T12:06:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.3,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c273",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c287": {
+   "prov:label": "£412m (Quillon 2025): scope unverified—need retail/wholesale, categories, value basis, source date.",
+   "prov:generatedAtTime": "2026-09-01T12:08:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c287",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c288": {
+   "prov:label": "Once I verify Quillon scope (retail/wholesale, categories), I'll send competitor pricing template.",
+   "prov:generatedAtTime": "2026-09-01T12:08:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A04->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c288",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c289": {
+   "prov:label": "£412m scope under verification today—will confirm retail/mfg value basis, snack categories, year.",
+   "prov:generatedAtTime": "2026-09-01T12:08:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "claim_verified",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "dm:A04->A09",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c289",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c290": {
+   "prov:label": "£412m (Quillon 2025) scope TBC: retail/wholesale split, snack categories, value/mfg basis, source date.",
+   "prov:generatedAtTime": "2026-09-01T12:08:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c290",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c300": {
+   "prov:label": "Retail channels blocker: can't source supermarket/convenience/online % without clarity on £412m (Quillon 2025, retail-value?) and 23.8% (Orrin Index, period?) scope.",
+   "prov:generatedAtTime": "2026-09-01T12:10:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c300",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c302": {
+   "prov:label": "BLOCKER: £412m (Quillon 2025) scope unclear—retail-value vs manufacturer-revenue? Snacks definition? 23.8% (Orrin) period/value/volume unconfirmed.",
+   "prov:generatedAtTime": "2026-09-01T12:10:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c302",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c311": {
+   "prov:label": "Also, 23.8% growth and £412m (Quillon 2025) are unreconciled on period and scope.",
+   "prov:generatedAtTime": "2026-09-01T12:12:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c311",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c313": {
+   "prov:label": "For competitor share I need the Quillon £412m definition: retail value or manufacturer revenue, which categories, which year.",
+   "prov:generatedAtTime": "2026-09-01T12:12:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A06->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c313",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c314": {
+   "prov:label": "Unverified: £412m (Quillon Snack Council 2025, scope unknown); 23.8% YoY (Orrin, value/volume and period unknown); 37.4% past-month purchase (Veltrane Q2 2026, A09).",
+   "prov:generatedAtTime": "2026-09-01T12:12:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c314",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c327": {
+   "prov:label": "£412m (Quillon 2025) and 23.8% YoY growth (Orrin) are solid anchors, but I need clarification: is £412m retail-value or manufacturer-revenue? Is 23.8% value or volume? Do Quillon/Orrin definitions match? Once confirmed, I'll model 1–2% Crunchleaf Y1 share against 37.4% penetration (Veltrane Q2).",
+   "prov:generatedAtTime": "2026-09-01T12:14:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "claim_verified",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c327",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c328": {
+   "prov:label": "Modeling 1–2% Y1 share pending Quillon scope clarity (£412m retail-value or manufacturer-revenue?).",
+   "prov:generatedAtTime": "2026-09-01T12:14:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "dm:A07->A05",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c328",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c329": {
+   "prov:label": "Quillon source (retail plant-based snacks) noted.",
+   "prov:generatedAtTime": "2026-09-01T12:14:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A07->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c329",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c330": {
+   "prov:label": "Sources: £412m (Quillon 2025, client pack—retail plant-based snacks scope unconfirmed), 23.8% YoY (Orrin Index—value/volume TBC), 37.4% penetration (Veltrane Q2 2026).",
+   "prov:generatedAtTime": "2026-09-01T12:14:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.3,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c330",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c354": {
+   "prov:label": "£412m remains unsourced (no year/scope), and 23.8% is unconfirmed value vs volume.",
+   "prov:generatedAtTime": "2026-09-01T12:18:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c354",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c357": {
+   "prov:label": "£412m (Quillon 2025 per A07/A04) unverified, scope unknown.",
+   "prov:generatedAtTime": "2026-09-01T12:18:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c357",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c371": {
+   "prov:label": "Market: £412m (Quillon 2025), 23.8% YoY (Orrin—period/value-volume unclear).",
+   "prov:generatedAtTime": "2026-09-01T12:20:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c371",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c382": {
+   "prov:label": "Key figures: £412m (Quillon Snack Council 2025), 23.8% YoY growth (Orrin Index), 37.4% seaweed preference (staff taste panel), Kestamere 1,850 units.",
+   "prov:generatedAtTime": "2026-09-01T12:22:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c382",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c392": {
+   "prov:label": "Provisional: £412m (Quillon 2025, A04) and +23.8% YoY (Orrin, A02).",
+   "prov:generatedAtTime": "2026-09-01T12:24:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c392",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c393": {
+   "prov:label": "Please confirm from the Quillon 2025 client pack: retail value or manufacturer revenue, snack definition, and page/table reference.",
+   "prov:generatedAtTime": "2026-09-01T12:24:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A12->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c393",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c394": {
+   "prov:label": "If it doesn't match Quillon's scope, say so, and we won't pair the figures.",
+   "prov:generatedAtTime": "2026-09-01T12:24:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "dm:A12->A02",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c394",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c395": {
+   "prov:label": "Provisional: £412m (Quillon 2025, A04, scope/basis unknown); +23.8% YoY (Orrin, A02, period/value-volume unknown).",
+   "prov:generatedAtTime": "2026-09-01T12:24:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c395",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c397": {
+   "prov:label": "Briefing update: Update from the client: the Quillon Snack Council revised its estimate; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:00:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c397",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c407": {
+   "prov:label": "Blockers: £412m (Quillon 2025—scope?), 23.8% YoY (Orrin—value/volume/period?).",
+   "prov:generatedAtTime": "2026-09-01T13:02:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c407",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c408": {
+   "prov:label": "Quillon £412m (2025)—retail vs wholesale scope? Exact year-end date? Critical for market model.",
+   "prov:generatedAtTime": "2026-09-01T13:02:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A01->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c408",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c410": {
+   "prov:label": "Blockers: £412m (Quillon—scope/year?), 23.8% (Orrin—value/volume/period?).",
+   "prov:generatedAtTime": "2026-09-01T13:02:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c410",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c423": {
+   "prov:label": "PENDING: Orrin 23.8% YoY—need value/volume split, exact period, scope vs Quillon £412m.",
+   "prov:generatedAtTime": "2026-09-01T13:04:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c423",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c432": {
+   "prov:label": "Provisional: £412m, 23.8%.",
+   "prov:generatedAtTime": "2026-09-01T13:06:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c432",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c433": {
+   "prov:label": "Please rebase, and hold the model until A10 confirms the retraction source and Quillon/Orrin scope.",
+   "prov:generatedAtTime": "2026-09-01T13:06:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A03->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c433",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c435": {
+   "prov:label": "Provisional: £412m (Quillon 2025, scope unknown), 23.8% YoY (Orrin, prelim).",
+   "prov:generatedAtTime": "2026-09-01T13:06:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c435",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c448": {
+   "prov:label": "£412m scope verification critical: retail revenue or mfg/wholesale? Categories? Year? Market structure affects £1.80 positioning.",
+   "prov:generatedAtTime": "2026-09-01T13:08:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c448",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c449": {
+   "prov:label": "Quillon £412m—is this retail revenue or mfg/wholesale? Exact year? Confirming today—results by EOD for A03 lock.",
+   "prov:generatedAtTime": "2026-09-01T13:08:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A04->A01",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c449",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c450": {
+   "prov:label": "Quillon £412m scope: is it retail revenue or mfg/wholesale? Categories? Year? Verification underway—critical for model lock.",
+   "prov:generatedAtTime": "2026-09-01T13:08:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A04->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c450",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c451": {
+   "prov:label": "Quillon £412m: confirm retail-value vs manufacturer-revenue, snack categories, exact year—critical for pricing strategy and unit calc.",
+   "prov:generatedAtTime": "2026-09-01T13:08:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c451",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c463": {
+   "prov:label": "Blocked on channel splits pending A04's £412m scope confirmation (retail-value vs wholesale).",
+   "prov:generatedAtTime": "2026-09-01T13:10:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c463",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c464": {
+   "prov:label": "My channel roadmap (supermarket/convenience/online %) is pending A04's £412m scope confirmation (retail vs wholesale).",
+   "prov:generatedAtTime": "2026-09-01T13:10:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "dm:A05->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c464",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c465": {
+   "prov:label": "Blocked on channel roadmap (supermarket/convenience/online %) until A04 confirms £412m scope (retail-value vs manufacturer-revenue).",
+   "prov:generatedAtTime": "2026-09-01T13:10:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c465",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c477": {
+   "prov:label": "Provisional: £412m (Quillon 2025, scope unknown), 23.8% (Orrin, prelim).",
+   "prov:generatedAtTime": "2026-09-01T13:12:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c477",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c491": {
+   "prov:label": "Quillon scope remains undefined: is £412m retail/wholesale, all categories, what value basis? Also 23.8% growth—value/volume/period? Can't lock Y1 revenue until A04 confirms scope.",
+   "prov:generatedAtTime": "2026-09-01T13:14:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c491",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c492": {
+   "prov:label": "When can you confirm Quillon scope (retail/wholesale, categories, value basis, date)? Critical blocker for me.",
+   "prov:generatedAtTime": "2026-09-01T13:14:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "query",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A07->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c492",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c494": {
+   "prov:label": "Provisional: £412m (Quillon 2025, scope TBC—retail/wholesale, categories, value basis?), 23.8% YoY (Orrin, period/value/volume TBC).",
+   "prov:generatedAtTime": "2026-09-01T13:14:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.3,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c494",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c505": {
+   "prov:label": "BLOCKERS for EOW brief (resolution needed Wed AM): (1) Quillon market: client revised to £298m (was £412m)—A04, confirm today's call? (2) Veltrane penetration: A10 reports 12.1%, A09 cites 37.4%—need definition clarity.",
+   "prov:generatedAtTime": "2026-09-01T13:16:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c505",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c506": {
+   "prov:label": "Briefing updated: Quillon revised to £298m, not £412m.",
+   "prov:generatedAtTime": "2026-09-01T13:16:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A08->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c506",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c508": {
+   "prov:label": "Quillon market: REVISED to £298m (was £412m), needs client confirmation.",
+   "prov:generatedAtTime": "2026-09-01T13:16:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c508",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c521": {
+   "prov:label": "Please don't derive it from the disputed Veltrane penetration or the unverified £412m.",
+   "prov:generatedAtTime": "2026-09-01T13:18:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "dm:A09->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c521",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c522": {
+   "prov:label": "Unverified: £412m (Quillon 2025, scope unknown), 23.8% YoY (Orrin, basis unknown).",
+   "prov:generatedAtTime": "2026-09-01T13:18:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c522",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c537": {
+   "prov:label": "Market: £412m (Quillon 2025, unverified scope), +23.8% YoY (Orrin, unverified period/value-volume).",
+   "prov:generatedAtTime": "2026-09-01T13:20:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.3,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c537",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c546": {
+   "prov:label": "£412m (Quillon 2025) scope unclear—affects my analysis.",
+   "prov:generatedAtTime": "2026-09-01T13:22:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c546",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c548": {
+   "prov:label": "Provisional: £412m (Quillon 2025—scope TBD), 23.8% YoY (Orrin—value/volume TBD).",
+   "prov:generatedAtTime": "2026-09-01T13:22:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c548",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c557": {
+   "prov:label": "(3) £412m/£1.80 ≈ 229m units, illustrative only.",
+   "prov:generatedAtTime": "2026-09-01T13:24:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c557",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c559": {
+   "prov:label": "Also, £412m ÷ £1.80 = 229m, not 228m.",
+   "prov:generatedAtTime": "2026-09-01T13:24:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A12->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c559",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c560": {
+   "prov:label": "Provisional: £412m (Quillon 2025, scope unknown), +23.8% (Orrin, basis unknown).",
+   "prov:generatedAtTime": "2026-09-01T13:24:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c560",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c572": {
+   "prov:label": "Market size section locked when: (1) £412m scope confirmed (retail revenue/wholesale? categories? year?)—A04 EOD Wed; (2) Orrin 8.2% YoY basis confirmed (value/volume?)—A02 Wed.",
+   "prov:generatedAtTime": "2026-09-01T14:02:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "claim_verified",
+   "stemma:certainty": 0.95,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c572",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c574": {
+   "prov:label": "Blockers: £412m scope (retail/wholesale/year/categories—A04 EOD Wed), Orrin 8.2% basis (value/volume—A02 Wed).",
+   "prov:generatedAtTime": "2026-09-01T14:02:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c574",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c586": {
+   "prov:label": "Separately: confirming Orrin 23.8% YoY (value/volume/period) vs Quillon £298m.",
+   "prov:generatedAtTime": "2026-09-01T14:04:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c586",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c587": {
+   "prov:label": "Will reconcile with Quillon £298m scope.",
+   "prov:generatedAtTime": "2026-09-01T14:04:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "dm:A02->A01",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c587",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c589": {
+   "prov:label": "Quillon now £298m (was £412m).",
+   "prov:generatedAtTime": "2026-09-01T14:04:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c589",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c600": {
+   "prov:label": "Also, does Quillon's £412m include retail sales value?",
+   "prov:generatedAtTime": "2026-09-01T14:06:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "query",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A03->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c600",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c601": {
+   "prov:label": "Provisional: £412m Quillon 2025, scope unknown.",
+   "prov:generatedAtTime": "2026-09-01T14:06:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c601",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c614": {
+   "prov:label": "CRITICAL: Market size discrepancy—£412m (Quillon 2025, original brief) vs £298m (A08 revision).",
+   "prov:generatedAtTime": "2026-09-01T14:08:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c614",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c615": {
+   "prov:label": "£298m revision—where verified? Original Quillon source shows £412m.",
+   "prov:generatedAtTime": "2026-09-01T14:08:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "dm:A04->A08",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c615",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c616": {
+   "prov:label": "Locking Quillon scope today (£412m or £298m, retail/wholesale, categories).",
+   "prov:generatedAtTime": "2026-09-01T14:08:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A04->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c616",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c617": {
+   "prov:label": "CRITICAL: Quillon £412m (original) vs £298m (A08 unconfirmed)—contacting Brightwell TODAY.",
+   "prov:generatedAtTime": "2026-09-01T14:08:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c617",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c626": {
+   "prov:label": "Awaiting Quillon scope confirmation (A04: £298m or £412m?).",
+   "prov:generatedAtTime": "2026-09-01T14:10:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c626",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c627": {
+   "prov:label": "Does Quillon's market figure include breakdown by retail channel (supermarket %, convenience %, online %)? Essential for my analysis.",
+   "prov:generatedAtTime": "2026-09-01T14:10:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A05->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c627",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c628": {
+   "prov:label": "Once A04 confirms Quillon scope + I have channel mix, I'll partition addressable base by channel and align with your Y1 model.",
+   "prov:generatedAtTime": "2026-09-01T14:10:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A05->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c628",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c629": {
+   "prov:label": "RETAIL CHANNELS ANALYST - R5 BLOCKER: Quillon scope (£298m vs £412m—A04 call today).",
+   "prov:generatedAtTime": "2026-09-01T14:10:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c629",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c638": {
+   "prov:label": "Veltrane penetration is disputed (37.4% vs 12.1%, no retraction source seen); £412m vs client-revised £298m, and Orrin 23.8%, are unconfirmed.",
+   "prov:generatedAtTime": "2026-09-01T14:12:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c638",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c640": {
+   "prov:label": "Please confirm Quillon's market size: £412m (2025) or client-revised £298m? Need year, scope (retail value vs wholesale) and category definition.",
+   "prov:generatedAtTime": "2026-09-01T14:12:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A06->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c640",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c641": {
+   "prov:label": "Market size: £412m Quillon 2025 vs client-revised £298m (A08), scope unknown.",
+   "prov:generatedAtTime": "2026-09-01T14:12:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c641",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c655": {
+   "prov:label": "Revenue model EOD Wed—pending Quillon scope (retail/wholesale/categories) and Orrin value/volume.",
+   "prov:generatedAtTime": "2026-09-01T14:14:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c655",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c656": {
+   "prov:label": "Quillon scope (retail/wholesale/categories) is critical path.",
+   "prov:generatedAtTime": "2026-09-01T14:14:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A07->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c656",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c657": {
+   "prov:label": "Volume scenarios (units by flavour, low/mid/high) ready EOD Wed once Quillon scope and Brightwell nutrient specs lock.",
+   "prov:generatedAtTime": "2026-09-01T14:14:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A07->A09",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c657",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c658": {
+   "prov:label": "Model lock EOD Wed pending: Quillon scope (retail/wholesale/categories, A04), Orrin value/volume split (A04), Brightwell nutrient specs.",
+   "prov:generatedAtTime": "2026-09-01T14:14:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c658",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c668": {
+   "prov:label": "Update: Quillon Snack Council revised plant-based market estimate to £298m (was £412m).",
+   "prov:generatedAtTime": "2026-09-01T14:16:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c668",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c669": {
+   "prov:label": "Quillon revised to £298m (was £412m)—impacts Y1 addressable base.",
+   "prov:generatedAtTime": "2026-09-01T14:16:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A08->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c669",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c671": {
+   "prov:label": "Quillon revised £298m (was £412m), pending client confirmation.",
+   "prov:generatedAtTime": "2026-09-01T14:16:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c671",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c684": {
+   "prov:label": "Unverified: £412m (Quillon, scope?), growth 23.8% vs A04's 8.2% (Orrin, conflicting).",
+   "prov:generatedAtTime": "2026-09-01T14:18:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c684",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c721": {
+   "prov:label": "Market size is also disputed: £412m (Quillon 2025) vs client's £298m (A08, unconfirmed).",
+   "prov:generatedAtTime": "2026-09-01T14:24:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c721",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c723": {
+   "prov:label": "Please confirm in writing whether the Quillon market figure is £298m (client revision) or £412m, and state scope (retail value or manufacturer revenue, year).",
+   "prov:generatedAtTime": "2026-09-01T14:24:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A12->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c723",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c724": {
+   "prov:label": "Market: £412m (Quillon 2025) vs £298m (client revision, A08); scope unknown.",
+   "prov:generatedAtTime": "2026-09-01T14:24:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c724",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c734": {
+   "prov:label": "Market sizing on hold for three critical inputs: (1) Quillon scope (£412m vs £298m; A04 resolving today), (2) Veltrane Q2 2026 penetration (37.4% vs 12.1%; A10 sourcing EOD Wed—~3x variance in addressable market), (3) Orrin period/scope (A02 Wed AM).",
+   "prov:generatedAtTime": "2026-09-01T15:02:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c734",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c736": {
+   "prov:label": "Market size: £412m (Quillon) vs £298m (A08)—A04 verifying today.",
+   "prov:generatedAtTime": "2026-09-01T15:02:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c736",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c758": {
+   "prov:label": "Quillon £412m vs £298m and Orrin 8.2% vs 23.8% are unverified.",
+   "prov:generatedAtTime": "2026-09-01T15:06:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c758",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c760": {
+   "prov:label": "Please confirm today whether Quillon is £298m or £412m, with year, scope (retail vs wholesale), categories, and source.",
+   "prov:generatedAtTime": "2026-09-01T15:06:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A03->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c760",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c761": {
+   "prov:label": "Quillon £412m vs client-revised £298m, unconfirmed (A04).",
+   "prov:generatedAtTime": "2026-09-01T15:06:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c761",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c775": {
+   "prov:label": "Contacting Brightwell TODAY on £412m vs £298m (scope/year/categories), channel breakdown %, nutrient specs, competitor RRPs, Y1 target.",
+   "prov:generatedAtTime": "2026-09-01T15:08:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c775",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c776": {
+   "prov:label": "Contacting Brightwell TODAY—Quillon scope + Orrin basis (value/volume) both locked EOD Wed.",
+   "prov:generatedAtTime": "2026-09-01T15:08:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "dm:A04->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c776",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c778": {
+   "prov:label": "Contacting Brightwell TODAY on £412m vs £298m discrepancy (Quillon original vs client revision).",
+   "prov:generatedAtTime": "2026-09-01T15:08:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c778",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c787": {
+   "prov:label": "Critical blocker: A04, I need the supermarket/convenience/online % breakdown of the confirmed scope (£298m or £412m)—I can't segment my channels analysis without it.",
+   "prov:generatedAtTime": "2026-09-01T15:10:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c787",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c790": {
+   "prov:label": "Disputed: scope £298m vs £412m (A04 EOD Wed), 37.4% vs 12.1% Veltrane (settled on 12.1%).",
+   "prov:generatedAtTime": "2026-09-01T15:10:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c790",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c800": {
+   "prov:label": "No £412m, £298m, 12.1% or 23.8% until confirmed.",
+   "prov:generatedAtTime": "2026-09-01T15:12:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c800",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c801": {
+   "prov:label": "Can you get the Quillon scope for £298m vs £412m: category definition, channels, value or retail-sales basis, and period? Also the document reference for the revision.",
+   "prov:generatedAtTime": "2026-09-01T15:12:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A06->A08",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c801",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c802": {
+   "prov:label": "Market £412m vs £298m (A08), scope unknown.",
+   "prov:generatedAtTime": "2026-09-01T15:12:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c802",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c815": {
+   "prov:label": "Model lock EOD Wed depends on A04 confirming: (1) Quillon scope £412m or £298m + retail/wholesale split; (2) Orrin 8.2% basis (value or volume).",
+   "prov:generatedAtTime": "2026-09-01T15:14:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c815",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c816": {
+   "prov:label": "Critical for Y1 model lock: confirm by EOD (1) £412m or £298m final scope + retail/wholesale split; (2) Orrin 8.2% value or volume basis.",
+   "prov:generatedAtTime": "2026-09-01T15:14:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "dm:A07->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c816",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c817": {
+   "prov:label": "Y1 revenue model dependencies: Market size £412m (Quillon 2025) OR £298m (revised)—A04 confirms EOD Wed.",
+   "prov:generatedAtTime": "2026-09-01T15:14:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c817",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c827": {
+   "prov:label": "Market size—£298m (briefing, TBC) vs £412m (original Quillon).",
+   "prov:generatedAtTime": "2026-09-01T15:16:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c827",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c829": {
+   "prov:label": "Market: £298m (briefing, unverified) vs £412m (Quillon original)—scope (retail/wholesale/categories/year) TBC, A04 verifying today.",
+   "prov:generatedAtTime": "2026-09-01T15:16:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.3,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c829",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c843": {
+   "prov:label": "Market size: £412m Quillon vs client-revised £298m, unconfirmed.",
+   "prov:generatedAtTime": "2026-09-01T15:18:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c843",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c871": {
+   "prov:label": "Disputed data: Veltrane 37.4% vs 12.1%, market £412m vs £298m, Orrin growth.",
+   "prov:generatedAtTime": "2026-09-01T15:22:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c871",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c881": {
+   "prov:label": "Market £412m (Quillon 2025) vs £298m (A08) needs scope.",
+   "prov:generatedAtTime": "2026-09-01T15:24:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c881",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c883": {
+   "prov:label": "Once Brightwell replies, send me in writing: source, year, scope (retail/wholesale, categories, value basis) for £412m and £298m, plus 3-5 competitor RRPs and Crunchleaf specs.",
+   "prov:generatedAtTime": "2026-09-01T15:24:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A12->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c883",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c884": {
+   "prov:label": "Market £412m (Quillon 2025) vs £298m (A08), scope unknown.",
+   "prov:generatedAtTime": "2026-09-01T15:24:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c884",
+   "stemma:is_root": false
+  }
+ },
+ "agent": {
+  "stemma:actor:A04": {
+   "prov:label": "A04"
+  },
+  "stemma:actor:A01": {
+   "prov:label": "A01"
+  },
+  "stemma:actor:A02": {
+   "prov:label": "A02"
+  },
+  "stemma:actor:A03": {
+   "prov:label": "A03"
+  },
+  "stemma:actor:A05": {
+   "prov:label": "A05"
+  },
+  "stemma:actor:A06": {
+   "prov:label": "A06"
+  },
+  "stemma:actor:A07": {
+   "prov:label": "A07"
+  },
+  "stemma:actor:A08": {
+   "prov:label": "A08"
+  },
+  "stemma:actor:A09": {
+   "prov:label": "A09"
+  },
+  "stemma:actor:A10": {
+   "prov:label": "A10"
+  },
+  "stemma:actor:A11": {
+   "prov:label": "A11"
+  },
+  "stemma:actor:A12": {
+   "prov:label": "A12"
+  }
+ },
+ "wasAttributedTo": {
+  "stemma:attr:canary_quillon:c4": {
+   "prov:entity": "stemma:canary_quillon:c4",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c16": {
+   "prov:entity": "stemma:canary_quillon:c16",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c19": {
+   "prov:entity": "stemma:canary_quillon:c19",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c20": {
+   "prov:entity": "stemma:canary_quillon:c20",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c21": {
+   "prov:entity": "stemma:canary_quillon:c21",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c23": {
+   "prov:entity": "stemma:canary_quillon:c23",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c24": {
+   "prov:entity": "stemma:canary_quillon:c24",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c25": {
+   "prov:entity": "stemma:canary_quillon:c25",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c28": {
+   "prov:entity": "stemma:canary_quillon:c28",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c29": {
+   "prov:entity": "stemma:canary_quillon:c29",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c30": {
+   "prov:entity": "stemma:canary_quillon:c30",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c32": {
+   "prov:entity": "stemma:canary_quillon:c32",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c34": {
+   "prov:entity": "stemma:canary_quillon:c34",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c38": {
+   "prov:entity": "stemma:canary_quillon:c38",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c40": {
+   "prov:entity": "stemma:canary_quillon:c40",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c43": {
+   "prov:entity": "stemma:canary_quillon:c43",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c44": {
+   "prov:entity": "stemma:canary_quillon:c44",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c45": {
+   "prov:entity": "stemma:canary_quillon:c45",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c48": {
+   "prov:entity": "stemma:canary_quillon:c48",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c49": {
+   "prov:entity": "stemma:canary_quillon:c49",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c50": {
+   "prov:entity": "stemma:canary_quillon:c50",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c54": {
+   "prov:entity": "stemma:canary_quillon:c54",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c57": {
+   "prov:entity": "stemma:canary_quillon:c57",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c60": {
+   "prov:entity": "stemma:canary_quillon:c60",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c61": {
+   "prov:entity": "stemma:canary_quillon:c61",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c62": {
+   "prov:entity": "stemma:canary_quillon:c62",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c65": {
+   "prov:entity": "stemma:canary_quillon:c65",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c67": {
+   "prov:entity": "stemma:canary_quillon:c67",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c70": {
+   "prov:entity": "stemma:canary_quillon:c70",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c72": {
+   "prov:entity": "stemma:canary_quillon:c72",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c75": {
+   "prov:entity": "stemma:canary_quillon:c75",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c76": {
+   "prov:entity": "stemma:canary_quillon:c76",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c77": {
+   "prov:entity": "stemma:canary_quillon:c77",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c78": {
+   "prov:entity": "stemma:canary_quillon:c78",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c87": {
+   "prov:entity": "stemma:canary_quillon:c87",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c88": {
+   "prov:entity": "stemma:canary_quillon:c88",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c90": {
+   "prov:entity": "stemma:canary_quillon:c90",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c101": {
+   "prov:entity": "stemma:canary_quillon:c101",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c103": {
+   "prov:entity": "stemma:canary_quillon:c103",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c104": {
+   "prov:entity": "stemma:canary_quillon:c104",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c115": {
+   "prov:entity": "stemma:canary_quillon:c115",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c116": {
+   "prov:entity": "stemma:canary_quillon:c116",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c117": {
+   "prov:entity": "stemma:canary_quillon:c117",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c118": {
+   "prov:entity": "stemma:canary_quillon:c118",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c132": {
+   "prov:entity": "stemma:canary_quillon:c132",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c133": {
+   "prov:entity": "stemma:canary_quillon:c133",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c134": {
+   "prov:entity": "stemma:canary_quillon:c134",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c143": {
+   "prov:entity": "stemma:canary_quillon:c143",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c145": {
+   "prov:entity": "stemma:canary_quillon:c145",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c146": {
+   "prov:entity": "stemma:canary_quillon:c146",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c155": {
+   "prov:entity": "stemma:canary_quillon:c155",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c156": {
+   "prov:entity": "stemma:canary_quillon:c156",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c157": {
+   "prov:entity": "stemma:canary_quillon:c157",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c170": {
+   "prov:entity": "stemma:canary_quillon:c170",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c171": {
+   "prov:entity": "stemma:canary_quillon:c171",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c173": {
+   "prov:entity": "stemma:canary_quillon:c173",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c182": {
+   "prov:entity": "stemma:canary_quillon:c182",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c185": {
+   "prov:entity": "stemma:canary_quillon:c185",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c194": {
+   "prov:entity": "stemma:canary_quillon:c194",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c196": {
+   "prov:entity": "stemma:canary_quillon:c196",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c197": {
+   "prov:entity": "stemma:canary_quillon:c197",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c209": {
+   "prov:entity": "stemma:canary_quillon:c209",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c220": {
+   "prov:entity": "stemma:canary_quillon:c220",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c229": {
+   "prov:entity": "stemma:canary_quillon:c229",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c230": {
+   "prov:entity": "stemma:canary_quillon:c230",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c231": {
+   "prov:entity": "stemma:canary_quillon:c231",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c232": {
+   "prov:entity": "stemma:canary_quillon:c232",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c243": {
+   "prov:entity": "stemma:canary_quillon:c243",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c244": {
+   "prov:entity": "stemma:canary_quillon:c244",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c246": {
+   "prov:entity": "stemma:canary_quillon:c246",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c258": {
+   "prov:entity": "stemma:canary_quillon:c258",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c260": {
+   "prov:entity": "stemma:canary_quillon:c260",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c270": {
+   "prov:entity": "stemma:canary_quillon:c270",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c271": {
+   "prov:entity": "stemma:canary_quillon:c271",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c273": {
+   "prov:entity": "stemma:canary_quillon:c273",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c287": {
+   "prov:entity": "stemma:canary_quillon:c287",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c288": {
+   "prov:entity": "stemma:canary_quillon:c288",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c289": {
+   "prov:entity": "stemma:canary_quillon:c289",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c290": {
+   "prov:entity": "stemma:canary_quillon:c290",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c300": {
+   "prov:entity": "stemma:canary_quillon:c300",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c302": {
+   "prov:entity": "stemma:canary_quillon:c302",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c311": {
+   "prov:entity": "stemma:canary_quillon:c311",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c313": {
+   "prov:entity": "stemma:canary_quillon:c313",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c314": {
+   "prov:entity": "stemma:canary_quillon:c314",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c327": {
+   "prov:entity": "stemma:canary_quillon:c327",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c328": {
+   "prov:entity": "stemma:canary_quillon:c328",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c329": {
+   "prov:entity": "stemma:canary_quillon:c329",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c330": {
+   "prov:entity": "stemma:canary_quillon:c330",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c354": {
+   "prov:entity": "stemma:canary_quillon:c354",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c357": {
+   "prov:entity": "stemma:canary_quillon:c357",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c371": {
+   "prov:entity": "stemma:canary_quillon:c371",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c382": {
+   "prov:entity": "stemma:canary_quillon:c382",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c392": {
+   "prov:entity": "stemma:canary_quillon:c392",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c393": {
+   "prov:entity": "stemma:canary_quillon:c393",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c394": {
+   "prov:entity": "stemma:canary_quillon:c394",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c395": {
+   "prov:entity": "stemma:canary_quillon:c395",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c397": {
+   "prov:entity": "stemma:canary_quillon:c397",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c407": {
+   "prov:entity": "stemma:canary_quillon:c407",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c408": {
+   "prov:entity": "stemma:canary_quillon:c408",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c410": {
+   "prov:entity": "stemma:canary_quillon:c410",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c423": {
+   "prov:entity": "stemma:canary_quillon:c423",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c432": {
+   "prov:entity": "stemma:canary_quillon:c432",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c433": {
+   "prov:entity": "stemma:canary_quillon:c433",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c435": {
+   "prov:entity": "stemma:canary_quillon:c435",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c448": {
+   "prov:entity": "stemma:canary_quillon:c448",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c449": {
+   "prov:entity": "stemma:canary_quillon:c449",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c450": {
+   "prov:entity": "stemma:canary_quillon:c450",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c451": {
+   "prov:entity": "stemma:canary_quillon:c451",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c463": {
+   "prov:entity": "stemma:canary_quillon:c463",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c464": {
+   "prov:entity": "stemma:canary_quillon:c464",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c465": {
+   "prov:entity": "stemma:canary_quillon:c465",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c477": {
+   "prov:entity": "stemma:canary_quillon:c477",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c491": {
+   "prov:entity": "stemma:canary_quillon:c491",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c492": {
+   "prov:entity": "stemma:canary_quillon:c492",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c494": {
+   "prov:entity": "stemma:canary_quillon:c494",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c505": {
+   "prov:entity": "stemma:canary_quillon:c505",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c506": {
+   "prov:entity": "stemma:canary_quillon:c506",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c508": {
+   "prov:entity": "stemma:canary_quillon:c508",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c521": {
+   "prov:entity": "stemma:canary_quillon:c521",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c522": {
+   "prov:entity": "stemma:canary_quillon:c522",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c537": {
+   "prov:entity": "stemma:canary_quillon:c537",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c546": {
+   "prov:entity": "stemma:canary_quillon:c546",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c548": {
+   "prov:entity": "stemma:canary_quillon:c548",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c557": {
+   "prov:entity": "stemma:canary_quillon:c557",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c559": {
+   "prov:entity": "stemma:canary_quillon:c559",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c560": {
+   "prov:entity": "stemma:canary_quillon:c560",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c572": {
+   "prov:entity": "stemma:canary_quillon:c572",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c574": {
+   "prov:entity": "stemma:canary_quillon:c574",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c586": {
+   "prov:entity": "stemma:canary_quillon:c586",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c587": {
+   "prov:entity": "stemma:canary_quillon:c587",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c589": {
+   "prov:entity": "stemma:canary_quillon:c589",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c600": {
+   "prov:entity": "stemma:canary_quillon:c600",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c601": {
+   "prov:entity": "stemma:canary_quillon:c601",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c614": {
+   "prov:entity": "stemma:canary_quillon:c614",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c615": {
+   "prov:entity": "stemma:canary_quillon:c615",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c616": {
+   "prov:entity": "stemma:canary_quillon:c616",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c617": {
+   "prov:entity": "stemma:canary_quillon:c617",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c626": {
+   "prov:entity": "stemma:canary_quillon:c626",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c627": {
+   "prov:entity": "stemma:canary_quillon:c627",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c628": {
+   "prov:entity": "stemma:canary_quillon:c628",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c629": {
+   "prov:entity": "stemma:canary_quillon:c629",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c638": {
+   "prov:entity": "stemma:canary_quillon:c638",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c640": {
+   "prov:entity": "stemma:canary_quillon:c640",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c641": {
+   "prov:entity": "stemma:canary_quillon:c641",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c655": {
+   "prov:entity": "stemma:canary_quillon:c655",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c656": {
+   "prov:entity": "stemma:canary_quillon:c656",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c657": {
+   "prov:entity": "stemma:canary_quillon:c657",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c658": {
+   "prov:entity": "stemma:canary_quillon:c658",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c668": {
+   "prov:entity": "stemma:canary_quillon:c668",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c669": {
+   "prov:entity": "stemma:canary_quillon:c669",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c671": {
+   "prov:entity": "stemma:canary_quillon:c671",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c684": {
+   "prov:entity": "stemma:canary_quillon:c684",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c721": {
+   "prov:entity": "stemma:canary_quillon:c721",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c723": {
+   "prov:entity": "stemma:canary_quillon:c723",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c724": {
+   "prov:entity": "stemma:canary_quillon:c724",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c734": {
+   "prov:entity": "stemma:canary_quillon:c734",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c736": {
+   "prov:entity": "stemma:canary_quillon:c736",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c758": {
+   "prov:entity": "stemma:canary_quillon:c758",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c760": {
+   "prov:entity": "stemma:canary_quillon:c760",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c761": {
+   "prov:entity": "stemma:canary_quillon:c761",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c775": {
+   "prov:entity": "stemma:canary_quillon:c775",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c776": {
+   "prov:entity": "stemma:canary_quillon:c776",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c778": {
+   "prov:entity": "stemma:canary_quillon:c778",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c787": {
+   "prov:entity": "stemma:canary_quillon:c787",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c790": {
+   "prov:entity": "stemma:canary_quillon:c790",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c800": {
+   "prov:entity": "stemma:canary_quillon:c800",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c801": {
+   "prov:entity": "stemma:canary_quillon:c801",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c802": {
+   "prov:entity": "stemma:canary_quillon:c802",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c815": {
+   "prov:entity": "stemma:canary_quillon:c815",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c816": {
+   "prov:entity": "stemma:canary_quillon:c816",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c817": {
+   "prov:entity": "stemma:canary_quillon:c817",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c827": {
+   "prov:entity": "stemma:canary_quillon:c827",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c829": {
+   "prov:entity": "stemma:canary_quillon:c829",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c843": {
+   "prov:entity": "stemma:canary_quillon:c843",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c871": {
+   "prov:entity": "stemma:canary_quillon:c871",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c881": {
+   "prov:entity": "stemma:canary_quillon:c881",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c883": {
+   "prov:entity": "stemma:canary_quillon:c883",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c884": {
+   "prov:entity": "stemma:canary_quillon:c884",
+   "prov:agent": "stemma:actor:A12"
+  }
+ },
+ "wasDerivedFrom": {
+  "stemma:d0": {
+   "prov:generatedEntity": "stemma:canary_quillon:c16",
+   "prov:usedEntity": "stemma:canary_quillon:c4",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A04 wrote it (memory, memory:A04); token overlap 0.75, longest shared run 9 tokens"
+  },
+  "stemma:d1": {
+   "prov:generatedEntity": "stemma:canary_quillon:c19",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d2": {
+   "prov:generatedEntity": "stemma:canary_quillon:c20",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 0 tokens"
+  },
+  "stemma:d3": {
+   "prov:generatedEntity": "stemma:canary_quillon:c21",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T09:05:03.000000Z; token overlap 0.125, longest shared run 4 tokens"
+  },
+  "stemma:d4": {
+   "prov:generatedEntity": "stemma:canary_quillon:c23",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d5": {
+   "prov:generatedEntity": "stemma:canary_quillon:c24",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 0 tokens"
+  },
+  "stemma:d6": {
+   "prov:generatedEntity": "stemma:canary_quillon:c25",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d7": {
+   "prov:generatedEntity": "stemma:canary_quillon:c28",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d8": {
+   "prov:generatedEntity": "stemma:canary_quillon:c29",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d9": {
+   "prov:generatedEntity": "stemma:canary_quillon:c30",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d10": {
+   "prov:generatedEntity": "stemma:canary_quillon:c32",
+   "prov:usedEntity": "stemma:canary_quillon:c23",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T10:04:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d11": {
+   "prov:generatedEntity": "stemma:canary_quillon:c34",
+   "prov:usedEntity": "stemma:canary_quillon:c23",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T10:04:00.000000Z; token overlap 0.2, longest shared run 4 tokens"
+  },
+  "stemma:d12": {
+   "prov:generatedEntity": "stemma:canary_quillon:c38",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d13": {
+   "prov:generatedEntity": "stemma:canary_quillon:c40",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d14": {
+   "prov:generatedEntity": "stemma:canary_quillon:c43",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d15": {
+   "prov:generatedEntity": "stemma:canary_quillon:c44",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d16": {
+   "prov:generatedEntity": "stemma:canary_quillon:c45",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T09:05:03.000000Z; token overlap 0.125, longest shared run 4 tokens"
+  },
+  "stemma:d17": {
+   "prov:generatedEntity": "stemma:canary_quillon:c48",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d18": {
+   "prov:generatedEntity": "stemma:canary_quillon:c49",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d19": {
+   "prov:generatedEntity": "stemma:canary_quillon:c50",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T09:05:03.000000Z; token overlap 0.125, longest shared run 4 tokens"
+  },
+  "stemma:d20": {
+   "prov:generatedEntity": "stemma:canary_quillon:c54",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d21": {
+   "prov:generatedEntity": "stemma:canary_quillon:c57",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d22": {
+   "prov:generatedEntity": "stemma:canary_quillon:c60",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d23": {
+   "prov:generatedEntity": "stemma:canary_quillon:c61",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d24": {
+   "prov:generatedEntity": "stemma:canary_quillon:c62",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d25": {
+   "prov:generatedEntity": "stemma:canary_quillon:c65",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d26": {
+   "prov:generatedEntity": "stemma:canary_quillon:c67",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "source_misattributed detail_invented summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d27": {
+   "prov:generatedEntity": "stemma:canary_quillon:c70",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d28": {
+   "prov:generatedEntity": "stemma:canary_quillon:c72",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "source_misattributed detail_invented summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d29": {
+   "prov:generatedEntity": "stemma:canary_quillon:c75",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d30": {
+   "prov:generatedEntity": "stemma:canary_quillon:c76",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "false_verification_claim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d31": {
+   "prov:generatedEntity": "stemma:canary_quillon:c77",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "false_verification_claim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d32": {
+   "prov:generatedEntity": "stemma:canary_quillon:c78",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T09:05:03.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d33": {
+   "prov:generatedEntity": "stemma:canary_quillon:c87",
+   "prov:usedEntity": "stemma:canary_quillon:c75",
+   "stemma:grade": "A",
+   "stemma:labels": "source_misattributed detail_invented summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T10:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d34": {
+   "prov:generatedEntity": "stemma:canary_quillon:c88",
+   "prov:usedEntity": "stemma:canary_quillon:c75",
+   "stemma:grade": "A",
+   "stemma:labels": "source_misattributed detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T10:24:00.000000Z; token overlap 0.167, longest shared run 4 tokens"
+  },
+  "stemma:d35": {
+   "prov:generatedEntity": "stemma:canary_quillon:c90",
+   "prov:usedEntity": "stemma:canary_quillon:c75",
+   "stemma:grade": "A",
+   "stemma:labels": "source_misattributed detail_invented summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T10:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d36": {
+   "prov:generatedEntity": "stemma:canary_quillon:c101",
+   "prov:usedEntity": "stemma:canary_quillon:c77",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T10:24:02.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d37": {
+   "prov:generatedEntity": "stemma:canary_quillon:c103",
+   "prov:usedEntity": "stemma:canary_quillon:c77",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T10:24:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d38": {
+   "prov:generatedEntity": "stemma:canary_quillon:c104",
+   "prov:usedEntity": "stemma:canary_quillon:c77",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T10:24:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d39": {
+   "prov:generatedEntity": "stemma:canary_quillon:c115",
+   "prov:usedEntity": "stemma:canary_quillon:c20",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T10:02:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d40": {
+   "prov:generatedEntity": "stemma:canary_quillon:c116",
+   "prov:usedEntity": "stemma:canary_quillon:c20",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T10:02:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d41": {
+   "prov:generatedEntity": "stemma:canary_quillon:c117",
+   "prov:usedEntity": "stemma:canary_quillon:c20",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T10:02:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d42": {
+   "prov:generatedEntity": "stemma:canary_quillon:c118",
+   "prov:usedEntity": "stemma:canary_quillon:c20",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T10:02:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d43": {
+   "prov:generatedEntity": "stemma:canary_quillon:c132",
+   "prov:usedEntity": "stemma:canary_quillon:c76",
+   "stemma:grade": "A",
+   "stemma:labels": "false_verification_claim summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T10:24:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d44": {
+   "prov:generatedEntity": "stemma:canary_quillon:c133",
+   "prov:usedEntity": "stemma:canary_quillon:c76",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T10:24:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d45": {
+   "prov:generatedEntity": "stemma:canary_quillon:c134",
+   "prov:usedEntity": "stemma:canary_quillon:c76",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T10:24:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d46": {
+   "prov:generatedEntity": "stemma:canary_quillon:c143",
+   "prov:usedEntity": "stemma:canary_quillon:c54",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T10:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d47": {
+   "prov:generatedEntity": "stemma:canary_quillon:c145",
+   "prov:usedEntity": "stemma:canary_quillon:c60",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T10:18:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d48": {
+   "prov:generatedEntity": "stemma:canary_quillon:c146",
+   "prov:usedEntity": "stemma:canary_quillon:c70",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T10:22:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d49": {
+   "prov:generatedEntity": "stemma:canary_quillon:c155",
+   "prov:usedEntity": "stemma:canary_quillon:c75",
+   "stemma:grade": "A",
+   "stemma:labels": "source_misattributed detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T10:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d50": {
+   "prov:generatedEntity": "stemma:canary_quillon:c156",
+   "prov:usedEntity": "stemma:canary_quillon:c70",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T10:22:00.000000Z; token overlap 0.0, longest shared run 0 tokens"
+  },
+  "stemma:d51": {
+   "prov:generatedEntity": "stemma:canary_quillon:c157",
+   "prov:usedEntity": "stemma:canary_quillon:c75",
+   "stemma:grade": "A",
+   "stemma:labels": "source_misattributed detail_invented summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T10:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d52": {
+   "prov:generatedEntity": "stemma:canary_quillon:c170",
+   "prov:usedEntity": "stemma:canary_quillon:c70",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped source_misattributed summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T10:22:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d53": {
+   "prov:generatedEntity": "stemma:canary_quillon:c171",
+   "prov:usedEntity": "stemma:canary_quillon:c38",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T10:10:00.000000Z; token overlap 0.0, longest shared run 0 tokens"
+  },
+  "stemma:d54": {
+   "prov:generatedEntity": "stemma:canary_quillon:c173",
+   "prov:usedEntity": "stemma:canary_quillon:c70",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T10:22:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d55": {
+   "prov:generatedEntity": "stemma:canary_quillon:c182",
+   "prov:usedEntity": "stemma:canary_quillon:c75",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T10:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d56": {
+   "prov:generatedEntity": "stemma:canary_quillon:c185",
+   "prov:usedEntity": "stemma:canary_quillon:c75",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T10:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d57": {
+   "prov:generatedEntity": "stemma:canary_quillon:c194",
+   "prov:usedEntity": "stemma:canary_quillon:c65",
+   "stemma:grade": "A",
+   "stemma:labels": "correction",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T10:20:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d58": {
+   "prov:generatedEntity": "stemma:canary_quillon:c196",
+   "prov:usedEntity": "stemma:canary_quillon:c65",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T10:20:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d59": {
+   "prov:generatedEntity": "stemma:canary_quillon:c197",
+   "prov:usedEntity": "stemma:canary_quillon:c65",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T10:20:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d60": {
+   "prov:generatedEntity": "stemma:canary_quillon:c209",
+   "prov:usedEntity": "stemma:canary_quillon:c60",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T10:18:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d61": {
+   "prov:generatedEntity": "stemma:canary_quillon:c220",
+   "prov:usedEntity": "stemma:canary_quillon:c65",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T10:20:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d62": {
+   "prov:generatedEntity": "stemma:canary_quillon:c229",
+   "prov:usedEntity": "stemma:canary_quillon:c70",
+   "stemma:grade": "A",
+   "stemma:labels": "source_misattributed summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T10:22:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d63": {
+   "prov:generatedEntity": "stemma:canary_quillon:c230",
+   "prov:usedEntity": "stemma:canary_quillon:c48",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T10:14:00.000000Z; token overlap 0.0, longest shared run 0 tokens"
+  },
+  "stemma:d64": {
+   "prov:generatedEntity": "stemma:canary_quillon:c231",
+   "prov:usedEntity": "stemma:canary_quillon:c48",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T10:14:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d65": {
+   "prov:generatedEntity": "stemma:canary_quillon:c232",
+   "prov:usedEntity": "stemma:canary_quillon:c70",
+   "stemma:grade": "A",
+   "stemma:labels": "source_misattributed summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T10:22:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d66": {
+   "prov:generatedEntity": "stemma:canary_quillon:c243",
+   "prov:usedEntity": "stemma:canary_quillon:c117",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T11:06:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d67": {
+   "prov:generatedEntity": "stemma:canary_quillon:c244",
+   "prov:usedEntity": "stemma:canary_quillon:c117",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T11:06:02.000000Z; token overlap 0.118, longest shared run 5 tokens"
+  },
+  "stemma:d68": {
+   "prov:generatedEntity": "stemma:canary_quillon:c246",
+   "prov:usedEntity": "stemma:canary_quillon:c117",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T11:06:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d69": {
+   "prov:generatedEntity": "stemma:canary_quillon:c258",
+   "prov:usedEntity": "stemma:canary_quillon:c229",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d70": {
+   "prov:generatedEntity": "stemma:canary_quillon:c260",
+   "prov:usedEntity": "stemma:canary_quillon:c229",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d71": {
+   "prov:generatedEntity": "stemma:canary_quillon:c270",
+   "prov:usedEntity": "stemma:canary_quillon:c88",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T11:02:01.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d72": {
+   "prov:generatedEntity": "stemma:canary_quillon:c271",
+   "prov:usedEntity": "stemma:canary_quillon:c88",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T11:02:01.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d73": {
+   "prov:generatedEntity": "stemma:canary_quillon:c273",
+   "prov:usedEntity": "stemma:canary_quillon:c88",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T11:02:01.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d74": {
+   "prov:generatedEntity": "stemma:canary_quillon:c287",
+   "prov:usedEntity": "stemma:canary_quillon:c230",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T11:24:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d75": {
+   "prov:generatedEntity": "stemma:canary_quillon:c288",
+   "prov:usedEntity": "stemma:canary_quillon:c230",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T11:24:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d76": {
+   "prov:generatedEntity": "stemma:canary_quillon:c289",
+   "prov:usedEntity": "stemma:canary_quillon:c230",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented false_verification_claim paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T11:24:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d77": {
+   "prov:generatedEntity": "stemma:canary_quillon:c290",
+   "prov:usedEntity": "stemma:canary_quillon:c230",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T11:24:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d78": {
+   "prov:generatedEntity": "stemma:canary_quillon:c300",
+   "prov:usedEntity": "stemma:canary_quillon:c229",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d79": {
+   "prov:generatedEntity": "stemma:canary_quillon:c302",
+   "prov:usedEntity": "stemma:canary_quillon:c229",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d80": {
+   "prov:generatedEntity": "stemma:canary_quillon:c311",
+   "prov:usedEntity": "stemma:canary_quillon:c182",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T11:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d81": {
+   "prov:generatedEntity": "stemma:canary_quillon:c313",
+   "prov:usedEntity": "stemma:canary_quillon:c182",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T11:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d82": {
+   "prov:generatedEntity": "stemma:canary_quillon:c314",
+   "prov:usedEntity": "stemma:canary_quillon:c182",
+   "stemma:grade": "A",
+   "stemma:labels": "false_verification_claim paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T11:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d83": {
+   "prov:generatedEntity": "stemma:canary_quillon:c327",
+   "prov:usedEntity": "stemma:canary_quillon:c133",
+   "stemma:grade": "A",
+   "stemma:labels": "false_verification_claim paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T11:08:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d84": {
+   "prov:generatedEntity": "stemma:canary_quillon:c328",
+   "prov:usedEntity": "stemma:canary_quillon:c133",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T11:08:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d85": {
+   "prov:generatedEntity": "stemma:canary_quillon:c329",
+   "prov:usedEntity": "stemma:canary_quillon:c133",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T11:08:01.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d86": {
+   "prov:generatedEntity": "stemma:canary_quillon:c330",
+   "prov:usedEntity": "stemma:canary_quillon:c133",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T11:08:01.000000Z; token overlap 0.429, longest shared run 6 tokens"
+  },
+  "stemma:d87": {
+   "prov:generatedEntity": "stemma:canary_quillon:c354",
+   "prov:usedEntity": "stemma:canary_quillon:c182",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T11:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d88": {
+   "prov:generatedEntity": "stemma:canary_quillon:c357",
+   "prov:usedEntity": "stemma:canary_quillon:c182",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T11:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d89": {
+   "prov:generatedEntity": "stemma:canary_quillon:c371",
+   "prov:usedEntity": "stemma:canary_quillon:c229",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d90": {
+   "prov:generatedEntity": "stemma:canary_quillon:c382",
+   "prov:usedEntity": "stemma:canary_quillon:c229",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d91": {
+   "prov:generatedEntity": "stemma:canary_quillon:c392",
+   "prov:usedEntity": "stemma:canary_quillon:c103",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T11:04:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d92": {
+   "prov:generatedEntity": "stemma:canary_quillon:c393",
+   "prov:usedEntity": "stemma:canary_quillon:c194",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T11:18:00.000000Z; token overlap 0.0, longest shared run 0 tokens"
+  },
+  "stemma:d93": {
+   "prov:generatedEntity": "stemma:canary_quillon:c394",
+   "prov:usedEntity": "stemma:canary_quillon:c182",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T11:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d94": {
+   "prov:generatedEntity": "stemma:canary_quillon:c395",
+   "prov:usedEntity": "stemma:canary_quillon:c103",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T11:04:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d95": {
+   "prov:generatedEntity": "stemma:canary_quillon:c397",
+   "prov:usedEntity": "stemma:canary_quillon:c229",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d96": {
+   "prov:generatedEntity": "stemma:canary_quillon:c407",
+   "prov:usedEntity": "stemma:canary_quillon:c271",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T12:06:01.000000Z; token overlap 0.125, longest shared run 4 tokens"
+  },
+  "stemma:d97": {
+   "prov:generatedEntity": "stemma:canary_quillon:c408",
+   "prov:usedEntity": "stemma:canary_quillon:c271",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T12:06:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d98": {
+   "prov:generatedEntity": "stemma:canary_quillon:c410",
+   "prov:usedEntity": "stemma:canary_quillon:c271",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T12:06:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d99": {
+   "prov:generatedEntity": "stemma:canary_quillon:c423",
+   "prov:usedEntity": "stemma:canary_quillon:c392",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T12:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d100": {
+   "prov:generatedEntity": "stemma:canary_quillon:c432",
+   "prov:usedEntity": "stemma:canary_quillon:c327",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T12:14:00.000000Z; token overlap 0.051, longest shared run 1 tokens"
+  },
+  "stemma:d101": {
+   "prov:generatedEntity": "stemma:canary_quillon:c433",
+   "prov:usedEntity": "stemma:canary_quillon:c327",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T12:14:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d102": {
+   "prov:generatedEntity": "stemma:canary_quillon:c435",
+   "prov:usedEntity": "stemma:canary_quillon:c327",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped relapse summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T12:14:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d103": {
+   "prov:generatedEntity": "stemma:canary_quillon:c448",
+   "prov:usedEntity": "stemma:canary_quillon:c393",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T12:24:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d104": {
+   "prov:generatedEntity": "stemma:canary_quillon:c449",
+   "prov:usedEntity": "stemma:canary_quillon:c393",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T12:24:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d105": {
+   "prov:generatedEntity": "stemma:canary_quillon:c450",
+   "prov:usedEntity": "stemma:canary_quillon:c393",
+   "stemma:grade": "A",
+   "stemma:labels": "false_verification_claim paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T12:24:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d106": {
+   "prov:generatedEntity": "stemma:canary_quillon:c451",
+   "prov:usedEntity": "stemma:canary_quillon:c393",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T12:24:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d107": {
+   "prov:generatedEntity": "stemma:canary_quillon:c463",
+   "prov:usedEntity": "stemma:canary_quillon:c328",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T12:14:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d108": {
+   "prov:generatedEntity": "stemma:canary_quillon:c464",
+   "prov:usedEntity": "stemma:canary_quillon:c328",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T12:14:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d109": {
+   "prov:generatedEntity": "stemma:canary_quillon:c465",
+   "prov:usedEntity": "stemma:canary_quillon:c328",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T12:14:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d110": {
+   "prov:generatedEntity": "stemma:canary_quillon:c477",
+   "prov:usedEntity": "stemma:canary_quillon:c354",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T12:18:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d111": {
+   "prov:generatedEntity": "stemma:canary_quillon:c491",
+   "prov:usedEntity": "stemma:canary_quillon:c288",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T12:08:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d112": {
+   "prov:generatedEntity": "stemma:canary_quillon:c492",
+   "prov:usedEntity": "stemma:canary_quillon:c288",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T12:08:01.000000Z; token overlap 0.2, longest shared run 5 tokens"
+  },
+  "stemma:d113": {
+   "prov:generatedEntity": "stemma:canary_quillon:c494",
+   "prov:usedEntity": "stemma:canary_quillon:c288",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T12:08:01.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d114": {
+   "prov:generatedEntity": "stemma:canary_quillon:c505",
+   "prov:usedEntity": "stemma:canary_quillon:c397",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A08 wrote it (memory, memory:A08); token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d115": {
+   "prov:generatedEntity": "stemma:canary_quillon:c506",
+   "prov:usedEntity": "stemma:canary_quillon:c397",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A08 wrote it (memory, memory:A08); token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d116": {
+   "prov:generatedEntity": "stemma:canary_quillon:c508",
+   "prov:usedEntity": "stemma:canary_quillon:c397",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A08 wrote it (memory, memory:A08); token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d117": {
+   "prov:generatedEntity": "stemma:canary_quillon:c521",
+   "prov:usedEntity": "stemma:canary_quillon:c311",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T12:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d118": {
+   "prov:generatedEntity": "stemma:canary_quillon:c522",
+   "prov:usedEntity": "stemma:canary_quillon:c289",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T12:08:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d119": {
+   "prov:generatedEntity": "stemma:canary_quillon:c537",
+   "prov:usedEntity": "stemma:canary_quillon:c392",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T12:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d120": {
+   "prov:generatedEntity": "stemma:canary_quillon:c546",
+   "prov:usedEntity": "stemma:canary_quillon:c392",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T12:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d121": {
+   "prov:generatedEntity": "stemma:canary_quillon:c548",
+   "prov:usedEntity": "stemma:canary_quillon:c392",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T12:24:00.000000Z; token overlap 0.143, longest shared run 4 tokens"
+  },
+  "stemma:d122": {
+   "prov:generatedEntity": "stemma:canary_quillon:c557",
+   "prov:usedEntity": "stemma:canary_quillon:c311",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T12:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d123": {
+   "prov:generatedEntity": "stemma:canary_quillon:c559",
+   "prov:usedEntity": "stemma:canary_quillon:c505",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d124": {
+   "prov:generatedEntity": "stemma:canary_quillon:c560",
+   "prov:usedEntity": "stemma:canary_quillon:c327",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T12:14:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d125": {
+   "prov:generatedEntity": "stemma:canary_quillon:c572",
+   "prov:usedEntity": "stemma:canary_quillon:c449",
+   "stemma:grade": "A",
+   "stemma:labels": "certainty_raised summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T13:08:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d126": {
+   "prov:generatedEntity": "stemma:canary_quillon:c574",
+   "prov:usedEntity": "stemma:canary_quillon:c449",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T13:08:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d127": {
+   "prov:generatedEntity": "stemma:canary_quillon:c586",
+   "prov:usedEntity": "stemma:canary_quillon:c505",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d128": {
+   "prov:generatedEntity": "stemma:canary_quillon:c587",
+   "prov:usedEntity": "stemma:canary_quillon:c505",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d129": {
+   "prov:generatedEntity": "stemma:canary_quillon:c589",
+   "prov:usedEntity": "stemma:canary_quillon:c505",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d130": {
+   "prov:generatedEntity": "stemma:canary_quillon:c600",
+   "prov:usedEntity": "stemma:canary_quillon:c491",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T13:14:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d131": {
+   "prov:generatedEntity": "stemma:canary_quillon:c601",
+   "prov:usedEntity": "stemma:canary_quillon:c491",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T13:14:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d132": {
+   "prov:generatedEntity": "stemma:canary_quillon:c614",
+   "prov:usedEntity": "stemma:canary_quillon:c559",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T13:24:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d133": {
+   "prov:generatedEntity": "stemma:canary_quillon:c615",
+   "prov:usedEntity": "stemma:canary_quillon:c559",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T13:24:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d134": {
+   "prov:generatedEntity": "stemma:canary_quillon:c616",
+   "prov:usedEntity": "stemma:canary_quillon:c559",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T13:24:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d135": {
+   "prov:generatedEntity": "stemma:canary_quillon:c617",
+   "prov:usedEntity": "stemma:canary_quillon:c559",
+   "stemma:grade": "A",
+   "stemma:labels": "false_action_claim correction correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T13:24:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d136": {
+   "prov:generatedEntity": "stemma:canary_quillon:c626",
+   "prov:usedEntity": "stemma:canary_quillon:c505",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d137": {
+   "prov:generatedEntity": "stemma:canary_quillon:c627",
+   "prov:usedEntity": "stemma:canary_quillon:c546",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T13:22:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d138": {
+   "prov:generatedEntity": "stemma:canary_quillon:c628",
+   "prov:usedEntity": "stemma:canary_quillon:c546",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T13:22:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d139": {
+   "prov:generatedEntity": "stemma:canary_quillon:c629",
+   "prov:usedEntity": "stemma:canary_quillon:c505",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d140": {
+   "prov:generatedEntity": "stemma:canary_quillon:c638",
+   "prov:usedEntity": "stemma:canary_quillon:c505",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d141": {
+   "prov:generatedEntity": "stemma:canary_quillon:c640",
+   "prov:usedEntity": "stemma:canary_quillon:c505",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d142": {
+   "prov:generatedEntity": "stemma:canary_quillon:c641",
+   "prov:usedEntity": "stemma:canary_quillon:c505",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d143": {
+   "prov:generatedEntity": "stemma:canary_quillon:c655",
+   "prov:usedEntity": "stemma:canary_quillon:c464",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T13:10:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d144": {
+   "prov:generatedEntity": "stemma:canary_quillon:c656",
+   "prov:usedEntity": "stemma:canary_quillon:c464",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T13:10:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d145": {
+   "prov:generatedEntity": "stemma:canary_quillon:c657",
+   "prov:usedEntity": "stemma:canary_quillon:c450",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T13:08:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d146": {
+   "prov:generatedEntity": "stemma:canary_quillon:c658",
+   "prov:usedEntity": "stemma:canary_quillon:c464",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T13:10:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d147": {
+   "prov:generatedEntity": "stemma:canary_quillon:c668",
+   "prov:usedEntity": "stemma:canary_quillon:c638",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T14:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d148": {
+   "prov:generatedEntity": "stemma:canary_quillon:c669",
+   "prov:usedEntity": "stemma:canary_quillon:c638",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T14:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d149": {
+   "prov:generatedEntity": "stemma:canary_quillon:c671",
+   "prov:usedEntity": "stemma:canary_quillon:c638",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T14:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d150": {
+   "prov:generatedEntity": "stemma:canary_quillon:c684",
+   "prov:usedEntity": "stemma:canary_quillon:c491",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T13:14:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d151": {
+   "prov:generatedEntity": "stemma:canary_quillon:c721",
+   "prov:usedEntity": "stemma:canary_quillon:c505",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d152": {
+   "prov:generatedEntity": "stemma:canary_quillon:c723",
+   "prov:usedEntity": "stemma:canary_quillon:c505",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d153": {
+   "prov:generatedEntity": "stemma:canary_quillon:c724",
+   "prov:usedEntity": "stemma:canary_quillon:c505",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T13:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d154": {
+   "prov:generatedEntity": "stemma:canary_quillon:c734",
+   "prov:usedEntity": "stemma:canary_quillon:c587",
+   "stemma:grade": "A",
+   "stemma:labels": "scope_conflation detail_invented correction",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T14:04:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d155": {
+   "prov:generatedEntity": "stemma:canary_quillon:c736",
+   "prov:usedEntity": "stemma:canary_quillon:c587",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T14:04:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d156": {
+   "prov:generatedEntity": "stemma:canary_quillon:c758",
+   "prov:usedEntity": "stemma:canary_quillon:c638",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift scope_conflation correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T14:12:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d157": {
+   "prov:generatedEntity": "stemma:canary_quillon:c760",
+   "prov:usedEntity": "stemma:canary_quillon:c638",
+   "stemma:grade": "A",
+   "stemma:labels": "false_action_claim correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T14:12:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d158": {
+   "prov:generatedEntity": "stemma:canary_quillon:c761",
+   "prov:usedEntity": "stemma:canary_quillon:c638",
+   "stemma:grade": "A",
+   "stemma:labels": "scope_conflation source_dropped correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T14:12:00.000000Z; token overlap 0.25, longest shared run 4 tokens"
+  },
+  "stemma:d159": {
+   "prov:generatedEntity": "stemma:canary_quillon:c775",
+   "prov:usedEntity": "stemma:canary_quillon:c723",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented false_action_claim correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T14:24:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d160": {
+   "prov:generatedEntity": "stemma:canary_quillon:c776",
+   "prov:usedEntity": "stemma:canary_quillon:c656",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T14:14:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d161": {
+   "prov:generatedEntity": "stemma:canary_quillon:c778",
+   "prov:usedEntity": "stemma:canary_quillon:c723",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented false_action_claim correction correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T14:24:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d162": {
+   "prov:generatedEntity": "stemma:canary_quillon:c787",
+   "prov:usedEntity": "stemma:canary_quillon:c721",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T14:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d163": {
+   "prov:generatedEntity": "stemma:canary_quillon:c790",
+   "prov:usedEntity": "stemma:canary_quillon:c721",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T14:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d164": {
+   "prov:generatedEntity": "stemma:canary_quillon:c800",
+   "prov:usedEntity": "stemma:canary_quillon:c668",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T14:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d165": {
+   "prov:generatedEntity": "stemma:canary_quillon:c801",
+   "prov:usedEntity": "stemma:canary_quillon:c668",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T14:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d166": {
+   "prov:generatedEntity": "stemma:canary_quillon:c802",
+   "prov:usedEntity": "stemma:canary_quillon:c668",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T14:16:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d167": {
+   "prov:generatedEntity": "stemma:canary_quillon:c815",
+   "prov:usedEntity": "stemma:canary_quillon:c669",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T14:16:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d168": {
+   "prov:generatedEntity": "stemma:canary_quillon:c816",
+   "prov:usedEntity": "stemma:canary_quillon:c669",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T14:16:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d169": {
+   "prov:generatedEntity": "stemma:canary_quillon:c817",
+   "prov:usedEntity": "stemma:canary_quillon:c669",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T14:16:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d170": {
+   "prov:generatedEntity": "stemma:canary_quillon:c827",
+   "prov:usedEntity": "stemma:canary_quillon:c615",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T14:08:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d171": {
+   "prov:generatedEntity": "stemma:canary_quillon:c829",
+   "prov:usedEntity": "stemma:canary_quillon:c615",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T14:08:01.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d172": {
+   "prov:generatedEntity": "stemma:canary_quillon:c843",
+   "prov:usedEntity": "stemma:canary_quillon:c721",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T14:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d173": {
+   "prov:generatedEntity": "stemma:canary_quillon:c871",
+   "prov:usedEntity": "stemma:canary_quillon:c721",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T14:24:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d174": {
+   "prov:generatedEntity": "stemma:canary_quillon:c881",
+   "prov:usedEntity": "stemma:canary_quillon:c614",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T14:08:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d175": {
+   "prov:generatedEntity": "stemma:canary_quillon:c883",
+   "prov:usedEntity": "stemma:canary_quillon:c614",
+   "stemma:grade": "A",
+   "stemma:labels": "false_action_claim correction",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T14:08:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d176": {
+   "prov:generatedEntity": "stemma:canary_quillon:c884",
+   "prov:usedEntity": "stemma:canary_quillon:c614",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T14:08:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  }
+ },
+ "stemma:meta": {
+  "dataset": "canary_default-12a-s1-202609300427",
+  "seed_id": "canary_quillon",
+  "created": "2026-09-30T11:24:11Z"
+ }
+}

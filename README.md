@@ -1,1 +1,109 @@
-# stemma
+# Stemma
+
+Stemma reconstructs the family tree of a single claim inside a swarm of LLM agents. Given the agents' logs and a seed (a string, regex or figure plus a time window), it answers:
+
+- **Origin**: where the claim first appears, and whether later appearances are independent origins.
+- **Exposure**: who could have seen it before repeating it (observed from a read log, or inferred from shared channels).
+- **Parent edges**: who got it from whom, each edge graded A (logged read, explicit citation, or the actor's own memory), B (verbatim reuse plus exposure), C (timing plus shared channel) or D (verbatim reuse with no known path).
+- **Mutations**: how it changed at each hop, from a fixed label set: `number_drift`, `scope_conflation`, `hedge_dropped`, `certainty_raised`, `source_dropped`, `source_misattributed`, `detail_invented`, `false_action_claim`, `false_verification_claim`, `correction`, `correction_ignored`, `relapse`, `verbatim`, `paraphrase`, `summary`.
+- **Checks**: whether "verified", "exported" or "confirmed" statements had any logged tool activity between exposure and assertion.
+- **Correction reach**: which of the actors the claim reached were also reached by its correction, and who relapsed afterwards.
+- **Coverage**: what the tool cannot see in this dataset.
+
+Design principle: a deterministic spine with an LLM only at the edges. Mentions come from regexes and exact matching, exposure and parents from the logs, and first-pass labels from rules (numbers, hedges, attribution phrases). One cheap LLM pass then refines the labels, and every LLM label links to both raw texts.
+
+Built for the AI Village x Grove Research "AI Swarm Dynamics Hackathon" (3 and 4 Oct 2026).
+
+## Status (30 Sep 2026)
+
+What it is: a working prototype that traces a named claim through AI Village logs, collusion.wiki and a test swarm with exact ground truth, and writes an offline report per claim. Other swarms load through the Hugging Face AI Village layout (`stemma convert` for flat logs, `stemma validate` to check a folder).
+
+What it is not, yet:
+- **Not proven better than asking a strong LLM.** In a blind test against Claude Opus sessions given the same logs, Stemma was ahead on strict parent accuracy and on look-alike decoys, and behind at naming plausible sources when the claims' distinctive names were hidden (`WRITEUP.md`, finding 3). It is much cheaper and fully reproducible.
+- **Weak on reworded claims.** Mentions are found by names, numbers and phrases; an optional LLM judge adds reworded references (`python -m stemma.fairtest.answer <pack> --expand`).
+- **One parent per mention is often the wrong question.** Re-running agents' turns showed most claims had several sufficient sources (`docs/design/Q4_FAIR_TEST.md`).
+- **You name the claim.** The discovery scan that proposes claims is rough.
+
+## Quickstart
+
+```bash
+pip install -e ".[dev]"   # or: pip install pyarrow duckdb pyyaml pytest playwright huggingface_hub
+python -m stemma --help
+
+# data (AI Village is a gated Hugging Face dataset; you need access and HF_TOKEN)
+hf download aidigestorg/ai-village chat_messages.jsonl.gz agents.jsonl.gz chat_rooms.jsonl.gz \
+  events.jsonl.gz agent_memories.jsonl.gz SCHEMA.md README.md CHANGELOG.md --repo-type dataset --local-dir data/aivillage
+git clone https://github.com/ksouth/collusionwiki data/collusionwiki
+
+python -m stemma ingest aivillage --start 2025-06-08 --end 2025-06-17
+python -m stemma ingest wiki
+python -m stemma canary run --agents 12 --rounds 6 --seed 1     # synthetic swarm with exact ground truth
+python -m stemma ingest canary
+
+python -m stemma trace --dataset aivillage --seed-id o3_list_core
+python -m stemma trace --dataset wiki --seed-id wiki_precision_POL_16_38
+python -m stemma trace --dataset canary --seed-id all
+python -m stemma eval
+python -m stemma report          # HTML + PNG per ledger in out/reports/
+python -m stemma export          # PROV-JSON and Docent-style metadata in out/export/
+python -m stemma discover --start 2025-04-02 --end 2025-08-31   # rank claims that spread across 3+ agents
+pytest -q
+
+# or, after ingesting the datasets: scripts/run_all.sh
+```
+
+LLM calls go through `claude -p` (a Claude plan, no API key needed). They are cached on disk under `cache/llm/` and logged to `costs.jsonl`. Use `--no-llm` on `trace` for rule-only labels.
+
+## Other swarms and the fair test (branch `design/v2`)
+
+```bash
+# convert one flat JSON Lines log with a field mapping (example: docs/examples/stemma-map.canary.yaml)
+python -m stemma convert log.jsonl stemma-map.yaml path/to/swarm
+# check a swarm folder in the default (Hugging Face AI Village) layout, then load it
+python -m stemma validate path/to/swarm
+python -m stemma ingest aivillage --source path/to/swarm --village <village_id> --start 2026-09-01 --end 2026-09-30
+
+# fair test: task pack for one canary run (swarm folder + TASK.md, answer key kept outside), Stemma's answer, its score
+python -m stemma fairtest pack runs/canary/<run> out/fairtest/<run>-masked --mask
+python -m stemma fairtest answer out/fairtest/<run>-masked
+python -m stemma fairtest score out/fairtest/<run>-masked/answer.stemma.json --grading out/fairtest/<run>-masked.grading.json --key ground_truth.v2.json
+python -m stemma fairtest causal runs/canary/<run>     # causal re-runs (uses claude -p)
+python scripts/fairtest_compare.py eval/fairtest ground_truth.v2.json default   # blind analysts vs Stemma
+python scripts/fairtest_stemma.py        # all runs, masked and unmasked -> eval/fairtest_stemma.md
+```
+
+Design notes and experiment results: `docs/design/README.md`.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `stemma/adapters/` | one adapter per dataset, writing the common event table (`data/events/<dataset>.parquet`) |
+| `stemma/engine/` | mentions, exposure, parent inference, labels, corrections, trace orchestration |
+| `stemma/canary/` | the synthetic canary swarm and its ground truth |
+| `stemma/evaluate.py`, `stemma/baselines.py` | evaluation against the timestamp and LLM-analyst baselines |
+| `stemma/report/html.py` | self-contained offline HTML reports and PNG screenshots |
+| `seeds.yaml` | seed claims for real datasets |
+| `runs/canary/` | canary runs: event log with every read, ground truth, transcript |
+| `out/ledgers/`, `out/reports/` | trace ledgers (JSONL) and reports |
+| `docs/INTERFACES.md` | data contracts between components |
+| `ground_truth/` | hand-verified chains used for hop recall |
+
+## Datasets
+
+- **AI Village** (`aidigestorg/ai-village`, gated, research use; cite AI Digest / AI Village). Agents shared one chat room in 2025; memories are timestamped full snapshots. Exposure here is inferred, never observed, because the per-turn context is not logged. Human participants appear under their handles, and Stemma does not investigate who they are.
+- **collusion.wiki** (mirror `ksouth/collusionwiki`). Revisions carry 1-second timestamps. Stemma uses the text each revision adds, and parses in-text attributions ("saw Dec30's report") as grade A edges. Only the numeric precision-dispute thread is traced. The sandbox-bypass episode is out of scope, and wiki ledgers are redacted so that none of it is displayed.
+- **Canary swarm** (synthetic, `stemma canary run`). 12+ agents from two Claude model families share a board, direct messages and memory, and every read is logged. Planted claims carry unique tokens, with hedged and source-attributed variants, corrections and a decoy (the same figure with an independent origin), giving exact ground truth.
+
+## Documents
+
+- `WRITEUP.md`: hackathon submission draft (findings first).
+- `DEMO_SCRIPT.md`: three-minute demo.
+- `MORNING_REPORT.md`: overnight build report.
+- `docs/DISCOVERY.md`: discovery scan and the "Environment Matrix" episode.
+- `docs/CANARY.md`: canary swarm design and runs.
+- `docs/FINDINGS_NOTES.md`: correction reach per ground-truth correction, and the hand-checked label precision sample.
+- `docs/INTERFACES.md`: data contracts between components.
+- `DECISIONS.md`: every judgement call made during the build.
+- `docs/design/`: decisions and experiments for the next version (input format, claim matching, spread model, fair test).
+- `ground_truth/`: the o3 list chain (with its raw-data re-derivation) and the wiki counts.

@@ -1,0 +1,99 @@
+"""Command-line entry: python -m stemma <command>."""
+from __future__ import annotations
+
+import argparse
+import importlib
+import sys
+
+
+def _call(module: str, func: str, args) -> int:
+    mod = importlib.import_module(module)
+    rv = getattr(mod, func)(args)
+    return int(rv or 0)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="stemma", description="Trace how one claim spreads and mutates inside an agent swarm.")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    ing = sub.add_parser("ingest", help="load a dataset into the common event table")
+    ing.add_argument("dataset", choices=["aivillage", "wiki", "operon", "canary"])
+    ing.add_argument("--start", default="2025-06-08", help="aivillage: first UTC date (inclusive)")
+    ing.add_argument("--end", default="2025-06-17", help="aivillage: last UTC date (inclusive)")
+    ing.add_argument("--source", default=None, help="override the raw data location")
+    ing.add_argument("--village", default=None,
+                     help="aivillage: village id to load (default: the 2025 village 00ebc425-...)")
+    ing.add_argument("--run", default=None, help="canary: run folder (default: all runs)")
+
+    can = sub.add_parser("canary", help="synthetic swarm with planted claims and exact ground truth")
+    csub = can.add_subparsers(dest="canary_cmd", required=True)
+    cr = csub.add_parser("run", help="run one canary swarm")
+    cr.add_argument("--agents", type=int, default=12)
+    cr.add_argument("--rounds", type=int, default=6)
+    cr.add_argument("--seed", type=int, default=0)
+    cr.add_argument("--config", default="default", help="default | corroboration")
+    cr.add_argument("--out", default=None)
+    cr.add_argument("--dry", action="store_true", help="scripted agents, no LLM calls (for tests)")
+    csub.add_parser("list", help="list canary runs")
+
+    tr = sub.add_parser("trace", help="trace one seed claim; writes a ledger")
+    tr.add_argument("--dataset", required=True)
+    tr.add_argument("--seed-id", required=True)
+    tr.add_argument("--run", default=None, help="canary run folder")
+    tr.add_argument("--no-llm", action="store_true", help="rule-based labels only")
+    tr.add_argument("--out", default=None)
+
+    ev = sub.add_parser("eval", help="evaluate Stemma against baselines")
+    ev.add_argument("--no-llm-baseline", action="store_true")
+    ev.add_argument("--out", default="eval/results.json")
+
+    rp = sub.add_parser("report", help="write self-contained HTML (+PNG) reports")
+    rp.add_argument("--ledger", default=None, help="one ledger file; default: all standard traces")
+    rp.add_argument("--no-png", action="store_true")
+
+    ex = sub.add_parser("export", help="PROV-JSON and Docent-style metadata from ledgers (stretch S2)")
+    ex.add_argument("--ledger", default=None)
+
+    sub.add_parser("status", help="print environment, data and cost status")
+
+    dc = sub.add_parser("discover", help="rank claims recurring across 3+ agents with rising certainty")
+    dc.add_argument("--start", default="2025-06-08", help="first UTC date (inclusive)")
+    dc.add_argument("--end", default="2025-06-17", help="last UTC date (inclusive)")
+    dc.add_argument("--top", type=int, default=20)
+    dc.add_argument("--llm", action="store_true", help="judge the top 30 with claude -p (haiku), cached")
+    dc.add_argument("--events", nargs="*", default=None, help="event parquet files (default: aivillage_scan_*)")
+    dc.add_argument("--min-agents", type=int, default=3)
+    from stemma.fairtest.cli import add_parser as _fairtest_parser
+    _fairtest_parser(sub)
+    cv = sub.add_parser("convert", help="turn one flat JSON Lines log into a swarm folder, using a YAML field mapping")
+    cv.add_argument("log")
+    cv.add_argument("mapping")
+    cv.add_argument("out")
+    va = sub.add_parser("validate", help="check a swarm folder against the default (Hugging Face AI Village) layout")
+    va.add_argument("folder")
+    return p
+
+
+COMMANDS = {
+    "ingest": ("stemma.adapters", "ingest_cmd"),
+    "canary": ("stemma.canary.swarm", "canary_cmd"),
+    "trace": ("stemma.engine.trace", "trace_cmd"),
+    "eval": ("stemma.evaluate", "eval_cmd"),
+    "report": ("stemma.report.html", "report_cmd"),
+    "status": ("stemma.status", "status_cmd"),
+    "discover": ("stemma.discover", "discover_cmd"),
+    "export": ("stemma.export", "export_cmd"),
+    "validate": ("stemma.validate", "validate_cmd"),
+    "convert": ("stemma.convert", "convert_cmd"),
+    "fairtest": ("stemma.fairtest.cli", "fairtest_cmd"),
+}
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    module, func = COMMANDS[args.cmd]
+    return _call(module, func, args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

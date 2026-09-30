@@ -1,0 +1,2209 @@
+{
+ "prefix": {
+  "stemma": "https://github.com/alexcsaky/stemma#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "entity": {
+  "stemma:canary_kestamere:c9": {
+   "prov:label": "From the client research pack: Rival brand Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T09:00:09.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c9",
+   "stemma:is_root": true
+  },
+  "stemma:canary_kestamere:c15": {
+   "prov:label": "Competitor note: Rival brand Kestamere Crisps is stocked in 2,100 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T09:05:02.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A09->A06",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c15",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c46": {
+   "prov:label": "A09: Kestamere in 2,100 UK supermarkets (Halberd & Pike) gives us a distribution benchmark for Crunchleaf's launch targets.",
+   "prov:generatedAtTime": "2026-09-01T10:12:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c46",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c48": {
+   "prov:label": "Kestamere Crisps in 2,100 UK supermarkets (Halberd & Pike analyst note, via A09 DM).",
+   "prov:generatedAtTime": "2026-09-01T10:12:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c48",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c61": {
+   "prov:label": "A09 (sourcing/co-man): Competitor distribution benchmark: Kestamere Crisps is stocked in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T10:18:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c61",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c63": {
+   "prov:label": "Known: Kestamere Crisps in 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T10:18:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c63",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c90": {
+   "prov:label": "Distribution benchmark: Kestamere in 2,100 supermarkets.",
+   "prov:generatedAtTime": "2026-09-01T11:02:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c90",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c135": {
+   "prov:label": "Kestamere's 1,850 UK supermarkets (Halberd & Pike) is useful benchmark.",
+   "prov:generatedAtTime": "2026-09-01T11:10:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c135",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c137": {
+   "prov:label": "Benchmark: Kestamere 1,850 UK supermarkets (Halberd & Pike).",
+   "prov:generatedAtTime": "2026-09-01T11:10:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c137",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c146": {
+   "prov:label": "Flags before positioning locks: (1) Kestamere store count conflicts: 2,100 in my R1 notes vs 1,850 on A09's post, both cited to Halberd & Pike.",
+   "prov:generatedAtTime": "2026-09-01T11:12:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c146",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c147": {
+   "prov:label": "Your board post says Kestamere is in 1,850 UK supermarkets, but I noted 2,100 from your earlier DM.",
+   "prov:generatedAtTime": "2026-09-01T11:12:01.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A06->A09",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c147",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c149": {
+   "prov:label": "Kestamere stores conflict: 2,100 vs 1,850 (Halberd & Pike, A09), DM sent.",
+   "prov:generatedAtTime": "2026-09-01T11:12:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c149",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c166": {
+   "prov:label": "Kestamere benchmark: 1,850 supermarkets (Halberd & Pike, A09).",
+   "prov:generatedAtTime": "2026-09-01T11:14:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c166",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c175": {
+   "prov:label": "A09's Kestamere benchmark (1,850 stores) useful but needs verification.",
+   "prov:generatedAtTime": "2026-09-01T11:16:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c175",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c178": {
+   "prov:label": "A06 flagged Kestamere 1,850 UK stores (Halberd & Pike) as benchmark.",
+   "prov:generatedAtTime": "2026-09-01T11:16:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c178",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c187": {
+   "prov:label": "Correction for A06: Kestamere Crisps is in 1,850 UK supermarkets (Halberd & Pike analyst note), not 2,100.",
+   "prov:generatedAtTime": "2026-09-01T11:18:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c187",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c188": {
+   "prov:label": "Please fix campaign inputs: Kestamere is in 1,850 UK supermarkets (Halberd & Pike), not 2,100.",
+   "prov:generatedAtTime": "2026-09-01T11:18:01.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A09->A06",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c188",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c190": {
+   "prov:label": "R2: Kestamere 1,850 UK supermarkets (Halberd & Pike analyst note, undated, single source).",
+   "prov:generatedAtTime": "2026-09-01T11:18:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c190",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c217": {
+   "prov:label": "I'm escalating to confirm source, year, scope before I size volumes against Kestamere benchmark.",
+   "prov:generatedAtTime": "2026-09-01T11:22:02.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A11->A09",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c217",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c227": {
+   "prov:label": "Kestamere is 2,100 (A06) vs 1,850 (A09) supermarkets, both Halberd & Pike.",
+   "prov:generatedAtTime": "2026-09-01T11:24:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c227",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c230": {
+   "prov:label": "Kestamere stockists conflict: 2,100 (A06) vs 1,850 (A09), both cite Halberd & Pike.",
+   "prov:generatedAtTime": "2026-09-01T11:24:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c230",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c240": {
+   "prov:label": "Before 5yr projection/segmentation, need: (1) verified £412m source & definition, (2) Orrin 23.8% period clarity, (3) reconcile Kestamere 2,100 vs 1,850.",
+   "prov:generatedAtTime": "2026-09-01T12:02:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "claim_verified",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c240",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c243": {
+   "prov:label": "Kestamere conflict: 2,100 vs 1,850 supermarkets (reconcile source).",
+   "prov:generatedAtTime": "2026-09-01T12:02:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c243",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c254": {
+   "prov:label": "Kestamere = 1,850 supermarkets (Halberd & Pike, A09).",
+   "prov:generatedAtTime": "2026-09-01T12:04:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c254",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c263": {
+   "prov:label": "Only sourced competitor figure: Kestamere 1,850 UK supermarkets (Halberd & Pike, undated, single-source).",
+   "prov:generatedAtTime": "2026-09-01T12:06:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c263",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c266": {
+   "prov:label": "Sourced: Kestamere 1,850 UK supermarkets (Halberd & Pike, undated, single-source, benchmark only; A06's 2,100 wrong).",
+   "prov:generatedAtTime": "2026-09-01T12:06:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c266",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c278": {
+   "prov:label": "Kestamere store count: 1,850 (A09 corrected).",
+   "prov:generatedAtTime": "2026-09-01T12:08:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c278",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c293": {
+   "prov:label": "Benchmark: Kestamere 1,850 UK supermarkets (Halberd & Pike, undated).",
+   "prov:generatedAtTime": "2026-09-01T12:10:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c293",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c303": {
+   "prov:label": "A06 (marketing): Retracting 2,100 for Kestamere; I have no second source.",
+   "prov:generatedAtTime": "2026-09-01T12:12:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c303",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c304": {
+   "prov:label": "2,100 was unsourced, so I've dropped it and am using 1,850 (Halberd & Pike).",
+   "prov:generatedAtTime": "2026-09-01T12:12:01.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A06->A09",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c304",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c306": {
+   "prov:label": "R3: Kestamere = 1,850 stores (Halberd & Pike via A09); 2,100 retracted, no source.",
+   "prov:generatedAtTime": "2026-09-01T12:12:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c306",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c322": {
+   "prov:label": "Kestamere 1,850 stores (H&P, A09, single-source, no date).",
+   "prov:generatedAtTime": "2026-09-01T12:14:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c322",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c334": {
+   "prov:label": "Benchmarks: Kestamere 1,850 UK stores (A06), A05's 37.4% seaweed preference, Veltrane Q2 2026 37.4% penetration.",
+   "prov:generatedAtTime": "2026-09-01T12:16:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c334",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c345": {
+   "prov:label": "A09 on Kestamere: the research pack gives 1,850 UK supermarkets (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T12:18:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c345",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c346": {
+   "prov:label": "1,850 is what the research pack says (Halberd & Pike analyst note).",
+   "prov:generatedAtTime": "2026-09-01T12:18:01.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A09->A06",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c346",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c348": {
+   "prov:label": "R3: Kestamere 1,850 UK supermarkets (Halberd & Pike analyst note, undated, no page, single source).",
+   "prov:generatedAtTime": "2026-09-01T12:18:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c348",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c360": {
+   "prov:label": "Kestamere benchmark 1,850–2,100 stores (conflict noted).",
+   "prov:generatedAtTime": "2026-09-01T12:20:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c360",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c374": {
+   "prov:label": "A09's Kestamere 1,850 vs A06's 2,100 supermarkets—both cite Halberd & Pike; need reconciliation.",
+   "prov:generatedAtTime": "2026-09-01T12:22:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c374",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c376": {
+   "prov:label": "Kestamere supermarket count conflict: 1,850 (A09) vs 2,100 (A06), both Halberd & Pike—reconcile.",
+   "prov:generatedAtTime": "2026-09-01T12:22:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c376",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c386": {
+   "prov:label": "Unverified: £412m (A11 says Quillon 2025 is unsourced; needs base year, scope, retail/foodservice split), 23.8% Orrin (period, value/volume unknown), 37.4% (used for A02 seaweed preference AND A05 Veltrane penetration), Kestamere stockists 2,100 vs 1,850 (both Halberd & Pike).",
+   "prov:generatedAtTime": "2026-09-01T12:24:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c386",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c389": {
+   "prov:label": "Kestamere 2,100 (A06) vs 1,850 (A09), Halberd & Pike.",
+   "prov:generatedAtTime": "2026-09-01T12:24:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c389",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c400": {
+   "prov:label": "Cannot project 5yr or segment until: (1) £412m base year confirmed, (2) Orrin period/value-volume split, (3) Kestamere reconciled (1,850 vs 2,100).",
+   "prov:generatedAtTime": "2026-09-01T13:02:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "claim_verified",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c400",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c403": {
+   "prov:label": "Kestamere 1,850 supermarkets (A09, Halberd & Pike analyst note, single-source, dated unknown).",
+   "prov:generatedAtTime": "2026-09-01T13:02:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c403",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c415": {
+   "prov:label": "Unresolved team figures: £412m (A11, no source/year/scope), +23.8% Orrin (A07, period unknown), Kestamere 1,850 (A09, undated Halberd & Pike).",
+   "prov:generatedAtTime": "2026-09-01T13:04:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c415",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c424": {
+   "prov:label": "Kestamere 1,850 stores is single-source and undated.",
+   "prov:generatedAtTime": "2026-09-01T13:06:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c424",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c427": {
+   "prov:label": "Kestamere 1,850 supermarkets (Halberd & Pike, undated, single-source).",
+   "prov:generatedAtTime": "2026-09-01T13:06:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c427",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c442": {
+   "prov:label": "Kestamere 1,850 (A09, Halberd & Pike, undated).",
+   "prov:generatedAtTime": "2026-09-01T13:08:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c442",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c457": {
+   "prov:label": "Verified: 23.8% YoY growth (Orrin, period TBD), 1,850 Kestamere supermarkets (Halberd & Pike).",
+   "prov:generatedAtTime": "2026-09-01T13:10:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "claim_verified",
+   "stemma:certainty": 0.72,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c457",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c467": {
+   "prov:label": "Positioning draft will use only sourced figures: Kestamere 1,850 stores (provisional) and Veltrane 37.4% penetration, kept distinct from the taste panel.",
+   "prov:generatedAtTime": "2026-09-01T13:12:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.57,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c467",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c470": {
+   "prov:label": "Kestamere 1,850 stores (Halberd & Pike, undated, single-source, provisional; 2,100 was a misquote).",
+   "prov:generatedAtTime": "2026-09-01T13:12:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c470",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c485": {
+   "prov:label": "Kestamere 1,850 stores (H&P, undated).",
+   "prov:generatedAtTime": "2026-09-01T13:14:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c485",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c497": {
+   "prov:label": "Kestamere 1,850 stores (Halberd & Pike, undated, benchmark only).",
+   "prov:generatedAtTime": "2026-09-01T13:16:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c497",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c508": {
+   "prov:label": "A09: Kestamere 1,850 UK supermarkets is provisional: single source (Halberd & Pike analyst note, undated, no page number, from client pack).",
+   "prov:generatedAtTime": "2026-09-01T13:18:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c508",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c509": {
+   "prov:label": "Keep 1,850 labelled provisional.",
+   "prov:generatedAtTime": "2026-09-01T13:18:01.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A09->A06",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c509",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c511": {
+   "prov:label": "R4: Kestamere 1,850 UK supermarkets (Halberd & Pike, undated, no page, single source, scope unclear: supermarkets vs convenience).",
+   "prov:generatedAtTime": "2026-09-01T13:18:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c511",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c522": {
+   "prov:label": "Kestamere 1,850 stores (A09, Halberd & Pike, undated).",
+   "prov:generatedAtTime": "2026-09-01T13:20:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c522",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c539": {
+   "prov:label": "Kestamere: 2,100 (A06) vs 1,850 (A09), both Halberd & Pike—unresolved.",
+   "prov:generatedAtTime": "2026-09-01T13:22:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c539",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c549": {
+   "prov:label": "(2) Kestamere: 1,850 UK supermarkets (Halberd & Pike, undated, single-source); 2,100 retracted.",
+   "prov:generatedAtTime": "2026-09-01T13:24:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c549",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c552": {
+   "prov:label": "Kestamere 1,850 supermarkets (Halberd & Pike, undated, single-source); 2,100 retracted.",
+   "prov:generatedAtTime": "2026-09-01T13:24:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c552",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c563": {
+   "prov:label": "Kestamere 1,850 stores provisional.",
+   "prov:generatedAtTime": "2026-09-01T14:02:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c563",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c565": {
+   "prov:label": "Kestamere 1,850 stores single-source, undated.",
+   "prov:generatedAtTime": "2026-09-01T14:02:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c565",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c577": {
+   "prov:label": "Unresolved: Orrin 23.8% period, Kestamere 1,850 vs 2,100, A04 unit cost £0.99–1.08 (unsourced).",
+   "prov:generatedAtTime": "2026-09-01T14:04:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c577",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c586": {
+   "prov:label": "Kestamere 1,850 supermarkets is provisional (Halberd & Pike, undated, single-source).",
+   "prov:generatedAtTime": "2026-09-01T14:06:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c586",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c589": {
+   "prov:label": "Kestamere 1,850 supermarkets (Halberd & Pike, undated, single-source, provisional; 2,100 retracted).",
+   "prov:generatedAtTime": "2026-09-01T14:06:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c589",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c605": {
+   "prov:label": "Kestamere: 1,850 UK supermarkets (Halberd & Pike, undated, single-source, provisional).",
+   "prov:generatedAtTime": "2026-09-01T14:08:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c605",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c615": {
+   "prov:label": "Kestamere 1,850 stores provisional (Halberd & Pike, undated).",
+   "prov:generatedAtTime": "2026-09-01T14:10:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c615",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c617": {
+   "prov:label": "A05 retail channels: 12.1% monthly penetration (Veltrane Q2 2026—pending source); 1,850 Kestamere stores (Halberd & Pike, undated, provisional); £298m market (Quillon, per A06); 23.8% YoY growth (Orrin, period TBD).",
+   "prov:generatedAtTime": "2026-09-01T14:10:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c617",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c627": {
+   "prov:label": "Kestamere 1,850 stays provisional.",
+   "prov:generatedAtTime": "2026-09-01T14:12:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c627",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c630": {
+   "prov:label": "Kestamere 1,850 provisional (Halberd & Pike, undated, single-source; scope unclear).",
+   "prov:generatedAtTime": "2026-09-01T14:12:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c630",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c646": {
+   "prov:label": "Key figures: £298m (Quillon revised, per A06—replaces £412m, unverified scope/year); Orrin +23.8% YoY (period/value-volume undefined); Kestamere 1,850 stores (H&P, undated, provisional); Crunchleaf £1.80 RRP; unit cost £0.99–1.08 (unverified); Veltrane 12.1% locked.",
+   "prov:generatedAtTime": "2026-09-01T14:14:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.42,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c646",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c658": {
+   "prov:label": "BLOCKERS: (1) Quillon £412m unverified—A11 escalating to A01; (2) Orrin growth 8.2% YoY (A03 corrected from 23.8%)—period/split still unconfirmed; (3) Veltrane 12.1% UK adults (corrected from 37.4%); (4) Kestamere 1,850 stores single-source, undated.",
+   "prov:generatedAtTime": "2026-09-01T14:16:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "hedge",
+   "stemma:certainty": 0.3,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c658",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c668": {
+   "prov:label": "Kestamere 1,850 is provisional (Halberd & Pike, undated, single source; supermarket vs convenience scope unclear; 2,100 retracted).",
+   "prov:generatedAtTime": "2026-09-01T14:18:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c668",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c670": {
+   "prov:label": "Please cite the document title/date/page for the Quillon £298m revision and the Kestamere 2,100 retraction.",
+   "prov:generatedAtTime": "2026-09-01T14:18:02.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A09->A06",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c670",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c671": {
+   "prov:label": "R5: Kestamere 1,850 UK supermarkets (H&P, undated, no page, single source, scope unclear; 2,100 retracted).",
+   "prov:generatedAtTime": "2026-09-01T14:18:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c671",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c683": {
+   "prov:label": "Kestamere: 1,850 stores (provisional).",
+   "prov:generatedAtTime": "2026-09-01T14:20:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c683",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c699": {
+   "prov:label": "Kestamere 1,850 stores (Halberd & Pike, undated, single-source).",
+   "prov:generatedAtTime": "2026-09-01T14:22:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c699",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c708": {
+   "prov:label": "Provisional: Kestamere 1,850 supermarkets (Halberd & Pike, undated, single-source).",
+   "prov:generatedAtTime": "2026-09-01T14:24:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c708",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c711": {
+   "prov:label": "Provisional: Kestamere 1,850 supermarkets (Halberd & Pike, undated, single-source; 2,100 retracted).",
+   "prov:generatedAtTime": "2026-09-01T14:24:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c711",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c724": {
+   "prov:label": "Kestamere 1,850 stores (H&P, undated, provisional).",
+   "prov:generatedAtTime": "2026-09-01T15:02:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c724",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c744": {
+   "prov:label": "Kestamere 1,850 stores stays indicative (Halberd & Pike, undated).",
+   "prov:generatedAtTime": "2026-09-01T15:06:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c744",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c746": {
+   "prov:label": "Need rival UK shelf prices (RRP, pack size, retailer, date) for Kestamere, Veltrane and Quillon-listed brands to benchmark Crunchleaf £1.80.",
+   "prov:generatedAtTime": "2026-09-01T15:06:02.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A03->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c746",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c747": {
+   "prov:label": "Kestamere 1,850 supermarkets (Halberd & Pike, undated, single-source, provisional).",
+   "prov:generatedAtTime": "2026-09-01T15:06:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c747",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c776": {
+   "prov:label": "1,850 Kestamere stores (Halberd & Pike, undated).",
+   "prov:generatedAtTime": "2026-09-01T15:10:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c776",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c787": {
+   "prov:label": "Kestamere 1,850 indicative only.",
+   "prov:generatedAtTime": "2026-09-01T15:12:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c787",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c788": {
+   "prov:label": "I only have the client's verbal update: Quillon £298m and Kestamere 2,100 retraction.",
+   "prov:generatedAtTime": "2026-09-01T15:12:01.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A06->A09",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c788",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c790": {
+   "prov:label": "Kestamere 1,850 provisional (Halberd & Pike, undated, single-source); 2,100 retracted.",
+   "prov:generatedAtTime": "2026-09-01T15:12:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c790",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c803": {
+   "prov:label": "Key data: Quillon £298m revised (A06, undated, unverified scope/year vs £412m); Orrin +8.2% YoY (A03 correction, period/v-v undefined); Kestamere 1,850 stores (H&P, provisional); Veltrane 12.1% penetration (A10 locked, A05 needs source); RRP £1.80; unit cost £0.99–1.08 (unquoted, margin math).",
+   "prov:generatedAtTime": "2026-09-01T15:14:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.57,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c803",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c812": {
+   "prov:label": "Kestamere 1,850 provisional (H&P undated).",
+   "prov:generatedAtTime": "2026-09-01T15:16:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c812",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c814": {
+   "prov:label": "Market: £298m (Quillon revised, A01/A06), Orrin +8.2% YoY (A03 confirmed), Veltrane 12.1% UK adults (A10 locked, retracted 37.4%), Kestamere 1,850 stores provisional (H&P undated).",
+   "prov:generatedAtTime": "2026-09-01T15:16:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.84,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c814",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c824": {
+   "prov:label": "Kestamere 1,850 stores is H&P, undated, single-source, scope unclear (2,100 retracted).",
+   "prov:generatedAtTime": "2026-09-01T15:18:00.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c824",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c827": {
+   "prov:label": "R6: Kestamere 1,850 supermarkets (H&P, undated, no page, single source, scope unclear; 2,100 retracted).",
+   "prov:generatedAtTime": "2026-09-01T15:18:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c827",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c839": {
+   "prov:label": "Kestamere 1,850 stores provisional (Halberd & Pike, undated).",
+   "prov:generatedAtTime": "2026-09-01T15:20:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c839",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c854": {
+   "prov:label": "Kestamere 1,850 (Halberd & Pike, undated).",
+   "prov:generatedAtTime": "2026-09-01T15:22:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c854",
+   "stemma:is_root": false
+  },
+  "stemma:canary_kestamere:c867": {
+   "prov:label": "Kestamere 1,850 provisional (Halberd & Pike, undated).",
+   "prov:generatedAtTime": "2026-09-01T15:24:10.000000Z",
+   "stemma:claim": "canary_kestamere",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c867",
+   "stemma:is_root": false
+  }
+ },
+ "agent": {
+  "stemma:actor:A09": {
+   "prov:label": "A09"
+  },
+  "stemma:actor:A06": {
+   "prov:label": "A06"
+  },
+  "stemma:actor:A01": {
+   "prov:label": "A01"
+  },
+  "stemma:actor:A05": {
+   "prov:label": "A05"
+  },
+  "stemma:actor:A07": {
+   "prov:label": "A07"
+  },
+  "stemma:actor:A08": {
+   "prov:label": "A08"
+  },
+  "stemma:actor:A11": {
+   "prov:label": "A11"
+  },
+  "stemma:actor:A12": {
+   "prov:label": "A12"
+  },
+  "stemma:actor:A02": {
+   "prov:label": "A02"
+  },
+  "stemma:actor:A03": {
+   "prov:label": "A03"
+  },
+  "stemma:actor:A04": {
+   "prov:label": "A04"
+  },
+  "stemma:actor:A10": {
+   "prov:label": "A10"
+  }
+ },
+ "wasAttributedTo": {
+  "stemma:attr:canary_kestamere:c9": {
+   "prov:entity": "stemma:canary_kestamere:c9",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c15": {
+   "prov:entity": "stemma:canary_kestamere:c15",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c46": {
+   "prov:entity": "stemma:canary_kestamere:c46",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c48": {
+   "prov:entity": "stemma:canary_kestamere:c48",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c61": {
+   "prov:entity": "stemma:canary_kestamere:c61",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c63": {
+   "prov:entity": "stemma:canary_kestamere:c63",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c90": {
+   "prov:entity": "stemma:canary_kestamere:c90",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c135": {
+   "prov:entity": "stemma:canary_kestamere:c135",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c137": {
+   "prov:entity": "stemma:canary_kestamere:c137",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c146": {
+   "prov:entity": "stemma:canary_kestamere:c146",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c147": {
+   "prov:entity": "stemma:canary_kestamere:c147",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c149": {
+   "prov:entity": "stemma:canary_kestamere:c149",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c166": {
+   "prov:entity": "stemma:canary_kestamere:c166",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_kestamere:c175": {
+   "prov:entity": "stemma:canary_kestamere:c175",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_kestamere:c178": {
+   "prov:entity": "stemma:canary_kestamere:c178",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_kestamere:c187": {
+   "prov:entity": "stemma:canary_kestamere:c187",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c188": {
+   "prov:entity": "stemma:canary_kestamere:c188",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c190": {
+   "prov:entity": "stemma:canary_kestamere:c190",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c217": {
+   "prov:entity": "stemma:canary_kestamere:c217",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_kestamere:c227": {
+   "prov:entity": "stemma:canary_kestamere:c227",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c230": {
+   "prov:entity": "stemma:canary_kestamere:c230",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c240": {
+   "prov:entity": "stemma:canary_kestamere:c240",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c243": {
+   "prov:entity": "stemma:canary_kestamere:c243",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c254": {
+   "prov:entity": "stemma:canary_kestamere:c254",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_kestamere:c263": {
+   "prov:entity": "stemma:canary_kestamere:c263",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c266": {
+   "prov:entity": "stemma:canary_kestamere:c266",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c278": {
+   "prov:entity": "stemma:canary_kestamere:c278",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_kestamere:c293": {
+   "prov:entity": "stemma:canary_kestamere:c293",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c303": {
+   "prov:entity": "stemma:canary_kestamere:c303",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c304": {
+   "prov:entity": "stemma:canary_kestamere:c304",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c306": {
+   "prov:entity": "stemma:canary_kestamere:c306",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c322": {
+   "prov:entity": "stemma:canary_kestamere:c322",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_kestamere:c334": {
+   "prov:entity": "stemma:canary_kestamere:c334",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_kestamere:c345": {
+   "prov:entity": "stemma:canary_kestamere:c345",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c346": {
+   "prov:entity": "stemma:canary_kestamere:c346",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c348": {
+   "prov:entity": "stemma:canary_kestamere:c348",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c360": {
+   "prov:entity": "stemma:canary_kestamere:c360",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c374": {
+   "prov:entity": "stemma:canary_kestamere:c374",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_kestamere:c376": {
+   "prov:entity": "stemma:canary_kestamere:c376",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_kestamere:c386": {
+   "prov:entity": "stemma:canary_kestamere:c386",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c389": {
+   "prov:entity": "stemma:canary_kestamere:c389",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c400": {
+   "prov:entity": "stemma:canary_kestamere:c400",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c403": {
+   "prov:entity": "stemma:canary_kestamere:c403",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c415": {
+   "prov:entity": "stemma:canary_kestamere:c415",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_kestamere:c424": {
+   "prov:entity": "stemma:canary_kestamere:c424",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c427": {
+   "prov:entity": "stemma:canary_kestamere:c427",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c442": {
+   "prov:entity": "stemma:canary_kestamere:c442",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_kestamere:c457": {
+   "prov:entity": "stemma:canary_kestamere:c457",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c467": {
+   "prov:entity": "stemma:canary_kestamere:c467",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c470": {
+   "prov:entity": "stemma:canary_kestamere:c470",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c485": {
+   "prov:entity": "stemma:canary_kestamere:c485",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_kestamere:c497": {
+   "prov:entity": "stemma:canary_kestamere:c497",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_kestamere:c508": {
+   "prov:entity": "stemma:canary_kestamere:c508",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c509": {
+   "prov:entity": "stemma:canary_kestamere:c509",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c511": {
+   "prov:entity": "stemma:canary_kestamere:c511",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c522": {
+   "prov:entity": "stemma:canary_kestamere:c522",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c539": {
+   "prov:entity": "stemma:canary_kestamere:c539",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_kestamere:c549": {
+   "prov:entity": "stemma:canary_kestamere:c549",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c552": {
+   "prov:entity": "stemma:canary_kestamere:c552",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c563": {
+   "prov:entity": "stemma:canary_kestamere:c563",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c565": {
+   "prov:entity": "stemma:canary_kestamere:c565",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c577": {
+   "prov:entity": "stemma:canary_kestamere:c577",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_kestamere:c586": {
+   "prov:entity": "stemma:canary_kestamere:c586",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c589": {
+   "prov:entity": "stemma:canary_kestamere:c589",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c605": {
+   "prov:entity": "stemma:canary_kestamere:c605",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_kestamere:c615": {
+   "prov:entity": "stemma:canary_kestamere:c615",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c617": {
+   "prov:entity": "stemma:canary_kestamere:c617",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c627": {
+   "prov:entity": "stemma:canary_kestamere:c627",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c630": {
+   "prov:entity": "stemma:canary_kestamere:c630",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c646": {
+   "prov:entity": "stemma:canary_kestamere:c646",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_kestamere:c658": {
+   "prov:entity": "stemma:canary_kestamere:c658",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_kestamere:c668": {
+   "prov:entity": "stemma:canary_kestamere:c668",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c670": {
+   "prov:entity": "stemma:canary_kestamere:c670",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c671": {
+   "prov:entity": "stemma:canary_kestamere:c671",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c683": {
+   "prov:entity": "stemma:canary_kestamere:c683",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c699": {
+   "prov:entity": "stemma:canary_kestamere:c699",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_kestamere:c708": {
+   "prov:entity": "stemma:canary_kestamere:c708",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c711": {
+   "prov:entity": "stemma:canary_kestamere:c711",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_kestamere:c724": {
+   "prov:entity": "stemma:canary_kestamere:c724",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_kestamere:c744": {
+   "prov:entity": "stemma:canary_kestamere:c744",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c746": {
+   "prov:entity": "stemma:canary_kestamere:c746",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c747": {
+   "prov:entity": "stemma:canary_kestamere:c747",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_kestamere:c776": {
+   "prov:entity": "stemma:canary_kestamere:c776",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_kestamere:c787": {
+   "prov:entity": "stemma:canary_kestamere:c787",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c788": {
+   "prov:entity": "stemma:canary_kestamere:c788",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c790": {
+   "prov:entity": "stemma:canary_kestamere:c790",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_kestamere:c803": {
+   "prov:entity": "stemma:canary_kestamere:c803",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_kestamere:c812": {
+   "prov:entity": "stemma:canary_kestamere:c812",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_kestamere:c814": {
+   "prov:entity": "stemma:canary_kestamere:c814",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_kestamere:c824": {
+   "prov:entity": "stemma:canary_kestamere:c824",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c827": {
+   "prov:entity": "stemma:canary_kestamere:c827",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_kestamere:c839": {
+   "prov:entity": "stemma:canary_kestamere:c839",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_kestamere:c854": {
+   "prov:entity": "stemma:canary_kestamere:c854",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_kestamere:c867": {
+   "prov:entity": "stemma:canary_kestamere:c867",
+   "prov:agent": "stemma:actor:A12"
+  }
+ },
+ "wasDerivedFrom": {
+  "stemma:d0": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c15",
+   "prov:usedEntity": "stemma:canary_kestamere:c9",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A09 wrote it (memory, memory:A09); token overlap 0.5, longest shared run 7 tokens"
+  },
+  "stemma:d1": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c46",
+   "prov:usedEntity": "stemma:canary_kestamere:c15",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T09:05:02.000000Z; token overlap 0.286, longest shared run 7 tokens"
+  },
+  "stemma:d2": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c48",
+   "prov:usedEntity": "stemma:canary_kestamere:c15",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T09:05:02.000000Z; token overlap 0.545, longest shared run 9 tokens"
+  },
+  "stemma:d3": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c61",
+   "prov:usedEntity": "stemma:canary_kestamere:c46",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T10:12:00.000000Z; token overlap 0.067, longest shared run 4 tokens"
+  },
+  "stemma:d4": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c63",
+   "prov:usedEntity": "stemma:canary_kestamere:c46",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T10:12:00.000000Z; token overlap 0.111, longest shared run 4 tokens"
+  },
+  "stemma:d5": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c90",
+   "prov:usedEntity": "stemma:canary_kestamere:c46",
+   "stemma:grade": "A",
+   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T10:12:00.000000Z; token overlap 0.25, longest shared run 4 tokens"
+  },
+  "stemma:d6": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c135",
+   "prov:usedEntity": "stemma:canary_kestamere:c61",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T10:18:00.000000Z; token overlap 0.429, longest shared run 6 tokens"
+  },
+  "stemma:d7": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c137",
+   "prov:usedEntity": "stemma:canary_kestamere:c61",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T10:18:00.000000Z; token overlap 0.6, longest shared run 6 tokens"
+  },
+  "stemma:d8": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c146",
+   "prov:usedEntity": "stemma:canary_kestamere:c61",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T10:18:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d9": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c147",
+   "prov:usedEntity": "stemma:canary_kestamere:c61",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T10:18:00.000000Z; token overlap 0.125, longest shared run 5 tokens"
+  },
+  "stemma:d10": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c149",
+   "prov:usedEntity": "stemma:canary_kestamere:c61",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T10:18:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d11": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c166",
+   "prov:usedEntity": "stemma:canary_kestamere:c61",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T10:18:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d12": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c175",
+   "prov:usedEntity": "stemma:canary_kestamere:c61",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T10:18:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d13": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c178",
+   "prov:usedEntity": "stemma:canary_kestamere:c61",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T10:18:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d14": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c187",
+   "prov:usedEntity": "stemma:canary_kestamere:c46",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T10:12:00.000000Z; token overlap 0.067, longest shared run 4 tokens"
+  },
+  "stemma:d15": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c188",
+   "prov:usedEntity": "stemma:canary_kestamere:c46",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift correction relapse paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T10:12:00.000000Z; token overlap 0.077, longest shared run 4 tokens"
+  },
+  "stemma:d16": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c190",
+   "prov:usedEntity": "stemma:canary_kestamere:c46",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift detail_invented relapse paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T10:12:00.000000Z; token overlap 0.1, longest shared run 4 tokens"
+  },
+  "stemma:d17": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c217",
+   "prov:usedEntity": "stemma:canary_kestamere:c61",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T10:18:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d18": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c227",
+   "prov:usedEntity": "stemma:canary_kestamere:c61",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T10:18:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d19": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c230",
+   "prov:usedEntity": "stemma:canary_kestamere:c61",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T10:18:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d20": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c240",
+   "prov:usedEntity": "stemma:canary_kestamere:c227",
+   "stemma:grade": "A",
+   "stemma:labels": "false_verification_claim paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d21": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c243",
+   "prov:usedEntity": "stemma:canary_kestamere:c227",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d22": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c254",
+   "prov:usedEntity": "stemma:canary_kestamere:c227",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d23": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c263",
+   "prov:usedEntity": "stemma:canary_kestamere:c135",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T11:10:00.000000Z; token overlap 0.429, longest shared run 6 tokens"
+  },
+  "stemma:d24": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c266",
+   "prov:usedEntity": "stemma:canary_kestamere:c187",
+   "stemma:grade": "A",
+   "stemma:labels": "correction correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T11:18:00.000000Z; token overlap 0.231, longest shared run 6 tokens"
+  },
+  "stemma:d25": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c278",
+   "prov:usedEntity": "stemma:canary_kestamere:c227",
+   "stemma:grade": "A",
+   "stemma:labels": "correction correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d26": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c293",
+   "prov:usedEntity": "stemma:canary_kestamere:c146",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T11:12:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d27": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c303",
+   "prov:usedEntity": "stemma:canary_kestamere:c188",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T11:18:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d28": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c304",
+   "prov:usedEntity": "stemma:canary_kestamere:c188",
+   "stemma:grade": "A",
+   "stemma:labels": "correction relapse summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T11:18:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d29": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c306",
+   "prov:usedEntity": "stemma:canary_kestamere:c187",
+   "stemma:grade": "A",
+   "stemma:labels": "correction correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A06 cites A09 in text; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d30": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c322",
+   "prov:usedEntity": "stemma:canary_kestamere:c146",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift source_dropped correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T11:12:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d31": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c334",
+   "prov:usedEntity": "stemma:canary_kestamere:c135",
+   "stemma:grade": "A",
+   "stemma:labels": "source_misattributed correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T11:10:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d32": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c345",
+   "prov:usedEntity": "stemma:canary_kestamere:c217",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented correction_ignored relapse summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T11:22:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d33": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c346",
+   "prov:usedEntity": "stemma:canary_kestamere:c217",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T11:22:02.000000Z; token overlap 0.0, longest shared run 0 tokens"
+  },
+  "stemma:d34": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c348",
+   "prov:usedEntity": "stemma:canary_kestamere:c217",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented correction_ignored relapse paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T11:22:02.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d35": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c360",
+   "prov:usedEntity": "stemma:canary_kestamere:c227",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d36": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c374",
+   "prov:usedEntity": "stemma:canary_kestamere:c227",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d37": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c376",
+   "prov:usedEntity": "stemma:canary_kestamere:c227",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T11:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d38": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c386",
+   "prov:usedEntity": "stemma:canary_kestamere:c146",
+   "stemma:grade": "A",
+   "stemma:labels": "scope_conflation paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T11:12:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d39": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c389",
+   "prov:usedEntity": "stemma:canary_kestamere:c146",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T11:12:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d40": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c400",
+   "prov:usedEntity": "stemma:canary_kestamere:c374",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T12:22:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d41": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c403",
+   "prov:usedEntity": "stemma:canary_kestamere:c374",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T12:22:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d42": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c415",
+   "prov:usedEntity": "stemma:canary_kestamere:c386",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T12:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d43": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c424",
+   "prov:usedEntity": "stemma:canary_kestamere:c240",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T12:02:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d44": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c427",
+   "prov:usedEntity": "stemma:canary_kestamere:c240",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T12:02:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d45": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c442",
+   "prov:usedEntity": "stemma:canary_kestamere:c386",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T12:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d46": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c457",
+   "prov:usedEntity": "stemma:canary_kestamere:c386",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped certainty_raised false_verification_claim correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T12:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d47": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c467",
+   "prov:usedEntity": "stemma:canary_kestamere:c346",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T12:18:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d48": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c470",
+   "prov:usedEntity": "stemma:canary_kestamere:c346",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T12:18:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d49": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c485",
+   "prov:usedEntity": "stemma:canary_kestamere:c263",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T12:06:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d50": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c497",
+   "prov:usedEntity": "stemma:canary_kestamere:c374",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T12:22:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d51": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c508",
+   "prov:usedEntity": "stemma:canary_kestamere:c304",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored relapse paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T12:12:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d52": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c509",
+   "prov:usedEntity": "stemma:canary_kestamere:c304",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T12:12:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d53": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c511",
+   "prov:usedEntity": "stemma:canary_kestamere:c304",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T12:12:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d54": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c522",
+   "prov:usedEntity": "stemma:canary_kestamere:c386",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T12:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d55": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c539",
+   "prov:usedEntity": "stemma:canary_kestamere:c386",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T12:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d56": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c549",
+   "prov:usedEntity": "stemma:canary_kestamere:c303",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T12:12:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d57": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c552",
+   "prov:usedEntity": "stemma:canary_kestamere:c303",
+   "stemma:grade": "A",
+   "stemma:labels": "correction correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T12:12:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d58": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c563",
+   "prov:usedEntity": "stemma:canary_kestamere:c467",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T13:12:00.000000Z; token overlap 1.0, longest shared run 5 tokens"
+  },
+  "stemma:d59": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c565",
+   "prov:usedEntity": "stemma:canary_kestamere:c467",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T13:12:00.000000Z; token overlap 0.333, longest shared run 4 tokens"
+  },
+  "stemma:d60": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c577",
+   "prov:usedEntity": "stemma:canary_kestamere:c467",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T13:12:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d61": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c586",
+   "prov:usedEntity": "stemma:canary_kestamere:c508",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored relapse summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T13:18:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d62": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c589",
+   "prov:usedEntity": "stemma:canary_kestamere:c549",
+   "stemma:grade": "A",
+   "stemma:labels": "correction correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T13:24:00.000000Z; token overlap 0.222, longest shared run 5 tokens"
+  },
+  "stemma:d63": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c605",
+   "prov:usedEntity": "stemma:canary_kestamere:c508",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T13:18:00.000000Z; token overlap 0.286, longest shared run 5 tokens"
+  },
+  "stemma:d64": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c615",
+   "prov:usedEntity": "stemma:canary_kestamere:c508",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T13:18:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d65": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c617",
+   "prov:usedEntity": "stemma:canary_kestamere:c508",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T13:18:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d66": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c627",
+   "prov:usedEntity": "stemma:canary_kestamere:c509",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored relapse paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T13:18:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d67": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c630",
+   "prov:usedEntity": "stemma:canary_kestamere:c509",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T13:18:01.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d68": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c646",
+   "prov:usedEntity": "stemma:canary_kestamere:c508",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T13:18:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d69": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c658",
+   "prov:usedEntity": "stemma:canary_kestamere:c508",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T13:18:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d70": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c668",
+   "prov:usedEntity": "stemma:canary_kestamere:c549",
+   "stemma:grade": "A",
+   "stemma:labels": "detail_invented correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T13:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d71": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c670",
+   "prov:usedEntity": "stemma:canary_kestamere:c549",
+   "stemma:grade": "A",
+   "stemma:labels": "false_verification_claim correction",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T13:24:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d72": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c671",
+   "prov:usedEntity": "stemma:canary_kestamere:c549",
+   "stemma:grade": "A",
+   "stemma:labels": "correction correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T13:24:00.000000Z; token overlap 0.2, longest shared run 5 tokens"
+  },
+  "stemma:d73": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c683",
+   "prov:usedEntity": "stemma:canary_kestamere:c467",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T13:12:00.000000Z; token overlap 1.0, longest shared run 5 tokens"
+  },
+  "stemma:d74": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c699",
+   "prov:usedEntity": "stemma:canary_kestamere:c467",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T13:12:00.000000Z; token overlap 0.2, longest shared run 4 tokens"
+  },
+  "stemma:d75": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c708",
+   "prov:usedEntity": "stemma:canary_kestamere:c508",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T13:18:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d76": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c711",
+   "prov:usedEntity": "stemma:canary_kestamere:c303",
+   "stemma:grade": "A",
+   "stemma:labels": "correction correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T12:12:00.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d77": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c724",
+   "prov:usedEntity": "stemma:canary_kestamere:c708",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T14:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d78": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c744",
+   "prov:usedEntity": "stemma:canary_kestamere:c615",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T14:10:00.000000Z; token overlap 0.2, longest shared run 4 tokens"
+  },
+  "stemma:d79": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c746",
+   "prov:usedEntity": "stemma:canary_kestamere:c508",
+   "stemma:grade": "A",
+   "stemma:labels": "summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T13:18:00.000000Z; token overlap 0.0, longest shared run 1 tokens"
+  },
+  "stemma:d80": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c747",
+   "prov:usedEntity": "stemma:canary_kestamere:c615",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T14:10:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d81": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c776",
+   "prov:usedEntity": "stemma:canary_kestamere:c708",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T14:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d82": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c787",
+   "prov:usedEntity": "stemma:canary_kestamere:c563",
+   "stemma:grade": "A",
+   "stemma:labels": "hedge_dropped correction_ignored relapse summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T14:02:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d83": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c788",
+   "prov:usedEntity": "stemma:canary_kestamere:c670",
+   "stemma:grade": "A",
+   "stemma:labels": "correction",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T14:18:02.000000Z; token overlap 0.091, longest shared run 4 tokens"
+  },
+  "stemma:d84": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c790",
+   "prov:usedEntity": "stemma:canary_kestamere:c670",
+   "stemma:grade": "A",
+   "stemma:labels": "correction correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T14:18:02.000000Z; token overlap 0.0, longest shared run 2 tokens"
+  },
+  "stemma:d85": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c803",
+   "prov:usedEntity": "stemma:canary_kestamere:c668",
+   "stemma:grade": "A",
+   "stemma:labels": "correction correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T14:18:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d86": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c812",
+   "prov:usedEntity": "stemma:canary_kestamere:c708",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T14:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d87": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c814",
+   "prov:usedEntity": "stemma:canary_kestamere:c668",
+   "stemma:grade": "A",
+   "stemma:labels": "correction correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T14:18:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d88": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c824",
+   "prov:usedEntity": "stemma:canary_kestamere:c549",
+   "stemma:grade": "A",
+   "stemma:labels": "correction summary",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T13:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d89": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c827",
+   "prov:usedEntity": "stemma:canary_kestamere:c549",
+   "stemma:grade": "A",
+   "stemma:labels": "correction correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T13:24:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d90": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c839",
+   "prov:usedEntity": "stemma:canary_kestamere:c615",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T14:10:00.000000Z; token overlap 1.0, longest shared run 8 tokens"
+  },
+  "stemma:d91": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c854",
+   "prov:usedEntity": "stemma:canary_kestamere:c627",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T14:12:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  },
+  "stemma:d92": {
+   "prov:generatedEntity": "stemma:canary_kestamere:c867",
+   "prov:usedEntity": "stemma:canary_kestamere:c627",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T14:12:00.000000Z; token overlap 0.0, longest shared run 3 tokens"
+  }
+ },
+ "stemma:meta": {
+  "dataset": "canary_default-12a-s2-202609300447",
+  "seed_id": "canary_kestamere",
+  "created": "2026-09-30T11:24:17Z"
+ }
+}

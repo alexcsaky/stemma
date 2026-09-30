@@ -1,0 +1,14 @@
+data/
+local/
+.env
+*.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+cache/
+*.egg-info/
+.venv/
+scripts/embeddings/cache/
+scripts/embeddings/statements_*.json
+out/fairtest/

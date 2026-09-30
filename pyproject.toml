@@ -1,0 +1,15 @@
+[project]
+name = "stemma"
+version = "0.1.0"
+description = "Trace how one claim spreads and mutates inside a swarm of LLM agents"
+requires-python = ">=3.11"
+dependencies = ["pyarrow", "duckdb", "pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest", "playwright", "huggingface_hub"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["stemma*"]

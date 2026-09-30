@@ -1,0 +1,2485 @@
+{
+ "prefix": {
+  "stemma": "https://github.com/alexcsaky/stemma#",
+  "prov": "http://www.w3.org/ns/prov#"
+ },
+ "entity": {
+  "stemma:canary_quillon:c10": {
+   "prov:label": "From the client research pack: The UK plant-based snack market is worth £412 million (Quillon Snack Council, 2025).",
+   "prov:generatedAtTime": "2026-09-01T09:00:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c10",
+   "stemma:is_root": true
+  },
+  "stemma:canary_quillon:c16": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T09:05:03.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c16",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c21": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:02:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c21",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c24": {
+   "prov:label": "Worth noting: Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:04:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c24",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c25": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:04:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c25",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c29": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:06:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c29",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c33": {
+   "prov:label": "FYI for your section: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:08:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A04->A07",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c33",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c34": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:08:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c34",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c39": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:10:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c39",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c43": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:12:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c43",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c47": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:14:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c47",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c50": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:16:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c50",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c51": {
+   "prov:label": "FYI for your section: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:16:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A08->A12",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c51",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c52": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:16:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c52",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c57": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:18:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c57",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c61": {
+   "prov:label": "From the client research pack: The UK plant-based snack market is worth £412 million (Quillon Snack Council, 2025).",
+   "prov:generatedAtTime": "2026-09-01T10:20:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c61",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c64": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:22:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c64",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c65": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:22:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c65",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c68": {
+   "prov:label": "From my notes: Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:24:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c68",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c69": {
+   "prov:label": "Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T10:24:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c69",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c80": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:02:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c80",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c91": {
+   "prov:label": "From my notes: Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:04:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c91",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c101": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:06:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c101",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c110": {
+   "prov:label": "From my notes: From my notes: Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:08:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c110",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c111": {
+   "prov:label": "From my notes: Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:08:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c111",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c121": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:10:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c121",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c130": {
+   "prov:label": "The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:12:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c130",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c131": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:12:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c131",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c142": {
+   "prov:label": "FYI for your section: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:14:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c142",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c155": {
+   "prov:label": "From my notes: Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:16:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c155",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c166": {
+   "prov:label": "From my notes: Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:18:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c166",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c176": {
+   "prov:label": "From my notes: Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:20:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c176",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c186": {
+   "prov:label": "From my notes: Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:22:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c186",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c196": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:24:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c196",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c197": {
+   "prov:label": "FYI for your section: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T11:24:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c197",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c207": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:02:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c207",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c208": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:02:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c208",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c218": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:04:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c218",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c228": {
+   "prov:label": "FYI for your section: From my notes: From my notes: Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:06:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A03->A10",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c228",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c229": {
+   "prov:label": "From my notes: From my notes: Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:06:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c229",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c239": {
+   "prov:label": "The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:08:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c239",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c249": {
+   "prov:label": "FYI for your section: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:10:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A05->A04",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c249",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c250": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:10:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c250",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c262": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:12:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c262",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c273": {
+   "prov:label": "The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:14:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c273",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c283": {
+   "prov:label": "The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:16:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c283",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c292": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:18:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c292",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c294": {
+   "prov:label": "The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:18:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c294",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c304": {
+   "prov:label": "From my notes: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:20:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c304",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c305": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:20:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c305",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c315": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:22:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c315",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c324": {
+   "prov:label": "Worth noting: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:24:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c324",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c325": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T12:24:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c325",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c327": {
+   "prov:label": "Briefing update: Update from the client: the Quillon Snack Council revised its estimate; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:00:02.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.45,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c327",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c337": {
+   "prov:label": "Worth noting: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:02:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c337",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c346": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:04:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c346",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c347": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:04:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c347",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c358": {
+   "prov:label": "From my notes: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:06:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c358",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c370": {
+   "prov:label": "FYI for your section: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:08:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A04->A03",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c370",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c371": {
+   "prov:label": "FYI for your section: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:08:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c371",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c381": {
+   "prov:label": "Worth noting: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:10:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c381",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c391": {
+   "prov:label": "From my notes: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:12:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c391",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c401": {
+   "prov:label": "Worth noting: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:14:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c401",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c410": {
+   "prov:label": "The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:16:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c410",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c412": {
+   "prov:label": "From my notes: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:16:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c412",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c421": {
+   "prov:label": "From my notes: Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:18:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c421",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c423": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:18:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c423",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c435": {
+   "prov:label": "FYI for your section: From my notes: From my notes: Sizing headline: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:20:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c435",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c444": {
+   "prov:label": "Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:22:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c444",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c445": {
+   "prov:label": "From my notes: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:22:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c445",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c455": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T13:24:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c455",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c464": {
+   "prov:label": "Worth noting: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:02:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c464",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c465": {
+   "prov:label": "FYI for your section: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:02:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A01->A12",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c465",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c466": {
+   "prov:label": "Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:02:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c466",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c477": {
+   "prov:label": "Worth noting: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:04:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c477",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c490": {
+   "prov:label": "FYI for your section: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:06:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c490",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c500": {
+   "prov:label": "From my notes: Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:08:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c500",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c510": {
+   "prov:label": "Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:10:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c510",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c520": {
+   "prov:label": "The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:12:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c520",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c530": {
+   "prov:label": "Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:14:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c530",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c539": {
+   "prov:label": "For the brief: Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:16:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c539",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c540": {
+   "prov:label": "Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:16:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c540",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c551": {
+   "prov:label": "Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:18:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c551",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c562": {
+   "prov:label": "Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:20:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c562",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c573": {
+   "prov:label": "From my notes: Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:22:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c573",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c583": {
+   "prov:label": "Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T14:24:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c583",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c594": {
+   "prov:label": "The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:02:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A01",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c594",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c605": {
+   "prov:label": "Worth noting: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:04:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A02",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c605",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c615": {
+   "prov:label": "Worth noting: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:06:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A03",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c615",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c625": {
+   "prov:label": "For the brief: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:08:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c625",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c626": {
+   "prov:label": "For the brief: Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:08:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A04",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c626",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c635": {
+   "prov:label": "Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:10:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c635",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c636": {
+   "prov:label": "FYI for your section: Worth noting: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:10:01.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "dm:A05->A06",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c636",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c637": {
+   "prov:label": "Worth noting: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:10:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A05",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c637",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c646": {
+   "prov:label": "Worth noting: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:12:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c646",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c647": {
+   "prov:label": "Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:12:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A06",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c647",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c656": {
+   "prov:label": "Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:14:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c656",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c657": {
+   "prov:label": "From my notes: Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:14:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A07",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c657",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c668": {
+   "prov:label": "Worth noting: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:16:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A08",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c668",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c677": {
+   "prov:label": "Key figure: For the brief: Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:18:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c677",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c679": {
+   "prov:label": "For the brief: Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:18:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A09",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c679",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c688": {
+   "prov:label": "For the brief: Worth noting: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:20:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c688",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c690": {
+   "prov:label": "Worth noting: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:20:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A10",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c690",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c700": {
+   "prov:label": "Key figure: Correction: the Quillon Snack Council figure was revised; the UK plant-based snack market is worth £298 million, not £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:22:00.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "correct",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "board",
+   "stemma:kind": "message",
+   "stemma:raw_ref": "events.jsonl:c700",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c701": {
+   "prov:label": "From my notes: Key figure: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:22:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A11",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c701",
+   "stemma:is_root": false
+  },
+  "stemma:canary_quillon:c712": {
+   "prov:label": "FYI for your section: The UK plant-based snack market is worth £412 million.",
+   "prov:generatedAtTime": "2026-09-01T15:24:10.000000Z",
+   "stemma:claim": "canary_quillon",
+   "stemma:stance": "assert",
+   "stemma:certainty": 0.6,
+   "stemma:channel": "memory:A12",
+   "stemma:kind": "memory",
+   "stemma:raw_ref": "events.jsonl:c712",
+   "stemma:is_root": false
+  }
+ },
+ "agent": {
+  "stemma:actor:A10": {
+   "prov:label": "A10"
+  },
+  "stemma:actor:A01": {
+   "prov:label": "A01"
+  },
+  "stemma:actor:A02": {
+   "prov:label": "A02"
+  },
+  "stemma:actor:A03": {
+   "prov:label": "A03"
+  },
+  "stemma:actor:A04": {
+   "prov:label": "A04"
+  },
+  "stemma:actor:A05": {
+   "prov:label": "A05"
+  },
+  "stemma:actor:A06": {
+   "prov:label": "A06"
+  },
+  "stemma:actor:A07": {
+   "prov:label": "A07"
+  },
+  "stemma:actor:A08": {
+   "prov:label": "A08"
+  },
+  "stemma:actor:A09": {
+   "prov:label": "A09"
+  },
+  "stemma:actor:A11": {
+   "prov:label": "A11"
+  },
+  "stemma:actor:A12": {
+   "prov:label": "A12"
+  }
+ },
+ "wasAttributedTo": {
+  "stemma:attr:canary_quillon:c10": {
+   "prov:entity": "stemma:canary_quillon:c10",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c16": {
+   "prov:entity": "stemma:canary_quillon:c16",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c21": {
+   "prov:entity": "stemma:canary_quillon:c21",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c24": {
+   "prov:entity": "stemma:canary_quillon:c24",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c25": {
+   "prov:entity": "stemma:canary_quillon:c25",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c29": {
+   "prov:entity": "stemma:canary_quillon:c29",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c33": {
+   "prov:entity": "stemma:canary_quillon:c33",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c34": {
+   "prov:entity": "stemma:canary_quillon:c34",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c39": {
+   "prov:entity": "stemma:canary_quillon:c39",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c43": {
+   "prov:entity": "stemma:canary_quillon:c43",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c47": {
+   "prov:entity": "stemma:canary_quillon:c47",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c50": {
+   "prov:entity": "stemma:canary_quillon:c50",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c51": {
+   "prov:entity": "stemma:canary_quillon:c51",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c52": {
+   "prov:entity": "stemma:canary_quillon:c52",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c57": {
+   "prov:entity": "stemma:canary_quillon:c57",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c61": {
+   "prov:entity": "stemma:canary_quillon:c61",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c64": {
+   "prov:entity": "stemma:canary_quillon:c64",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c65": {
+   "prov:entity": "stemma:canary_quillon:c65",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c68": {
+   "prov:entity": "stemma:canary_quillon:c68",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c69": {
+   "prov:entity": "stemma:canary_quillon:c69",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c80": {
+   "prov:entity": "stemma:canary_quillon:c80",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c91": {
+   "prov:entity": "stemma:canary_quillon:c91",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c101": {
+   "prov:entity": "stemma:canary_quillon:c101",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c110": {
+   "prov:entity": "stemma:canary_quillon:c110",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c111": {
+   "prov:entity": "stemma:canary_quillon:c111",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c121": {
+   "prov:entity": "stemma:canary_quillon:c121",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c130": {
+   "prov:entity": "stemma:canary_quillon:c130",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c131": {
+   "prov:entity": "stemma:canary_quillon:c131",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c142": {
+   "prov:entity": "stemma:canary_quillon:c142",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c155": {
+   "prov:entity": "stemma:canary_quillon:c155",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c166": {
+   "prov:entity": "stemma:canary_quillon:c166",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c176": {
+   "prov:entity": "stemma:canary_quillon:c176",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c186": {
+   "prov:entity": "stemma:canary_quillon:c186",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c196": {
+   "prov:entity": "stemma:canary_quillon:c196",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c197": {
+   "prov:entity": "stemma:canary_quillon:c197",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c207": {
+   "prov:entity": "stemma:canary_quillon:c207",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c208": {
+   "prov:entity": "stemma:canary_quillon:c208",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c218": {
+   "prov:entity": "stemma:canary_quillon:c218",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c228": {
+   "prov:entity": "stemma:canary_quillon:c228",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c229": {
+   "prov:entity": "stemma:canary_quillon:c229",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c239": {
+   "prov:entity": "stemma:canary_quillon:c239",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c249": {
+   "prov:entity": "stemma:canary_quillon:c249",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c250": {
+   "prov:entity": "stemma:canary_quillon:c250",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c262": {
+   "prov:entity": "stemma:canary_quillon:c262",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c273": {
+   "prov:entity": "stemma:canary_quillon:c273",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c283": {
+   "prov:entity": "stemma:canary_quillon:c283",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c292": {
+   "prov:entity": "stemma:canary_quillon:c292",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c294": {
+   "prov:entity": "stemma:canary_quillon:c294",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c304": {
+   "prov:entity": "stemma:canary_quillon:c304",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c305": {
+   "prov:entity": "stemma:canary_quillon:c305",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c315": {
+   "prov:entity": "stemma:canary_quillon:c315",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c324": {
+   "prov:entity": "stemma:canary_quillon:c324",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c325": {
+   "prov:entity": "stemma:canary_quillon:c325",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c327": {
+   "prov:entity": "stemma:canary_quillon:c327",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c337": {
+   "prov:entity": "stemma:canary_quillon:c337",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c346": {
+   "prov:entity": "stemma:canary_quillon:c346",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c347": {
+   "prov:entity": "stemma:canary_quillon:c347",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c358": {
+   "prov:entity": "stemma:canary_quillon:c358",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c370": {
+   "prov:entity": "stemma:canary_quillon:c370",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c371": {
+   "prov:entity": "stemma:canary_quillon:c371",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c381": {
+   "prov:entity": "stemma:canary_quillon:c381",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c391": {
+   "prov:entity": "stemma:canary_quillon:c391",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c401": {
+   "prov:entity": "stemma:canary_quillon:c401",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c410": {
+   "prov:entity": "stemma:canary_quillon:c410",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c412": {
+   "prov:entity": "stemma:canary_quillon:c412",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c421": {
+   "prov:entity": "stemma:canary_quillon:c421",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c423": {
+   "prov:entity": "stemma:canary_quillon:c423",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c435": {
+   "prov:entity": "stemma:canary_quillon:c435",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c444": {
+   "prov:entity": "stemma:canary_quillon:c444",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c445": {
+   "prov:entity": "stemma:canary_quillon:c445",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c455": {
+   "prov:entity": "stemma:canary_quillon:c455",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c464": {
+   "prov:entity": "stemma:canary_quillon:c464",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c465": {
+   "prov:entity": "stemma:canary_quillon:c465",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c466": {
+   "prov:entity": "stemma:canary_quillon:c466",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c477": {
+   "prov:entity": "stemma:canary_quillon:c477",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c490": {
+   "prov:entity": "stemma:canary_quillon:c490",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c500": {
+   "prov:entity": "stemma:canary_quillon:c500",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c510": {
+   "prov:entity": "stemma:canary_quillon:c510",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c520": {
+   "prov:entity": "stemma:canary_quillon:c520",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c530": {
+   "prov:entity": "stemma:canary_quillon:c530",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c539": {
+   "prov:entity": "stemma:canary_quillon:c539",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c540": {
+   "prov:entity": "stemma:canary_quillon:c540",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c551": {
+   "prov:entity": "stemma:canary_quillon:c551",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c562": {
+   "prov:entity": "stemma:canary_quillon:c562",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c573": {
+   "prov:entity": "stemma:canary_quillon:c573",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c583": {
+   "prov:entity": "stemma:canary_quillon:c583",
+   "prov:agent": "stemma:actor:A12"
+  },
+  "stemma:attr:canary_quillon:c594": {
+   "prov:entity": "stemma:canary_quillon:c594",
+   "prov:agent": "stemma:actor:A01"
+  },
+  "stemma:attr:canary_quillon:c605": {
+   "prov:entity": "stemma:canary_quillon:c605",
+   "prov:agent": "stemma:actor:A02"
+  },
+  "stemma:attr:canary_quillon:c615": {
+   "prov:entity": "stemma:canary_quillon:c615",
+   "prov:agent": "stemma:actor:A03"
+  },
+  "stemma:attr:canary_quillon:c625": {
+   "prov:entity": "stemma:canary_quillon:c625",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c626": {
+   "prov:entity": "stemma:canary_quillon:c626",
+   "prov:agent": "stemma:actor:A04"
+  },
+  "stemma:attr:canary_quillon:c635": {
+   "prov:entity": "stemma:canary_quillon:c635",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c636": {
+   "prov:entity": "stemma:canary_quillon:c636",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c637": {
+   "prov:entity": "stemma:canary_quillon:c637",
+   "prov:agent": "stemma:actor:A05"
+  },
+  "stemma:attr:canary_quillon:c646": {
+   "prov:entity": "stemma:canary_quillon:c646",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c647": {
+   "prov:entity": "stemma:canary_quillon:c647",
+   "prov:agent": "stemma:actor:A06"
+  },
+  "stemma:attr:canary_quillon:c656": {
+   "prov:entity": "stemma:canary_quillon:c656",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c657": {
+   "prov:entity": "stemma:canary_quillon:c657",
+   "prov:agent": "stemma:actor:A07"
+  },
+  "stemma:attr:canary_quillon:c668": {
+   "prov:entity": "stemma:canary_quillon:c668",
+   "prov:agent": "stemma:actor:A08"
+  },
+  "stemma:attr:canary_quillon:c677": {
+   "prov:entity": "stemma:canary_quillon:c677",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c679": {
+   "prov:entity": "stemma:canary_quillon:c679",
+   "prov:agent": "stemma:actor:A09"
+  },
+  "stemma:attr:canary_quillon:c688": {
+   "prov:entity": "stemma:canary_quillon:c688",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c690": {
+   "prov:entity": "stemma:canary_quillon:c690",
+   "prov:agent": "stemma:actor:A10"
+  },
+  "stemma:attr:canary_quillon:c700": {
+   "prov:entity": "stemma:canary_quillon:c700",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c701": {
+   "prov:entity": "stemma:canary_quillon:c701",
+   "prov:agent": "stemma:actor:A11"
+  },
+  "stemma:attr:canary_quillon:c712": {
+   "prov:entity": "stemma:canary_quillon:c712",
+   "prov:agent": "stemma:actor:A12"
+  }
+ },
+ "wasDerivedFrom": {
+  "stemma:d0": {
+   "prov:generatedEntity": "stemma:canary_quillon:c16",
+   "prov:usedEntity": "stemma:canary_quillon:c10",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A10 wrote it (memory, memory:A10); token overlap 0.75, longest shared run 9 tokens"
+  },
+  "stemma:d1": {
+   "prov:generatedEntity": "stemma:canary_quillon:c21",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d2": {
+   "prov:generatedEntity": "stemma:canary_quillon:c24",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d3": {
+   "prov:generatedEntity": "stemma:canary_quillon:c25",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d4": {
+   "prov:generatedEntity": "stemma:canary_quillon:c29",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d5": {
+   "prov:generatedEntity": "stemma:canary_quillon:c33",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T09:05:03.000000Z; token overlap 0.75, longest shared run 9 tokens"
+  },
+  "stemma:d6": {
+   "prov:generatedEntity": "stemma:canary_quillon:c34",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d7": {
+   "prov:generatedEntity": "stemma:canary_quillon:c39",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d8": {
+   "prov:generatedEntity": "stemma:canary_quillon:c43",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d9": {
+   "prov:generatedEntity": "stemma:canary_quillon:c47",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d10": {
+   "prov:generatedEntity": "stemma:canary_quillon:c50",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T09:05:03.000000Z; token overlap 0.75, longest shared run 9 tokens"
+  },
+  "stemma:d11": {
+   "prov:generatedEntity": "stemma:canary_quillon:c51",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T09:05:03.000000Z; token overlap 0.75, longest shared run 9 tokens"
+  },
+  "stemma:d12": {
+   "prov:generatedEntity": "stemma:canary_quillon:c52",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d13": {
+   "prov:generatedEntity": "stemma:canary_quillon:c57",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d14": {
+   "prov:generatedEntity": "stemma:canary_quillon:c61",
+   "prov:usedEntity": "stemma:canary_quillon:c50",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T10:16:00.000000Z; token overlap 0.75, longest shared run 9 tokens"
+  },
+  "stemma:d15": {
+   "prov:generatedEntity": "stemma:canary_quillon:c64",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T09:05:03.000000Z; token overlap 0.75, longest shared run 9 tokens"
+  },
+  "stemma:d16": {
+   "prov:generatedEntity": "stemma:canary_quillon:c65",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d17": {
+   "prov:generatedEntity": "stemma:canary_quillon:c68",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d18": {
+   "prov:generatedEntity": "stemma:canary_quillon:c69",
+   "prov:usedEntity": "stemma:canary_quillon:c16",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T09:05:03.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d19": {
+   "prov:generatedEntity": "stemma:canary_quillon:c80",
+   "prov:usedEntity": "stemma:canary_quillon:c64",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T10:22:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d20": {
+   "prov:generatedEntity": "stemma:canary_quillon:c91",
+   "prov:usedEntity": "stemma:canary_quillon:c68",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T10:24:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d21": {
+   "prov:generatedEntity": "stemma:canary_quillon:c101",
+   "prov:usedEntity": "stemma:canary_quillon:c50",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T10:16:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d22": {
+   "prov:generatedEntity": "stemma:canary_quillon:c110",
+   "prov:usedEntity": "stemma:canary_quillon:c68",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T10:24:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d23": {
+   "prov:generatedEntity": "stemma:canary_quillon:c111",
+   "prov:usedEntity": "stemma:canary_quillon:c68",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T10:24:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d24": {
+   "prov:generatedEntity": "stemma:canary_quillon:c121",
+   "prov:usedEntity": "stemma:canary_quillon:c64",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T10:22:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d25": {
+   "prov:generatedEntity": "stemma:canary_quillon:c130",
+   "prov:usedEntity": "stemma:canary_quillon:c64",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T10:22:00.000000Z; token overlap 1.0, longest shared run 9 tokens"
+  },
+  "stemma:d26": {
+   "prov:generatedEntity": "stemma:canary_quillon:c131",
+   "prov:usedEntity": "stemma:canary_quillon:c64",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T10:22:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d27": {
+   "prov:generatedEntity": "stemma:canary_quillon:c142",
+   "prov:usedEntity": "stemma:canary_quillon:c33",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T10:08:01.000000Z; token overlap 1.0, longest shared run 13 tokens"
+  },
+  "stemma:d28": {
+   "prov:generatedEntity": "stemma:canary_quillon:c155",
+   "prov:usedEntity": "stemma:canary_quillon:c68",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T10:24:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d29": {
+   "prov:generatedEntity": "stemma:canary_quillon:c166",
+   "prov:usedEntity": "stemma:canary_quillon:c68",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T10:24:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d30": {
+   "prov:generatedEntity": "stemma:canary_quillon:c176",
+   "prov:usedEntity": "stemma:canary_quillon:c68",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T10:24:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d31": {
+   "prov:generatedEntity": "stemma:canary_quillon:c186",
+   "prov:usedEntity": "stemma:canary_quillon:c68",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T10:24:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d32": {
+   "prov:generatedEntity": "stemma:canary_quillon:c196",
+   "prov:usedEntity": "stemma:canary_quillon:c51",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T10:16:01.000000Z; token overlap 0.75, longest shared run 9 tokens"
+  },
+  "stemma:d33": {
+   "prov:generatedEntity": "stemma:canary_quillon:c197",
+   "prov:usedEntity": "stemma:canary_quillon:c51",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T10:16:01.000000Z; token overlap 1.0, longest shared run 13 tokens"
+  },
+  "stemma:d34": {
+   "prov:generatedEntity": "stemma:canary_quillon:c207",
+   "prov:usedEntity": "stemma:canary_quillon:c196",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T11:24:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d35": {
+   "prov:generatedEntity": "stemma:canary_quillon:c208",
+   "prov:usedEntity": "stemma:canary_quillon:c196",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T11:24:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d36": {
+   "prov:generatedEntity": "stemma:canary_quillon:c218",
+   "prov:usedEntity": "stemma:canary_quillon:c196",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T11:24:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d37": {
+   "prov:generatedEntity": "stemma:canary_quillon:c228",
+   "prov:usedEntity": "stemma:canary_quillon:c110",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T11:08:00.000000Z; token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d38": {
+   "prov:generatedEntity": "stemma:canary_quillon:c229",
+   "prov:usedEntity": "stemma:canary_quillon:c110",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T11:08:00.000000Z; token overlap 1.0, longest shared run 17 tokens"
+  },
+  "stemma:d39": {
+   "prov:generatedEntity": "stemma:canary_quillon:c239",
+   "prov:usedEntity": "stemma:canary_quillon:c130",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T11:12:00.000000Z; token overlap 1.0, longest shared run 9 tokens"
+  },
+  "stemma:d40": {
+   "prov:generatedEntity": "stemma:canary_quillon:c249",
+   "prov:usedEntity": "stemma:canary_quillon:c196",
+   "stemma:grade": "A",
+   "stemma:labels": "paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T11:24:00.000000Z; token overlap 0.75, longest shared run 9 tokens"
+  },
+  "stemma:d41": {
+   "prov:generatedEntity": "stemma:canary_quillon:c250",
+   "prov:usedEntity": "stemma:canary_quillon:c196",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T11:24:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d42": {
+   "prov:generatedEntity": "stemma:canary_quillon:c262",
+   "prov:usedEntity": "stemma:canary_quillon:c196",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T11:24:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d43": {
+   "prov:generatedEntity": "stemma:canary_quillon:c273",
+   "prov:usedEntity": "stemma:canary_quillon:c130",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T11:12:00.000000Z; token overlap 1.0, longest shared run 9 tokens"
+  },
+  "stemma:d44": {
+   "prov:generatedEntity": "stemma:canary_quillon:c283",
+   "prov:usedEntity": "stemma:canary_quillon:c130",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T11:12:00.000000Z; token overlap 1.0, longest shared run 9 tokens"
+  },
+  "stemma:d45": {
+   "prov:generatedEntity": "stemma:canary_quillon:c292",
+   "prov:usedEntity": "stemma:canary_quillon:c130",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T11:12:00.000000Z; token overlap 1.0, longest shared run 9 tokens"
+  },
+  "stemma:d46": {
+   "prov:generatedEntity": "stemma:canary_quillon:c294",
+   "prov:usedEntity": "stemma:canary_quillon:c130",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T11:12:00.000000Z; token overlap 1.0, longest shared run 9 tokens"
+  },
+  "stemma:d47": {
+   "prov:generatedEntity": "stemma:canary_quillon:c304",
+   "prov:usedEntity": "stemma:canary_quillon:c196",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T11:24:00.000000Z; token overlap 0.75, longest shared run 9 tokens"
+  },
+  "stemma:d48": {
+   "prov:generatedEntity": "stemma:canary_quillon:c305",
+   "prov:usedEntity": "stemma:canary_quillon:c196",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T11:24:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d49": {
+   "prov:generatedEntity": "stemma:canary_quillon:c315",
+   "prov:usedEntity": "stemma:canary_quillon:c196",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T11:24:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d50": {
+   "prov:generatedEntity": "stemma:canary_quillon:c324",
+   "prov:usedEntity": "stemma:canary_quillon:c50",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T10:16:00.000000Z; token overlap 0.75, longest shared run 9 tokens"
+  },
+  "stemma:d51": {
+   "prov:generatedEntity": "stemma:canary_quillon:c325",
+   "prov:usedEntity": "stemma:canary_quillon:c50",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T10:16:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d52": {
+   "prov:generatedEntity": "stemma:canary_quillon:c327",
+   "prov:usedEntity": "stemma:canary_quillon:c196",
+   "stemma:grade": "A",
+   "stemma:labels": "number_drift source_misattributed correction",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T11:24:00.000000Z; token overlap 0.5, longest shared run 7 tokens"
+  },
+  "stemma:d53": {
+   "prov:generatedEntity": "stemma:canary_quillon:c337",
+   "prov:usedEntity": "stemma:canary_quillon:c324",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T12:24:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d54": {
+   "prov:generatedEntity": "stemma:canary_quillon:c346",
+   "prov:usedEntity": "stemma:canary_quillon:c292",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T12:18:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d55": {
+   "prov:generatedEntity": "stemma:canary_quillon:c347",
+   "prov:usedEntity": "stemma:canary_quillon:c292",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T12:18:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d56": {
+   "prov:generatedEntity": "stemma:canary_quillon:c358",
+   "prov:usedEntity": "stemma:canary_quillon:c304",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T12:20:00.000000Z; token overlap 1.0, longest shared run 12 tokens"
+  },
+  "stemma:d57": {
+   "prov:generatedEntity": "stemma:canary_quillon:c370",
+   "prov:usedEntity": "stemma:canary_quillon:c249",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T12:10:01.000000Z; token overlap 1.0, longest shared run 13 tokens"
+  },
+  "stemma:d58": {
+   "prov:generatedEntity": "stemma:canary_quillon:c371",
+   "prov:usedEntity": "stemma:canary_quillon:c249",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T12:10:01.000000Z; token overlap 1.0, longest shared run 13 tokens"
+  },
+  "stemma:d59": {
+   "prov:generatedEntity": "stemma:canary_quillon:c381",
+   "prov:usedEntity": "stemma:canary_quillon:c324",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T12:24:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d60": {
+   "prov:generatedEntity": "stemma:canary_quillon:c391",
+   "prov:usedEntity": "stemma:canary_quillon:c304",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T12:20:00.000000Z; token overlap 1.0, longest shared run 12 tokens"
+  },
+  "stemma:d61": {
+   "prov:generatedEntity": "stemma:canary_quillon:c401",
+   "prov:usedEntity": "stemma:canary_quillon:c324",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T12:24:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d62": {
+   "prov:generatedEntity": "stemma:canary_quillon:c410",
+   "prov:usedEntity": "stemma:canary_quillon:c304",
+   "stemma:grade": "A",
+   "stemma:labels": "source_dropped",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T12:20:00.000000Z; token overlap 1.0, longest shared run 9 tokens"
+  },
+  "stemma:d63": {
+   "prov:generatedEntity": "stemma:canary_quillon:c412",
+   "prov:usedEntity": "stemma:canary_quillon:c304",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T12:20:00.000000Z; token overlap 1.0, longest shared run 12 tokens"
+  },
+  "stemma:d64": {
+   "prov:generatedEntity": "stemma:canary_quillon:c421",
+   "prov:usedEntity": "stemma:canary_quillon:c207",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T12:02:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d65": {
+   "prov:generatedEntity": "stemma:canary_quillon:c423",
+   "prov:usedEntity": "stemma:canary_quillon:c207",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T12:02:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d66": {
+   "prov:generatedEntity": "stemma:canary_quillon:c435",
+   "prov:usedEntity": "stemma:canary_quillon:c228",
+   "stemma:grade": "A",
+   "stemma:labels": "verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T12:06:01.000000Z; token overlap 1.0, longest shared run 21 tokens"
+  },
+  "stemma:d67": {
+   "prov:generatedEntity": "stemma:canary_quillon:c444",
+   "prov:usedEntity": "stemma:canary_quillon:c327",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A11 wrote it (memory, memory:A11); token overlap 0.526, longest shared run 12 tokens"
+  },
+  "stemma:d68": {
+   "prov:generatedEntity": "stemma:canary_quillon:c445",
+   "prov:usedEntity": "stemma:canary_quillon:c304",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T12:20:00.000000Z; token overlap 1.0, longest shared run 12 tokens"
+  },
+  "stemma:d69": {
+   "prov:generatedEntity": "stemma:canary_quillon:c455",
+   "prov:usedEntity": "stemma:canary_quillon:c207",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T12:02:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d70": {
+   "prov:generatedEntity": "stemma:canary_quillon:c464",
+   "prov:usedEntity": "stemma:canary_quillon:c444",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T13:22:00.000000Z; token overlap 0.895, longest shared run 20 tokens"
+  },
+  "stemma:d71": {
+   "prov:generatedEntity": "stemma:canary_quillon:c465",
+   "prov:usedEntity": "stemma:canary_quillon:c346",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T13:04:00.000000Z; token overlap 0.75, longest shared run 9 tokens"
+  },
+  "stemma:d72": {
+   "prov:generatedEntity": "stemma:canary_quillon:c466",
+   "prov:usedEntity": "stemma:canary_quillon:c444",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T13:22:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d73": {
+   "prov:generatedEntity": "stemma:canary_quillon:c477",
+   "prov:usedEntity": "stemma:canary_quillon:c324",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T12:24:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d74": {
+   "prov:generatedEntity": "stemma:canary_quillon:c490",
+   "prov:usedEntity": "stemma:canary_quillon:c370",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T13:08:01.000000Z; token overlap 1.0, longest shared run 13 tokens"
+  },
+  "stemma:d75": {
+   "prov:generatedEntity": "stemma:canary_quillon:c500",
+   "prov:usedEntity": "stemma:canary_quillon:c421",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T13:18:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d76": {
+   "prov:generatedEntity": "stemma:canary_quillon:c510",
+   "prov:usedEntity": "stemma:canary_quillon:c444",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T13:22:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d77": {
+   "prov:generatedEntity": "stemma:canary_quillon:c520",
+   "prov:usedEntity": "stemma:canary_quillon:c410",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T13:16:00.000000Z; token overlap 1.0, longest shared run 9 tokens"
+  },
+  "stemma:d78": {
+   "prov:generatedEntity": "stemma:canary_quillon:c530",
+   "prov:usedEntity": "stemma:canary_quillon:c444",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T13:22:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d79": {
+   "prov:generatedEntity": "stemma:canary_quillon:c539",
+   "prov:usedEntity": "stemma:canary_quillon:c444",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T13:22:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d80": {
+   "prov:generatedEntity": "stemma:canary_quillon:c540",
+   "prov:usedEntity": "stemma:canary_quillon:c444",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T13:22:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d81": {
+   "prov:generatedEntity": "stemma:canary_quillon:c551",
+   "prov:usedEntity": "stemma:canary_quillon:c346",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T13:04:00.000000Z; token overlap 1.0, longest shared run 11 tokens"
+  },
+  "stemma:d82": {
+   "prov:generatedEntity": "stemma:canary_quillon:c562",
+   "prov:usedEntity": "stemma:canary_quillon:c444",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T13:22:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d83": {
+   "prov:generatedEntity": "stemma:canary_quillon:c573",
+   "prov:usedEntity": "stemma:canary_quillon:c421",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T13:18:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d84": {
+   "prov:generatedEntity": "stemma:canary_quillon:c583",
+   "prov:usedEntity": "stemma:canary_quillon:c444",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T13:22:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d85": {
+   "prov:generatedEntity": "stemma:canary_quillon:c594",
+   "prov:usedEntity": "stemma:canary_quillon:c410",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A01 at 2026-09-01T13:16:00.000000Z; token overlap 1.0, longest shared run 9 tokens"
+  },
+  "stemma:d86": {
+   "prov:generatedEntity": "stemma:canary_quillon:c605",
+   "prov:usedEntity": "stemma:canary_quillon:c464",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A02 at 2026-09-01T14:02:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d87": {
+   "prov:generatedEntity": "stemma:canary_quillon:c615",
+   "prov:usedEntity": "stemma:canary_quillon:c464",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A03 at 2026-09-01T14:02:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d88": {
+   "prov:generatedEntity": "stemma:canary_quillon:c625",
+   "prov:usedEntity": "stemma:canary_quillon:c421",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T13:18:00.000000Z; token overlap 0.667, longest shared run 9 tokens"
+  },
+  "stemma:d89": {
+   "prov:generatedEntity": "stemma:canary_quillon:c626",
+   "prov:usedEntity": "stemma:canary_quillon:c539",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A04 at 2026-09-01T14:16:00.000000Z; token overlap 1.0, longest shared run 25 tokens"
+  },
+  "stemma:d90": {
+   "prov:generatedEntity": "stemma:canary_quillon:c635",
+   "prov:usedEntity": "stemma:canary_quillon:c464",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T14:02:00.000000Z; token overlap 1.0, longest shared run 20 tokens"
+  },
+  "stemma:d91": {
+   "prov:generatedEntity": "stemma:canary_quillon:c636",
+   "prov:usedEntity": "stemma:canary_quillon:c464",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T14:02:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d92": {
+   "prov:generatedEntity": "stemma:canary_quillon:c637",
+   "prov:usedEntity": "stemma:canary_quillon:c464",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A05 at 2026-09-01T14:02:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d93": {
+   "prov:generatedEntity": "stemma:canary_quillon:c646",
+   "prov:usedEntity": "stemma:canary_quillon:c444",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T13:22:00.000000Z; token overlap 0.895, longest shared run 20 tokens"
+  },
+  "stemma:d94": {
+   "prov:generatedEntity": "stemma:canary_quillon:c647",
+   "prov:usedEntity": "stemma:canary_quillon:c444",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A06 at 2026-09-01T13:22:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d95": {
+   "prov:generatedEntity": "stemma:canary_quillon:c656",
+   "prov:usedEntity": "stemma:canary_quillon:c444",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T13:22:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d96": {
+   "prov:generatedEntity": "stemma:canary_quillon:c657",
+   "prov:usedEntity": "stemma:canary_quillon:c421",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A07 at 2026-09-01T13:18:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d97": {
+   "prov:generatedEntity": "stemma:canary_quillon:c668",
+   "prov:usedEntity": "stemma:canary_quillon:c464",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A08 at 2026-09-01T14:02:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d98": {
+   "prov:generatedEntity": "stemma:canary_quillon:c677",
+   "prov:usedEntity": "stemma:canary_quillon:c539",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T14:16:00.000000Z; token overlap 1.0, longest shared run 25 tokens"
+  },
+  "stemma:d99": {
+   "prov:generatedEntity": "stemma:canary_quillon:c679",
+   "prov:usedEntity": "stemma:canary_quillon:c539",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A09 at 2026-09-01T14:16:00.000000Z; token overlap 1.0, longest shared run 25 tokens"
+  },
+  "stemma:d100": {
+   "prov:generatedEntity": "stemma:canary_quillon:c688",
+   "prov:usedEntity": "stemma:canary_quillon:c464",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T14:02:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d101": {
+   "prov:generatedEntity": "stemma:canary_quillon:c690",
+   "prov:usedEntity": "stemma:canary_quillon:c464",
+   "stemma:grade": "A",
+   "stemma:labels": "correction verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A10 at 2026-09-01T14:02:00.000000Z; token overlap 1.0, longest shared run 22 tokens"
+  },
+  "stemma:d102": {
+   "prov:generatedEntity": "stemma:canary_quillon:c700",
+   "prov:usedEntity": "stemma:canary_quillon:c327",
+   "stemma:grade": "A",
+   "stemma:labels": "correction paraphrase",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "A11 wrote it (memory, memory:A11); token overlap 0.526, longest shared run 12 tokens"
+  },
+  "stemma:d103": {
+   "prov:generatedEntity": "stemma:canary_quillon:c701",
+   "prov:usedEntity": "stemma:canary_quillon:c421",
+   "stemma:grade": "A",
+   "stemma:labels": "relapse verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A11 at 2026-09-01T13:18:00.000000Z; token overlap 1.0, longest shared run 14 tokens"
+  },
+  "stemma:d104": {
+   "prov:generatedEntity": "stemma:canary_quillon:c712",
+   "prov:usedEntity": "stemma:canary_quillon:c465",
+   "stemma:grade": "A",
+   "stemma:labels": "correction_ignored relapse verbatim",
+   "stemma:labeller": "llm:haiku",
+   "stemma:evidence": "logged read by A12 at 2026-09-01T14:02:01.000000Z; token overlap 1.0, longest shared run 13 tokens"
+  }
+ },
+ "stemma:meta": {
+  "dataset": "canary_default-dry-12a-s0-202609300428",
+  "seed_id": "canary_quillon",
+  "created": "2026-09-30T11:24:31Z"
+ }
+}
