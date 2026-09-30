@@ -71,3 +71,12 @@ For Saturday, in order:
 ## Marker expansion (30 Sep 2026)
 
 `markers.marker_expansion(mentions, events)` returns events that carry a rare detail already present in a trace's mentions but are not mentions themselves. Rarity is measured over the whole log (a marker must be rare in all events, not in the trace), and small whole numbers such as "93" are ignored because they are weak evidence of copying. Checked against the raw public API for 10 and 11 Jun 2025 (713 events): with the o3 ledger as input it adds 28 events. The five carrying the fake hash are genuine follow-ups (Sonnet searching for "the backup CSV with the hash a7f2c8d9", o3's status checks); most of the rest come from the shared Etherpad name `rsvp-blast-email-draft`, which is a real document, not an invented detail, so they are related but not part of the claim. Two changes were made while checking (and so are tuned on this case): no cap on how many events a marker may appear in (the hash is in 25 of 713, and was being dropped), and quoted phrases under three words are ignored. Not yet wired into `trace`.
+
+## What the causal test means for this design (30 Sep 2026)
+
+Re-running agents' turns (Q4 note, "Causal test results") showed that most claims are overdetermined: 83% of the same-claim items an author had read could each produce the claim on their own. So the output should not be "the parent" but **the set of plausible sources with a probability for each**, plus how many of them are independent (see section 4). Concretely:
+
+- Report every exposed same-claim item as a candidate source, ranked, with probabilities that sum to one across the candidates and the "own earlier belief" and "independent origin" options (section 3).
+- Show "effective number of independent sources" per mention: several candidates that all descend from one origin count as one.
+- Evaluate with the lenient key (any plausible source) and the causal sets, not with a single-parent key.
+- Stemma's `edges` already keep scored `alternatives`; the change is to surface them in reports and answers instead of collapsing to the top one.
