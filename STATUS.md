@@ -26,4 +26,4 @@ Updated: see git log. Times are PT (29/30 Sep 2026).
 - factwash: not installed (blocked by classifier).
 
 ## Costs
-- LLM via plan (claude -p): 3,691 calls, 7.2M input / 1.3M output tokens, notional $24.62 (plan, not API) at 23:54. API spend: $0.
+- LLM via plan (claude -p): 6,414 calls, 12.6M input / 2.1M output tokens, notional $41.84 (plan, not API) at 04:50. API spend: $0.

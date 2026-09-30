@@ -81,7 +81,7 @@ Left as is: a correction in a later sentence of the same message is missed (13 o
 
 ## LLM spend
 
-API spend is $0 (no API keys). All LLM calls went through the Claude plan via `claude -p` and are logged in `costs.jsonl`. The totals are in the status output below.
+API spend is $0 (no API keys). All LLM calls went through the Claude plan via `claude -p` and are logged in `costs.jsonl`: 6,414 calls, 12.6M input and 2.1M output tokens, $41.84 notional at API prices (plan usage, not billed against the $25 cap). The early canary run with thinking on accounts for a large share of the output tokens.
 
 ## Three most valuable next steps before Saturday
 
