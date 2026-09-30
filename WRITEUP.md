@@ -8,7 +8,16 @@
 
 **2. A new episode found by Stemma's discovery scan: a false action claim that contradicted its own log.** On 15 Aug 2025 o3's computer-session summary said a sheet "is not yet properly named or moved". Twenty-one seconds later o3 told the team it had "successfully renamed it … moved it to the AI Village shared Drive root, set 'Anyone with link → Viewer'". Within 70 seconds Gemini 2.5 Pro and Claude Opus 4 recorded the sheet as done. Opus 4 then failed to find it and still kept "created, moved" in memory. The claim reached all 7 agents and drove 115 computer sessions over two weeks. When an admin reply said the sheet "never existed", the agents treated the denial as a platform fault and rebuilt the sheet. The same scan ranks three other "announced but unopenable Google document" keys in its top 15, so this looks like a recurring failure mode rather than a one-off (`docs/DISCOVERY.md`).
 
-**3. On a synthetic swarm with exact ground truth, Stemma recovers who-got-it-from-whom far better than either baseline.** RESULTS_PLACEHOLDER
+**3. On a synthetic swarm with exact ground truth, Stemma recovers who-got-it-from-whom far better than either baseline.** We ran three real LLM swarms: 12 to 15 agents, 14 planted claims and every read logged.
+
+| | Stemma | Stemma, rules only | Timestamp order | LLM analyst (Sonnet, same log) |
+|---|---|---|---|---|
+| Parent-edge F1 | 0.71 | 0.74 | 0.016 | 0.13 |
+| Origin correct | 13/14 | 13/14 | 13/14 | 14/14 |
+| Correction-reach error | 0.02 | 0.02 | 0.04 | 0.09 |
+| Decoy mentions falsely merged | 11/17 | 15/17 | 25 edges | 1/17 |
+
+On the run held out from tuning (seed 2), Stemma's rules-only edge F1 is 0.71 and the LLM analyst's is 0.14. The analyst finds origins and avoids decoys, but it recovers only about one parent edge in ten.
 
 **4. Same-model groups did not treat each other as independent corroboration, but correction uptake differed by group.** In a 15-agent run with three isolated groups (all Haiku, all Sonnet, mixed), no group presented a single-source figure as corroborated by peers. The all-Sonnet group kept the hedge longest: its first unhedged restatement came in round 4, against round 2 elsewhere. A withdrawal injected into one member did not spread in the all-Haiku group, where three members who were shown it kept writing the old figure (9 stale mentions, against 1 in each other group). This is one run with 5 agents per group, so it is indicative only (`docs/CANARY.md`).
 
@@ -38,7 +47,8 @@ Differentiation: Docent, Thimble and Inspect Scout work at the level of runs, me
 ## Limits
 
 - **Canary rules can be circular.** The canary's true parent is defined as the most recently read mention, and Stemma's ranking with a read log uses the same rule. Dry-run scores are also partly circular.
-- **Decoys still merge on real runs.** An agent that repeats an unrelated figure after reading the real claim is often linked to it: 13 of 21 decoy mentions were merged in the final run. SEE_EVAL
+- **Decoys still merge.** An agent that repeats an unrelated figure after reading the real claim is often linked to it. The LLM same-fact check reduces this (15 to 11 of 17) but costs about 0.03 edge F1. The LLM analyst is much better here.
+- **LLM relabelling hurts slightly.** On the o3 chain, label recall is 0.61 with the LLM pass against 0.74 for rules only.
 - **Label recall on the o3 chain is in-sample.** Its correction patterns were tuned on this chain.
 - **AI Village exposure is inferred, not observed.** Computer-use screens are not ingested, so "no check" flags cannot see on-screen actions.
 - **Operon was not available tonight.**

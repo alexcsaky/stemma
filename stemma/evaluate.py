@@ -274,6 +274,9 @@ def eval_cmd(args) -> int:
     o3 = led_dir / "aivillage__o3_list.jsonl"
     if o3.exists():
         real["o3_list"] = eval_o3(o3)
+        tmp = ROOT / "out" / "ledgers_rules_only" / "aivillage__o3_list.jsonl"
+        trace("aivillage", "o3_list", use_llm=False, quiet=True, out=tmp)
+        real["o3_list_rules_only"] = eval_o3(tmp)
     wiki_expected = {"wiki__wiki_precision_HUN_9_91": {"revisions": 115, "names": 72, "pages": 67}}
     for stem, exp in wiki_expected.items():
         p = led_dir / f"{stem}.jsonl"
@@ -290,6 +293,8 @@ def eval_cmd(args) -> int:
                   f"{', '.join(p['labels_matched'] or []) if p['labels_matched'] is not None else '-'} |")
         if r["note"]:
             print(f"note: {r['note']}")
+        ro = real["o3_list_rules_only"]
+        print(f"o3_list, rules only (no LLM relabelling): hop recall {ro['hop_recall']}; label recall {ro['label_recall']}")
     for k, v in real.items():
         if k.startswith("wiki"):
             print(f"{k}: verified counts {v['expected']}; Stemma mentions {v['got']}")

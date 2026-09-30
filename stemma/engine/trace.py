@@ -75,6 +75,11 @@ def _checks(mentions: list[dict], events: list[dict], edges_by_child: dict[str, 
         e = edges_by_child.get(m["mention_id"])
         since = mby[e["parent_mention"]]["ts"] if e else "0000"
         tools = [t for t in tools_by_actor.get(m["actor"], []) if since < t["ts"] < m["ts"]]
+        if not tools_by_actor:
+            out.append({"type": "check", "mention_id": m["mention_id"], "check_type": "verification_claim_uncheckable",
+                        "detail": f"{m['actor']} states '{m['span_text'][:140]}'; this dataset has no tool log, "
+                                  "so whether a check happened cannot be seen"})
+            continue
         if tools:
             out.append({"type": "check", "mention_id": m["mention_id"], "check_type": "tool_check",
                         "detail": f"{len(tools)} tool event(s) by {m['actor']} between exposure and assertion, e.g. "
