@@ -74,6 +74,8 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
         for p in ms[:i]:
             if p["ts"] >= m["ts"] or (veto and (m["mention_id"], p["mention_id"]) in veto):
                 continue
+            if m.get("lineage", "main") != p.get("lineage", "main"):
+                continue
             level, why = expo.level(m["actor"], m["ts"], p["event_id"], cited=cited, child_channel=m["channel"])
             run = tu.longest_common_run(p["span_text"], m["span_text"])
             ov = tu.overlap(p["span_text"], m["span_text"])
@@ -188,3 +190,49 @@ def llm_identity_veto(edges: list[dict], mentions: dict[str, dict], model: str =
             if r.get("same") is False:
                 veto.add((e["child_mention"], e["parent_mention"]))
     return veto
+
+
+LINEAGE_PROMPT = """REFERENCE (the claim being traced): {ref}
+
+For each numbered sentence below, decide whether its figure {figs} refers to the SAME THING as in the
+REFERENCE (same quantity of the same thing, even if reworded, hedged, disputed, corrected or credited to another
+source) or to an UNRELATED thing that happens to share the figure. Reply with JSON: a list of
+{{"id": <id>, "same": true|false}}.
+
+{items}"""
+
+
+def assign_lineages(mentions: list[dict], model: str = "haiku", batch: int = 10) -> int:
+    """LLM confirmation at the mention level (the brief's 'LLM confirmation for fuzzy variants'): mentions whose
+    figure context shares nothing with the earliest mention's are checked; those judged unrelated get lineage
+    'other' and can only link among themselves. Returns the number moved to 'other'."""
+    from stemma.llm import LLMError, complete
+
+    ms = sorted(mentions, key=lambda m: m["ts"])
+    for m in ms:
+        m["lineage"] = "main"
+    if len(ms) < 3:
+        return 0
+    ref = ms[0]
+    ref_ctx = number_context(ref["span_text"], ref["unit_values"].get("numbers", []))
+    figs = ", ".join(ref["unit_values"].get("numbers", [])) or "the figure"
+    todo = [m for m in ms[1:] if m["stance"] != "correct" and m["unit_values"].get("numbers")
+            and _jac(ref_ctx, number_context(m["span_text"], m["unit_values"].get("numbers", []))) == 0.0]
+    moved = 0
+    for i in range(0, len(todo), batch):
+        b = todo[i : i + batch]
+        items = "\n".join(f"{k}. {m['span_text'][:300]}" for k, m in enumerate(b))
+        try:
+            res = complete(LINEAGE_PROMPT.format(ref=ref["span_text"][:400], figs=figs, items=items), model=model,
+                           purpose="lineage-check")
+        except LLMError:
+            continue
+        for r in res if isinstance(res, list) else []:
+            try:
+                m = b[int(r["id"])]
+            except (KeyError, ValueError, IndexError, TypeError):
+                continue
+            if r.get("same") is False:
+                m["lineage"] = "other"
+                moved += 1
+    return moved

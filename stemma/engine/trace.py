@@ -151,6 +151,11 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
     # canary memories are one deliberate write per round, not continuous rewrites: no snapshot diffing
     mentions = find_mentions(events, seed, dedupe_memory=fam != "canary")
     expo = Exposure(events, fam)
+    n_other = 0
+    if use_llm and seed.extra.get("lineage_check", fam == "canary"):
+        from stemma.engine.parents import assign_lineages
+
+        n_other = assign_lineages(mentions)
     edges = infer_parents(mentions, by_id, expo)
     n_veto = 0
     if use_llm and edges:
@@ -205,6 +210,7 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
             f"{len(mentions)} mentions from {len(events)} events; {sum(m['is_root'] for m in mentions)} roots (independent origins)",
             f"{grades.get('D', 0)} edges with no known exposure path (grade D)",
             f"labels: {n_llm} of {len(edges)} edges refined by LLM; rest rule-based",
+            f"{n_other} mention(s) judged by the LLM to use the figure for an unrelated thing (separate lineage)",
             f"{n_veto} candidate edge(s) vetoed by the LLM same-fact check (figure used for a different fact)",
         ],
     }
