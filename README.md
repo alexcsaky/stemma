@@ -17,7 +17,7 @@ Built for the AI Village x Grove Research "AI Swarm Dynamics Hackathon" (3 and 4
 ## Quickstart
 
 ```bash
-pip install pyarrow duckdb pyyaml pytest playwright huggingface_hub
+pip install -e ".[dev]"   # or: pip install pyarrow duckdb pyyaml pytest playwright huggingface_hub
 python -m stemma --help
 
 # data (AI Village is a gated Hugging Face dataset; you need access and HF_TOKEN)

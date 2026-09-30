@@ -63,6 +63,8 @@ def build_parser() -> argparse.ArgumentParser:
     dc.add_argument("--llm", action="store_true", help="judge the top 30 with claude -p (haiku), cached")
     dc.add_argument("--events", nargs="*", default=None, help="event parquet files (default: aivillage_scan_*)")
     dc.add_argument("--min-agents", type=int, default=3)
+    va = sub.add_parser("validate", help="check a swarm folder against the default (Hugging Face AI Village) layout")
+    va.add_argument("folder")
     return p
 
 
@@ -75,6 +77,7 @@ COMMANDS = {
     "status": ("stemma.status", "status_cmd"),
     "discover": ("stemma.discover", "discover_cmd"),
     "export": ("stemma.export", "export_cmd"),
+    "validate": ("stemma.validate", "validate_cmd"),
 }
 
 
