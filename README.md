@@ -14,6 +14,16 @@ Design principle: a deterministic spine with an LLM only at the edges. Mentions 
 
 Built for the AI Village x Grove Research "AI Swarm Dynamics Hackathon" (3 and 4 Oct 2026).
 
+## Status (30 Sep 2026)
+
+What it is: a working prototype that traces a named claim through AI Village logs, collusion.wiki and a test swarm with exact ground truth, and writes an offline report per claim. Other swarms load through the Hugging Face AI Village layout (`stemma convert` for flat logs, `stemma validate` to check a folder).
+
+What it is not, yet:
+- **Not proven better than asking a strong LLM.** In a blind test against Claude Opus sessions given the same logs, Stemma was ahead on strict parent accuracy and on look-alike decoys, and behind at naming plausible sources when the claims' distinctive names were hidden (`WRITEUP.md`, finding 3). It is much cheaper and fully reproducible.
+- **Weak on reworded claims.** Mentions are found by names, numbers and phrases; an optional LLM judge adds reworded references (`python -m stemma.fairtest.answer <pack> --expand`).
+- **One parent per mention is often the wrong question.** Re-running agents' turns showed most claims had several sufficient sources (`docs/design/Q4_FAIR_TEST.md`).
+- **You name the claim.** The discovery scan that proposes claims is rough.
+
 ## Quickstart
 
 ```bash
