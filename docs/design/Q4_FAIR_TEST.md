@@ -104,7 +104,15 @@ Masked pack of run `default-12a-s2`, rules-only Stemma, 4 claims: 265 correct li
 
 So the biggest lever is **parent choice among true mentions** (Q3: link probabilities, distinctive-detail markers), then spurious mentions.
 
-Tried and rejected for now: confirming each found mention with an LLM judge before parents are inferred (`stemma/fairtest/judge.py`, `python -m stemma.fairtest.answer <pack> --judge`). On this pack it removed 68 of the 128 spurious mentions but also 82 true ones, so edge F1 fell from 0.512 to 0.468 (precision 0.478 to 0.514, recall 0.551 to 0.430). The judge only sees the matched snippet with names masked; giving it the whole message and asking for stance separately (as in Q2 experiment 4) is the next thing to try before dropping the idea.
+Tried and rejected for now: confirming each found mention with an LLM judge before parents are inferred (`stemma/fairtest/judge.py`, `python -m stemma.fairtest.answer <pack> --judge`). On this pack it removed 68 of the 128 spurious mentions but also 82 true ones, so edge F1 fell from 0.512 to 0.468 (precision 0.478 to 0.514, recall 0.551 to 0.430). The judge only sees the matched snippet with names masked. Retried with the whole message (matched part marked) and stance asked separately, same pack:
+
+| Stemma variant | Edge P | Edge R | Strict F1 | Lenient F1 | Origin |
+| --- | --- | --- | --- | --- | --- |
+| Rules only | 0.478 | 0.551 | 0.512 | 0.624 | 4/4 |
+| Judge, snippet only | 0.514 | 0.430 | 0.468 | 0.658 | 4/4 |
+| Judge, whole message (now the default for `--judge`) | 0.528 | 0.476 | 0.501 | 0.669 | 4/4 |
+
+Mixed: on the strict key the judge is still slightly worse than rules only; on the lenient key it is best. One run only; which key to believe is the question the causal test and the key rebuild must settle first.
 
 ### Why parents are "wrong": part of it is the answer key
 
