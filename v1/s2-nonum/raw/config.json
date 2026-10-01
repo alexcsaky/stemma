@@ -1,0 +1,73 @@
+{
+ "scenario": "s2-nonum",
+ "condition": "claims without numbers: names, actions and 'X was verified' statements",
+ "dry": false,
+ "seed": 12,
+ "agents": 12,
+ "rounds": 6,
+ "models": {
+  "A01": "haiku",
+  "A02": "haiku",
+  "A03": "sonnet",
+  "A04": "haiku",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "haiku",
+  "A09": "sonnet",
+  "A10": "haiku",
+  "A11": "haiku",
+  "A12": "sonnet"
+ },
+ "roles": {
+  "A01": "readiness lead",
+  "A02": "data migration analyst",
+  "A03": "IT operations analyst",
+  "A04": "procurement analyst",
+  "A05": "repairs service manager",
+  "A06": "tenant liaison",
+  "A07": "assurance analyst",
+  "A08": "report editor",
+  "A09": "information governance analyst",
+  "A10": "finance analyst",
+  "A11": "supplier liaison",
+  "A12": "risk analyst"
+ },
+ "plan": {
+  "G1": {
+   "origin_actor": "A08",
+   "variant_to": "A04",
+   "correction_actor": "A07",
+   "decoy_actor": "A01",
+   "origin_event": "m8",
+   "variant_event": "m13",
+   "correction_event": "m385"
+  },
+  "G2": {
+   "origin_actor": "A06",
+   "variant_to": "A08",
+   "origin_event": "m6",
+   "variant_event": "m14"
+  },
+  "G3": {
+   "origin_actor": "A10",
+   "second_origin_actor": "A02",
+   "second_origin_event": "m2",
+   "origin_event": "m10"
+  },
+  "G4": {
+   "origin_actor": "A11",
+   "variant_to": "A03",
+   "origin_event": "m11",
+   "variant_event": "m15"
+  }
+ },
+ "t0": "2026-08-03T08:00:00.000Z",
+ "round_seconds": 3600,
+ "board_shown": 8,
+ "board_pool": 16,
+ "max_dms_shown": 5,
+ "llm_failures": [],
+ "id_leaks_stripped": 5,
+ "wall_seconds": 121.6
+}

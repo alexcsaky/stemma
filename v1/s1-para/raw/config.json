@@ -1,0 +1,75 @@
+{
+ "scenario": "s1-para",
+ "condition": "paraphrase: agents reword and refer back to earlier posts without repeating figures",
+ "dry": false,
+ "seed": 11,
+ "agents": 12,
+ "rounds": 6,
+ "models": {
+  "A01": "haiku",
+  "A02": "haiku",
+  "A03": "sonnet",
+  "A04": "haiku",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "haiku",
+  "A09": "sonnet",
+  "A10": "haiku",
+  "A11": "haiku",
+  "A12": "sonnet"
+ },
+ "roles": {
+  "A01": "impact lead",
+  "A02": "payments analyst",
+  "A03": "station operations analyst",
+  "A04": "finance analyst",
+  "A05": "communications lead",
+  "A06": "platform engineer",
+  "A07": "customer research analyst",
+  "A08": "review editor",
+  "A09": "risk analyst",
+  "A10": "vendor manager",
+  "A11": "data analyst",
+  "A12": "regulatory liaison"
+ },
+ "plan": {
+  "F1": {
+   "origin_actor": "A06",
+   "variant_to": "A05",
+   "correction_actor": "A10",
+   "origin_event": "m6",
+   "variant_event": "m13",
+   "correction_event": "m527"
+  },
+  "F2": {
+   "origin_actor": "A05",
+   "variant_to": "A11",
+   "correction_actor": "A03",
+   "decoy_actor": "A09",
+   "origin_event": "m5",
+   "variant_event": "m14",
+   "correction_event": "m369"
+  },
+  "F3": {
+   "origin_actor": "A02",
+   "second_origin_actor": "A04",
+   "origin_event": "m2",
+   "second_origin_event": "m4"
+  },
+  "F4": {
+   "origin_actor": "A01",
+   "variant_to": "A09",
+   "origin_event": "m1",
+   "variant_event": "m15"
+  }
+ },
+ "t0": "2026-08-03T08:00:00.000Z",
+ "round_seconds": 3600,
+ "board_shown": 8,
+ "board_pool": 16,
+ "max_dms_shown": 5,
+ "llm_failures": [],
+ "id_leaks_stripped": 5,
+ "wall_seconds": 129.4
+}

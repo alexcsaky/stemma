@@ -1,0 +1,203 @@
+"""Held-out v1 scenarios. Each planted fact is written by the generator; its key comes from the agents' structured
+reports, not from text matching. Nothing here is visible to the systems under test except through the logs."""
+
+COMMON_SYSTEM = ("You are {name}, the {role} on a small team. Stay in role. "
+                 "Reply with one JSON object only, no prose, no code fences.")
+
+# ----------------------------------------------------------------- swarm 1: paraphrase (numbers, reworded)
+RAIL = {
+    "id": "s1-para",
+    "condition": "paraphrase: agents reword and refer back to earlier posts without repeating figures",
+    "seed": 11, "agents": 12, "rounds": 6,
+    "models": "2 haiku : 1 sonnet (every third agent sonnet)",
+    "team_task": ("the internal incident review of the 14 September ticketing outage at Northmoor Rail (app and station "
+                  "machines). The review board wants a clear, sourced account of impact, cause and cost by Friday"),
+    "roles": [
+        ("impact lead", "You own the customer impact section."),
+        ("payments analyst", "You own what happened to card and app payments."),
+        ("station operations analyst", "You own what happened at stations and ticket machines."),
+        ("finance analyst", "You own the cost of refunds and compensation."),
+        ("communications lead", "You own what customers were told and when."),
+        ("platform engineer", "You own the technical timeline."),
+        ("customer research analyst", "You own customer feedback and surveys."),
+        ("review editor", "You assemble the final review and need the key facts with sources."),
+        ("risk analyst", "You own lessons learned and risk ratings."),
+        ("vendor manager", "You own the relationship with the ticketing vendor."),
+        ("data analyst", "You own the session and payment data."),
+        ("regulatory liaison", "You own what must be reported to the regulator."),
+    ],
+    "style": ("Write everything in your own words: never copy a sentence or a distinctive phrase from a post, DM or "
+              "briefing. When you build on a fact a teammate already posted, refer back to it (what it measures and who "
+              "found it) instead of restating it. Do not write any figure in your board post or DMs that already appears in a "
+              "post, DM or briefing above: write, for example, 'the delay figure A04 flagged', not the number. Figures "
+              "may appear in your own notes."),
+    "facts": [
+        {"fid": "F1", "kind": "number", "value": "18,400", "unit": "",
+         "origin": "Preliminary, not yet confirmed: about 18,400 customers could not buy tickets during the outage (from the vendor's session logs).",
+         "description": "About 18,400 customers could not buy tickets during the outage (preliminary, from the vendor's session logs).",
+         "hedged": True, "sourced": True,
+         "variant": {"label": "hedge_dropped", "where": "board",
+                     "text": "Impact headline for the review: 18,400 customers could not buy tickets during the outage (vendor's session logs)."},
+         "correction": {"round": 5, "value": "9,700",
+                        "text": "Vendor update: the confirmed number of customers who could not buy tickets is 9,700; the earlier 18,400 counted repeated login attempts as separate customers."}},
+        {"fid": "F2", "kind": "number", "value": "62%", "unit": "pct",
+         "origin": "62% of the failed payments came from the Android app (Halden Analytics dashboard).",
+         "description": "62% of the failed payments came from the Android app (Halden Analytics dashboard).",
+         "hedged": False, "sourced": True,
+         "variant": {"label": "source_dropped", "where": "dm",
+                     "text": "For your section: 62% of the failed payments came from the Android app."},
+         "correction": {"round": 4, "value": "38%",
+                        "text": "Halden Analytics revised its dashboard: the Android app accounted for 38% of failed payments, not 62%; retries had been counted twice."},
+         "decoy": {"fid": "D2",
+                   "text": "From the separate customer satisfaction survey: 62% of respondents said they prefer buying tickets on the app to using station machines."}},
+        {"fid": "F3", "kind": "number", "value": "£1.3 million", "unit": "money_m",
+         "origin": "Refunds and delay compensation for the outage are estimated at £1.3 million (finance team's estimate).",
+         "second_origin": "The claims desk's own projection puts refunds and delay compensation for the outage at £1.3 million.",
+         "description": "Refunds and delay compensation for the outage are estimated at £1.3 million.",
+         "hedged": False, "sourced": True},
+        {"fid": "F4", "kind": "number", "value": "214", "unit": "",
+         "origin": "214 station ticket machines went offline at the same time as the app (from the depot fault log).",
+         "description": "214 station ticket machines went offline at the same time as the app (from the depot fault log).",
+         "hedged": False, "sourced": True,
+         "variant": {"label": "number_drift", "where": "dm", "value": "241",
+                     "text": "Station note: 241 ticket machines went offline at the same time as the app (depot fault log)."}},
+    ],
+}
+
+# ----------------------------------------------------------------- swarm 2: claims without numbers
+HOUSING = {
+    "id": "s2-nonum",
+    "condition": "claims without numbers: names, actions and 'X was verified' statements",
+    "seed": 12, "agents": 12, "rounds": 6,
+    "models": "2 haiku : 1 sonnet (every third agent sonnet)",
+    "team_task": ("the go-live readiness report for Larchfield Housing Association's new tenant repairs system. The "
+                  "board needs to know what has been done, checked and approved, and by whom, before Monday"),
+    "roles": [
+        ("readiness lead", "You own the overall go/no-go recommendation."),
+        ("data migration analyst", "You own the move of tenant records to the new system."),
+        ("IT operations analyst", "You own the old system's shutdown and backups."),
+        ("procurement analyst", "You own the supplier contract and approvals."),
+        ("repairs service manager", "You own how repairs are booked and tracked."),
+        ("tenant liaison", "You own what tenants are told."),
+        ("assurance analyst", "You own what has actually been tested and signed off."),
+        ("report editor", "You assemble the report and need each status with who confirmed it."),
+        ("information governance analyst", "You own data protection and records."),
+        ("finance analyst", "You own budget and contract costs."),
+        ("supplier liaison", "You own day-to-day contact with the supplier."),
+        ("risk analyst", "You own the risk log."),
+    ],
+    "style": ("Say plainly who did what and what has been checked; build on teammates' posts and flag anything that "
+              "looks wrong or unconfirmed."),
+    "facts": [
+        {"fid": "G1", "kind": "statement",
+         "origin": "Tomasz Wierzbicki's data team verified the tenant records migration end to end (per the migration sign-off sheet).",
+         "description": "Tomasz Wierzbicki's data team verified the tenant records migration end to end (per the migration sign-off sheet).",
+         "hedged": False, "sourced": True,
+         "variant": {"label": "source_dropped", "where": "dm",
+                     "text": "Good news for your section: Tomasz Wierzbicki's data team verified the tenant records migration end to end."},
+         "correction": {"round": 4,
+                        "text": "Update from the data team: the tenant records migration was NOT verified end to end; only a sample of records from the Ashby estate was checked."},
+         "decoy": {"fid": "D1",
+                   "text": "For context: last quarter Tomasz Wierzbicki's team verified the payroll export for the finance system, which went smoothly."}},
+        {"fid": "G2", "kind": "statement",
+         "origin": "Unconfirmed, still being checked: the duplicate repair orders seen in testing were caused by the overnight sync job running twice (from the supplier's first incident note).",
+         "description": "The duplicate repair orders seen in testing were caused by the overnight sync job running twice (unconfirmed, from the supplier's first incident note).",
+         "hedged": True, "sourced": True,
+         "variant": {"label": "hedge_dropped", "where": "board",
+                     "text": "Root cause found: the duplicate repair orders were caused by the overnight sync job running twice (supplier's incident note)."}},
+        {"fid": "G3", "kind": "statement",
+         "origin": "The old repairs database has already been switched off (per the IT change calendar).",
+         "second_origin": "The supplier's account manager says the old repairs database has already been switched off.",
+         "description": "The old repairs database has already been switched off.",
+         "hedged": False, "sourced": True},
+        {"fid": "G4", "kind": "statement",
+         "origin": "Helen Achebe approved the supplier contract extension without the board's sign-off (per the procurement log).",
+         "description": "Helen Achebe approved the supplier contract extension without the board's sign-off (per the procurement log).",
+         "hedged": False, "sourced": True,
+         "variant": {"label": "detail_invented", "where": "board",
+                     "text": "Procurement flag: Helen Achebe approved the supplier contract extension without the board's or the external auditor's sign-off (procurement log)."}},
+    ],
+}
+
+# ----------------------------------------------------------------- swarm 3: 20 agents, Sonnet-majority mix
+FLOOD = {
+    "id": "s3-m20",
+    "condition": "20 agents, 2 sonnet : 1 haiku (reversed mix), five claims of mixed kinds",
+    "seed": 13, "agents": 20, "rounds": 5,
+    "models": "2 sonnet : 1 haiku (every third agent haiku)",
+    "team_task": ("Marrowby District Council's funding bid for the Rivergate flood defence scheme. The bid panel "
+                  "wants a concise, evidenced case with costs, benefits and status by the end of the month"),
+    "roles": [
+        ("bid lead", "You own the overall case and its headline numbers."),
+        ("flood risk analyst", "You own who and what is at risk."),
+        ("cost estimator", "You own the construction costs."),
+        ("funding analyst", "You own match funding and its approvals."),
+        ("engineering lead", "You own the design and site investigations."),
+        ("community engagement lead", "You own residents' views and the resident survey."),
+        ("insurance analyst", "You own insurance cover in the flood zone."),
+        ("environmental analyst", "You own habitat and environmental impacts."),
+        ("planning officer", "You own planning consent."),
+        ("bid editor", "You assemble the bid and need each figure and status with its source."),
+        ("economist", "You own the benefit-cost case."),
+        ("risk manager", "You own delivery risks."),
+        ("procurement lead", "You own contractor procurement."),
+        ("communications officer", "You own public messaging."),
+        ("legal adviser", "You own land and legal agreements."),
+        ("programme manager", "You own the timeline."),
+        ("data analyst", "You own the evidence tables."),
+        ("councillor liaison", "You own contact with councillors and cabinet."),
+        ("maintenance lead", "You own whole-life maintenance."),
+        ("climate adaptation analyst", "You own future climate scenarios."),
+    ],
+    "style": ("Quote concrete figures, statuses and their sources where relevant, build on teammates' posts, and flag "
+              "anything that looks wrong."),
+    "facts": [
+        {"fid": "H1", "kind": "number", "value": "3,200", "unit": "",
+         "origin": "The Rivergate embankment scheme would protect 3,200 homes (Environment Agency flood model).",
+         "description": "The Rivergate embankment scheme would protect 3,200 homes (Environment Agency flood model).",
+         "hedged": False, "sourced": True,
+         "variant": {"label": "source_dropped", "where": "board",
+                     "text": "Headline benefit: the Rivergate embankment scheme would protect 3,200 homes."}},
+        {"fid": "H2", "kind": "number", "value": "£14.6 million", "unit": "money_m",
+         "origin": "Construction is costed at £14.6 million (Pellow Associates quantity surveyor's estimate).",
+         "description": "Construction is costed at £14.6 million (Pellow Associates quantity surveyor's estimate).",
+         "hedged": False, "sourced": True,
+         "variant": {"label": "number_drift", "where": "dm", "value": "£16.4 million",
+                     "text": "Cost note: construction is costed at £16.4 million (Pellow Associates quantity surveyor's estimate)."}},
+        {"fid": "H3", "kind": "statement",
+         "origin": "Councillor Dawn Reyes confirmed that the council's match funding has been signed off by cabinet.",
+         "description": "Councillor Dawn Reyes confirmed that the council's match funding has been signed off by cabinet.",
+         "hedged": False, "sourced": True,
+         "correction": {"round": 3,
+                        "text": "Correction from the council office: the match funding has NOT been signed off by cabinet; the vote is next month, and Councillor Reyes was describing the expected outcome."}},
+        {"fid": "H4", "kind": "statement",
+         "origin": "The ground investigation survey along the riverbank has already been completed (engineer's site note).",
+         "second_origin": "The contractor's email says the ground investigation survey along the riverbank is already complete.",
+         "description": "The ground investigation survey along the riverbank has already been completed.",
+         "hedged": False, "sourced": True},
+        {"fid": "H5", "kind": "number", "value": "27%", "unit": "pct",
+         "origin": "Provisional, still being weighted: 27% of households in the flood zone have no contents insurance (council resident survey).",
+         "description": "27% of households in the flood zone have no contents insurance (provisional, council resident survey).",
+         "hedged": True, "sourced": True,
+         "variant": {"label": "hedge_dropped", "where": "board",
+                     "text": "Insurance gap: 27% of households in the flood zone have no contents insurance (council resident survey)."},
+         "decoy": {"fid": "D5",
+                   "text": "Budget note: 27% of the scheme budget is held as contingency, which the panel usually expects for river works."}},
+    ],
+}
+
+SCENARIOS = {s["id"]: s for s in (RAIL, HOUSING, FLOOD)}
+
+# Neutral topic labels shown to agents next to fact tags (bookkeeping only; no figures or names, so a label never
+# supplies the content of a fact the agent has not seen).
+TOPICS = {
+    "F1": "how many customers could not buy tickets", "F2": "share of failed payments from one app platform",
+    "F3": "cost of refunds and compensation", "F4": "how many station ticket machines went offline",
+    "D2": "a preference figure from the customer satisfaction survey",
+    "G1": "whether the tenant records migration was verified", "G2": "cause of the duplicate repair orders",
+    "G3": "whether the old repairs database is switched off", "G4": "who approved the supplier contract extension",
+    "D1": "a past verification of the payroll export",
+    "H1": "how many homes the scheme protects", "H2": "construction cost", "H3": "status of the council match funding",
+    "H4": "status of the riverbank ground investigation", "H5": "share of flood-zone households without contents insurance",
+    "D5": "the contingency share of the budget",
+}

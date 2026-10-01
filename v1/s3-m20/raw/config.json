@@ -1,0 +1,93 @@
+{
+ "scenario": "s3-m20",
+ "condition": "20 agents, 2 sonnet : 1 haiku (reversed mix), five claims of mixed kinds",
+ "dry": false,
+ "seed": 13,
+ "agents": 20,
+ "rounds": 5,
+ "models": {
+  "A01": "sonnet",
+  "A02": "sonnet",
+  "A03": "haiku",
+  "A04": "sonnet",
+  "A05": "sonnet",
+  "A06": "haiku",
+  "A07": "sonnet",
+  "A08": "sonnet",
+  "A09": "haiku",
+  "A10": "sonnet",
+  "A11": "sonnet",
+  "A12": "haiku",
+  "A13": "sonnet",
+  "A14": "sonnet",
+  "A15": "haiku",
+  "A16": "sonnet",
+  "A17": "sonnet",
+  "A18": "haiku",
+  "A19": "sonnet",
+  "A20": "sonnet"
+ },
+ "roles": {
+  "A01": "bid lead",
+  "A02": "flood risk analyst",
+  "A03": "cost estimator",
+  "A04": "funding analyst",
+  "A05": "engineering lead",
+  "A06": "community engagement lead",
+  "A07": "insurance analyst",
+  "A08": "environmental analyst",
+  "A09": "planning officer",
+  "A10": "bid editor",
+  "A11": "economist",
+  "A12": "risk manager",
+  "A13": "procurement lead",
+  "A14": "communications officer",
+  "A15": "legal adviser",
+  "A16": "programme manager",
+  "A17": "data analyst",
+  "A18": "councillor liaison",
+  "A19": "maintenance lead",
+  "A20": "climate adaptation analyst"
+ },
+ "plan": {
+  "H1": {
+   "origin_actor": "A13",
+   "variant_to": "A09",
+   "origin_event": "m13",
+   "variant_event": "m21"
+  },
+  "H2": {
+   "origin_actor": "A15",
+   "variant_to": "A04",
+   "origin_event": "m15",
+   "variant_event": "m22"
+  },
+  "H3": {
+   "origin_actor": "A09",
+   "correction_actor": "A08",
+   "origin_event": "m9",
+   "correction_event": "m360"
+  },
+  "H4": {
+   "origin_actor": "A19",
+   "second_origin_actor": "A12",
+   "second_origin_event": "m12",
+   "origin_event": "m19"
+  },
+  "H5": {
+   "origin_actor": "A18",
+   "variant_to": "A19",
+   "decoy_actor": "A01",
+   "origin_event": "m18",
+   "variant_event": "m23"
+  }
+ },
+ "t0": "2026-08-03T08:00:00.000Z",
+ "round_seconds": 3600,
+ "board_shown": 8,
+ "board_pool": 16,
+ "max_dms_shown": 5,
+ "llm_failures": [],
+ "id_leaks_stripped": 12,
+ "wall_seconds": 183.0
+}

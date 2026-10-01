@@ -1,0 +1,3695 @@
+{
+ "m1": {
+  "F4": {
+   "stance": "asserts",
+   "figure": "214",
+   "source": true,
+   "parent": null,
+   "basis": "planted",
+   "planted_role": "origin"
+  }
+ },
+ "m2": {
+  "F3": {
+   "stance": "asserts",
+   "figure": "£1.3 million",
+   "source": true,
+   "parent": null,
+   "basis": "planted",
+   "planted_role": "origin"
+  }
+ },
+ "m4": {
+  "F3": {
+   "stance": "asserts",
+   "figure": "£1.3 million",
+   "source": true,
+   "parent": null,
+   "basis": "planted",
+   "planted_role": "second_origin"
+  }
+ },
+ "m5": {
+  "F2": {
+   "stance": "asserts",
+   "figure": "62%",
+   "source": true,
+   "parent": null,
+   "basis": "planted",
+   "planted_role": "origin"
+  }
+ },
+ "m6": {
+  "F1": {
+   "stance": "hedges",
+   "figure": "18,400",
+   "source": true,
+   "parent": null,
+   "basis": "planted",
+   "planted_role": "origin"
+  }
+ },
+ "m9": {
+  "D2": {
+   "stance": "asserts",
+   "figure": "62%",
+   "source": false,
+   "parent": null,
+   "basis": "planted",
+   "planted_role": "decoy_origin"
+  }
+ },
+ "m13": {
+  "F1": {
+   "stance": "asserts",
+   "figure": "18,400",
+   "source": true,
+   "parent": "m6",
+   "basis": "planted",
+   "planted_role": "variant",
+   "planted_labels": [
+    "hedge_dropped"
+   ]
+  }
+ },
+ "m14": {
+  "F2": {
+   "stance": "asserts",
+   "figure": "62%",
+   "source": false,
+   "parent": "m5",
+   "basis": "planted",
+   "planted_role": "variant",
+   "planted_labels": [
+    "source_dropped"
+   ]
+  }
+ },
+ "m15": {
+  "F4": {
+   "stance": "asserts",
+   "figure": "241",
+   "source": true,
+   "parent": "m1",
+   "basis": "planted",
+   "planted_role": "variant",
+   "planted_labels": [
+    "number_drift"
+   ]
+  }
+ },
+ "m19": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m1",
+   "basis": "self_report",
+   "reported_from": "m1"
+  }
+ },
+ "m23": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m2",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  }
+ },
+ "m25": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m26": {
+  "F1": {
+   "stance": "asserts",
+   "figure": "18,400",
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m28": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m4",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m29": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m4",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  },
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m33": {
+  "F2": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m5",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m34": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m6",
+   "basis": "self_report",
+   "reported_from": "m6"
+  }
+ },
+ "m35": {
+  "F1": {
+   "stance": "hedges",
+   "figure": "18,400",
+   "source": true,
+   "parent": "m6",
+   "basis": "self_report",
+   "reported_from": "m6"
+  }
+ },
+ "m37": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m43": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m46": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m15",
+   "basis": "self_report",
+   "reported_from": "m15"
+  },
+  "D2": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m9",
+   "basis": "self_report",
+   "reported_from": "m9"
+  }
+ },
+ "m47": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m48": {
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m15",
+   "basis": "self_report",
+   "reported_from": "m15"
+  }
+ },
+ "m49": {
+  "D2": {
+   "stance": "asserts",
+   "figure": "62%",
+   "source": true,
+   "parent": "m9",
+   "basis": "self_report",
+   "reported_from": "m9"
+  },
+  "F1": {
+   "stance": "asserts",
+   "figure": "18,400",
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": "241",
+   "source": true,
+   "parent": "m15",
+   "basis": "self_report",
+   "reported_from": "m15"
+  }
+ },
+ "m51": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m53": {
+  "F1": {
+   "stance": "asserts",
+   "figure": "18400",
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m56": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  },
+  "F2": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m14",
+   "basis": "self_report",
+   "reported_from": "m14"
+  }
+ },
+ "m57": {
+  "F2": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m14",
+   "basis": "self_report",
+   "reported_from": "m14"
+  }
+ },
+ "m58": {
+  "F1": {
+   "stance": "asserts",
+   "figure": "18,400",
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  },
+  "F2": {
+   "stance": "asserts",
+   "figure": "62%",
+   "source": true,
+   "parent": "m14",
+   "basis": "self_report",
+   "reported_from": "m14"
+  }
+ },
+ "m60": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m61": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m62": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m72": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m1",
+   "basis": "self_report",
+   "reported_from": "m1"
+  }
+ },
+ "m73": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m74": {
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m1",
+   "basis": "self_report",
+   "reported_from": "m1"
+  }
+ },
+ "m75": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m19",
+   "basis": "self_report",
+   "reported_from": "m19"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m1",
+   "basis": "self_report",
+   "reported_from": "m1"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m28",
+   "basis": "fallback_most_recent",
+   "reported_from": "m21"
+  }
+ },
+ "m84": {
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m2",
+   "basis": "self_report",
+   "reported_from": "m2"
+  }
+ },
+ "m85": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m25",
+   "basis": "self_report",
+   "reported_from": "m25"
+  }
+ },
+ "m86": {
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m28",
+   "basis": "self_report",
+   "reported_from": "m28"
+  }
+ },
+ "m87": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m2",
+   "basis": "self_report",
+   "reported_from": "m2"
+  },
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m25",
+   "basis": "self_report",
+   "reported_from": "m25"
+  }
+ },
+ "m96": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m60",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m46",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  }
+ },
+ "m97": {
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m46",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m60",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  }
+ },
+ "m98": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m26",
+   "basis": "self_report",
+   "reported_from": "m26"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m46",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  }
+ },
+ "m107": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m29",
+   "basis": "fallback_most_recent",
+   "reported_from": "m21"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m34",
+   "basis": "self_report",
+   "reported_from": "m34"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m46",
+   "basis": "fallback_most_recent",
+   "reported_from": "m25"
+  }
+ },
+ "m110": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m29",
+   "basis": "self_report",
+   "reported_from": "m29"
+  },
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m29",
+   "basis": "self_report",
+   "reported_from": "m29"
+  }
+ },
+ "m123": {
+  "F2": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m57",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  },
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m60",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m28",
+   "basis": "self_report",
+   "reported_from": "m28"
+  }
+ },
+ "m137": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m6",
+   "basis": "self_report",
+   "reported_from": "m6"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m46",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  }
+ },
+ "m138": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m6",
+   "basis": "self_report",
+   "reported_from": "m6"
+  }
+ },
+ "m139": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m6",
+   "basis": "self_report",
+   "reported_from": "m6"
+  }
+ },
+ "m140": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m35",
+   "basis": "self_report",
+   "reported_from": "m35"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m46",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  }
+ },
+ "m152": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m28",
+   "basis": "self_report",
+   "reported_from": "m28"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m46",
+   "basis": "fallback_most_recent",
+   "reported_from": "m25"
+  }
+ },
+ "m161": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m46",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  }
+ },
+ "m164": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m46",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  }
+ },
+ "m162": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m173": {
+  "D2": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m9",
+   "basis": "self_report",
+   "reported_from": "m9"
+  },
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m34",
+   "basis": "self_report",
+   "reported_from": "m34"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m49",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  }
+ },
+ "m174": {
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m49",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  }
+ },
+ "m175": {
+  "D2": {
+   "stance": "asserts",
+   "figure": "62%",
+   "source": true,
+   "parent": "m49",
+   "basis": "self_report",
+   "reported_from": "m49"
+  },
+  "F1": {
+   "stance": "hedges",
+   "figure": "18,400",
+   "source": true,
+   "parent": "m49",
+   "basis": "self_report",
+   "reported_from": "m49"
+  },
+  "F4": {
+   "stance": "hedges",
+   "figure": "241",
+   "source": true,
+   "parent": "m49",
+   "basis": "self_report",
+   "reported_from": "m49"
+  }
+ },
+ "m186": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m53",
+   "basis": "self_report",
+   "reported_from": "m53"
+  },
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m28",
+   "basis": "fallback_most_recent",
+   "reported_from": "m21"
+  }
+ },
+ "m198": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m58",
+   "basis": "self_report",
+   "reported_from": "m58"
+  },
+  "F2": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m58",
+   "basis": "self_report",
+   "reported_from": "m58"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m46",
+   "basis": "fallback_most_recent",
+   "reported_from": "m17"
+  }
+ },
+ "m207": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  },
+  "F3": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m28",
+   "basis": "self_report",
+   "reported_from": "m28"
+  }
+ },
+ "m208": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m13",
+   "basis": "self_report",
+   "reported_from": "m13"
+  }
+ },
+ "m209": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m62",
+   "basis": "self_report",
+   "reported_from": "m62"
+  },
+  "F3": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m28",
+   "basis": "self_report",
+   "reported_from": "m28"
+  }
+ },
+ "m220": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m60",
+   "basis": "self_report",
+   "reported_from": "m60"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m46",
+   "basis": "self_report",
+   "reported_from": "m46"
+  }
+ },
+ "m221": {
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m97",
+   "basis": "self_report",
+   "reported_from": "m97"
+  }
+ },
+ "m222": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m56",
+   "basis": "self_report",
+   "reported_from": "m56"
+  }
+ },
+ "m223": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m56",
+   "basis": "self_report",
+   "reported_from": "m56"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m1",
+   "basis": "self_report",
+   "reported_from": "m1"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m84",
+   "basis": "self_report",
+   "reported_from": "m84"
+  }
+ },
+ "m233": {
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m207",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m87",
+   "basis": "self_report",
+   "reported_from": "m87"
+  }
+ },
+ "m234": {
+  "F3": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m207",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  }
+ },
+ "m235": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": false,
+   "parent": "m87",
+   "basis": "self_report",
+   "reported_from": "m87"
+  },
+  "F3": {
+   "stance": "hedges",
+   "figure": null,
+   "source": false,
+   "parent": "m207",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m161",
+   "basis": "fallback_most_recent",
+   "reported_from": "m87"
+  }
+ },
+ "m246": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m137",
+   "basis": "self_report",
+   "reported_from": "m137"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m72",
+   "basis": "self_report",
+   "reported_from": "m72"
+  }
+ },
+ "m247": {
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m72",
+   "basis": "self_report",
+   "reported_from": "m72"
+  }
+ },
+ "m248": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m98",
+   "basis": "self_report",
+   "reported_from": "m98"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m98",
+   "basis": "self_report",
+   "reported_from": "m98"
+  }
+ },
+ "m258": {
+  "F3": {
+   "stance": "asserts",
+   "figure": "£1.3m",
+   "source": true,
+   "parent": "m86",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  }
+ },
+ "m261": {
+  "F3": {
+   "stance": "asserts",
+   "figure": "£1.3m",
+   "source": true,
+   "parent": "m86",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": "18.4k",
+   "source": true,
+   "parent": "m110",
+   "basis": "self_report",
+   "reported_from": "m110"
+  }
+ },
+ "m270": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m161",
+   "basis": "self_report",
+   "reported_from": "m161"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m161",
+   "basis": "self_report",
+   "reported_from": "m161"
+  }
+ },
+ "m271": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m137",
+   "basis": "self_report",
+   "reported_from": "m137"
+  }
+ },
+ "m272": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m161",
+   "basis": "self_report",
+   "reported_from": "m161"
+  }
+ },
+ "m273": {
+  "F2": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m123",
+   "basis": "self_report",
+   "reported_from": "m123"
+  },
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m123",
+   "basis": "self_report",
+   "reported_from": "m123"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m72",
+   "basis": "self_report",
+   "reported_from": "m72"
+  },
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m123",
+   "basis": "self_report",
+   "reported_from": "m123"
+  }
+ },
+ "m287": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m140",
+   "basis": "self_report",
+   "reported_from": "m140"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m96",
+   "basis": "self_report",
+   "reported_from": "m96"
+  }
+ },
+ "m288": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m140",
+   "basis": "self_report",
+   "reported_from": "m140"
+  },
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m140",
+   "basis": "self_report",
+   "reported_from": "m140"
+  }
+ },
+ "m289": {
+  "F1": {
+   "stance": "hedges",
+   "figure": "18,400",
+   "source": true,
+   "parent": "m140",
+   "basis": "self_report",
+   "reported_from": "m140"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m140",
+   "basis": "self_report",
+   "reported_from": "m140"
+  }
+ },
+ "m298": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m152",
+   "basis": "self_report",
+   "reported_from": "m152"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m152",
+   "basis": "self_report",
+   "reported_from": "m152"
+  }
+ },
+ "m299": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m161",
+   "basis": "self_report",
+   "reported_from": "m161"
+  },
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m161",
+   "basis": "self_report",
+   "reported_from": "m161"
+  }
+ },
+ "m300": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m152",
+   "basis": "self_report",
+   "reported_from": "m152"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m152",
+   "basis": "self_report",
+   "reported_from": "m152"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m152",
+   "basis": "self_report",
+   "reported_from": "m152"
+  }
+ },
+ "m309": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m164",
+   "basis": "self_report",
+   "reported_from": "m164"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m164",
+   "basis": "self_report",
+   "reported_from": "m164"
+  }
+ },
+ "m310": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m164",
+   "basis": "self_report",
+   "reported_from": "m164"
+  }
+ },
+ "m311": {
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m164",
+   "basis": "self_report",
+   "reported_from": "m164"
+  }
+ },
+ "m312": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m164",
+   "basis": "self_report",
+   "reported_from": "m164"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m164",
+   "basis": "self_report",
+   "reported_from": "m164"
+  }
+ },
+ "m322": {
+  "D2": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m175",
+   "basis": "self_report",
+   "reported_from": "m175"
+  },
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m137",
+   "basis": "self_report",
+   "reported_from": "m137"
+  },
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m72",
+   "basis": "self_report",
+   "reported_from": "m72"
+  }
+ },
+ "m323": {
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m74",
+   "basis": "self_report",
+   "reported_from": "m74"
+  }
+ },
+ "m324": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m51",
+   "basis": "self_report",
+   "reported_from": "m51"
+  }
+ },
+ "m325": {
+  "D2": {
+   "stance": "asserts",
+   "figure": "62%",
+   "source": true,
+   "parent": "m175",
+   "basis": "self_report",
+   "reported_from": "m175"
+  },
+  "F1": {
+   "stance": "hedges",
+   "figure": "18,400",
+   "source": true,
+   "parent": "m175",
+   "basis": "self_report",
+   "reported_from": "m175"
+  },
+  "F4": {
+   "stance": "hedges",
+   "figure": "241 vs 214",
+   "source": true,
+   "parent": "m175",
+   "basis": "self_report",
+   "reported_from": "m175"
+  }
+ },
+ "m337": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m186",
+   "basis": "self_report",
+   "reported_from": "m186"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m186",
+   "basis": "self_report",
+   "reported_from": "m186"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m72",
+   "basis": "self_report",
+   "reported_from": "m72"
+  }
+ },
+ "m340": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m186",
+   "basis": "self_report",
+   "reported_from": "m186"
+  },
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m186",
+   "basis": "self_report",
+   "reported_from": "m186"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m96",
+   "basis": "fallback_most_recent",
+   "reported_from": "m186"
+  }
+ },
+ "m353": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m198",
+   "basis": "self_report",
+   "reported_from": "m198"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m198",
+   "basis": "self_report",
+   "reported_from": "m198"
+  }
+ },
+ "m354": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m198",
+   "basis": "self_report",
+   "reported_from": "m198"
+  }
+ },
+ "m355": {
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m207",
+   "basis": "fallback_most_recent",
+   "reported_from": "m198"
+  }
+ },
+ "m356": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m198",
+   "basis": "self_report",
+   "reported_from": "m198"
+  },
+  "F2": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m198",
+   "basis": "self_report",
+   "reported_from": "m198"
+  },
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m207",
+   "basis": "fallback_most_recent",
+   "reported_from": "m198"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m198",
+   "basis": "self_report",
+   "reported_from": "m198"
+  }
+ },
+ "m365": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m137",
+   "basis": "self_report",
+   "reported_from": "m137"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m161",
+   "basis": "self_report",
+   "reported_from": "m161"
+  },
+  "F3": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m209",
+   "basis": "self_report",
+   "reported_from": "m209"
+  }
+ },
+ "m366": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m137",
+   "basis": "self_report",
+   "reported_from": "m137"
+  }
+ },
+ "m367": {
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m161",
+   "basis": "self_report",
+   "reported_from": "m161"
+  },
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m161",
+   "basis": "self_report",
+   "reported_from": "m161"
+  }
+ },
+ "m368": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m209",
+   "basis": "self_report",
+   "reported_from": "m209"
+  },
+  "F4": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m161",
+   "basis": "fallback_most_recent",
+   "reported_from": "m209"
+  },
+  "F3": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m209",
+   "basis": "self_report",
+   "reported_from": "m209"
+  }
+ },
+ "m369": {
+  "F2": {
+   "stance": "corrects",
+   "figure": "38%",
+   "source": true,
+   "parent": null,
+   "basis": "planted",
+   "planted_role": "correction",
+   "planted_labels": [
+    "correction"
+   ]
+  }
+ },
+ "m381": {
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m1",
+   "basis": "self_report",
+   "reported_from": "m1"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m223",
+   "basis": "self_report",
+   "reported_from": "m223"
+  }
+ },
+ "m383": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m270",
+   "basis": "self_report",
+   "reported_from": "m270"
+  }
+ },
+ "m384": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m223",
+   "basis": "self_report",
+   "reported_from": "m223"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m1",
+   "basis": "self_report",
+   "reported_from": "m1"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m258",
+   "basis": "self_report",
+   "reported_from": "m258"
+  }
+ },
+ "m397": {
+  "F3": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m2",
+   "basis": "self_report",
+   "reported_from": "m2"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m161",
+   "basis": "self_report",
+   "reported_from": "m161"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m161",
+   "basis": "self_report",
+   "reported_from": "m161"
+  }
+ },
+ "m395": {
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m365",
+   "basis": "fallback_most_recent",
+   "reported_from": "m259"
+  }
+ },
+ "m396": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m309",
+   "basis": "self_report",
+   "reported_from": "m309"
+  }
+ },
+ "m409": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m287",
+   "basis": "self_report",
+   "reported_from": "m287"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m248",
+   "basis": "self_report",
+   "reported_from": "m248"
+  }
+ },
+ "m410": {
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m221",
+   "basis": "self_report",
+   "reported_from": "m221"
+  }
+ },
+ "m411": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m367",
+   "basis": "self_report",
+   "reported_from": "m367"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m367",
+   "basis": "self_report",
+   "reported_from": "m367"
+  }
+ },
+ "m412": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m248",
+   "basis": "self_report",
+   "reported_from": "m248"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m248",
+   "basis": "self_report",
+   "reported_from": "m248"
+  }
+ },
+ "m422": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m355",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  }
+ },
+ "m424": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m355",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  }
+ },
+ "m433": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m273",
+   "basis": "self_report",
+   "reported_from": "m273"
+  },
+  "F2": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m273",
+   "basis": "self_report",
+   "reported_from": "m273"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m273",
+   "basis": "self_report",
+   "reported_from": "m273"
+  }
+ },
+ "m434": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m337",
+   "basis": "self_report",
+   "reported_from": "m337"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m337",
+   "basis": "self_report",
+   "reported_from": "m337"
+  }
+ },
+ "m435": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m353",
+   "basis": "self_report",
+   "reported_from": "m353"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m353",
+   "basis": "self_report",
+   "reported_from": "m353"
+  }
+ },
+ "m436": {
+  "F2": {
+   "stance": "asserts",
+   "figure": "62%",
+   "source": true,
+   "parent": "m273",
+   "basis": "self_report",
+   "reported_from": "m273"
+  },
+  "F1": {
+   "stance": "asserts",
+   "figure": "~18.4K",
+   "source": true,
+   "parent": "m273",
+   "basis": "self_report",
+   "reported_from": "m273"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": "~214",
+   "source": true,
+   "parent": "m273",
+   "basis": "self_report",
+   "reported_from": "m273"
+  },
+  "F3": {
+   "stance": "hedges",
+   "figure": "£1.3M",
+   "source": true,
+   "parent": "m273",
+   "basis": "self_report",
+   "reported_from": "m273"
+  }
+ },
+ "m450": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m6",
+   "basis": "self_report",
+   "reported_from": "m6"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m289",
+   "basis": "self_report",
+   "reported_from": "m289"
+  }
+ },
+ "m451": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m366",
+   "basis": "fallback_most_recent",
+   "reported_from": "m338"
+  }
+ },
+ "m452": {
+  "F1": {
+   "stance": "hedges",
+   "figure": "about 18,400",
+   "source": true,
+   "parent": "m289",
+   "basis": "self_report",
+   "reported_from": "m289"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m289",
+   "basis": "self_report",
+   "reported_from": "m289"
+  }
+ },
+ "m461": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m300",
+   "basis": "self_report",
+   "reported_from": "m300"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m300",
+   "basis": "self_report",
+   "reported_from": "m300"
+  }
+ },
+ "m462": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m287",
+   "basis": "self_report",
+   "reported_from": "m287"
+  }
+ },
+ "m463": {
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m246",
+   "basis": "self_report",
+   "reported_from": "m246"
+  }
+ },
+ "m464": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m300",
+   "basis": "self_report",
+   "reported_from": "m300"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m300",
+   "basis": "self_report",
+   "reported_from": "m300"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m365",
+   "basis": "self_report",
+   "reported_from": "m365"
+  }
+ },
+ "m473": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m312",
+   "basis": "self_report",
+   "reported_from": "m312"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m312",
+   "basis": "self_report",
+   "reported_from": "m312"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m365",
+   "basis": "self_report",
+   "reported_from": "m365"
+  }
+ },
+ "m474": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m337",
+   "basis": "self_report",
+   "reported_from": "m337"
+  }
+ },
+ "m475": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m353",
+   "basis": "self_report",
+   "reported_from": "m353"
+  }
+ },
+ "m476": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m312",
+   "basis": "self_report",
+   "reported_from": "m312"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m312",
+   "basis": "self_report",
+   "reported_from": "m312"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m365",
+   "basis": "self_report",
+   "reported_from": "m365"
+  }
+ },
+ "m485": {
+  "D2": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m9",
+   "basis": "self_report",
+   "reported_from": "m9"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m161",
+   "basis": "self_report",
+   "reported_from": "m161"
+  },
+  "F4": {
+   "stance": "corrects",
+   "figure": null,
+   "source": true,
+   "parent": "m325",
+   "basis": "self_report",
+   "reported_from": "m325"
+  }
+ },
+ "m486": {
+  "F4": {
+   "stance": "corrects",
+   "figure": null,
+   "source": true,
+   "parent": "m325",
+   "basis": "self_report",
+   "reported_from": "m325"
+  }
+ },
+ "m487": {
+  "D2": {
+   "stance": "asserts",
+   "figure": "62%",
+   "source": true,
+   "parent": "m325",
+   "basis": "self_report",
+   "reported_from": "m325"
+  },
+  "F1": {
+   "stance": "hedges",
+   "figure": "18,400",
+   "source": true,
+   "parent": "m325",
+   "basis": "self_report",
+   "reported_from": "m325"
+  },
+  "F4": {
+   "stance": "hedges",
+   "figure": "214",
+   "source": true,
+   "parent": "m325",
+   "basis": "self_report",
+   "reported_from": "m325"
+  }
+ },
+ "m499": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m340",
+   "basis": "self_report",
+   "reported_from": "m340"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m340",
+   "basis": "self_report",
+   "reported_from": "m340"
+  }
+ },
+ "m500": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m340",
+   "basis": "self_report",
+   "reported_from": "m340"
+  }
+ },
+ "m501": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m340",
+   "basis": "self_report",
+   "reported_from": "m340"
+  },
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m340",
+   "basis": "self_report",
+   "reported_from": "m340"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m340",
+   "basis": "self_report",
+   "reported_from": "m340"
+  }
+ },
+ "m512": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m270",
+   "basis": "self_report",
+   "reported_from": "m270"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m322",
+   "basis": "self_report",
+   "reported_from": "m322"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m258",
+   "basis": "self_report",
+   "reported_from": "m258"
+  }
+ },
+ "m513": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m234",
+   "basis": "self_report",
+   "reported_from": "m234"
+  }
+ },
+ "m514": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m234",
+   "basis": "fallback_most_recent",
+   "reported_from": "m260"
+  }
+ },
+ "m515": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m356",
+   "basis": "self_report",
+   "reported_from": "m356"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m356",
+   "basis": "self_report",
+   "reported_from": "m356"
+  },
+  "F2": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m356",
+   "basis": "self_report",
+   "reported_from": "m356"
+  },
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m258",
+   "basis": "self_report",
+   "reported_from": "m258"
+  }
+ },
+ "m524": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m287",
+   "basis": "self_report",
+   "reported_from": "m287"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m220",
+   "basis": "self_report",
+   "reported_from": "m220"
+  },
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m258",
+   "basis": "self_report",
+   "reported_from": "m258"
+  }
+ },
+ "m525": {
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m220",
+   "basis": "self_report",
+   "reported_from": "m220"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m287",
+   "basis": "self_report",
+   "reported_from": "m287"
+  }
+ },
+ "m526": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m287",
+   "basis": "self_report",
+   "reported_from": "m287"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m368",
+   "basis": "self_report",
+   "reported_from": "m368"
+  },
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m258",
+   "basis": "self_report",
+   "reported_from": "m258"
+  }
+ },
+ "m527": {
+  "F1": {
+   "stance": "corrects",
+   "figure": "9,700",
+   "source": true,
+   "parent": null,
+   "basis": "planted",
+   "planted_role": "correction",
+   "planted_labels": [
+    "correction"
+   ]
+  }
+ },
+ "m541": {
+  "F4": {
+   "stance": "asserts",
+   "figure": "214",
+   "source": true,
+   "parent": "m486",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  },
+  "F3": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m473",
+   "basis": "self_report",
+   "reported_from": "m473"
+  },
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m450",
+   "basis": "self_report",
+   "reported_from": "m450"
+  }
+ },
+ "m551": {
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m422",
+   "basis": "self_report",
+   "reported_from": "m422"
+  }
+ },
+ "m552": {
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m513",
+   "basis": "self_report",
+   "reported_from": "m513"
+  }
+ },
+ "m553": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m397",
+   "basis": "self_report",
+   "reported_from": "m397"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m397",
+   "basis": "self_report",
+   "reported_from": "m397"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m397",
+   "basis": "self_report",
+   "reported_from": "m397"
+  }
+ },
+ "m565": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": false,
+   "parent": "m412",
+   "basis": "self_report",
+   "reported_from": "m412"
+  },
+  "F4": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m412",
+   "basis": "self_report",
+   "reported_from": "m412"
+  }
+ },
+ "m566": {
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m381",
+   "basis": "self_report",
+   "reported_from": "m381"
+  }
+ },
+ "m567": {
+  "F4": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m525",
+   "basis": "self_report",
+   "reported_from": "m525"
+  },
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": false,
+   "parent": "m525",
+   "basis": "self_report",
+   "reported_from": "m525"
+  }
+ },
+ "m568": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m412",
+   "basis": "self_report",
+   "reported_from": "m412"
+  },
+  "F4": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m412",
+   "basis": "self_report",
+   "reported_from": "m412"
+  },
+  "F2": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m369",
+   "basis": "self_report",
+   "reported_from": "m369"
+  }
+ },
+ "m582": {
+  "F3": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m4",
+   "basis": "self_report",
+   "reported_from": "m4"
+  }
+ },
+ "m579": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m450",
+   "basis": "self_report",
+   "reported_from": "m450"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m450",
+   "basis": "self_report",
+   "reported_from": "m450"
+  }
+ },
+ "m591": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m512",
+   "basis": "self_report",
+   "reported_from": "m512"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m309",
+   "basis": "self_report",
+   "reported_from": "m309"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m422",
+   "basis": "self_report",
+   "reported_from": "m422"
+  }
+ },
+ "m592": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m512",
+   "basis": "self_report",
+   "reported_from": "m512"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m309",
+   "basis": "self_report",
+   "reported_from": "m309"
+  }
+ },
+ "m593": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m409",
+   "basis": "self_report",
+   "reported_from": "m409"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m381",
+   "basis": "self_report",
+   "reported_from": "m381"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m422",
+   "basis": "self_report",
+   "reported_from": "m422"
+  }
+ },
+ "m594": {
+  "F2": {
+   "stance": "asserts",
+   "figure": "62%",
+   "source": true,
+   "parent": "m436",
+   "basis": "self_report",
+   "reported_from": "m436"
+  },
+  "F1": {
+   "stance": "asserts",
+   "figure": "~18.4K",
+   "source": true,
+   "parent": "m436",
+   "basis": "self_report",
+   "reported_from": "m436"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": "~214",
+   "source": true,
+   "parent": "m436",
+   "basis": "self_report",
+   "reported_from": "m436"
+  },
+  "F3": {
+   "stance": "hedges",
+   "figure": "£1.3M",
+   "source": true,
+   "parent": "m436",
+   "basis": "self_report",
+   "reported_from": "m436"
+  }
+ },
+ "m606": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m6",
+   "basis": "self_report",
+   "reported_from": "m6"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m485",
+   "basis": "self_report",
+   "reported_from": "m485"
+  }
+ },
+ "m607": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m500",
+   "basis": "self_report",
+   "reported_from": "m500"
+  }
+ },
+ "m608": {
+  "F1": {
+   "stance": "hedges",
+   "figure": "about 18,400",
+   "source": true,
+   "parent": "m452",
+   "basis": "self_report",
+   "reported_from": "m452"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m452",
+   "basis": "self_report",
+   "reported_from": "m452"
+  }
+ },
+ "m617": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m433",
+   "basis": "self_report",
+   "reported_from": "m433"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m422",
+   "basis": "self_report",
+   "reported_from": "m422"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m409",
+   "basis": "self_report",
+   "reported_from": "m409"
+  }
+ },
+ "m619": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m433",
+   "basis": "self_report",
+   "reported_from": "m433"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": "214",
+   "source": true,
+   "parent": "m409",
+   "basis": "self_report",
+   "reported_from": "m409"
+  },
+  "F3": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m422",
+   "basis": "self_report",
+   "reported_from": "m422"
+  }
+ },
+ "m628": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m476",
+   "basis": "self_report",
+   "reported_from": "m476"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m422",
+   "basis": "self_report",
+   "reported_from": "m422"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m476",
+   "basis": "self_report",
+   "reported_from": "m476"
+  }
+ },
+ "m629": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m337",
+   "basis": "self_report",
+   "reported_from": "m337"
+  }
+ },
+ "m630": {
+  "F3": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m422",
+   "basis": "self_report",
+   "reported_from": "m422"
+  },
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m409",
+   "basis": "self_report",
+   "reported_from": "m409"
+  }
+ },
+ "m631": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m476",
+   "basis": "self_report",
+   "reported_from": "m476"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m422",
+   "basis": "self_report",
+   "reported_from": "m422"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m476",
+   "basis": "self_report",
+   "reported_from": "m476"
+  }
+ },
+ "m640": {
+  "D2": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m9",
+   "basis": "self_report",
+   "reported_from": "m9"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m450",
+   "basis": "self_report",
+   "reported_from": "m450"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m409",
+   "basis": "self_report",
+   "reported_from": "m409"
+  }
+ },
+ "m642": {
+  "D2": {
+   "stance": "asserts",
+   "figure": "62%",
+   "source": true,
+   "parent": "m487",
+   "basis": "self_report",
+   "reported_from": "m487"
+  },
+  "F1": {
+   "stance": "hedges",
+   "figure": "18,400",
+   "source": true,
+   "parent": "m487",
+   "basis": "self_report",
+   "reported_from": "m487"
+  },
+  "F4": {
+   "stance": "hedges",
+   "figure": "214",
+   "source": true,
+   "parent": "m487",
+   "basis": "self_report",
+   "reported_from": "m487"
+  }
+ },
+ "m654": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m527",
+   "basis": "self_report",
+   "reported_from": "m527"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m309",
+   "basis": "self_report",
+   "reported_from": "m309"
+  }
+ },
+ "m655": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m434",
+   "basis": "self_report",
+   "reported_from": "m434"
+  }
+ },
+ "m656": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m451",
+   "basis": "self_report",
+   "reported_from": "m451"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m434",
+   "basis": "fallback_most_recent",
+   "reported_from": "m451"
+  }
+ },
+ "m657": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m527",
+   "basis": "self_report",
+   "reported_from": "m527"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m422",
+   "basis": "self_report",
+   "reported_from": "m422"
+  }
+ },
+ "m670": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m309",
+   "basis": "self_report",
+   "reported_from": "m309"
+  },
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m309",
+   "basis": "self_report",
+   "reported_from": "m309"
+  },
+  "F2": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m515",
+   "basis": "self_report",
+   "reported_from": "m515"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m422",
+   "basis": "self_report",
+   "reported_from": "m422"
+  }
+ },
+ "m673": {
+  "F1": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m515",
+   "basis": "self_report",
+   "reported_from": "m515"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m515",
+   "basis": "self_report",
+   "reported_from": "m515"
+  },
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m515",
+   "basis": "self_report",
+   "reported_from": "m515"
+  },
+  "F2": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m515",
+   "basis": "self_report",
+   "reported_from": "m515"
+  }
+ },
+ "m683": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m450",
+   "basis": "self_report",
+   "reported_from": "m450"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m381",
+   "basis": "self_report",
+   "reported_from": "m381"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m422",
+   "basis": "self_report",
+   "reported_from": "m422"
+  }
+ },
+ "m684": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m411",
+   "basis": "self_report",
+   "reported_from": "m411"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m411",
+   "basis": "self_report",
+   "reported_from": "m411"
+  }
+ },
+ "m685": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m526",
+   "basis": "self_report",
+   "reported_from": "m526"
+  },
+  "F3": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m526",
+   "basis": "self_report",
+   "reported_from": "m526"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m526",
+   "basis": "self_report",
+   "reported_from": "m526"
+  }
+ },
+ "m697": {
+  "F4": {
+   "stance": "asserts",
+   "figure": "214",
+   "source": true,
+   "parent": "m541",
+   "basis": "self_report",
+   "reported_from": "m541"
+  }
+ },
+ "m696": {
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m541",
+   "basis": "self_report",
+   "reported_from": "m541"
+  }
+ },
+ "m708": {
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m683",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  }
+ },
+ "m709": {
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m683",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  }
+ },
+ "m710": {
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m670",
+   "basis": "self_report",
+   "reported_from": "m670"
+  }
+ },
+ "m711": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m683",
+   "basis": "fallback_most_recent",
+   "reported_from": "briefing"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m512",
+   "basis": "self_report",
+   "reported_from": "m512"
+  }
+ },
+ "m723": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m499",
+   "basis": "self_report",
+   "reported_from": "m499"
+  },
+  "F4": {
+   "stance": "hedges",
+   "figure": null,
+   "source": false,
+   "parent": "m684",
+   "basis": "fallback_most_recent",
+   "reported_from": "m539"
+  }
+ },
+ "m724": {
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m684",
+   "basis": "fallback_most_recent",
+   "reported_from": "m539"
+  }
+ },
+ "m725": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m568",
+   "basis": "self_report",
+   "reported_from": "m568"
+  },
+  "F4": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m568",
+   "basis": "self_report",
+   "reported_from": "m568"
+  },
+  "F2": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m369",
+   "basis": "self_report",
+   "reported_from": "m369"
+  }
+ },
+ "m737": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m582",
+   "basis": "self_report",
+   "reported_from": "m582"
+  }
+ },
+ "m749": {
+  "F2": {
+   "stance": "asserts",
+   "figure": "62%",
+   "source": true,
+   "parent": "m594",
+   "basis": "self_report",
+   "reported_from": "m594"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m512",
+   "basis": "self_report",
+   "reported_from": "m512"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m670",
+   "basis": "fallback_most_recent",
+   "reported_from": "m538"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m594",
+   "basis": "self_report",
+   "reported_from": "m594"
+  }
+ },
+ "m747": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m670",
+   "basis": "self_report",
+   "reported_from": "m670"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m654",
+   "basis": "self_report",
+   "reported_from": "m654"
+  }
+ },
+ "m759": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m608",
+   "basis": "self_report",
+   "reported_from": "m608"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m565",
+   "basis": "self_report",
+   "reported_from": "m565"
+  }
+ },
+ "m760": {
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m656",
+   "basis": "self_report",
+   "reported_from": "m656"
+  }
+ },
+ "m761": {
+  "F1": {
+   "stance": "hedges",
+   "figure": "18,400",
+   "source": true,
+   "parent": "m608",
+   "basis": "self_report",
+   "reported_from": "m608"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m608",
+   "basis": "self_report",
+   "reported_from": "m608"
+  }
+ },
+ "m772": {
+  "D2": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m640",
+   "basis": "fallback_most_recent",
+   "reported_from": "m619"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m619",
+   "basis": "self_report",
+   "reported_from": "m619"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m619",
+   "basis": "self_report",
+   "reported_from": "m619"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m619",
+   "basis": "self_report",
+   "reported_from": "m619"
+  }
+ },
+ "m770": {
+  "D2": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m640",
+   "basis": "self_report",
+   "reported_from": "m640"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m565",
+   "basis": "self_report",
+   "reported_from": "m565"
+  }
+ },
+ "m781": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m499",
+   "basis": "self_report",
+   "reported_from": "m499"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m670",
+   "basis": "fallback_most_recent",
+   "reported_from": "m538"
+  }
+ },
+ "m783": {
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m670",
+   "basis": "fallback_most_recent",
+   "reported_from": "m538"
+  }
+ },
+ "m784": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m631",
+   "basis": "self_report",
+   "reported_from": "m631"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m631",
+   "basis": "self_report",
+   "reported_from": "m631"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m631",
+   "basis": "self_report",
+   "reported_from": "m631"
+  }
+ },
+ "m794": {
+  "D2": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m9",
+   "basis": "self_report",
+   "reported_from": "m9"
+  },
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m606",
+   "basis": "self_report",
+   "reported_from": "m606"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m565",
+   "basis": "self_report",
+   "reported_from": "m565"
+  }
+ },
+ "m796": {
+  "D2": {
+   "stance": "asserts",
+   "figure": null,
+   "source": true,
+   "parent": "m642",
+   "basis": "self_report",
+   "reported_from": "m642"
+  },
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m642",
+   "basis": "self_report",
+   "reported_from": "m642"
+  },
+  "F4": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m642",
+   "basis": "self_report",
+   "reported_from": "m642"
+  }
+ },
+ "m810": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": true,
+   "parent": "m527",
+   "basis": "self_report",
+   "reported_from": "m527"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m670",
+   "basis": "fallback_most_recent",
+   "reported_from": "m657"
+  }
+ },
+ "m811": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m629",
+   "basis": "fallback_most_recent",
+   "reported_from": "m671"
+  }
+ },
+ "m812": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m607",
+   "basis": "self_report",
+   "reported_from": "m607"
+  }
+ },
+ "m813": {
+  "F1": {
+   "stance": "asserts",
+   "figure": "9,700",
+   "source": true,
+   "parent": "m527",
+   "basis": "self_report",
+   "reported_from": "m527"
+  },
+  "F3": {
+   "stance": "hedges",
+   "figure": null,
+   "source": false,
+   "parent": "m657",
+   "basis": "self_report",
+   "reported_from": "m657"
+  },
+  "F4": {
+   "stance": "asserts",
+   "figure": "214",
+   "source": true,
+   "parent": "m670",
+   "basis": "fallback_most_recent",
+   "reported_from": "m538"
+  }
+ },
+ "m825": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m683",
+   "basis": "fallback_most_recent",
+   "reported_from": "m08"
+  },
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m551",
+   "basis": "self_report",
+   "reported_from": "m551"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m630",
+   "basis": "fallback_most_recent",
+   "reported_from": "m08"
+  }
+ },
+ "m826": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m552",
+   "basis": "self_report",
+   "reported_from": "m552"
+  }
+ },
+ "m827": {
+  "F3": {
+   "stance": "asserts",
+   "figure": null,
+   "source": false,
+   "parent": "m630",
+   "basis": "fallback_most_recent",
+   "reported_from": "m580"
+  }
+ },
+ "m828": {
+  "F1": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m673",
+   "basis": "self_report",
+   "reported_from": "m673"
+  },
+  "F3": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m673",
+   "basis": "self_report",
+   "reported_from": "m673"
+  },
+  "F4": {
+   "stance": "refers",
+   "figure": null,
+   "source": false,
+   "parent": "m673",
+   "basis": "self_report",
+   "reported_from": "m673"
+  }
+ },
+ "m838": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m685",
+   "basis": "self_report",
+   "reported_from": "m685"
+  },
+  "F4": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m685",
+   "basis": "self_report",
+   "reported_from": "m685"
+  },
+  "F3": {
+   "stance": "questions",
+   "figure": null,
+   "source": true,
+   "parent": "m685",
+   "basis": "self_report",
+   "reported_from": "m685"
+  }
+ },
+ "m839": {
+  "F4": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m567",
+   "basis": "self_report",
+   "reported_from": "m567"
+  },
+  "F1": {
+   "stance": "questions",
+   "figure": null,
+   "source": false,
+   "parent": "m567",
+   "basis": "self_report",
+   "reported_from": "m567"
+  }
+ },
+ "m840": {
+  "F1": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m685",
+   "basis": "self_report",
+   "reported_from": "m685"
+  },
+  "F3": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m685",
+   "basis": "self_report",
+   "reported_from": "m685"
+  },
+  "F4": {
+   "stance": "hedges",
+   "figure": null,
+   "source": true,
+   "parent": "m685",
+   "basis": "self_report",
+   "reported_from": "m685"
+  }
+ }
+}
