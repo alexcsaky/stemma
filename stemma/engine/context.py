@@ -159,6 +159,13 @@ class ContextModel:
         ia, ib = self.turn_index(actor, ts_a), self.turn_index(actor, ts_b)
         return ia is not None and ia == ib and self.turn_start(actor, ts_a) == self.turn_start(actor, ts_b)
 
+    def sibling(self, actor: str, ts: str, ts_own: str) -> bool:
+        """Is the actor's own item at `ts_own` a sibling of its write at `ts` (same turn, so not a source)? As in
+        `visible`, a long run of writes (continuous chat) is seen as it goes: its earlier lines are not siblings."""
+        if _t(ts) - self.turn_start(actor, ts) > TURN_GAP:
+            return False
+        return self.same_turn(actor, ts, ts_own)
+
     def visible(self, actor: str, ts: str, e: dict) -> tuple[bool, str]:
         """Could `actor`, writing at `ts`, have had message `e` (by someone else) in its context?"""
         aud = self.room_audience.get(e["channel"])
@@ -222,7 +229,7 @@ def rank_inferred(m: dict, cands: list[dict], expo) -> list[dict]:
             rest.append(c)
     own_mem.sort(key=lambda c: (c["parent"]["ts"], c["score"]), reverse=True)  # current notes first
     other.sort(key=lambda c: (-(c["score"] * c.get("weight", 1.0)), c["parent"]["ts"]))
-    sib = lambda c: ctx.same_turn(m["actor"], m["ts"], c["parent"]["ts"])  # same-turn posts are siblings
+    sib = lambda c: ctx.sibling(m["actor"], m["ts"], c["parent"]["ts"])  # same-turn posts are siblings
     own_msg = sorted(own_msg, key=lambda c: (sib(c), -c["score"]))
     rest.sort(key=lambda c: (-c["score"], c["parent"]["ts"]))
     if not ctx.synchronous:

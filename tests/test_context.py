@@ -85,3 +85,20 @@ def test_continuous_chat_keeps_own_lines_and_live_room():
     expo = Exposure(events, "t")
     assert not expo.context.synchronous
     assert expo.level("A1", "2026-09-01T09:56:00.000000Z", "e20")[0] == "inferred"
+
+
+def test_long_run_own_lines_are_sources_not_siblings():
+    """AI Village agents write for hours without a 10-minute gap, so a session is one turn. Its earlier lines were
+    seen as the agent went (as in `visible`), so a note copying one of them takes that line, not an older note."""
+    events = [ev(1, "A1", "2026-09-01T09:00:00.000000Z", "Noted: 41.7% switch figure, source unclear.", kind="memory"),
+              ev(2, "A1", "2026-09-01T09:05:00.000000Z", "Pellmoor Research says 41.7% of buyers would switch brand by June.")]
+    for k in range(3, 12):
+        events.append(ev(k, "A1", f"2026-09-01T09:{5 * k:02d}:00.000000Z", "Still working on the list."))
+    events.append(ev(20, "A1", "2026-09-01T09:58:00.000000Z",
+                     "- Pellmoor Research says 41.7% of buyers would switch brand by June.", kind="memory"))
+    events.sort(key=lambda e: e["ts"])
+    expo = Exposure(events, "t")
+    assert not expo.context.synchronous
+    ms = find_mentions(events, SEED)
+    edges = {e["child_mention"]: e for e in infer_parents(ms, {e["event_id"]: e for e in events}, expo)}
+    assert edges["sw:e20"]["parent_mention"] == "sw:e2"
