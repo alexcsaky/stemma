@@ -5,14 +5,14 @@ Same input an LLM analyst would get: the swarm folder and TASK.md, nothing from 
 | run | condition | edge P | edge R | edge F1 | lenient F1 | origin | decoys merged |
 |---|---|---|---|---|---|---|---|
 | corroboration-15a-s1-202609300450 | names visible | 0.835 | 0.681 | 0.750 | 0.830 | 6/6 | 0/0 |
-| corroboration-15a-s1-202609300450 | masked | 0.663 | 0.553 | 0.603 | 0.709 | 5/6 | 0/0 |
+| corroboration-15a-s1-202609300450 | masked | 0.706 | 0.584 | 0.639 | 0.752 | 5/6 | 0/0 |
 | corroboration-15a-s2-202609300728 | names visible | 0.867 | 0.658 | 0.748 | 0.843 | 6/6 | 0/0 |
 | corroboration-15a-s2-202609300728 | masked | 0.791 | 0.631 | 0.702 | 0.825 | 6/6 | 0/0 |
 | default-12a-s1-202609300427 | names visible | 0.775 | 0.734 | 0.754 | 0.916 | 4/4 | 1/8 |
 | default-12a-s1-202609300427 | masked | 0.604 | 0.539 | 0.570 | 0.771 | 4/4 | 1/8 |
-| default-12a-s2-202609300447 | names visible | 0.713 | 0.686 | 0.699 | 0.905 | 4/4 | 0/9 |
-| default-12a-s2-202609300447 | masked | 0.598 | 0.599 | 0.598 | 0.804 | 4/4 | 1/9 |
+| default-12a-s2-202609300447 | names visible | 0.715 | 0.688 | 0.701 | 0.907 | 4/4 | 0/9 |
+| default-12a-s2-202609300447 | masked | 0.588 | 0.582 | 0.585 | 0.798 | 4/4 | 1/9 |
 | default-12a-s3-202609300726 | names visible | 0.721 | 0.670 | 0.695 | 0.879 | 4/4 | 0/15 |
-| default-12a-s3-202609300726 | masked | 0.541 | 0.499 | 0.519 | 0.706 | 4/4 | 0/15 |
-| **all runs** | **names visible** | 0.768 | 0.688 | **0.726** | **0.881** | 24/24 | 1/32 |
-| **all runs** | **masked** | 0.623 | 0.561 | **0.590** | **0.763** | 23/24 | 2/32 |
+| default-12a-s3-202609300726 | masked | 0.543 | 0.501 | 0.521 | 0.708 | 4/4 | 0/15 |
+| **all runs** | **names visible** | 0.768 | 0.688 | **0.726** | **0.882** | 24/24 | 1/32 |
+| **all runs** | **masked** | 0.627 | 0.562 | **0.593** | **0.769** | 23/24 | 2/32 |

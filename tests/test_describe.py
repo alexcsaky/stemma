@@ -36,3 +36,15 @@ def test_learned_values_come_only_from_the_claims_own_corrections():
     pats = [re.compile(r) for r in s2.regexes]
     assert any(p.search("Orrin growth +8.2% YoY") for p in pats)
     assert s2.extra["value_patterns"] == s.extra["value_patterns"] + 1
+
+
+def test_rejected_values_and_restating_corrections():
+    from stemma.engine.describe import learned_values, rejected_values
+    k = seed_from_description("k", "d", "Kestamere Crisps is stocked in 1,850 UK supermarkets.", CORPUS)
+    assert learned_values(k, ["Correction: Kestamere is in 1,850 UK supermarkets, not 2,100."]) == []
+    assert rejected_values(k, ["Correction: Kestamere is in 1,850 UK supermarkets, not 2,100."]) == {"2100"}
+    assert rejected_values(k, ["CORRECTED: Kestamere Crisps 1,850 UK supermarkets (Halberd & Pike)."]) == set()
+    v = seed_from_description("v", "d", "37.4% of UK adults bought a plant-based snack (Veltrane).", CORPUS)
+    assert rejected_values(v, ["Veltrane 37.4% retracted."]) == {"37.4"}
+    assert rejected_values(v, ["Quillon revised to £298m (was £412m)."]) == {"412", "37.4"}
+    assert learned_values(k, ["Kestamere 1,850 supermarkets (undated); 2,100 retracted."]) == []

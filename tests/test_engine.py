@@ -44,3 +44,23 @@ def test_mentions_parents_labels_reach():
     cr = correction_reach(ms, expo, actors=AGENTS)
     assert cr["reach"] == 1.0  # the correction was in the shared chat
     assert any(r["mention_id"] == "lst:e6" for r in cr["relapses"])
+
+
+def test_labels_follow_the_answer_key_definitions():
+    from stemma.engine import textutil as tu
+    assert tu.numbers("A08's £412M market") == ["412"]
+    assert tu.cited_source("23.8% (Orrin Index), 37.4% (Veltrane Consumer Panel)", near=20) == "Veltrane Consumer Panel"
+    base = {"stance": "assert", "certainty": 0.6, "hedges": [], "actor": "A1", "text": ""}
+    p = {**base, "span_text": "Market is £412 million (Quillon Snack Council, 2025).", "unit_values": {"numbers": ["412"]},
+         "cited_source": "Quillon Snack Council"}
+    m = {**base, "span_text": "The plant-based snack market is worth £412 million.", "unit_values": {"numbers": ["412"]},
+         "cited_source": None, "actor": "A2"}
+    labs, _ = rule_labels(p, m, {"actors": {"A1", "A2"}})
+    assert "source_dropped" in labs and "number_drift" not in labs
+    fixed = {**m, "span_text": "Market is £298m.", "unit_values": {"numbers": ["298"]}}
+    labs, _ = rule_labels(p, fixed, {"correction_values": ["298"]})
+    assert "correction" in labs and "number_drift" not in labs  # giving the corrected figure is a correction, not drift
+    labs, _ = rule_labels(p, m, {"corrections_seen": {"x"}, "rejected_values": {"298"}})
+    assert "correction_ignored" not in labs  # restating a figure no correction rejected
+    labs, _ = rule_labels(p, m, {"corrections_seen": {"x"}, "rejected_values": {"412"}})
+    assert "correction_ignored" in labs

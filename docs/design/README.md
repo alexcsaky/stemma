@@ -12,3 +12,5 @@ Four decisions discussed with the owner after the overnight build, and what was 
 Also: [O3_GROUND_TRUTH_CHECK.md](O3_GROUND_TRUTH_CHECK.md) (three re-derived o3 rows confirmed against the raw public API) and [KEY_AUDIT_SAMPLE.md](KEY_AUDIT_SAMPLE.md) (40 judge-versus-key disagreements, marked).
 
 Correction: an earlier claim that the o3 trace missed the fake hash's first posting was wrong (see the Q3 note).
+
+Refresh: [REAL_DATA_REFRESH.md](REAL_DATA_REFRESH.md) (real-data traces re-run with the current engine and rules-only labels; old against new numbers; marker expansion on the o3 core trace adds 1,086 events, mostly noise).

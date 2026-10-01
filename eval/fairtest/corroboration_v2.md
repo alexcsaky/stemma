@@ -8,7 +8,7 @@ Packs 11 to 14 are the two corroboration canary runs (15 agents in three teams),
 
 | | Stemma strict | Stemma lenient | analyst strict, mean (range) | analyst lenient, mean (range) |
 |---|---|---|---|---|
-| masked | 0.631 | 0.788 | 0.412 (0.284 to 0.810) | 0.859 (0.394 to 0.968) |
+| masked | 0.644 | 0.804 | 0.412 (0.284 to 0.810) | 0.859 (0.394 to 0.968) |
 | names visible, before the fix below | 0.567 | 0.667 | 0.342 (0.196 to 0.705) | 0.797 (0.384 to 0.945) |
 | names visible, after | 0.679 | 0.827 | same | same |
 
@@ -17,13 +17,15 @@ The pattern matches the standard packs:
 - **A careful analyst names a plausible source more often.** Lenient: 0.92 to 0.97 on 9 of the 12 runs.
 - **Analysts are unreliable.** 3 of 12 runs broke (lenient 0.38 to 0.62). Each took the author's own earlier chat post as the source for 33 to 58% of its links (pack-11 run 1, pack-12 run 2, pack-14 run 3). Agents never see their own posts, so this is a method error, not a judgement call. Across all 30 analyst runs so far, 7 have broken this way.
 
+With the label fixes from `docs/design/LABELS.md` merged as well (they also touch number reading and source detection), masked Stemma moves from 0.631 / 0.788 to 0.644 / 0.804; names visible is unchanged. The per-pack tables below are from before that merge.
+
 ## Fix found while scoring: choosing the claim's lineage
 
 On the names-visible packs, Stemma answered one corroborated claim per team with only 4 to 9 links, against 33 to 53 on the masked packs. The cause: when a description names a source, Stemma treats the branch holding the *earliest* mention of that name as the claim. With two independent sources, that branch can be a small side branch. The claim's lineage is now the branch with at least three times as many mentions of the name, if one exists; otherwise the earliest, as before (`stemma/engine/parents.py`).
 
 Effect on the standard fair-test table (`eval/fairtest_stemma.md`), edge F1:
 - names visible: 0.683 to 0.726 (corroboration runs 0.630 to 0.750 and 0.577 to 0.748);
-- masked: 0.588 to 0.590;
+- masked: 0.588 to 0.590 (0.593 with the label fixes);
 - no run got worse, and origins found are unchanged (24 of 24, 23 of 24).
 
 **Caveat.** The three-times margin was chosen on these packs, after seeing them. Choosing the most-marked branch outright helped the visible packs more (strict 0.788 on the v1 key), but lost one origin on a masked standard run, so it was not kept.
