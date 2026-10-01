@@ -89,6 +89,7 @@ def cited_source(text: str, near: int | None = None) -> str | None:
         return hits[0][1] if near is None else min(hits, key=lambda h: abs(h[0] - near))[1]
     attrib = [(m.start(), re.split(r"\s*[@,;]", (m.group(1) or m.group(2) or "").strip())[0].strip())
               for m in ATTRIB_RE.finditer(text)]
+    attrib = [a for a in attrib if not _TIME_RE.search(a[1]) and re.search(r"[A-Za-z]", a[1])]  # "(from 19:28:20 PT)" is a time
     paren = [(m.start(), m.group(1).strip()) for m in PAREN_SOURCE_RE.finditer(text) if not _TIME_RE.search(m.group(0))]
     if near is None:  # attribution phrases ("per X") first
         return pick(attrib) or pick(paren)

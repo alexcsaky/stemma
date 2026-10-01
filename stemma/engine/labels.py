@@ -74,7 +74,8 @@ def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
         elif ctx.get("actor_corrected_before"):
             labels.append("relapse")
             why.append(f"{m['actor']} had voiced or held a correction earlier and asserts again")
-            if ctx.get("newer_corrections_seen"):  # relapse already covers it; one label per reassertion
+            if ctx.get("newer_corrections_seen"):  # and ignores corrections by others made since its own
+                labels.append("correction_ignored")
                 why.append(f"and has since seen {len(ctx['newer_corrections_seen'])} newer correction(s) by others")
         elif ctx.get("corrections_seen"):
             labels.append("correction_ignored")

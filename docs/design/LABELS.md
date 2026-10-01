@@ -42,3 +42,15 @@ Parent scores (`eval/fairtest_stemma.md`): edge F1 0.683 to 0.686 names visible,
 - **Masked "number changed" recall is 0.09.** The planted Kestamere variant is mostly corrected by the agents themselves ("Kestamere is in 1,850, not 2,100"). The key calls those messages "number changed", because Kestamere has no planted correction; Stemma calls them corrections. Both readings are defensible.
 - **Tuned on this data.** These fixes were made while looking at these packs, so the scores above are optimistic. The corroboration runs, the v2 key and the masked packs give some check, but they are the same swarm design.
 - Labels the key never produces (paraphrase, summary, certainty raised, detail invented, false verification) are still unmeasured.
+
+## Follow-up after the real-data refreshes (1 Oct 2026)
+
+The second real-data refresh (`docs/design/REAL_DATA_REFRESH.md`) showed that some of the changes above broke things on AI Village data. Three were undone or narrowed:
+
+1. **Claims with no figure.** For a claim such as a sheet name, "restating a rejected figure" can never happen, so `o3_env_matrix` lost all 434 relapse labels. When the seed has no figures, the earlier rule applies again: any figure, action claim or verification claim after a correction counts.
+2. **A memory that still holds the old line** is labelled `correction_ignored` again, when the held line gives a figure the corrections rejected (or the claim has no figure). Decoy sentences are excluded by the same value gate as mentions. This restores o3 chain row 3.
+3. **Relapse after someone else's newer correction** again also gets `correction_ignored`, as the o3 chain's key expects (row 19). The canary key never gives both, so on the canary this costs some precision.
+
+Sources: brackets or "from ..." phrases holding a time ("(Claude Opus 4, 18:46 PM)", "(from 19:28:20 PT)") no longer count as a source, and "per o3 @ 19:28" is trimmed to "o3".
+
+Canary, names visible, all links, precision / recall after the follow-up (compare the table above): correction 0.88 / 0.99, source dropped 0.47 / 0.53, hedge dropped 0.57 / 0.77, number changed 0.33 / 0.33, relapse 0.17 / 0.62, correction ignored 0.07 / 0.67 (was 0.09 / 0.67). Names masked: correction ignored 0.13 / 0.67 (was 0.18 / 0.67); the others are unchanged. Parent scores are unchanged (edge F1 0.726 visible, 0.593 masked).
