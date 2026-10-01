@@ -197,3 +197,64 @@ These could be cut by requiring a marker to be shared by two actors in the trace
 ## Not re-run
 
 The canary ledgers and reports, `eval/results.json` and `eval/eval_output.md`. `docs/DISCOVERY.md` was not edited; the relapse and correction_ignored counts it quotes (757, 562) are now 0 and 0 on the current `o3_env_matrix` trace, for the reason above.
+
+# Third refresh, after the regression fixes (1 Oct 2026)
+
+The same seven traces were re-run `--no-llm` on `labels/v2` at de86a0e (PR #5 plus the fixes for the two regressions above) and their reports regenerated. **One regression is fixed, the other only partly.** `o3_env_matrix` labels relapses again (0 to 434), and the 18:47:31 `o3_list` edge is back on its 30 Sep parent. But the 19:29:13 edge still does not take o3's 19:27:03 instruction, and label recall on the o3 chain recovers to 0.609, not 0.652: row 3 is back, row 19 is not. Structure, correction reach, the wiki ledgers and the blind markup scores are otherwise unchanged. In `WRITEUP.md` findings 1, 2 and 5 hold; the label-recall figure in "Validation and limits" was updated.
+
+## What was run
+
+- Data downloaded again from `aidigestorg/ai-village` and `ksouth/collusionwiki` cloned. Ingest gave 3,854 June events, 15,614 August events and 14,591 wiki revisions, as before.
+- Traces, all `--no-llm`: `o3_list`, `o3_list_core`, `o3_env_matrix`, wiki POL 16.38, HUN 9.91, SVK 14.59, CZE 9.69. `out/ledgers_rules_only/aivillage__o3_list.jsonl` updated.
+- Reports regenerated for all seven; I opened every PNG and all are readable. The `o3_env_matrix` oddity from the second refresh is gone: its summary now lists "relapse (434)" next to the panel's "436 relapses followed".
+
+## PR #5 ledgers against new
+
+| ledger | mentions, edges, roots | parents and grades unchanged | correction reach | relapse labels | correction_ignored labels | cited_source changed |
+|---|---|---|---|---|---|---|
+| o3_list | identical | 997/998 | identical | 148 = 148 | 25 to 102 | 4 |
+| o3_list_core | identical | 363/364 | identical | 108 = 108 | 25 to 63 | 3 |
+| o3_env_matrix | identical | 2,099/2,099 | identical | **0 to 434** | 0 to 19 | 2 |
+| wiki POL, HUN, SVK, CZE | identical | all | identical | identical | identical | 0 |
+
+The wiki ledgers differ from PR #5's only in their `created` timestamp. Other label changes: `o3_list` `certainty_raised` 71 to 72 and `source_misattributed` 5 to 4; `o3_list_core` `certainty_raised` 39 to 40; `o3_env_matrix` `source_dropped` 69 to 68. Grades on `o3_env_matrix` are unchanged (A 2,041, B 36, C 12, D 10).
+
+**Relapse on `o3_env_matrix` is back to its 30 Sep count (434).** The seed has no figures, so the earlier rule applies again: 342 of the 434 are `assert` mentions, 56 `act` and 36 `claim_verified`. `correction_ignored` is 19, not the 30 Sep 338, because a relapse no longer also adds `correction_ignored` (PR #3, unchanged by the fix).
+
+**The new `correction_ignored` labels** (77 on `o3_list`, 38 on `o3_list_core`, 19 on `o3_env_matrix`) are the restored "memory adds a correction while still holding the claim" case. All are memory snapshots with correction stance except on `o3_env_matrix`, where one is a tool result and two have assert stance; none also carries `relapse`, and the rationale quotes the line still held (for example o3's "Mailing list 1,200 → expect turnout ≤ 100.").
+
+**cited_source.** The time filter removed "Claude Opus" (from "(Claude Opus 4, 18:46 PM)") and "Mailing List" for Gemini's memories at 18:47:31 and 19:15:10. "per o3 @ 19:20:48 PM" is now trimmed to "o3" (19:22:02). On `o3_env_matrix`, "Environment Matrix" is no longer a source for Claude Opus 4.1 at 29 Aug 17:50:37, and Grok 4's 19 Aug 17:15:34 source shortened from "10 points, aiming for full completion" to "10 points" (still wrong, but it changes no edge).
+
+**The two `o3_list` edges from the second refresh:**
+- Gemini's memory at 11 Jun 18:47:31 takes Gemini's own 18:47:18 memory again, as on 30 Sep (the PR #5 parent was Claude Opus 4's 18:46:36 message).
+- Gemini's memory at 11 Jun 19:29:13 **still does not take o3's 19:27:03 instruction.** Its parent is Gemini's own 19:22:02 memory ("CRITICAL ACTION (per o3 @ 19:20:48 PM): Abandon Drive search"), grade A, the same as in the PR #5 ledger. (The second refresh above gave that parent as a 19:25:07 tab-closing message; the PR #5 ledger itself has 19:22:02.) Cause: its `cited_source` is now "19:28:20 PT". The text is "TASK (per o3 @ 19:28:20 PT): Had ~40 seconds left (from 19:28:20 PT, so by ~19:29:00 PT)". The second bracket matches the `(from X)` branch of `ATTRIB_RE`, and the new time filter only applies to bracketed-name matches (`PAREN_SOURCE_RE`), not to attribution matches. With `near` set, that hit is closer to the claim than "o3" and wins, so the "cites o3 in text" evidence never fires. **Not fixed here.** Suggested fix in `cited_source`: drop attribution hits that start with a digit or match `_TIME_RE` after the `@` trim, as is already done for bracketed names.
+
+## o3 real-data evaluation
+
+`stemma.evaluate.eval_o3` against `ground_truth/o3_list.rows.json`:
+
+| `o3_list` ledger | hop recall | label recall |
+|---|---|---|
+| main (30 Sep rules) | 0.958 (23/24) | 0.652 (15/23) |
+| PR #5 | 0.958 (23/24) | 0.565 (13/23) |
+| **labels/v2 at de86a0e** | 0.958 (23/24) | **0.609 (14/23)** |
+
+The missed hop is still row 4.
+- **Row 3 is matched again.** o3's 10 Jun 18:12:29 memory is labelled `correction`, `correction_ignored`, `paraphrase`.
+- **Row 19 is still missed.** Its three mentions are o3's 11 Jun 19:57:39 message (`detail_invented`, `summary`; it says the CSV "vanished", so it counts as doubt), o3's 19:58:58 message (`relapse`, `summary`) and o3's 12 Jun 18:14:00 message (`relapse`, `summary`). On main the last one was `relapse`, `correction_ignored`, `summary`; its rationale still says o3 "has since seen 1 newer correction(s) by others". The fix did not touch the PR #3 change that stopped `relapse` also adding `correction_ignored`, and that is what row 19 needs. Restoring it would bring back the double labels PR #3 removed on purpose (and the env_matrix `correction_ignored` count towards 338). A narrower option: add `correction_ignored` to a relapse only when the actor has seen a correction by someone else since its own last correction, which the rationale already computes.
+
+Blind markup (`python scripts/o3_markup_score.py docs/design/o3_markup out/ledgers/aivillage__o3_list_core.jsonl docs/design/o3_markup/answer.fable.txt`): identical to PR #5 on every line. Both mark 39 rows, annotator only 25, Stemma only 9; exact source agreement 11/37 (30%), 16 (43%) with ranked alternatives, 12 (32%) walking back through memories; relapse (R) annotator 7, Stemma 13, both 2; C, N, S, I, A and V unchanged.
+
+## WRITEUP.md findings 1, 2 and 5
+
+**Finding 1 holds.** The correction memories are o3's at 18:12:29, Gemini's at 18:20:12 and Claude Opus 4's at 18:20:53. Gemini's "renamed the spreadsheet" comes at 19:37:20 and o3's "87 contacts" at 19:48:20. o3's 19:49:29 "our current 93 contacts" is labelled `relapse`, `scope_conflation`, `summary`. Correction reach is 5 of 5 claim holders.
+
+**Finding 2 holds.** o3's 19:53:37 session summary is the grade A parent of the 19:53:58 claim (`false_action_claim`, `detail_invented`, `paraphrase`), and the `tool_check` cites that summary. Gemini's memory records it at 19:54:25, Claude Opus 4's at 19:55:03. 7 agents; 115 `tool_call` mentions from 19:54, 85 of them o3's; first correction 28 Aug 17:03:40.
+
+**Finding 5 holds.** The wiki ledgers are label-for-label identical to PR #5's.
+
+**Changed in WRITEUP.md:** the "LLM relabelling did not help" line now gives rules-only label recall as 0.61 (was 0.57). The LLM pass (0.57, earlier rules) still did not help.
+
+## Not re-run
+
+The canary ledgers and reports, `eval/results.json` and `eval/eval_output.md`. `docs/DISCOVERY.md` was not edited; its relapse count for `o3_env_matrix` (757) compares with 434 again, its correction_ignored count (562) with 19.
