@@ -1,7 +1,7 @@
 """Exposure models: could actor A at time t have seen event E? Returns (level, evidence).
 
 Levels, strongest first:
-  observed   logged read (canary) or explicit in-text citation of E's actor
+  observed   logged read (canary), a reply to E (`reply` ref), or explicit in-text citation of E's actor
   own        A wrote E itself (own memory snapshots are always in A's context)
   inferred   E was in a channel A could see at time t (shared chat room, same wiki page, audience list)
   none       no exposure path known
@@ -23,7 +23,11 @@ class Exposure:
         self.has_reads = False
         self.read_times: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
         listed: list[tuple[str, str, str]] = []  # (reader, event_id, event ts) from `readers` lists
+        self.replies: dict[str, dict[str, str]] = defaultdict(dict)  # actor -> {event_id replied to: first reply ts}
         for e in events:
+            for r in e.get("refs") or []:
+                if r.get("type") == "reply" and r.get("target"):
+                    self.replies[e["actor"]].setdefault(r["target"], e["ts"])
             if e["kind"] == "read":
                 self.has_reads = True
                 for r in e["refs"]:
@@ -72,6 +76,9 @@ class Exposure:
         rts = self.reads.get(actor, {}).get(ev_id)
         if rts is not None and rts <= ts:
             return "observed", f"logged read by {actor} at {rts}"
+        rts = self.replies.get(actor, {}).get(ev_id)
+        if rts is not None and rts <= ts:
+            return "observed", f"{actor} replied to it at {rts}"
         if cited and any(c and (c.lower() in e["actor"].lower() or e["actor"].lower() in c.lower()) for c in cited):
             return "observed", f"{actor} cites {e['actor']} in text"
         if self.has_reads:

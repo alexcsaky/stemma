@@ -17,12 +17,15 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="cmd", required=True)
 
     ing = sub.add_parser("ingest", help="load a dataset into the common event table")
-    ing.add_argument("dataset", choices=["aivillage", "wiki", "operon", "canary"])
-    ing.add_argument("--start", default="2025-06-08", help="aivillage: first UTC date (inclusive)")
-    ing.add_argument("--end", default="2025-06-17", help="aivillage: last UTC date (inclusive)")
+    ing.add_argument("dataset", choices=["hf", "aivillage", "wiki", "operon", "canary"],
+                     help="hf: a swarm folder in the Hugging Face layout (aivillage: alias with AI Village defaults)")
+    ing.add_argument("--start", default="2025-06-08", help="hf: first UTC date (inclusive)")
+    ing.add_argument("--end", default="2025-06-17", help="hf: last UTC date (inclusive)")
     ing.add_argument("--source", default=None, help="override the raw data location")
     ing.add_argument("--village", default=None,
-                     help="aivillage: village id to load (default: the 2025 village 00ebc425-...)")
+                     help="hf: village id to load (default: the only village in the folder; "
+                          "aivillage: the 2025 village 00ebc425-...)")
+    ing.add_argument("--name", default=None, help="hf: dataset name of the event table (default: hf, or aivillage)")
     ing.add_argument("--run", default=None, help="canary: run folder (default: all runs)")
 
     can = sub.add_parser("canary", help="synthetic swarm with planted claims and exact ground truth")
@@ -69,6 +72,19 @@ def build_parser() -> argparse.ArgumentParser:
     cv.add_argument("log")
     cv.add_argument("mapping")
     cv.add_argument("out")
+    im = sub.add_parser("import", help="convert another framework's logs (OpenTelemetry GenAI, Inspect AI, LangSmith, "
+                                       "AutoGen, CrewAI) into a swarm folder")
+    im.add_argument("format", choices=["auto", "otel", "inspect", "langsmith", "autogen", "crewai"])
+    im.add_argument("log")
+    im.add_argument("out")
+    im.add_argument("--swarm", default=None, help="village id to write (default: the log's file name)")
+    mp = sub.add_parser("map", help="draft a stemma-map.yaml for `convert` from sample rows (LLM-assisted; a person confirms)")
+    mp.add_argument("sample", help="JSON Lines (or JSON list) sample of the log")
+    mp.add_argument("--out", default="stemma-map.yaml")
+    mp.add_argument("--rows", type=int, default=6, help="rows shown to the LLM")
+    mp.add_argument("--model", default="sonnet", help="claude -p model alias (default sonnet)")
+    mp.add_argument("--no-llm", action="store_true", help="rule-based guess only")
+    mp.add_argument("--yes", action="store_true", help="confirm without asking (still refused if checks fail)")
     va = sub.add_parser("validate", help="check a swarm folder against the default (Hugging Face AI Village) layout")
     va.add_argument("folder")
     return p
@@ -85,6 +101,8 @@ COMMANDS = {
     "export": ("stemma.export", "export_cmd"),
     "validate": ("stemma.validate", "validate_cmd"),
     "convert": ("stemma.convert", "convert_cmd"),
+    "import": ("stemma.importers", "import_cmd"),
+    "map": ("stemma.mapper", "map_cmd"),
     "fairtest": ("stemma.fairtest.cli", "fairtest_cmd"),
 }
 
