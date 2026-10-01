@@ -43,5 +43,5 @@ The spine is deterministic; an optional Haiku pass refines labels, each linked t
 ## Validation and limits
 
 - **An earlier, flattering evaluation:** overnight figures (parent F1 0.75 against 0.13 for an LLM) used search terms and scoring hints from the answer key and a handicapped analyst (`docs/design/Q4_FAIR_TEST.md`).
-- **LLM relabelling did not help:** on the o3 chain, label recall is 0.57 with the LLM pass (earlier rules) and 0.61 with the current rules only (0.65 before the stricter correction-ignored rule), so the demo traces use rules only. The chain was re-derived from raw data (18 of 24 published rows corrected); Stemma finds 23 of 24 rows; label recall is in-sample.
+- **LLM relabelling did not help:** on the o3 chain, label recall is 0.57 with the LLM pass (earlier rules) and 0.65 with current rules alone, so demo traces are rules-only. The chain was re-derived from raw data (18 of 24 rows corrected); Stemma finds 23 of 24 rows; label recall is in-sample.
 - **Inferred exposure:** AI Village exposure is inferred; computer-use screens are not ingested.

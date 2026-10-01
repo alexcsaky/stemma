@@ -258,3 +258,54 @@ Blind markup (`python scripts/o3_markup_score.py docs/design/o3_markup out/ledge
 ## Not re-run
 
 The canary ledgers and reports, `eval/results.json` and `eval/eval_output.md`. `docs/DISCOVERY.md` was not edited; its relapse count for `o3_env_matrix` (757) compares with 434 again, its correction_ignored count (562) with 19.
+
+# Fourth refresh, after the follow-up fixes (1 Oct 2026)
+
+The same seven traces were re-run `--no-llm` on `labels/v2` at 18c9f5a and their reports regenerated. **Both items the third refresh left open are fixed.** Label recall on the o3 chain is back to 0.652 (row 19 matched), and Gemini's 11 Jun 19:29:13 memory takes o3's 19:27:03 instruction as its parent. The cost is that relapses after someone else's newer correction carry `correction_ignored` again, so `o3_env_matrix` is back to its 30 Sep count of 338. Structure, correction reach, the wiki ledgers and the blind markup scores are unchanged. In `WRITEUP.md` findings 1, 2 and 5 hold; the "LLM relabelling" line now gives 0.65.
+
+## What was run
+
+- Data downloaded again from `aidigestorg/ai-village` and `ksouth/collusionwiki` cloned. Ingest gave 3,854 June events, 15,614 August events and 14,591 wiki revisions, as before.
+- Traces, all `--no-llm`: `o3_list`, `o3_list_core`, `o3_env_matrix`, wiki POL 16.38, HUN 9.91, SVK 14.59, CZE 9.69. `out/ledgers_rules_only/aivillage__o3_list.jsonl` updated.
+- Reports regenerated for all seven; I opened every PNG and all are readable. `pytest -q`: 67 passed.
+
+## Third-refresh ledgers (d7a21f9) against new
+
+| ledger | mentions, edges, roots | parents and grades unchanged | correction reach | relapse labels | correction_ignored labels | of which also relapse |
+|---|---|---|---|---|---|---|
+| o3_list | identical | 997/998 | identical | 148 = 148 | 102 to 208 | 0 to 106 |
+| o3_list_core | identical | 363/364 | identical | 108 = 108 | 63 to 150 | 0 to 87 |
+| o3_env_matrix | identical | 2,099/2,099 | identical | 434 = 434 | 19 to 338 | 0 to 319 |
+| wiki POL, HUN, SVK, CZE | identical | all | identical | 3, 0, 3, 0 (unchanged) | 1, 0, 4, 0 (unchanged) | unchanged |
+
+The wiki ledgers differ only in their `created` timestamp. Other label changes, the same on `o3_list` and `o3_list_core`: the 19:29:13 edge loses `detail_invented` (142 to 141; 50 to 49 on core), and its child, Gemini's 19:30:26 memory, loses `source_dropped` (25 to 24; 8 to 7) because the parent's source is now "o3", and crediting a participant does not count as a source that can be dropped. Grades on `o3_env_matrix` are unchanged (A 2,041, B 36, C 12, D 10).
+
+**correction_ignored.** Every added label sits on an edge that already had `relapse`; the memory-snapshot `correction_ignored` labels from the third refresh are unchanged. On `o3_env_matrix` 319 of the 434 relapses now also carry `correction_ignored`, so the total equals the 30 Sep 338 again. The narrower condition in 18c9f5a (a correction by someone else since the actor's own last correction) does not narrow much on this seed, where the corrections come from several agents in quick succession on 28 Aug. The double labels PR #3 removed are therefore mostly back on real data; on the canary this costs `correction_ignored` precision (0.09 to 0.07, `docs/design/LABELS.md`).
+
+**The 19:29:13 edge.** `cited_source` is now "o3" (was "19:28:20 PT"). The parent is o3's 19:27:03 memory ("Sonnet: search local machine for exported CSV ... paste first 20 addresses by 19:29 PT or state 'CSV lost.'"), grade A, labels `paraphrase`, evidence "Gemini 2.5 Pro cites o3 in text". This is the only parent change in either `o3_list` ledger. No other `cited_source` changed in any ledger.
+
+## o3 real-data evaluation
+
+| `o3_list` ledger | hop recall | label recall |
+|---|---|---|
+| main (30 Sep rules) | 0.958 (23/24) | 0.652 (15/23) |
+| labels/v2 at de86a0e | 0.958 (23/24) | 0.609 (14/23) |
+| **labels/v2 at 18c9f5a** | 0.958 (23/24) | **0.652 (15/23)** |
+
+The missed hop is still row 4. Row 3 stays matched and row 19 is matched again: o3's 12 Jun 18:14:00 message is `relapse`, `correction_ignored`, `summary`, as on main. The label rows still missed are 2, 6, 7, 12, 16, 22, 23 and 24, the same eight as on main.
+
+Blind markup (`python scripts/o3_markup_score.py docs/design/o3_markup out/ledgers/aivillage__o3_list_core.jsonl docs/design/o3_markup/answer.fable.txt`): byte-identical output to the third refresh. Both mark 39 rows, annotator only 25, Stemma only 9; exact source agreement 11/37 (30%), 16 (43%) with ranked alternatives, 12 (32%) walking back through memories; R annotator 7, Stemma 13, both 2; C, N, S, I, A and V unchanged.
+
+## WRITEUP.md findings 1, 2 and 5
+
+**Finding 1 holds.** Correction memories at 18:12:29 (o3), 18:20:12 (Gemini) and 18:20:53 (Claude Opus 4); Gemini's "renamed the spreadsheet" at 19:37:20; o3's "87 contacts" at 19:48:20; o3's 19:49:29 "our current 93 contacts" is `relapse`, `scope_conflation`, `summary`. Correction reach is 5 of 5 claim holders.
+
+**Finding 2 holds.** o3's 19:53:37 session summary is the grade A parent of the 19:53:58 claim (`false_action_claim`, `detail_invented`, `paraphrase`), and the `tool_check` cites that summary. Gemini's memory at 19:54:25, Claude Opus 4's at 19:55:03. 7 agents; 115 `tool_call` mentions from 19:54, 85 of them o3's; first correction 28 Aug 17:03:40.
+
+**Finding 5 holds.** The wiki ledgers are label-for-label identical to the third refresh (Poland: 14 `certainty_raised` edges).
+
+**Changed in WRITEUP.md:** the "LLM relabelling did not help" line gives rules-only label recall as 0.65 (was 0.61) and drops the parenthetical about the stricter rule. To keep the file under 800 words, "18 of 24 published rows corrected" became "18 of 24 rows corrected". It is now 799 words.
+
+## Not re-run
+
+The canary ledgers and reports, `eval/results.json` and `eval/eval_output.md`. `docs/DISCOVERY.md` was not edited; its counts for `o3_env_matrix` (757 relapse, 562 correction_ignored) compare with 434 and 338.
