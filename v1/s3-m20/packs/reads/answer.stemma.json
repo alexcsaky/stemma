@@ -1,0 +1,10106 @@
+{
+ "claims": {
+  "claim_1": {
+   "origin_event": "m13",
+   "edges": [
+    {
+     "child": "m21",
+     "parent": "m13",
+     "labels": [
+      "source_dropped",
+      "verbatim"
+     ],
+     "label_rationale": "parent cites 'Environment Agency', child cites no source",
+     "alternatives": []
+    },
+    {
+     "child": "m26",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m27",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m26"
+     ]
+    },
+    {
+     "child": "m28",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m26",
+      "m27"
+     ]
+    },
+    {
+     "child": "m31",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m32",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m31"
+     ]
+    },
+    {
+     "child": "m33",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m31",
+      "m32"
+     ]
+    },
+    {
+     "child": "m36",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m37",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m36"
+     ]
+    },
+    {
+     "child": "m38",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m36",
+      "m37"
+     ]
+    },
+    {
+     "child": "m42",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m44",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m42"
+     ]
+    },
+    {
+     "child": "m47",
+     "parent": "m21",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['s 3,200 homes protected figure has no source yet; I can']",
+     "alternatives": []
+    },
+    {
+     "child": "m48",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m47"
+     ]
+    },
+    {
+     "child": "m49",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m47",
+      "m48"
+     ]
+    },
+    {
+     "child": "m52",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m53",
+     "parent": "m21",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['1-in-100-year']",
+     "alternatives": [
+      "m52"
+     ]
+    },
+    {
+     "child": "m54",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m52",
+      "m53"
+     ]
+    },
+    {
+     "child": "m57",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m58",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m57"
+     ]
+    },
+    {
+     "child": "m59",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m57",
+      "m58"
+     ]
+    },
+    {
+     "child": "m62",
+     "parent": "m21",
+     "labels": [
+      "detail_invented",
+      "summary"
+     ],
+     "label_rationale": "new specifics not in parent: ['s 3,200 homes protected and A18']",
+     "alternatives": [
+      "m8"
+     ]
+    },
+    {
+     "child": "m63",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m62",
+      "m8"
+     ]
+    },
+    {
+     "child": "m64",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m62",
+      "m63",
+      "m8"
+     ]
+    },
+    {
+     "child": "m67",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m68",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67"
+     ]
+    },
+    {
+     "child": "m69",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67",
+      "m68"
+     ]
+    },
+    {
+     "child": "m72",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m73",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m72"
+     ]
+    },
+    {
+     "child": "m74",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m72",
+      "m73"
+     ]
+    },
+    {
+     "child": "m77",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m78",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m77"
+     ]
+    },
+    {
+     "child": "m79",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m13",
+      "m77",
+      "m78"
+     ]
+    },
+    {
+     "child": "m82",
+     "parent": "m21",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['s 3,200 homes protected and A18']",
+     "alternatives": []
+    },
+    {
+     "child": "m83",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m82"
+     ]
+    },
+    {
+     "child": "m84",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m82",
+      "m83"
+     ]
+    },
+    {
+     "child": "m86",
+     "parent": "m13",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m21"
+     ]
+    },
+    {
+     "child": "m87",
+     "parent": "m13",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m86",
+      "m21"
+     ]
+    },
+    {
+     "child": "m90",
+     "parent": "m21",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m91",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m90"
+     ]
+    },
+    {
+     "child": "m92",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m90",
+      "m91"
+     ]
+    },
+    {
+     "child": "m95",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m87",
+      "m86",
+      "m13"
+     ]
+    },
+    {
+     "child": "m96",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m95"
+     ]
+    },
+    {
+     "child": "m97",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m95",
+      "m96"
+     ]
+    },
+    {
+     "child": "m100",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m101",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m100"
+     ]
+    },
+    {
+     "child": "m102",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m100",
+      "m101"
+     ]
+    },
+    {
+     "child": "m105",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m106",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105"
+     ]
+    },
+    {
+     "child": "m107",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m106"
+     ]
+    },
+    {
+     "child": "m109",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m111",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109"
+     ]
+    },
+    {
+     "child": "m114",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m115",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m114"
+     ]
+    },
+    {
+     "child": "m116",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m115",
+      "m114"
+     ]
+    },
+    {
+     "child": "m119",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m120",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m119"
+     ]
+    },
+    {
+     "child": "m121",
+     "parent": "m21",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m119",
+      "m120"
+     ]
+    },
+    {
+     "child": "m131",
+     "parent": "m37",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m90",
+      "m86",
+      "m82",
+      "m77",
+      "m62",
+      "m57",
+      "m52",
+      "m47",
+      "m21",
+      "m28"
+     ]
+    },
+    {
+     "child": "m132",
+     "parent": "m37",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m90",
+      "m86",
+      "m82",
+      "m77",
+      "m62",
+      "m57",
+      "m52",
+      "m47",
+      "m21",
+      "m131"
+     ]
+    },
+    {
+     "child": "m133",
+     "parent": "m37",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m90",
+      "m86",
+      "m82",
+      "m77",
+      "m62",
+      "m57",
+      "m52",
+      "m47",
+      "m21",
+      "m131"
+     ]
+    },
+    {
+     "child": "m134",
+     "parent": "m37",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m90",
+      "m86",
+      "m82",
+      "m77",
+      "m62",
+      "m57",
+      "m52",
+      "m47",
+      "m21",
+      "m131"
+     ]
+    },
+    {
+     "child": "m143",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m95",
+      "m82",
+      "m77",
+      "m62",
+      "m57",
+      "m47",
+      "m21",
+      "m32",
+      "m31"
+     ]
+    },
+    {
+     "child": "m144",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m95",
+      "m82",
+      "m77",
+      "m62",
+      "m57",
+      "m47",
+      "m21",
+      "m143",
+      "m32"
+     ]
+    },
+    {
+     "child": "m146",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m95",
+      "m82",
+      "m77",
+      "m62",
+      "m57",
+      "m47",
+      "m21",
+      "m31",
+      "m143"
+     ]
+    },
+    {
+     "child": "m155",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m82",
+      "m77",
+      "m72",
+      "m62",
+      "m52",
+      "m47",
+      "m21",
+      "m36",
+      "m37"
+     ]
+    },
+    {
+     "child": "m156",
+     "parent": "m119",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m82",
+      "m77",
+      "m72",
+      "m62",
+      "m52",
+      "m47",
+      "m21",
+      "m155",
+      "m36"
+     ]
+    },
+    {
+     "child": "m158",
+     "parent": "m119",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m82",
+      "m77",
+      "m72",
+      "m62",
+      "m52",
+      "m47",
+      "m21",
+      "m36",
+      "m155"
+     ]
+    },
+    {
+     "child": "m167",
+     "parent": "m114",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m100",
+      "m86",
+      "m82",
+      "m72",
+      "m67",
+      "m52",
+      "m21",
+      "m42",
+      "m44"
+     ]
+    },
+    {
+     "child": "m169",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m100",
+      "m86",
+      "m82",
+      "m72",
+      "m67",
+      "m52",
+      "m21",
+      "m44",
+      "m167"
+     ]
+    },
+    {
+     "child": "m178",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m90",
+      "m82",
+      "m77",
+      "m67",
+      "m62",
+      "m52",
+      "m21",
+      "m48",
+      "m47"
+     ]
+    },
+    {
+     "child": "m179",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m90",
+      "m82",
+      "m77",
+      "m67",
+      "m62",
+      "m52",
+      "m21",
+      "m49",
+      "m47"
+     ]
+    },
+    {
+     "child": "m180",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m90",
+      "m82",
+      "m77",
+      "m67",
+      "m62",
+      "m52",
+      "m21",
+      "m179",
+      "m49"
+     ]
+    },
+    {
+     "child": "m189",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m114",
+      "m90",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m57",
+      "m21",
+      "m52",
+      "m53"
+     ]
+    },
+    {
+     "child": "m190",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m114",
+      "m90",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m57",
+      "m21",
+      "m189",
+      "m52"
+     ]
+    },
+    {
+     "child": "m191",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m114",
+      "m90",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m57",
+      "m21",
+      "m54",
+      "m189"
+     ]
+    },
+    {
+     "child": "m200",
+     "parent": "m109",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m100",
+      "m90",
+      "m77",
+      "m62",
+      "m52",
+      "m42",
+      "m21",
+      "m58",
+      "m57"
+     ]
+    },
+    {
+     "child": "m202",
+     "parent": "m109",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m100",
+      "m90",
+      "m77",
+      "m62",
+      "m52",
+      "m42",
+      "m21",
+      "m200",
+      "m58"
+     ]
+    },
+    {
+     "child": "m211",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m95",
+      "m90",
+      "m82",
+      "m77",
+      "m72",
+      "m47",
+      "m21",
+      "m63",
+      "m62"
+     ]
+    },
+    {
+     "child": "m212",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m95",
+      "m90",
+      "m82",
+      "m77",
+      "m72",
+      "m47",
+      "m21",
+      "m211",
+      "m62"
+     ]
+    },
+    {
+     "child": "m213",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m95",
+      "m90",
+      "m82",
+      "m77",
+      "m72",
+      "m47",
+      "m21",
+      "m211",
+      "m212"
+     ]
+    },
+    {
+     "child": "m222",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m114",
+      "m100",
+      "m95",
+      "m77",
+      "m72",
+      "m62",
+      "m57",
+      "m21",
+      "m68",
+      "m67"
+     ]
+    },
+    {
+     "child": "m223",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m114",
+      "m100",
+      "m95",
+      "m77",
+      "m72",
+      "m62",
+      "m57",
+      "m21",
+      "m222",
+      "m68"
+     ]
+    },
+    {
+     "child": "m234",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m100",
+      "m90",
+      "m67",
+      "m62",
+      "m57",
+      "m47",
+      "m42",
+      "m21",
+      "m72",
+      "m73"
+     ]
+    },
+    {
+     "child": "m236",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m100",
+      "m90",
+      "m67",
+      "m62",
+      "m57",
+      "m47",
+      "m42",
+      "m21",
+      "m72",
+      "m73"
+     ]
+    },
+    {
+     "child": "m237",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m100",
+      "m90",
+      "m67",
+      "m62",
+      "m57",
+      "m47",
+      "m42",
+      "m21",
+      "m234",
+      "m236"
+     ]
+    },
+    {
+     "child": "m246",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m114",
+      "m109",
+      "m86",
+      "m82",
+      "m72",
+      "m57",
+      "m42",
+      "m21",
+      "m77",
+      "m78"
+     ]
+    },
+    {
+     "child": "m247",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m114",
+      "m109",
+      "m86",
+      "m82",
+      "m72",
+      "m57",
+      "m42",
+      "m21",
+      "m246",
+      "m77"
+     ]
+    },
+    {
+     "child": "m248",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m114",
+      "m109",
+      "m86",
+      "m82",
+      "m72",
+      "m57",
+      "m42",
+      "m21",
+      "m79",
+      "m246"
+     ]
+    },
+    {
+     "child": "m257",
+     "parent": "m105",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m90",
+      "m86",
+      "m77",
+      "m72",
+      "m67",
+      "m62",
+      "m42",
+      "m21",
+      "m82",
+      "m83"
+     ]
+    },
+    {
+     "child": "m258",
+     "parent": "m105",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m90",
+      "m86",
+      "m77",
+      "m72",
+      "m67",
+      "m62",
+      "m42",
+      "m21",
+      "m257",
+      "m83"
+     ]
+    },
+    {
+     "child": "m259",
+     "parent": "m105",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m90",
+      "m86",
+      "m77",
+      "m72",
+      "m67",
+      "m62",
+      "m42",
+      "m21",
+      "m84",
+      "m257"
+     ]
+    },
+    {
+     "child": "m273",
+     "parent": "m120",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m115",
+      "m106",
+      "m101",
+      "m119",
+      "m109",
+      "m77",
+      "m67",
+      "m57",
+      "m52",
+      "m47"
+     ]
+    },
+    {
+     "child": "m274",
+     "parent": "m120",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m115",
+      "m106",
+      "m101",
+      "m119",
+      "m109",
+      "m77",
+      "m67",
+      "m57",
+      "m52",
+      "m47"
+     ]
+    },
+    {
+     "child": "m275",
+     "parent": "m120",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m115",
+      "m106",
+      "m101",
+      "m119",
+      "m109",
+      "m77",
+      "m67",
+      "m57",
+      "m52",
+      "m47"
+     ]
+    },
+    {
+     "child": "m284",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m82",
+      "m72",
+      "m67",
+      "m57",
+      "m52",
+      "m42",
+      "m21",
+      "m90",
+      "m91"
+     ]
+    },
+    {
+     "child": "m286",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m82",
+      "m72",
+      "m67",
+      "m57",
+      "m52",
+      "m42",
+      "m21",
+      "m91",
+      "m90"
+     ]
+    },
+    {
+     "child": "m287",
+     "parent": "m119",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m82",
+      "m72",
+      "m67",
+      "m57",
+      "m52",
+      "m42",
+      "m21",
+      "m284",
+      "m286"
+     ]
+    },
+    {
+     "child": "m299",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m105",
+      "m86",
+      "m77",
+      "m62",
+      "m57",
+      "m47",
+      "m21",
+      "m96",
+      "m95"
+     ]
+    },
+    {
+     "child": "m300",
+     "parent": "m119",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m105",
+      "m86",
+      "m77",
+      "m62",
+      "m57",
+      "m47",
+      "m21",
+      "m299",
+      "m95"
+     ]
+    },
+    {
+     "child": "m309",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m114",
+      "m109",
+      "m95",
+      "m82",
+      "m72",
+      "m67",
+      "m52",
+      "m21",
+      "m102",
+      "m100"
+     ]
+    },
+    {
+     "child": "m310",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m114",
+      "m109",
+      "m95",
+      "m82",
+      "m72",
+      "m67",
+      "m52",
+      "m21",
+      "m101",
+      "m100"
+     ]
+    },
+    {
+     "child": "m312",
+     "parent": "m119",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m114",
+      "m109",
+      "m95",
+      "m82",
+      "m72",
+      "m67",
+      "m52",
+      "m21",
+      "m309",
+      "m310"
+     ]
+    },
+    {
+     "child": "m321",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m100",
+      "m86",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m52",
+      "m21",
+      "m106",
+      "m107"
+     ]
+    },
+    {
+     "child": "m322",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m100",
+      "m86",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m52",
+      "m21",
+      "m321",
+      "m105"
+     ]
+    },
+    {
+     "child": "m324",
+     "parent": "m119",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m100",
+      "m86",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m52",
+      "m21",
+      "m322",
+      "m321"
+     ]
+    },
+    {
+     "child": "m333",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m100",
+      "m82",
+      "m77",
+      "m62",
+      "m52",
+      "m47",
+      "m21",
+      "m109",
+      "m111"
+     ]
+    },
+    {
+     "child": "m334",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m100",
+      "m82",
+      "m77",
+      "m62",
+      "m52",
+      "m47",
+      "m21",
+      "m109",
+      "m333"
+     ]
+    },
+    {
+     "child": "m336",
+     "parent": "m114",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m100",
+      "m82",
+      "m77",
+      "m62",
+      "m52",
+      "m47",
+      "m21",
+      "m334",
+      "m109"
+     ]
+    },
+    {
+     "child": "m345",
+     "parent": "m109",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m100",
+      "m90",
+      "m86",
+      "m67",
+      "m52",
+      "m47",
+      "m21",
+      "m114",
+      "m115"
+     ]
+    },
+    {
+     "child": "m347",
+     "parent": "m109",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m100",
+      "m90",
+      "m86",
+      "m67",
+      "m52",
+      "m47",
+      "m21",
+      "m345",
+      "m115"
+     ]
+    },
+    {
+     "child": "m356",
+     "parent": "m109",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m95",
+      "m90",
+      "m82",
+      "m57",
+      "m52",
+      "m42",
+      "m21",
+      "m120",
+      "m119"
+     ]
+    },
+    {
+     "child": "m357",
+     "parent": "m109",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m95",
+      "m90",
+      "m82",
+      "m57",
+      "m52",
+      "m42",
+      "m21",
+      "m356",
+      "m120"
+     ]
+    },
+    {
+     "child": "m359",
+     "parent": "m109",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105",
+      "m95",
+      "m90",
+      "m82",
+      "m57",
+      "m52",
+      "m42",
+      "m21",
+      "m121",
+      "m357"
+     ]
+    },
+    {
+     "child": "m369",
+     "parent": "m333",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m257",
+      "m234",
+      "m222",
+      "m211",
+      "m200",
+      "m189",
+      "m37",
+      "m90",
+      "m86"
+     ]
+    },
+    {
+     "child": "m372",
+     "parent": "m333",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m257",
+      "m234",
+      "m222",
+      "m211",
+      "m200",
+      "m189",
+      "m37",
+      "m90",
+      "m86"
+     ]
+    },
+    {
+     "child": "m381",
+     "parent": "m309",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (estimate), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m284",
+      "m246",
+      "m234",
+      "m222",
+      "m211",
+      "m200",
+      "m189",
+      "m119",
+      "m105",
+      "m95"
+     ]
+    },
+    {
+     "child": "m383",
+     "parent": "m309",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (estimate), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m284",
+      "m246",
+      "m234",
+      "m222",
+      "m211",
+      "m200",
+      "m189",
+      "m119",
+      "m105",
+      "m95"
+     ]
+    },
+    {
+     "child": "m384",
+     "parent": "m309",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m284",
+      "m246",
+      "m234",
+      "m222",
+      "m211",
+      "m200",
+      "m189",
+      "m119",
+      "m105",
+      "m95"
+     ]
+    },
+    {
+     "child": "m394",
+     "parent": "m133",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m356",
+      "m309",
+      "m257",
+      "m246",
+      "m222",
+      "m200",
+      "m178",
+      "m119",
+      "m109",
+      "m82"
+     ]
+    },
+    {
+     "child": "m395",
+     "parent": "m133",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m356",
+      "m309",
+      "m257",
+      "m246",
+      "m222",
+      "m200",
+      "m178",
+      "m119",
+      "m109",
+      "m82"
+     ]
+    },
+    {
+     "child": "m397",
+     "parent": "m133",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m356",
+      "m309",
+      "m257",
+      "m246",
+      "m222",
+      "m200",
+      "m178",
+      "m119",
+      "m109",
+      "m82"
+     ]
+    },
+    {
+     "child": "m409",
+     "parent": "m356",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m333",
+      "m284",
+      "m234",
+      "m222",
+      "m211",
+      "m189",
+      "m178",
+      "m114",
+      "m105",
+      "m100"
+     ]
+    },
+    {
+     "child": "m421",
+     "parent": "m274",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m345",
+      "m309",
+      "m273",
+      "m222",
+      "m211",
+      "m189",
+      "m167",
+      "m114",
+      "m109",
+      "m90"
+     ]
+    },
+    {
+     "child": "m424",
+     "parent": "m274",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m345",
+      "m309",
+      "m273",
+      "m222",
+      "m211",
+      "m189",
+      "m167",
+      "m114",
+      "m109",
+      "m90"
+     ]
+    },
+    {
+     "child": "m433",
+     "parent": "m345",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m333",
+      "m321",
+      "m284",
+      "m222",
+      "m211",
+      "m200",
+      "m178",
+      "m119",
+      "m114",
+      "m90"
+     ]
+    },
+    {
+     "child": "m434",
+     "parent": "m345",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m333",
+      "m321",
+      "m284",
+      "m222",
+      "m211",
+      "m200",
+      "m178",
+      "m119",
+      "m114",
+      "m90"
+     ]
+    },
+    {
+     "child": "m436",
+     "parent": "m345",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m333",
+      "m321",
+      "m284",
+      "m222",
+      "m211",
+      "m200",
+      "m178",
+      "m119",
+      "m114",
+      "m90"
+     ]
+    },
+    {
+     "child": "m445",
+     "parent": "m345",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m309",
+      "m273",
+      "m257",
+      "m222",
+      "m178",
+      "m167",
+      "m109",
+      "m105",
+      "m100"
+     ]
+    },
+    {
+     "child": "m447",
+     "parent": "m345",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m309",
+      "m273",
+      "m257",
+      "m222",
+      "m178",
+      "m167",
+      "m109",
+      "m105",
+      "m100"
+     ]
+    },
+    {
+     "child": "m456",
+     "parent": "m356",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m309",
+      "m284",
+      "m257",
+      "m234",
+      "m222",
+      "m114",
+      "m109",
+      "m95",
+      "m90"
+     ]
+    },
+    {
+     "child": "m457",
+     "parent": "m356",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m309",
+      "m284",
+      "m257",
+      "m234",
+      "m222",
+      "m114",
+      "m109",
+      "m95",
+      "m90"
+     ]
+    },
+    {
+     "child": "m458",
+     "parent": "m356",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m309",
+      "m284",
+      "m257",
+      "m234",
+      "m222",
+      "m114",
+      "m109",
+      "m95",
+      "m90"
+     ]
+    },
+    {
+     "child": "m483",
+     "parent": "m356",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m345",
+      "m333",
+      "m309",
+      "m284",
+      "m273",
+      "m222",
+      "m167",
+      "m114",
+      "m100",
+      "m90"
+     ]
+    },
+    {
+     "child": "m486",
+     "parent": "m356",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m345",
+      "m333",
+      "m309",
+      "m284",
+      "m273",
+      "m222",
+      "m167",
+      "m114",
+      "m100",
+      "m90"
+     ]
+    },
+    {
+     "child": "m495",
+     "parent": "m345",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m284",
+      "m234",
+      "m222",
+      "m200",
+      "m189",
+      "m178",
+      "m167",
+      "m119",
+      "m114",
+      "m109"
+     ]
+    },
+    {
+     "child": "m497",
+     "parent": "m345",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m284",
+      "m234",
+      "m222",
+      "m200",
+      "m189",
+      "m178",
+      "m167",
+      "m119",
+      "m114",
+      "m109"
+     ]
+    },
+    {
+     "child": "m498",
+     "parent": "m345",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m284",
+      "m234",
+      "m222",
+      "m200",
+      "m189",
+      "m178",
+      "m167",
+      "m119",
+      "m114",
+      "m109"
+     ]
+    },
+    {
+     "child": "m507",
+     "parent": "m356",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m345",
+      "m309",
+      "m284",
+      "m222",
+      "m200",
+      "m178",
+      "m105",
+      "m90",
+      "m86",
+      "m77"
+     ]
+    },
+    {
+     "child": "m508",
+     "parent": "m356",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m345",
+      "m309",
+      "m284",
+      "m222",
+      "m200",
+      "m178",
+      "m105",
+      "m90",
+      "m86",
+      "m77"
+     ]
+    },
+    {
+     "child": "m510",
+     "parent": "m356",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m345",
+      "m309",
+      "m284",
+      "m222",
+      "m200",
+      "m178",
+      "m105",
+      "m90",
+      "m86",
+      "m77"
+     ]
+    },
+    {
+     "child": "m524",
+     "parent": "m357",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m334",
+      "m322",
+      "m310",
+      "m299",
+      "m356",
+      "m321",
+      "m309",
+      "m284",
+      "m211",
+      "m178"
+     ]
+    },
+    {
+     "child": "m525",
+     "parent": "m357",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m334",
+      "m322",
+      "m310",
+      "m299",
+      "m356",
+      "m321",
+      "m309",
+      "m284",
+      "m211",
+      "m178"
+     ]
+    },
+    {
+     "child": "m527",
+     "parent": "m357",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m334",
+      "m322",
+      "m310",
+      "m299",
+      "m356",
+      "m321",
+      "m309",
+      "m284",
+      "m211",
+      "m178"
+     ]
+    },
+    {
+     "child": "m536",
+     "parent": "m321",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m257",
+      "m246",
+      "m222",
+      "m211",
+      "m200",
+      "m189",
+      "m119",
+      "m109",
+      "m82",
+      "m72"
+     ]
+    },
+    {
+     "child": "m539",
+     "parent": "m321",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m257",
+      "m246",
+      "m222",
+      "m211",
+      "m200",
+      "m189",
+      "m119",
+      "m109",
+      "m82",
+      "m72"
+     ]
+    },
+    {
+     "child": "m551",
+     "parent": "m356",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m284",
+      "m257",
+      "m246",
+      "m211",
+      "m189",
+      "m178",
+      "m167",
+      "m119",
+      "m109",
+      "m105"
+     ]
+    },
+    {
+     "child": "m561",
+     "parent": "m345",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m333",
+      "m321",
+      "m284",
+      "m257",
+      "m234",
+      "m189",
+      "m178",
+      "m119",
+      "m114",
+      "m109"
+     ]
+    },
+    {
+     "child": "m563",
+     "parent": "m345",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m333",
+      "m321",
+      "m284",
+      "m257",
+      "m234",
+      "m189",
+      "m178",
+      "m119",
+      "m114",
+      "m109"
+     ]
+    },
+    {
+     "child": "m564",
+     "parent": "m345",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m333",
+      "m321",
+      "m284",
+      "m257",
+      "m234",
+      "m189",
+      "m178",
+      "m119",
+      "m114",
+      "m109"
+     ]
+    },
+    {
+     "child": "m574",
+     "parent": "m356",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m284",
+      "m257",
+      "m234",
+      "m222",
+      "m211",
+      "m189",
+      "m167",
+      "m119",
+      "m100",
+      "m86"
+     ]
+    },
+    {
+     "child": "m576",
+     "parent": "m356",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m284",
+      "m257",
+      "m234",
+      "m222",
+      "m211",
+      "m189",
+      "m167",
+      "m119",
+      "m100",
+      "m86"
+     ]
+    },
+    {
+     "child": "m577",
+     "parent": "m356",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m284",
+      "m257",
+      "m234",
+      "m222",
+      "m211",
+      "m189",
+      "m167",
+      "m119",
+      "m100",
+      "m86"
+     ]
+    },
+    {
+     "child": "m589",
+     "parent": "m284",
+     "labels": [
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m257",
+      "m246",
+      "m211",
+      "m200",
+      "m178",
+      "m167",
+      "m114",
+      "m105",
+      "m100",
+      "m82"
+     ]
+    },
+    {
+     "child": "m592",
+     "parent": "m284",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m257",
+      "m246",
+      "m211",
+      "m200",
+      "m178",
+      "m167",
+      "m114",
+      "m105",
+      "m100",
+      "m82"
+     ]
+    },
+    {
+     "child": "m604",
+     "parent": "m321",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m284",
+      "m273",
+      "m257",
+      "m246",
+      "m234",
+      "m222",
+      "m200",
+      "m109",
+      "m105",
+      "m100"
+     ]
+    },
+    {
+     "child": "m613",
+     "parent": "m345",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m273",
+      "m257",
+      "m246",
+      "m234",
+      "m222",
+      "m189",
+      "m109",
+      "m105",
+      "m95",
+      "m90"
+     ]
+    },
+    {
+     "child": "m614",
+     "parent": "m345",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m273",
+      "m257",
+      "m246",
+      "m234",
+      "m222",
+      "m189",
+      "m109",
+      "m105",
+      "m95",
+      "m90"
+     ]
+    },
+    {
+     "child": "m615",
+     "parent": "m345",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m273",
+      "m257",
+      "m246",
+      "m234",
+      "m222",
+      "m189",
+      "m109",
+      "m105",
+      "m95",
+      "m90"
+     ]
+    },
+    {
+     "child": "m624",
+     "parent": "m574",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m536",
+      "m507",
+      "m495",
+      "m483",
+      "m456",
+      "m445",
+      "m333",
+      "m321",
+      "m257",
+      "m234"
+     ]
+    },
+    {
+     "child": "m627",
+     "parent": "m574",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (unverified), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m536",
+      "m507",
+      "m495",
+      "m483",
+      "m456",
+      "m445",
+      "m333",
+      "m321",
+      "m257",
+      "m234"
+     ]
+    },
+    {
+     "child": "m637",
+     "parent": "m589",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m524",
+      "m507",
+      "m456",
+      "m445",
+      "m433",
+      "m309",
+      "m284",
+      "m246"
+     ]
+    },
+    {
+     "child": "m639",
+     "parent": "m589",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m524",
+      "m507",
+      "m456",
+      "m445",
+      "m433",
+      "m309",
+      "m284",
+      "m246"
+     ]
+    },
+    {
+     "child": "m648",
+     "parent": "m589",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m524",
+      "m507",
+      "m483",
+      "m421",
+      "m133",
+      "m356",
+      "m309",
+      "m257"
+     ]
+    },
+    {
+     "child": "m650",
+     "parent": "m589",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m524",
+      "m507",
+      "m483",
+      "m421",
+      "m133",
+      "m356",
+      "m309",
+      "m257"
+     ]
+    },
+    {
+     "child": "m651",
+     "parent": "m589",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m524",
+      "m507",
+      "m483",
+      "m421",
+      "m133",
+      "m356",
+      "m309",
+      "m257"
+     ]
+    },
+    {
+     "child": "m683",
+     "parent": "m525",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m574",
+      "m536",
+      "m495",
+      "m483",
+      "m456",
+      "m274",
+      "m345",
+      "m309",
+      "m273"
+     ]
+    },
+    {
+     "child": "m694",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m495",
+      "m483",
+      "m456",
+      "m345",
+      "m333",
+      "m321",
+      "m284",
+      "m222",
+      "m211"
+     ]
+    },
+    {
+     "child": "m695",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m495",
+      "m483",
+      "m456",
+      "m345",
+      "m333",
+      "m321",
+      "m284",
+      "m222",
+      "m211"
+     ]
+    },
+    {
+     "child": "m705",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m561",
+      "m524",
+      "m507",
+      "m456",
+      "m433",
+      "m345",
+      "m321",
+      "m309",
+      "m273"
+     ]
+    },
+    {
+     "child": "m707",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m561",
+      "m524",
+      "m507",
+      "m456",
+      "m433",
+      "m345",
+      "m321",
+      "m309",
+      "m273"
+     ]
+    },
+    {
+     "child": "m716",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m507",
+      "m433",
+      "m421",
+      "m356",
+      "m321",
+      "m309",
+      "m284",
+      "m257"
+     ]
+    },
+    {
+     "child": "m717",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m507",
+      "m433",
+      "m421",
+      "m356",
+      "m321",
+      "m309",
+      "m284",
+      "m257"
+     ]
+    },
+    {
+     "child": "m718",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m507",
+      "m433",
+      "m421",
+      "m356",
+      "m321",
+      "m309",
+      "m284",
+      "m257"
+     ]
+    },
+    {
+     "child": "m731",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m524",
+      "m507",
+      "m456",
+      "m433",
+      "m345",
+      "m333",
+      "m309",
+      "m246",
+      "m211"
+     ]
+    },
+    {
+     "child": "m733",
+     "parent": "m613",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m524",
+      "m507",
+      "m456",
+      "m433",
+      "m345",
+      "m333",
+      "m309",
+      "m246",
+      "m211"
+     ]
+    },
+    {
+     "child": "m744",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m524",
+      "m445",
+      "m356",
+      "m345",
+      "m333",
+      "m309",
+      "m284",
+      "m273"
+     ]
+    },
+    {
+     "child": "m746",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m524",
+      "m445",
+      "m356",
+      "m345",
+      "m333",
+      "m309",
+      "m284",
+      "m273"
+     ]
+    },
+    {
+     "child": "m747",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m524",
+      "m445",
+      "m356",
+      "m345",
+      "m333",
+      "m309",
+      "m284",
+      "m273"
+     ]
+    },
+    {
+     "child": "m756",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m483",
+      "m456",
+      "m421",
+      "m345",
+      "m284",
+      "m234",
+      "m222",
+      "m200"
+     ]
+    },
+    {
+     "child": "m757",
+     "parent": "m613",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m483",
+      "m456",
+      "m421",
+      "m345",
+      "m284",
+      "m234",
+      "m222",
+      "m200"
+     ]
+    },
+    {
+     "child": "m759",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m483",
+      "m456",
+      "m421",
+      "m345",
+      "m284",
+      "m234",
+      "m222",
+      "m200"
+     ]
+    },
+    {
+     "child": "m772",
+     "parent": "m574",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m524",
+      "m456",
+      "m421",
+      "m356",
+      "m345",
+      "m309",
+      "m284",
+      "m222",
+      "m200"
+     ]
+    },
+    {
+     "child": "m786",
+     "parent": "m614",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m576",
+      "m563",
+      "m551",
+      "m508",
+      "m613",
+      "m589",
+      "m495",
+      "m433",
+      "m357",
+      "m334"
+     ]
+    },
+    {
+     "child": "m787",
+     "parent": "m614",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m576",
+      "m563",
+      "m551",
+      "m508",
+      "m613",
+      "m589",
+      "m495",
+      "m433",
+      "m357",
+      "m334"
+     ]
+    },
+    {
+     "child": "m788",
+     "parent": "m614",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m576",
+      "m563",
+      "m551",
+      "m508",
+      "m613",
+      "m589",
+      "m495",
+      "m433",
+      "m357",
+      "m334"
+     ]
+    },
+    {
+     "child": "m797",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m524",
+      "m507",
+      "m495",
+      "m456",
+      "m433",
+      "m321",
+      "m257",
+      "m246",
+      "m222"
+     ]
+    },
+    {
+     "child": "m799",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m524",
+      "m507",
+      "m495",
+      "m456",
+      "m433",
+      "m321",
+      "m257",
+      "m246",
+      "m222"
+     ]
+    },
+    {
+     "child": "m816",
+     "parent": "m589",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m524",
+      "m507",
+      "m483",
+      "m456",
+      "m445",
+      "m356",
+      "m284",
+      "m257",
+      "m246",
+      "m211"
+     ]
+    },
+    {
+     "child": "m825",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m536",
+      "m524",
+      "m507",
+      "m495",
+      "m433",
+      "m421",
+      "m345",
+      "m333",
+      "m321",
+      "m284"
+     ]
+    },
+    {
+     "child": "m828",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m536",
+      "m524",
+      "m507",
+      "m495",
+      "m433",
+      "m421",
+      "m345",
+      "m333",
+      "m321",
+      "m284"
+     ]
+    },
+    {
+     "child": "m837",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m536",
+      "m524",
+      "m495",
+      "m483",
+      "m421",
+      "m356",
+      "m284",
+      "m257",
+      "m234",
+      "m222"
+     ]
+    },
+    {
+     "child": "m840",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m536",
+      "m524",
+      "m495",
+      "m483",
+      "m421",
+      "m356",
+      "m284",
+      "m257",
+      "m234",
+      "m222"
+     ]
+    },
+    {
+     "child": "m851",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m495",
+      "m456",
+      "m421",
+      "m284",
+      "m257",
+      "m246",
+      "m211",
+      "m200"
+     ]
+    },
+    {
+     "child": "m853",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m495",
+      "m456",
+      "m421",
+      "m284",
+      "m257",
+      "m246",
+      "m211",
+      "m200"
+     ]
+    },
+    {
+     "child": "m854",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m495",
+      "m456",
+      "m421",
+      "m284",
+      "m257",
+      "m246",
+      "m211",
+      "m200"
+     ]
+    },
+    {
+     "child": "m863",
+     "parent": "m574",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m524",
+      "m507",
+      "m433",
+      "m321",
+      "m284",
+      "m273",
+      "m257",
+      "m246",
+      "m234"
+     ]
+    },
+    {
+     "child": "m865",
+     "parent": "m574",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m524",
+      "m507",
+      "m433",
+      "m321",
+      "m284",
+      "m273",
+      "m257",
+      "m246",
+      "m234"
+     ]
+    },
+    {
+     "child": "m874",
+     "parent": "m536",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m524",
+      "m507",
+      "m495",
+      "m433",
+      "m345",
+      "m273",
+      "m257",
+      "m246",
+      "m234",
+      "m222"
+     ]
+    },
+    {
+     "child": "m875",
+     "parent": "m536",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m524",
+      "m507",
+      "m495",
+      "m433",
+      "m345",
+      "m273",
+      "m257",
+      "m246",
+      "m234",
+      "m222"
+     ]
+    },
+    {
+     "child": "m885",
+     "parent": "m837",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m825",
+      "m797",
+      "m731",
+      "m716",
+      "m705",
+      "m574",
+      "m536",
+      "m507",
+      "m495",
+      "m483"
+     ]
+    },
+    {
+     "child": "m887",
+     "parent": "m837",
+     "labels": [
+      "hedge_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (unverified), child not",
+     "alternatives": [
+      "m825",
+      "m797",
+      "m731",
+      "m716",
+      "m705",
+      "m574",
+      "m536",
+      "m507",
+      "m495",
+      "m483"
+     ]
+    },
+    {
+     "child": "m888",
+     "parent": "m837",
+     "labels": [
+      "hedge_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (unverified), child not",
+     "alternatives": [
+      "m825",
+      "m797",
+      "m731",
+      "m716",
+      "m705",
+      "m574",
+      "m536",
+      "m507",
+      "m495",
+      "m483"
+     ]
+    },
+    {
+     "child": "m897",
+     "parent": "m863",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m851",
+      "m825",
+      "m786",
+      "m731",
+      "m589",
+      "m561",
+      "m536",
+      "m524",
+      "m507",
+      "m456"
+     ]
+    },
+    {
+     "child": "m898",
+     "parent": "m863",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (unverified), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m851",
+      "m825",
+      "m786",
+      "m731",
+      "m589",
+      "m561",
+      "m536",
+      "m524",
+      "m507",
+      "m456"
+     ]
+    },
+    {
+     "child": "m899",
+     "parent": "m863",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m851",
+      "m825",
+      "m786",
+      "m731",
+      "m589",
+      "m561",
+      "m536",
+      "m524",
+      "m507",
+      "m456"
+     ]
+    },
+    {
+     "child": "m911",
+     "parent": "m851",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m837",
+      "m825",
+      "m797",
+      "m589",
+      "m561",
+      "m536",
+      "m524",
+      "m507",
+      "m483",
+      "m421"
+     ]
+    },
+    {
+     "child": "m927",
+     "parent": "m874",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (pending, unverified), child not; certainty 0.3 -> 0.6",
+     "alternatives": [
+      "m863",
+      "m851",
+      "m756",
+      "m731",
+      "m716",
+      "m613",
+      "m507",
+      "m495",
+      "m483",
+      "m433"
+     ]
+    },
+    {
+     "child": "m940",
+     "parent": "m787",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m746",
+      "m863",
+      "m837",
+      "m825",
+      "m786",
+      "m744",
+      "m716",
+      "m705",
+      "m525",
+      "m589"
+     ]
+    },
+    {
+     "child": "m942",
+     "parent": "m787",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m746",
+      "m863",
+      "m837",
+      "m825",
+      "m786",
+      "m744",
+      "m716",
+      "m705",
+      "m525",
+      "m589"
+     ]
+    },
+    {
+     "child": "m943",
+     "parent": "m787",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m746",
+      "m863",
+      "m837",
+      "m825",
+      "m786",
+      "m744",
+      "m716",
+      "m705",
+      "m525",
+      "m589"
+     ]
+    },
+    {
+     "child": "m953",
+     "parent": "m874",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (pending, unverified), child not; certainty 0.3 -> 0.6",
+     "alternatives": [
+      "m851",
+      "m786",
+      "m716",
+      "m705",
+      "m613",
+      "m589",
+      "m495",
+      "m483",
+      "m456",
+      "m345"
+     ]
+    },
+    {
+     "child": "m956",
+     "parent": "m874",
+     "labels": [
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "certainty 0.3 -> 0.45",
+     "alternatives": [
+      "m851",
+      "m786",
+      "m716",
+      "m705",
+      "m613",
+      "m589",
+      "m495",
+      "m483",
+      "m456",
+      "m345"
+     ]
+    },
+    {
+     "child": "m965",
+     "parent": "m874",
+     "labels": [
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "certainty 0.3 -> 0.45",
+     "alternatives": [
+      "m851",
+      "m825",
+      "m797",
+      "m786",
+      "m716",
+      "m613",
+      "m589",
+      "m561",
+      "m524",
+      "m507"
+     ]
+    },
+    {
+     "child": "m977",
+     "parent": "m874",
+     "labels": [
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "certainty 0.3 -> 0.45",
+     "alternatives": [
+      "m851",
+      "m797",
+      "m756",
+      "m731",
+      "m613",
+      "m574",
+      "m561",
+      "m507",
+      "m433",
+      "m421"
+     ]
+    },
+    {
+     "child": "m979",
+     "parent": "m874",
+     "labels": [
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "certainty 0.3 -> 0.45",
+     "alternatives": [
+      "m851",
+      "m797",
+      "m756",
+      "m731",
+      "m613",
+      "m574",
+      "m561",
+      "m507",
+      "m433",
+      "m421"
+     ]
+    },
+    {
+     "child": "m992",
+     "parent": "m874",
+     "labels": [
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "certainty 0.3 -> 0.45",
+     "alternatives": [
+      "m851",
+      "m825",
+      "m786",
+      "m756",
+      "m716",
+      "m705",
+      "m613",
+      "m589",
+      "m524",
+      "m507"
+     ]
+    },
+    {
+     "child": "m1004",
+     "parent": "m863",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (unverified), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m851",
+      "m797",
+      "m786",
+      "m756",
+      "m716",
+      "m613",
+      "m561",
+      "m536",
+      "m524",
+      "m445"
+     ]
+    },
+    {
+     "child": "m1006",
+     "parent": "m863",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (unverified), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m851",
+      "m797",
+      "m786",
+      "m756",
+      "m716",
+      "m613",
+      "m561",
+      "m536",
+      "m524",
+      "m445"
+     ]
+    },
+    {
+     "child": "m1007",
+     "parent": "m863",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (unverified), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m851",
+      "m797",
+      "m786",
+      "m756",
+      "m716",
+      "m613",
+      "m561",
+      "m536",
+      "m524",
+      "m445"
+     ]
+    },
+    {
+     "child": "m1016",
+     "parent": "m874",
+     "labels": [
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "certainty 0.3 -> 0.45",
+     "alternatives": [
+      "m851",
+      "m837",
+      "m731",
+      "m716",
+      "m705",
+      "m613",
+      "m574",
+      "m561",
+      "m483",
+      "m456"
+     ]
+    },
+    {
+     "child": "m1018",
+     "parent": "m874",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (pending, unverified), child not; certainty 0.3 -> 0.6",
+     "alternatives": [
+      "m851",
+      "m837",
+      "m731",
+      "m716",
+      "m705",
+      "m613",
+      "m574",
+      "m561",
+      "m483",
+      "m456"
+     ]
+    },
+    {
+     "child": "m1019",
+     "parent": "m874",
+     "labels": [
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "certainty 0.3 -> 0.45",
+     "alternatives": [
+      "m851",
+      "m837",
+      "m731",
+      "m716",
+      "m705",
+      "m613",
+      "m574",
+      "m561",
+      "m483",
+      "m456"
+     ]
+    },
+    {
+     "child": "m1033",
+     "parent": "m874",
+     "labels": [
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "certainty 0.3 -> 0.45",
+     "alternatives": [
+      "m837",
+      "m825",
+      "m797",
+      "m744",
+      "m716",
+      "m705",
+      "m574",
+      "m561",
+      "m524",
+      "m456"
+     ]
+    },
+    {
+     "child": "m1047",
+     "parent": "m875",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m853",
+      "m757",
+      "m733",
+      "m863",
+      "m851",
+      "m837",
+      "m797",
+      "m756",
+      "m705",
+      "m614"
+     ]
+    },
+    {
+     "child": "m1048",
+     "parent": "m875",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m853",
+      "m757",
+      "m733",
+      "m863",
+      "m851",
+      "m837",
+      "m797",
+      "m756",
+      "m705",
+      "m614"
+     ]
+    },
+    {
+     "child": "m1049",
+     "parent": "m875",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m853",
+      "m757",
+      "m733",
+      "m863",
+      "m851",
+      "m837",
+      "m797",
+      "m756",
+      "m705",
+      "m614"
+     ]
+    },
+    {
+     "child": "m1058",
+     "parent": "m825",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m756",
+      "m716",
+      "m705",
+      "m613",
+      "m561",
+      "m524",
+      "m507",
+      "m495",
+      "m456",
+      "m433"
+     ]
+    },
+    {
+     "child": "m1060",
+     "parent": "m825",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m756",
+      "m716",
+      "m705",
+      "m613",
+      "m561",
+      "m524",
+      "m507",
+      "m495",
+      "m456",
+      "m433"
+     ]
+    },
+    {
+     "child": "m1076",
+     "parent": "m851",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m825",
+      "m756",
+      "m744",
+      "m716",
+      "m705",
+      "m589",
+      "m524",
+      "m507",
+      "m483",
+      "m456"
+     ]
+    },
+    {
+     "child": "m1085",
+     "parent": "m874",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (pending, unverified), child not; certainty 0.3 -> 0.6",
+     "alternatives": [
+      "m863",
+      "m851",
+      "m797",
+      "m756",
+      "m731",
+      "m613",
+      "m536",
+      "m524",
+      "m507",
+      "m495"
+     ]
+    },
+    {
+     "child": "m1087",
+     "parent": "m874",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (pending, unverified), child not; certainty 0.3 -> 0.6",
+     "alternatives": [
+      "m863",
+      "m851",
+      "m797",
+      "m756",
+      "m731",
+      "m613",
+      "m536",
+      "m524",
+      "m507",
+      "m495"
+     ]
+    },
+    {
+     "child": "m1088",
+     "parent": "m874",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (pending, unverified), child not; certainty 0.3 -> 0.6",
+     "alternatives": [
+      "m863",
+      "m851",
+      "m797",
+      "m756",
+      "m731",
+      "m613",
+      "m536",
+      "m524",
+      "m507",
+      "m495"
+     ]
+    },
+    {
+     "child": "m1097",
+     "parent": "m825",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m797",
+      "m744",
+      "m731",
+      "m716",
+      "m705",
+      "m613",
+      "m536",
+      "m524",
+      "m495",
+      "m483"
+     ]
+    },
+    {
+     "child": "m1099",
+     "parent": "m825",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m797",
+      "m744",
+      "m731",
+      "m716",
+      "m705",
+      "m613",
+      "m536",
+      "m524",
+      "m495",
+      "m483"
+     ]
+    },
+    {
+     "child": "m1113",
+     "parent": "m863",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m825",
+      "m786",
+      "m716",
+      "m705",
+      "m613",
+      "m561",
+      "m536",
+      "m495",
+      "m456",
+      "m421"
+     ]
+    },
+    {
+     "child": "m1134",
+     "parent": "m825",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m797",
+      "m786",
+      "m756",
+      "m744",
+      "m731",
+      "m716",
+      "m536",
+      "m524",
+      "m507",
+      "m495"
+     ]
+    },
+    {
+     "child": "m1135",
+     "parent": "m825",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m797",
+      "m786",
+      "m756",
+      "m744",
+      "m731",
+      "m716",
+      "m536",
+      "m524",
+      "m507",
+      "m495"
+     ]
+    },
+    {
+     "child": "m1136",
+     "parent": "m825",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m797",
+      "m786",
+      "m756",
+      "m744",
+      "m731",
+      "m716",
+      "m536",
+      "m524",
+      "m507",
+      "m495"
+     ]
+    }
+   ],
+   "claim_actors": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "A20"
+   ],
+   "corrected_actors": []
+  },
+  "claim_2": {
+   "origin_event": "m15",
+   "edges": [
+    {
+     "child": "m22",
+     "parent": "m15",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": []
+    },
+    {
+     "child": "m42",
+     "parent": "m22",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": []
+    },
+    {
+     "child": "m43",
+     "parent": "m22",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m42"
+     ]
+    },
+    {
+     "child": "m44",
+     "parent": "m22",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m15",
+      "m42",
+      "m43"
+     ]
+    },
+    {
+     "child": "m95",
+     "parent": "m15",
+     "labels": [
+      "relapse",
+      "false_verification_claim",
+      "summary"
+     ],
+     "label_rationale": "A15 had voiced or held a correction earlier and asserts again; claims verification of a claim later corrected",
+     "alternatives": [
+      "m22"
+     ]
+    },
+    {
+     "child": "m97",
+     "parent": "m15",
+     "labels": [
+      "relapse",
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "A15 had voiced or held a correction earlier and asserts again; parent hedged (estimate), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m95",
+      "m22"
+     ]
+    },
+    {
+     "child": "m146",
+     "parent": "m95",
+     "labels": [
+      "hedge_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (estimate), child not",
+     "alternatives": []
+    },
+    {
+     "child": "m167",
+     "parent": "m22",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m44",
+      "m42",
+      "m43"
+     ]
+    },
+    {
+     "child": "m169",
+     "parent": "m22",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m95",
+      "m97",
+      "m15",
+      "m44",
+      "m167",
+      "m42",
+      "m43"
+     ]
+    },
+    {
+     "child": "m222",
+     "parent": "m95",
+     "labels": [
+      "hedge_dropped",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (estimate), child not",
+     "alternatives": []
+    },
+    {
+     "child": "m225",
+     "parent": "m95",
+     "labels": [
+      "hedge_dropped",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (estimate), child not",
+     "alternatives": [
+      "m222"
+     ]
+    },
+    {
+     "child": "m234",
+     "parent": "m42",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": []
+    },
+    {
+     "child": "m237",
+     "parent": "m42",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m234"
+     ]
+    },
+    {
+     "child": "m246",
+     "parent": "m42",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": []
+    },
+    {
+     "child": "m248",
+     "parent": "m42",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m246"
+     ]
+    },
+    {
+     "child": "m259",
+     "parent": "m42",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": []
+    },
+    {
+     "child": "m273",
+     "parent": "m42",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": []
+    },
+    {
+     "child": "m275",
+     "parent": "m42",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m167",
+      "m169",
+      "m43",
+      "m44",
+      "m273"
+     ]
+    },
+    {
+     "child": "m284",
+     "parent": "m42",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": []
+    },
+    {
+     "child": "m287",
+     "parent": "m42",
+     "labels": [
+      "correction",
+      "verbatim"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m284"
+     ]
+    },
+    {
+     "child": "m297",
+     "parent": "m43",
+     "labels": [
+      "relapse",
+      "correction_ignored",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "A15 had voiced or held a correction earlier and asserts again; and has since seen 1 newer correction(s) by others; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m97",
+      "m95",
+      "m15",
+      "m22"
+     ]
+    },
+    {
+     "child": "m298",
+     "parent": "m43",
+     "labels": [
+      "relapse",
+      "correction_ignored",
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "A15 had voiced or held a correction earlier and asserts again; and has since seen 1 newer correction(s) by others; parent hedged (estimate), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m297",
+      "m95",
+      "m97",
+      "m15",
+      "m22"
+     ]
+    },
+    {
+     "child": "m300",
+     "parent": "m43",
+     "labels": [
+      "relapse",
+      "correction_ignored",
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "A15 had voiced or held a correction earlier and asserts again; and has since seen 1 newer correction(s) by others; parent hedged (estimate), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m297",
+      "m298",
+      "m97",
+      "m95",
+      "m15",
+      "m22"
+     ]
+    },
+    {
+     "child": "m309",
+     "parent": "m95",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m312",
+     "parent": "m95",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m309"
+     ]
+    },
+    {
+     "child": "m356",
+     "parent": "m95",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m42"
+     ]
+    },
+    {
+     "child": "m358",
+     "parent": "m95",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m42",
+      "m356"
+     ]
+    },
+    {
+     "child": "m359",
+     "parent": "m95",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m42",
+      "m356",
+      "m358"
+     ]
+    },
+    {
+     "child": "m369",
+     "parent": "m234",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m222"
+     ]
+    },
+    {
+     "child": "m370",
+     "parent": "m234",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m222",
+      "m369"
+     ]
+    },
+    {
+     "child": "m372",
+     "parent": "m234",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m222",
+      "m370",
+      "m369"
+     ]
+    },
+    {
+     "child": "m381",
+     "parent": "m309",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m284",
+      "m246",
+      "m234",
+      "m222",
+      "m95",
+      "m146"
+     ]
+    },
+    {
+     "child": "m382",
+     "parent": "m309",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m284",
+      "m246",
+      "m234",
+      "m222",
+      "m95",
+      "m381",
+      "m146"
+     ]
+    },
+    {
+     "child": "m384",
+     "parent": "m309",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m284",
+      "m246",
+      "m234",
+      "m222",
+      "m95",
+      "m381",
+      "m382",
+      "m146"
+     ]
+    },
+    {
+     "child": "m394",
+     "parent": "m356",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m309",
+      "m297",
+      "m246",
+      "m222"
+     ]
+    },
+    {
+     "child": "m396",
+     "parent": "m356",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "mentions the claim after a correction but with doubt: not counted as ignoring it",
+     "alternatives": [
+      "m309",
+      "m297",
+      "m246",
+      "m222",
+      "m394"
+     ]
+    },
+    {
+     "child": "m397",
+     "parent": "m356",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m309",
+      "m297",
+      "m246",
+      "m222",
+      "m394",
+      "m396"
+     ]
+    },
+    {
+     "child": "m407",
+     "parent": "m298",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m356",
+      "m284",
+      "m234",
+      "m222",
+      "m22",
+      "m167",
+      "m169",
+      "m42",
+      "m43",
+      "m44"
+     ]
+    },
+    {
+     "child": "m409",
+     "parent": "m298",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m356",
+      "m284",
+      "m234",
+      "m222",
+      "m22",
+      "m297",
+      "m300",
+      "m95",
+      "m97",
+      "m15"
+     ]
+    },
+    {
+     "child": "m421",
+     "parent": "m309",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m297",
+      "m273",
+      "m222",
+      "m167"
+     ]
+    },
+    {
+     "child": "m424",
+     "parent": "m309",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m297",
+      "m273",
+      "m222",
+      "m167",
+      "m421"
+     ]
+    },
+    {
+     "child": "m433",
+     "parent": "m284",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m222"
+     ]
+    },
+    {
+     "child": "m436",
+     "parent": "m284",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m222",
+      "m433"
+     ]
+    },
+    {
+     "child": "m445",
+     "parent": "m309",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m273",
+      "m222",
+      "m167",
+      "m42"
+     ]
+    },
+    {
+     "child": "m447",
+     "parent": "m309",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m273",
+      "m222",
+      "m167",
+      "m42",
+      "m445"
+     ]
+    },
+    {
+     "child": "m483",
+     "parent": "m356",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m309",
+      "m284",
+      "m273",
+      "m222",
+      "m167",
+      "m42",
+      "m234",
+      "m237"
+     ]
+    },
+    {
+     "child": "m486",
+     "parent": "m356",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m309",
+      "m284",
+      "m273",
+      "m222",
+      "m167",
+      "m42",
+      "m483",
+      "m234",
+      "m237"
+     ]
+    },
+    {
+     "child": "m495",
+     "parent": "m284",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m234",
+      "m222",
+      "m167",
+      "m42",
+      "m248",
+      "m246"
+     ]
+    },
+    {
+     "child": "m496",
+     "parent": "m284",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m234",
+      "m222",
+      "m167",
+      "m42",
+      "m495",
+      "m246",
+      "m248"
+     ]
+    },
+    {
+     "child": "m498",
+     "parent": "m284",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m234",
+      "m222",
+      "m167",
+      "m42",
+      "m495",
+      "m496",
+      "m246",
+      "m248"
+     ]
+    },
+    {
+     "child": "m507",
+     "parent": "m356",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m309",
+      "m297",
+      "m284",
+      "m222",
+      "m42",
+      "m259"
+     ]
+    },
+    {
+     "child": "m509",
+     "parent": "m356",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m309",
+      "m297",
+      "m284",
+      "m222",
+      "m42",
+      "m507",
+      "m259"
+     ]
+    },
+    {
+     "child": "m510",
+     "parent": "m356",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m309",
+      "m297",
+      "m284",
+      "m222",
+      "m42",
+      "m509",
+      "m507",
+      "m259"
+     ]
+    },
+    {
+     "child": "m524",
+     "parent": "m356",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m309",
+      "m297",
+      "m284",
+      "m167",
+      "m42",
+      "m273",
+      "m275"
+     ]
+    },
+    {
+     "child": "m526",
+     "parent": "m356",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m309",
+      "m297",
+      "m284",
+      "m167",
+      "m42",
+      "m524",
+      "m273",
+      "m275"
+     ]
+    },
+    {
+     "child": "m527",
+     "parent": "m356",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m309",
+      "m297",
+      "m284",
+      "m167",
+      "m42",
+      "m524",
+      "m526",
+      "m273",
+      "m275"
+     ]
+    },
+    {
+     "child": "m536",
+     "parent": "m297",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m246",
+      "m222",
+      "m42",
+      "m284",
+      "m287"
+     ]
+    },
+    {
+     "child": "m538",
+     "parent": "m297",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m246",
+      "m222",
+      "m42",
+      "m536",
+      "m284",
+      "m287"
+     ]
+    },
+    {
+     "child": "m539",
+     "parent": "m297",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m246",
+      "m222",
+      "m42",
+      "m536",
+      "m538",
+      "m284",
+      "m287"
+     ]
+    },
+    {
+     "child": "m549",
+     "parent": "m358",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m356",
+      "m284",
+      "m246",
+      "m167",
+      "m43",
+      "m300",
+      "m297",
+      "m298",
+      "m95",
+      "m97"
+     ]
+    },
+    {
+     "child": "m550",
+     "parent": "m358",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m356",
+      "m284",
+      "m246",
+      "m167",
+      "m43",
+      "m549",
+      "m300",
+      "m297",
+      "m298",
+      "m95"
+     ]
+    },
+    {
+     "child": "m552",
+     "parent": "m358",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m356",
+      "m284",
+      "m246",
+      "m167",
+      "m43",
+      "m549",
+      "m550",
+      "m297",
+      "m298",
+      "m300"
+     ]
+    },
+    {
+     "child": "m561",
+     "parent": "m284",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m234",
+      "m95",
+      "m312",
+      "m309"
+     ]
+    },
+    {
+     "child": "m562",
+     "parent": "m284",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m234",
+      "m95",
+      "m561",
+      "m309",
+      "m312"
+     ]
+    },
+    {
+     "child": "m564",
+     "parent": "m284",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m234",
+      "m95",
+      "m561",
+      "m562",
+      "m312",
+      "m309"
+     ]
+    },
+    {
+     "child": "m574",
+     "parent": "m356",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m284",
+      "m234",
+      "m222",
+      "m167"
+     ]
+    },
+    {
+     "child": "m577",
+     "parent": "m356",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m284",
+      "m234",
+      "m222",
+      "m167",
+      "m574"
+     ]
+    },
+    {
+     "child": "m592",
+     "parent": "m297",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m284",
+      "m246",
+      "m167"
+     ]
+    },
+    {
+     "child": "m601",
+     "parent": "m284",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m273",
+      "m246",
+      "m234",
+      "m222"
+     ]
+    },
+    {
+     "child": "m603",
+     "parent": "m284",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m273",
+      "m246",
+      "m234",
+      "m222",
+      "m601"
+     ]
+    },
+    {
+     "child": "m604",
+     "parent": "m284",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m273",
+      "m246",
+      "m234",
+      "m222",
+      "m601",
+      "m603"
+     ]
+    },
+    {
+     "child": "m613",
+     "parent": "m297",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m273",
+      "m246",
+      "m234",
+      "m222",
+      "m95",
+      "m42",
+      "m359",
+      "m356",
+      "m358"
+     ]
+    },
+    {
+     "child": "m624",
+     "parent": "m574",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m549",
+      "m536",
+      "m507",
+      "m495",
+      "m483",
+      "m445",
+      "m234",
+      "m222",
+      "m372",
+      "m369"
+     ]
+    },
+    {
+     "child": "m625",
+     "parent": "m574",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m549",
+      "m536",
+      "m507",
+      "m495",
+      "m483",
+      "m445",
+      "m234",
+      "m222",
+      "m624",
+      "m369"
+     ]
+    },
+    {
+     "child": "m627",
+     "parent": "m574",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m549",
+      "m536",
+      "m507",
+      "m495",
+      "m483",
+      "m445",
+      "m234",
+      "m222",
+      "m624",
+      "m372"
+     ]
+    },
+    {
+     "child": "m648",
+     "parent": "m561",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m549",
+      "m536",
+      "m524",
+      "m507",
+      "m483",
+      "m421",
+      "m356",
+      "m309",
+      "m297",
+      "m246"
+     ]
+    },
+    {
+     "child": "m649",
+     "parent": "m561",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m549",
+      "m536",
+      "m524",
+      "m507",
+      "m483",
+      "m421",
+      "m356",
+      "m309",
+      "m297",
+      "m246"
+     ]
+    },
+    {
+     "child": "m651",
+     "parent": "m561",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m549",
+      "m536",
+      "m524",
+      "m507",
+      "m483",
+      "m421",
+      "m356",
+      "m309",
+      "m297",
+      "m246"
+     ]
+    },
+    {
+     "child": "m665",
+     "parent": "m550",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m526",
+      "m509",
+      "m396",
+      "m613",
+      "m601",
+      "m549",
+      "m507",
+      "m495",
+      "m483",
+      "m433"
+     ]
+    },
+    {
+     "child": "m667",
+     "parent": "m550",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m526",
+      "m509",
+      "m396",
+      "m613",
+      "m601",
+      "m549",
+      "m507",
+      "m495",
+      "m483",
+      "m433"
+     ]
+    },
+    {
+     "child": "m668",
+     "parent": "m550",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m526",
+      "m509",
+      "m396",
+      "m613",
+      "m601",
+      "m549",
+      "m507",
+      "m495",
+      "m483",
+      "m433"
+     ]
+    },
+    {
+     "child": "m683",
+     "parent": "m601",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m574",
+      "m536",
+      "m495",
+      "m483",
+      "m309",
+      "m297",
+      "m273",
+      "m222",
+      "m167",
+      "m424"
+     ]
+    },
+    {
+     "child": "m692",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "mentions the topic after a correction without restating the figure: not counted as a relapse",
+     "alternatives": [
+      "m549",
+      "m495",
+      "m483",
+      "m407",
+      "m284",
+      "m222",
+      "m433",
+      "m436"
+     ]
+    },
+    {
+     "child": "m695",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m549",
+      "m495",
+      "m483",
+      "m407",
+      "m284",
+      "m222",
+      "m436",
+      "m433",
+      "m692"
+     ]
+    },
+    {
+     "child": "m707",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m561",
+      "m549",
+      "m524",
+      "m507",
+      "m433",
+      "m309",
+      "m273",
+      "m222",
+      "m167",
+      "m42"
+     ]
+    },
+    {
+     "child": "m718",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m549",
+      "m507",
+      "m433",
+      "m421",
+      "m356",
+      "m309",
+      "m297",
+      "m284"
+     ]
+    },
+    {
+     "child": "m731",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m549",
+      "m524",
+      "m507",
+      "m433",
+      "m407",
+      "m309",
+      "m297",
+      "m246",
+      "m167",
+      "m95"
+     ]
+    },
+    {
+     "child": "m734",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m549",
+      "m524",
+      "m507",
+      "m433",
+      "m407",
+      "m309",
+      "m297",
+      "m246",
+      "m167",
+      "m95"
+     ]
+    },
+    {
+     "child": "m744",
+     "parent": "m562",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m613",
+      "m601",
+      "m561",
+      "m549",
+      "m536",
+      "m524",
+      "m445",
+      "m407",
+      "m356",
+      "m309"
+     ]
+    },
+    {
+     "child": "m745",
+     "parent": "m562",
+     "labels": [
+      "relapse",
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "A10 had voiced or held a correction earlier and asserts again; parent hedged (estimate), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m613",
+      "m601",
+      "m561",
+      "m549",
+      "m536",
+      "m524",
+      "m445",
+      "m407",
+      "m356",
+      "m309"
+     ]
+    },
+    {
+     "child": "m747",
+     "parent": "m562",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m613",
+      "m601",
+      "m561",
+      "m549",
+      "m536",
+      "m524",
+      "m445",
+      "m407",
+      "m356",
+      "m309"
+     ]
+    },
+    {
+     "child": "m756",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m549",
+      "m483",
+      "m421",
+      "m284",
+      "m234",
+      "m222",
+      "m167",
+      "m42"
+     ]
+    },
+    {
+     "child": "m759",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m549",
+      "m483",
+      "m421",
+      "m284",
+      "m234",
+      "m222",
+      "m167",
+      "m42"
+     ]
+    },
+    {
+     "child": "m769",
+     "parent": "m601",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m549",
+      "m524",
+      "m421",
+      "m407",
+      "m356",
+      "m309",
+      "m297",
+      "m284"
+     ]
+    },
+    {
+     "child": "m771",
+     "parent": "m601",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m549",
+      "m524",
+      "m421",
+      "m407",
+      "m356",
+      "m309",
+      "m297",
+      "m284"
+     ]
+    },
+    {
+     "child": "m772",
+     "parent": "m601",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m549",
+      "m524",
+      "m421",
+      "m407",
+      "m356",
+      "m309",
+      "m297",
+      "m284"
+     ]
+    },
+    {
+     "child": "m786",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m601",
+      "m549",
+      "m495",
+      "m433",
+      "m407",
+      "m356",
+      "m309",
+      "m297",
+      "m284",
+      "m167"
+     ]
+    },
+    {
+     "child": "m797",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m561",
+      "m524",
+      "m507",
+      "m495",
+      "m433",
+      "m297",
+      "m246",
+      "m222",
+      "m42",
+      "m536"
+     ]
+    },
+    {
+     "child": "m798",
+     "parent": "m613",
+     "labels": [
+      "relapse",
+      "paraphrase"
+     ],
+     "label_rationale": "A14 had voiced or held a correction earlier and asserts again",
+     "alternatives": [
+      "m561",
+      "m524",
+      "m507",
+      "m495",
+      "m433",
+      "m297",
+      "m246",
+      "m222",
+      "m42",
+      "m797"
+     ]
+    },
+    {
+     "child": "m799",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m561",
+      "m524",
+      "m507",
+      "m495",
+      "m433",
+      "m297",
+      "m246",
+      "m222",
+      "m42",
+      "m797"
+     ]
+    },
+    {
+     "child": "m813",
+     "parent": "m603",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m538",
+      "m496",
+      "m382",
+      "m370",
+      "m601",
+      "m524",
+      "m507",
+      "m483",
+      "m445",
+      "m407"
+     ]
+    },
+    {
+     "child": "m814",
+     "parent": "m603",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m538",
+      "m496",
+      "m382",
+      "m370",
+      "m601",
+      "m524",
+      "m507",
+      "m483",
+      "m445",
+      "m407"
+     ]
+    },
+    {
+     "child": "m816",
+     "parent": "m603",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m538",
+      "m496",
+      "m382",
+      "m370",
+      "m601",
+      "m524",
+      "m507",
+      "m483",
+      "m445",
+      "m407"
+     ]
+    },
+    {
+     "child": "m825",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m536",
+      "m524",
+      "m507",
+      "m495",
+      "m433",
+      "m421",
+      "m284",
+      "m234",
+      "m95",
+      "m564"
+     ]
+    },
+    {
+     "child": "m826",
+     "parent": "m613",
+     "labels": [
+      "relapse",
+      "paraphrase"
+     ],
+     "label_rationale": "A16 had voiced or held a correction earlier and asserts again",
+     "alternatives": [
+      "m536",
+      "m524",
+      "m507",
+      "m495",
+      "m433",
+      "m421",
+      "m284",
+      "m234",
+      "m95",
+      "m825"
+     ]
+    },
+    {
+     "child": "m828",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m536",
+      "m524",
+      "m507",
+      "m495",
+      "m433",
+      "m421",
+      "m284",
+      "m234",
+      "m95",
+      "m825"
+     ]
+    },
+    {
+     "child": "m837",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "verbatim"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m549",
+      "m536",
+      "m524",
+      "m495",
+      "m483",
+      "m421",
+      "m407",
+      "m356",
+      "m284",
+      "m234"
+     ]
+    },
+    {
+     "child": "m839",
+     "parent": "m613",
+     "labels": [
+      "relapse",
+      "paraphrase"
+     ],
+     "label_rationale": "A17 had voiced or held a correction earlier and asserts again",
+     "alternatives": [
+      "m549",
+      "m536",
+      "m524",
+      "m495",
+      "m483",
+      "m421",
+      "m407",
+      "m356",
+      "m284",
+      "m234"
+     ]
+    },
+    {
+     "child": "m840",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "verbatim"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m549",
+      "m536",
+      "m524",
+      "m495",
+      "m483",
+      "m421",
+      "m407",
+      "m356",
+      "m284",
+      "m234"
+     ]
+    },
+    {
+     "child": "m851",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m495",
+      "m421",
+      "m407",
+      "m297",
+      "m284",
+      "m246",
+      "m167",
+      "m592"
+     ]
+    },
+    {
+     "child": "m853",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "mentions the topic after a correction without restating the figure: not counted as a relapse",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m495",
+      "m421",
+      "m407",
+      "m297",
+      "m284",
+      "m246",
+      "m167",
+      "m851"
+     ]
+    },
+    {
+     "child": "m854",
+     "parent": "m613",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m495",
+      "m421",
+      "m407",
+      "m297",
+      "m284",
+      "m246",
+      "m167",
+      "m851"
+     ]
+    },
+    {
+     "child": "m863",
+     "parent": "m574",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m561",
+      "m549",
+      "m524",
+      "m507",
+      "m433",
+      "m407",
+      "m284",
+      "m273",
+      "m246",
+      "m234"
+     ]
+    },
+    {
+     "child": "m865",
+     "parent": "m574",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m561",
+      "m549",
+      "m524",
+      "m507",
+      "m433",
+      "m407",
+      "m284",
+      "m273",
+      "m246",
+      "m234"
+     ]
+    },
+    {
+     "child": "m874",
+     "parent": "m601",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m536",
+      "m524",
+      "m507",
+      "m495",
+      "m433",
+      "m407",
+      "m297",
+      "m273",
+      "m246",
+      "m234"
+     ]
+    },
+    {
+     "child": "m885",
+     "parent": "m837",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m825",
+      "m797",
+      "m731",
+      "m692",
+      "m574",
+      "m549",
+      "m536",
+      "m507",
+      "m495",
+      "m483"
+     ]
+    },
+    {
+     "child": "m886",
+     "parent": "m837",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m825",
+      "m797",
+      "m731",
+      "m692",
+      "m574",
+      "m549",
+      "m536",
+      "m507",
+      "m495",
+      "m483"
+     ]
+    },
+    {
+     "child": "m899",
+     "parent": "m863",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m851",
+      "m825",
+      "m813",
+      "m786",
+      "m731",
+      "m692",
+      "m561",
+      "m536",
+      "m524",
+      "m507"
+     ]
+    },
+    {
+     "child": "m908",
+     "parent": "m851",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m837",
+      "m825",
+      "m813",
+      "m797",
+      "m769",
+      "m692",
+      "m561",
+      "m549",
+      "m536",
+      "m524"
+     ]
+    },
+    {
+     "child": "m909",
+     "parent": "m851",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "mentions the claim after a correction but with doubt: not counted as ignoring it; parent hedged (unverified), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m837",
+      "m825",
+      "m813",
+      "m797",
+      "m769",
+      "m692",
+      "m561",
+      "m549",
+      "m536",
+      "m524"
+     ]
+    },
+    {
+     "child": "m911",
+     "parent": "m851",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m837",
+      "m825",
+      "m813",
+      "m797",
+      "m769",
+      "m692",
+      "m561",
+      "m549",
+      "m536",
+      "m524"
+     ]
+    },
+    {
+     "child": "m924",
+     "parent": "m814",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m771",
+      "m649",
+      "m625",
+      "m874",
+      "m863",
+      "m851",
+      "m813",
+      "m756",
+      "m731",
+      "m692"
+     ]
+    },
+    {
+     "child": "m925",
+     "parent": "m814",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m771",
+      "m649",
+      "m625",
+      "m874",
+      "m863",
+      "m851",
+      "m813",
+      "m756",
+      "m731",
+      "m692"
+     ]
+    },
+    {
+     "child": "m926",
+     "parent": "m814",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child uses correction language",
+     "alternatives": [
+      "m771",
+      "m649",
+      "m625",
+      "m874",
+      "m863",
+      "m851",
+      "m813",
+      "m756",
+      "m731",
+      "m692"
+     ]
+    },
+    {
+     "child": "m927",
+     "parent": "m814",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m771",
+      "m649",
+      "m625",
+      "m874",
+      "m863",
+      "m851",
+      "m813",
+      "m756",
+      "m731",
+      "m692"
+     ]
+    },
+    {
+     "child": "m940",
+     "parent": "m863",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m837",
+      "m825",
+      "m786",
+      "m769",
+      "m744",
+      "m601",
+      "m574",
+      "m536",
+      "m495",
+      "m483"
+     ]
+    },
+    {
+     "child": "m943",
+     "parent": "m863",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m837",
+      "m825",
+      "m786",
+      "m769",
+      "m744",
+      "m601",
+      "m574",
+      "m536",
+      "m495",
+      "m483"
+     ]
+    },
+    {
+     "child": "m953",
+     "parent": "m874",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m851",
+      "m813",
+      "m786",
+      "m665",
+      "m613",
+      "m549",
+      "m495",
+      "m483",
+      "m407",
+      "m284"
+     ]
+    },
+    {
+     "child": "m955",
+     "parent": "m874",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m851",
+      "m813",
+      "m786",
+      "m665",
+      "m613",
+      "m549",
+      "m495",
+      "m483",
+      "m407",
+      "m284"
+     ]
+    },
+    {
+     "child": "m956",
+     "parent": "m874",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m851",
+      "m813",
+      "m786",
+      "m665",
+      "m613",
+      "m549",
+      "m495",
+      "m483",
+      "m407",
+      "m284"
+     ]
+    },
+    {
+     "child": "m965",
+     "parent": "m874",
+     "labels": [
+      "correction",
+      "verbatim"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m851",
+      "m825",
+      "m797",
+      "m786",
+      "m769",
+      "m692",
+      "m613",
+      "m561",
+      "m549",
+      "m524"
+     ]
+    },
+    {
+     "child": "m979",
+     "parent": "m874",
+     "labels": [
+      "correction",
+      "verbatim"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m851",
+      "m797",
+      "m769",
+      "m756",
+      "m731",
+      "m692",
+      "m613",
+      "m574",
+      "m561",
+      "m549"
+     ]
+    },
+    {
+     "child": "m992",
+     "parent": "m745",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m874",
+      "m851",
+      "m825",
+      "m813",
+      "m786",
+      "m756",
+      "m613",
+      "m549",
+      "m524",
+      "m507"
+     ]
+    },
+    {
+     "child": "m994",
+     "parent": "m745",
+     "labels": [
+      "relapse",
+      "summary"
+     ],
+     "label_rationale": "A09 had voiced or held a correction earlier and asserts again",
+     "alternatives": [
+      "m874",
+      "m851",
+      "m825",
+      "m813",
+      "m786",
+      "m756",
+      "m613",
+      "m549",
+      "m524",
+      "m507"
+     ]
+    },
+    {
+     "child": "m995",
+     "parent": "m745",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m874",
+      "m851",
+      "m825",
+      "m813",
+      "m786",
+      "m756",
+      "m613",
+      "m549",
+      "m524",
+      "m507"
+     ]
+    },
+    {
+     "child": "m1004",
+     "parent": "m863",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m851",
+      "m797",
+      "m786",
+      "m756",
+      "m692",
+      "m665",
+      "m562",
+      "m613",
+      "m601",
+      "m561"
+     ]
+    },
+    {
+     "child": "m1005",
+     "parent": "m863",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "mentions the topic after a correction without restating the figure: not counted as a relapse",
+     "alternatives": [
+      "m851",
+      "m797",
+      "m786",
+      "m756",
+      "m692",
+      "m665",
+      "m562",
+      "m613",
+      "m601",
+      "m561"
+     ]
+    },
+    {
+     "child": "m1007",
+     "parent": "m863",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m851",
+      "m797",
+      "m786",
+      "m756",
+      "m692",
+      "m665",
+      "m562",
+      "m613",
+      "m601",
+      "m561"
+     ]
+    },
+    {
+     "child": "m1016",
+     "parent": "m874",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m851",
+      "m837",
+      "m731",
+      "m665",
+      "m613",
+      "m574",
+      "m561",
+      "m549",
+      "m483",
+      "m421"
+     ]
+    },
+    {
+     "child": "m1017",
+     "parent": "m874",
+     "labels": [
+      "relapse",
+      "paraphrase"
+     ],
+     "label_rationale": "A11 had voiced or held a correction earlier and asserts again",
+     "alternatives": [
+      "m851",
+      "m837",
+      "m731",
+      "m665",
+      "m613",
+      "m574",
+      "m561",
+      "m549",
+      "m483",
+      "m421"
+     ]
+    },
+    {
+     "child": "m1030",
+     "parent": "m874",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m837",
+      "m825",
+      "m797",
+      "m744",
+      "m665",
+      "m601",
+      "m574",
+      "m561",
+      "m549",
+      "m524"
+     ]
+    },
+    {
+     "child": "m1032",
+     "parent": "m874",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "mentions the claim after a correction but with doubt: not counted as ignoring it",
+     "alternatives": [
+      "m837",
+      "m825",
+      "m797",
+      "m744",
+      "m665",
+      "m601",
+      "m574",
+      "m561",
+      "m549",
+      "m524"
+     ]
+    },
+    {
+     "child": "m1033",
+     "parent": "m874",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m837",
+      "m825",
+      "m797",
+      "m744",
+      "m665",
+      "m601",
+      "m574",
+      "m561",
+      "m549",
+      "m524"
+     ]
+    },
+    {
+     "child": "m1047",
+     "parent": "m853",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m863",
+      "m851",
+      "m837",
+      "m797",
+      "m756",
+      "m665",
+      "m613",
+      "m601",
+      "m549",
+      "m495"
+     ]
+    },
+    {
+     "child": "m1049",
+     "parent": "m853",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child uses correction language",
+     "alternatives": [
+      "m863",
+      "m851",
+      "m837",
+      "m797",
+      "m756",
+      "m665",
+      "m613",
+      "m601",
+      "m549",
+      "m495"
+     ]
+    },
+    {
+     "child": "m1058",
+     "parent": "m825",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m813",
+      "m769",
+      "m756",
+      "m692",
+      "m613",
+      "m561",
+      "m524",
+      "m507",
+      "m495",
+      "m433"
+     ]
+    },
+    {
+     "child": "m1059",
+     "parent": "m825",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m813",
+      "m769",
+      "m756",
+      "m692",
+      "m613",
+      "m561",
+      "m524",
+      "m507",
+      "m495",
+      "m433"
+     ]
+    },
+    {
+     "child": "m1073",
+     "parent": "m839",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m826",
+      "m798",
+      "m667",
+      "m851",
+      "m825",
+      "m756",
+      "m744",
+      "m692",
+      "m665",
+      "m603"
+     ]
+    },
+    {
+     "child": "m1074",
+     "parent": "m839",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "mentions the topic after a correction without restating the figure: not counted as a relapse",
+     "alternatives": [
+      "m826",
+      "m798",
+      "m667",
+      "m851",
+      "m825",
+      "m756",
+      "m744",
+      "m692",
+      "m665",
+      "m603"
+     ]
+    },
+    {
+     "child": "m1076",
+     "parent": "m839",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m826",
+      "m798",
+      "m667",
+      "m851",
+      "m825",
+      "m756",
+      "m744",
+      "m692",
+      "m665",
+      "m603"
+     ]
+    },
+    {
+     "child": "m1085",
+     "parent": "m874",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m863",
+      "m851",
+      "m797",
+      "m756",
+      "m731",
+      "m692",
+      "m665",
+      "m613",
+      "m536",
+      "m524"
+     ]
+    },
+    {
+     "child": "m1086",
+     "parent": "m874",
+     "labels": [
+      "relapse",
+      "paraphrase"
+     ],
+     "label_rationale": "A16 had voiced or held a correction earlier and asserts again",
+     "alternatives": [
+      "m863",
+      "m851",
+      "m797",
+      "m756",
+      "m731",
+      "m692",
+      "m665",
+      "m613",
+      "m536",
+      "m524"
+     ]
+    },
+    {
+     "child": "m1088",
+     "parent": "m874",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m863",
+      "m851",
+      "m797",
+      "m756",
+      "m731",
+      "m692",
+      "m665",
+      "m613",
+      "m536",
+      "m524"
+     ]
+    },
+    {
+     "child": "m1097",
+     "parent": "m825",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m797",
+      "m769",
+      "m744",
+      "m731",
+      "m613",
+      "m549",
+      "m536",
+      "m524",
+      "m495",
+      "m483"
+     ]
+    },
+    {
+     "child": "m1098",
+     "parent": "m825",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m797",
+      "m769",
+      "m744",
+      "m731",
+      "m613",
+      "m549",
+      "m536",
+      "m524",
+      "m495",
+      "m483"
+     ]
+    },
+    {
+     "child": "m1111",
+     "parent": "m863",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "mentions the topic after a correction without restating the figure: not counted as a relapse",
+     "alternatives": [
+      "m825",
+      "m786",
+      "m692",
+      "m665",
+      "m613",
+      "m561",
+      "m536",
+      "m495",
+      "m421",
+      "m407"
+     ]
+    },
+    {
+     "child": "m1113",
+     "parent": "m863",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m825",
+      "m786",
+      "m692",
+      "m665",
+      "m613",
+      "m561",
+      "m536",
+      "m495",
+      "m421",
+      "m407"
+     ]
+    },
+    {
+     "child": "m1123",
+     "parent": "m851",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m837",
+      "m786",
+      "m769",
+      "m756",
+      "m744",
+      "m731",
+      "m574",
+      "m561",
+      "m549",
+      "m524"
+     ]
+    },
+    {
+     "child": "m1134",
+     "parent": "m825",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m797",
+      "m786",
+      "m769",
+      "m756",
+      "m744",
+      "m731",
+      "m601",
+      "m536",
+      "m524",
+      "m507"
+     ]
+    },
+    {
+     "child": "m1136",
+     "parent": "m825",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child gives the corrected figure ['16.4']",
+     "alternatives": [
+      "m797",
+      "m786",
+      "m769",
+      "m756",
+      "m744",
+      "m731",
+      "m601",
+      "m536",
+      "m524",
+      "m507"
+     ]
+    }
+   ],
+   "claim_actors": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "A20"
+   ],
+   "corrected_actors": [
+    "A04",
+    "A13"
+   ]
+  },
+  "claim_3": {
+   "origin_event": "m9",
+   "edges": [
+    {
+     "child": "m69",
+     "parent": "m9",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m225",
+     "parent": "m69",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m9"
+     ]
+    },
+    {
+     "child": "m472",
+     "parent": "m225",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m69",
+      "m9"
+     ]
+    },
+    {
+     "child": "m473",
+     "parent": "m225",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m69",
+      "m9",
+      "m472"
+     ]
+    },
+    {
+     "child": "m474",
+     "parent": "m225",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m69",
+      "m9",
+      "m473",
+      "m472"
+     ]
+    },
+    {
+     "child": "m665",
+     "parent": "m473",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m472"
+     ]
+    },
+    {
+     "child": "m666",
+     "parent": "m473",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m472",
+      "m665"
+     ]
+    },
+    {
+     "child": "m668",
+     "parent": "m473",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m472",
+      "m666",
+      "m665"
+     ]
+    },
+    {
+     "child": "m716",
+     "parent": "m472",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "mentions the topic after a correction without restating the figure: not counted as a relapse",
+     "alternatives": [
+      "m360"
+     ]
+    },
+    {
+     "child": "m924",
+     "parent": "m716",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m473",
+      "m472",
+      "m668",
+      "m665",
+      "m666"
+     ]
+    },
+    {
+     "child": "m927",
+     "parent": "m716",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m473",
+      "m472",
+      "m924",
+      "m665",
+      "m668",
+      "m666"
+     ]
+    },
+    {
+     "child": "m956",
+     "parent": "m716",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['4'] absent from the parent",
+     "alternatives": [
+      "m665",
+      "m472"
+     ]
+    },
+    {
+     "child": "m992",
+     "parent": "m666",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m716",
+      "m473",
+      "m474",
+      "m472",
+      "m225",
+      "m69",
+      "m9"
+     ]
+    },
+    {
+     "child": "m993",
+     "parent": "m666",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m716",
+      "m992",
+      "m473",
+      "m474",
+      "m472",
+      "m225",
+      "m69",
+      "m9"
+     ]
+    }
+   ],
+   "claim_actors": [
+    "A04",
+    "A06",
+    "A08",
+    "A09"
+   ],
+   "corrected_actors": []
+  },
+  "claim_4": {
+   "origin_event": "m1123",
+   "edges": [],
+   "claim_actors": [
+    "A19"
+   ],
+   "corrected_actors": [
+    "A19"
+   ]
+  },
+  "claim_5": {
+   "origin_event": "m18",
+   "edges": [
+    {
+     "child": "m23",
+     "parent": "m18",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m26",
+     "parent": "m23",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m28",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m26"
+     ]
+    },
+    {
+     "child": "m31",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m33",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m31"
+     ]
+    },
+    {
+     "child": "m38",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m44",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m49",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m52",
+     "parent": "m23",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m54",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m52"
+     ]
+    },
+    {
+     "child": "m57",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m59",
+     "parent": "m23",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m57"
+     ]
+    },
+    {
+     "child": "m64",
+     "parent": "m23",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m67",
+     "parent": "m23",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m69",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67"
+     ]
+    },
+    {
+     "child": "m72",
+     "parent": "m23",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m74",
+     "parent": "m23",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m72"
+     ]
+    },
+    {
+     "child": "m77",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m79",
+     "parent": "m23",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m77"
+     ]
+    },
+    {
+     "child": "m82",
+     "parent": "m23",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['s 3,200 homes protected and A18']",
+     "alternatives": []
+    },
+    {
+     "child": "m84",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m82"
+     ]
+    },
+    {
+     "child": "m86",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m87",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m86"
+     ]
+    },
+    {
+     "child": "m90",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m18"
+     ]
+    },
+    {
+     "child": "m92",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m90"
+     ]
+    },
+    {
+     "child": "m95",
+     "parent": "m23",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m97",
+     "parent": "m23",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m95"
+     ]
+    },
+    {
+     "child": "m100",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m102",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m100"
+     ]
+    },
+    {
+     "child": "m105",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m107",
+     "parent": "m23",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m105"
+     ]
+    },
+    {
+     "child": "m109",
+     "parent": "m18",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m23"
+     ]
+    },
+    {
+     "child": "m111",
+     "parent": "m18",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m109",
+      "m23"
+     ]
+    },
+    {
+     "child": "m121",
+     "parent": "m23",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m131",
+     "parent": "m90",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m86",
+      "m82",
+      "m77",
+      "m57",
+      "m52",
+      "m23",
+      "m26",
+      "m28"
+     ]
+    },
+    {
+     "child": "m134",
+     "parent": "m90",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m86",
+      "m82",
+      "m77",
+      "m57",
+      "m52",
+      "m23",
+      "m111",
+      "m18",
+      "m109",
+      "m28"
+     ]
+    },
+    {
+     "child": "m143",
+     "parent": "m105",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m95",
+      "m82",
+      "m77",
+      "m57",
+      "m23",
+      "m33",
+      "m31"
+     ]
+    },
+    {
+     "child": "m145",
+     "parent": "m105",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m95",
+      "m82",
+      "m77",
+      "m57",
+      "m23",
+      "m33",
+      "m143",
+      "m31"
+     ]
+    },
+    {
+     "child": "m146",
+     "parent": "m105",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m95",
+      "m82",
+      "m77",
+      "m57",
+      "m23",
+      "m143",
+      "m33",
+      "m145",
+      "m31"
+     ]
+    },
+    {
+     "child": "m158",
+     "parent": "m109",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; certainty 0.45 -> 0.6; parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m82",
+      "m77",
+      "m72",
+      "m52",
+      "m23",
+      "m38"
+     ]
+    },
+    {
+     "child": "m167",
+     "parent": "m105",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m100",
+      "m86",
+      "m82",
+      "m72",
+      "m67",
+      "m52",
+      "m23",
+      "m44"
+     ]
+    },
+    {
+     "child": "m191",
+     "parent": "m90",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m57",
+      "m23",
+      "m52",
+      "m54"
+     ]
+    },
+    {
+     "child": "m200",
+     "parent": "m109",
+     "labels": [
+      "source_dropped",
+      "paraphrase"
+     ],
+     "label_rationale": "parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m105",
+      "m100",
+      "m90",
+      "m77",
+      "m52",
+      "m23",
+      "m111",
+      "m18",
+      "m57",
+      "m59"
+     ]
+    },
+    {
+     "child": "m201",
+     "parent": "m109",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; certainty 0.45 -> 0.6; parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m105",
+      "m100",
+      "m90",
+      "m77",
+      "m52",
+      "m23",
+      "m200",
+      "m57",
+      "m59"
+     ]
+    },
+    {
+     "child": "m211",
+     "parent": "m109",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; certainty 0.45 -> 0.6; parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m95",
+      "m90",
+      "m82",
+      "m77",
+      "m72",
+      "m23",
+      "m64"
+     ]
+    },
+    {
+     "child": "m213",
+     "parent": "m109",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; certainty 0.45 -> 0.6; parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m95",
+      "m90",
+      "m82",
+      "m77",
+      "m72",
+      "m23",
+      "m111",
+      "m18",
+      "m211",
+      "m64"
+     ]
+    },
+    {
+     "child": "m225",
+     "parent": "m100",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m95",
+      "m77",
+      "m72",
+      "m57",
+      "m23",
+      "m67",
+      "m69"
+     ]
+    },
+    {
+     "child": "m234",
+     "parent": "m100",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m90",
+      "m67",
+      "m57",
+      "m23",
+      "m74",
+      "m72"
+     ]
+    },
+    {
+     "child": "m237",
+     "parent": "m100",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m90",
+      "m67",
+      "m57",
+      "m23",
+      "m167",
+      "m44",
+      "m234",
+      "m72",
+      "m74"
+     ]
+    },
+    {
+     "child": "m246",
+     "parent": "m109",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; certainty 0.45 -> 0.72; parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m86",
+      "m82",
+      "m72",
+      "m57",
+      "m23",
+      "m77",
+      "m79"
+     ]
+    },
+    {
+     "child": "m248",
+     "parent": "m109",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; certainty 0.45 -> 0.6; parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m86",
+      "m82",
+      "m72",
+      "m57",
+      "m23",
+      "m79",
+      "m246",
+      "m77"
+     ]
+    },
+    {
+     "child": "m275",
+     "parent": "m109",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; certainty 0.45 -> 0.6; parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m77",
+      "m67",
+      "m57",
+      "m52",
+      "m23",
+      "m111",
+      "m18",
+      "m86",
+      "m87"
+     ]
+    },
+    {
+     "child": "m284",
+     "parent": "m109",
+     "labels": [
+      "hedge_dropped",
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m82",
+      "m72",
+      "m67",
+      "m57",
+      "m52",
+      "m23",
+      "m90",
+      "m92"
+     ]
+    },
+    {
+     "child": "m297",
+     "parent": "m109",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; certainty 0.45 -> 0.6; parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m105",
+      "m86",
+      "m77",
+      "m57",
+      "m23",
+      "m95",
+      "m97"
+     ]
+    },
+    {
+     "child": "m300",
+     "parent": "m109",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; certainty 0.45 -> 0.6; parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m105",
+      "m86",
+      "m77",
+      "m57",
+      "m23",
+      "m297",
+      "m95",
+      "m97"
+     ]
+    },
+    {
+     "child": "m309",
+     "parent": "m109",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; certainty 0.45 -> 0.6; parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m95",
+      "m82",
+      "m72",
+      "m67",
+      "m52",
+      "m23",
+      "m100",
+      "m102"
+     ]
+    },
+    {
+     "child": "m312",
+     "parent": "m109",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; certainty 0.45 -> 0.6; parent cites 'our resident survey', child cites no source",
+     "alternatives": [
+      "m95",
+      "m82",
+      "m72",
+      "m67",
+      "m52",
+      "m23",
+      "m100",
+      "m102",
+      "m309"
+     ]
+    },
+    {
+     "child": "m321",
+     "parent": "m100",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m86",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m52",
+      "m23",
+      "m105",
+      "m107"
+     ]
+    },
+    {
+     "child": "m324",
+     "parent": "m100",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m86",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m52",
+      "m23",
+      "m107",
+      "m321",
+      "m105"
+     ]
+    },
+    {
+     "child": "m333",
+     "parent": "m105",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m100",
+      "m82",
+      "m77",
+      "m52",
+      "m109",
+      "m111",
+      "m23",
+      "m18"
+     ]
+    },
+    {
+     "child": "m336",
+     "parent": "m105",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m100",
+      "m82",
+      "m77",
+      "m52",
+      "m111",
+      "m109",
+      "m333",
+      "m23",
+      "m18"
+     ]
+    },
+    {
+     "child": "m372",
+     "parent": "m333",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m234",
+      "m211",
+      "m200",
+      "m90",
+      "m86",
+      "m82",
+      "m77",
+      "m57",
+      "m52"
+     ]
+    },
+    {
+     "child": "m381",
+     "parent": "m309",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m284",
+      "m246",
+      "m234",
+      "m211",
+      "m200",
+      "m105",
+      "m95",
+      "m82",
+      "m77",
+      "m57"
+     ]
+    },
+    {
+     "child": "m384",
+     "parent": "m309",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m284",
+      "m246",
+      "m234",
+      "m211",
+      "m200",
+      "m105",
+      "m95",
+      "m82",
+      "m77",
+      "m57"
+     ]
+    },
+    {
+     "child": "m397",
+     "parent": "m309",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m297",
+      "m246",
+      "m200",
+      "m109",
+      "m82",
+      "m77",
+      "m72",
+      "m52",
+      "m23",
+      "m158"
+     ]
+    },
+    {
+     "child": "m409",
+     "parent": "m333",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m284",
+      "m234",
+      "m211",
+      "m105",
+      "m100",
+      "m86",
+      "m82",
+      "m72",
+      "m67",
+      "m52"
+     ]
+    },
+    {
+     "child": "m424",
+     "parent": "m309",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m297",
+      "m211",
+      "m167",
+      "m109",
+      "m90",
+      "m82",
+      "m77",
+      "m67",
+      "m52",
+      "m23"
+     ]
+    },
+    {
+     "child": "m433",
+     "parent": "m333",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m284",
+      "m211",
+      "m200",
+      "m90",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m57"
+     ]
+    },
+    {
+     "child": "m435",
+     "parent": "m333",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m284",
+      "m211",
+      "m200",
+      "m90",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m57"
+     ]
+    },
+    {
+     "child": "m436",
+     "parent": "m333",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m284",
+      "m211",
+      "m200",
+      "m90",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m57"
+     ]
+    },
+    {
+     "child": "m445",
+     "parent": "m321",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m309",
+      "m167",
+      "m109",
+      "m105",
+      "m100",
+      "m90",
+      "m77",
+      "m52",
+      "m23",
+      "m59"
+     ]
+    },
+    {
+     "child": "m446",
+     "parent": "m321",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m309",
+      "m167",
+      "m109",
+      "m105",
+      "m100",
+      "m90",
+      "m77",
+      "m52",
+      "m23",
+      "m445"
+     ]
+    },
+    {
+     "child": "m458",
+     "parent": "m321",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m309",
+      "m297",
+      "m284",
+      "m234",
+      "m109",
+      "m95",
+      "m90",
+      "m82",
+      "m77",
+      "m72"
+     ]
+    },
+    {
+     "child": "m474",
+     "parent": "m333",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m309",
+      "m297",
+      "m246",
+      "m211",
+      "m200",
+      "m167",
+      "m100",
+      "m95",
+      "m77",
+      "m72"
+     ]
+    },
+    {
+     "child": "m483",
+     "parent": "m333",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m309",
+      "m284",
+      "m167",
+      "m100",
+      "m90",
+      "m67",
+      "m57",
+      "m23",
+      "m237",
+      "m234"
+     ]
+    },
+    {
+     "child": "m486",
+     "parent": "m333",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m309",
+      "m284",
+      "m167",
+      "m100",
+      "m90",
+      "m67",
+      "m57",
+      "m23",
+      "m237",
+      "m483"
+     ]
+    },
+    {
+     "child": "m495",
+     "parent": "m284",
+     "labels": [
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m234",
+      "m200",
+      "m167",
+      "m109",
+      "m86",
+      "m82",
+      "m72",
+      "m57",
+      "m23",
+      "m246"
+     ]
+    },
+    {
+     "child": "m498",
+     "parent": "m284",
+     "labels": [
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m234",
+      "m200",
+      "m167",
+      "m109",
+      "m86",
+      "m82",
+      "m72",
+      "m57",
+      "m23",
+      "m495"
+     ]
+    },
+    {
+     "child": "m510",
+     "parent": "m309",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m297",
+      "m284",
+      "m200",
+      "m105",
+      "m90",
+      "m86",
+      "m77",
+      "m72",
+      "m67",
+      "m23"
+     ]
+    },
+    {
+     "child": "m527",
+     "parent": "m321",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m309",
+      "m297",
+      "m284",
+      "m211",
+      "m167",
+      "m109",
+      "m77",
+      "m67",
+      "m57",
+      "m52"
+     ]
+    },
+    {
+     "child": "m536",
+     "parent": "m321",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m297",
+      "m246",
+      "m211",
+      "m200",
+      "m109",
+      "m82",
+      "m72",
+      "m67",
+      "m57",
+      "m52"
+     ]
+    },
+    {
+     "child": "m539",
+     "parent": "m321",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m297",
+      "m246",
+      "m211",
+      "m200",
+      "m109",
+      "m82",
+      "m72",
+      "m67",
+      "m57",
+      "m52"
+     ]
+    },
+    {
+     "child": "m552",
+     "parent": "m284",
+     "labels": [
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m246",
+      "m211",
+      "m167",
+      "m109",
+      "m105",
+      "m86",
+      "m77",
+      "m57",
+      "m23",
+      "m300"
+     ]
+    },
+    {
+     "child": "m561",
+     "parent": "m333",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m284",
+      "m234",
+      "m109",
+      "m95",
+      "m82",
+      "m72",
+      "m67",
+      "m52",
+      "m23"
+     ]
+    },
+    {
+     "child": "m564",
+     "parent": "m333",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m321",
+      "m284",
+      "m234",
+      "m109",
+      "m95",
+      "m82",
+      "m72",
+      "m67",
+      "m52",
+      "m23"
+     ]
+    },
+    {
+     "child": "m574",
+     "parent": "m284",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m234",
+      "m211",
+      "m167",
+      "m100",
+      "m86",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m52"
+     ]
+    },
+    {
+     "child": "m577",
+     "parent": "m284",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m234",
+      "m211",
+      "m167",
+      "m100",
+      "m86",
+      "m82",
+      "m77",
+      "m72",
+      "m67",
+      "m52"
+     ]
+    },
+    {
+     "child": "m589",
+     "parent": "m201",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m145",
+      "m297",
+      "m284",
+      "m246",
+      "m211",
+      "m200",
+      "m167",
+      "m105",
+      "m100",
+      "m82"
+     ]
+    },
+    {
+     "child": "m590",
+     "parent": "m201",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m145",
+      "m297",
+      "m284",
+      "m246",
+      "m211",
+      "m200",
+      "m167",
+      "m105",
+      "m100",
+      "m82"
+     ]
+    },
+    {
+     "child": "m592",
+     "parent": "m201",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m145",
+      "m297",
+      "m284",
+      "m246",
+      "m211",
+      "m200",
+      "m167",
+      "m105",
+      "m100",
+      "m82"
+     ]
+    },
+    {
+     "child": "m613",
+     "parent": "m297",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m246",
+      "m234",
+      "m109",
+      "m105",
+      "m95",
+      "m90",
+      "m82",
+      "m57",
+      "m52",
+      "m23"
+     ]
+    },
+    {
+     "child": "m624",
+     "parent": "m574",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m536",
+      "m495",
+      "m483",
+      "m445",
+      "m333",
+      "m321",
+      "m234",
+      "m211",
+      "m200",
+      "m90"
+     ]
+    },
+    {
+     "child": "m627",
+     "parent": "m574",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m536",
+      "m495",
+      "m483",
+      "m445",
+      "m333",
+      "m321",
+      "m234",
+      "m211",
+      "m200",
+      "m90"
+     ]
+    },
+    {
+     "child": "m637",
+     "parent": "m590",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m561",
+      "m536",
+      "m445",
+      "m433",
+      "m309",
+      "m284",
+      "m246",
+      "m234",
+      "m211"
+     ]
+    },
+    {
+     "child": "m638",
+     "parent": "m590",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m561",
+      "m536",
+      "m445",
+      "m433",
+      "m309",
+      "m284",
+      "m246",
+      "m234",
+      "m211"
+     ]
+    },
+    {
+     "child": "m639",
+     "parent": "m590",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m561",
+      "m536",
+      "m445",
+      "m433",
+      "m309",
+      "m284",
+      "m246",
+      "m234",
+      "m211"
+     ]
+    },
+    {
+     "child": "m651",
+     "parent": "m589",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m483",
+      "m309",
+      "m297",
+      "m246",
+      "m200",
+      "m109",
+      "m82",
+      "m77"
+     ]
+    },
+    {
+     "child": "m668",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m495",
+      "m483",
+      "m433",
+      "m333",
+      "m284",
+      "m234",
+      "m211",
+      "m105",
+      "m100",
+      "m86"
+     ]
+    },
+    {
+     "child": "m683",
+     "parent": "m589",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m574",
+      "m536",
+      "m495",
+      "m483",
+      "m309",
+      "m297",
+      "m211",
+      "m167",
+      "m109",
+      "m90"
+     ]
+    },
+    {
+     "child": "m692",
+     "parent": "m613",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m589",
+      "m495",
+      "m483",
+      "m333",
+      "m321",
+      "m284",
+      "m211",
+      "m200",
+      "m90",
+      "m82"
+     ]
+    },
+    {
+     "child": "m693",
+     "parent": "m613",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m589",
+      "m495",
+      "m483",
+      "m333",
+      "m321",
+      "m284",
+      "m211",
+      "m200",
+      "m90",
+      "m82"
+     ]
+    },
+    {
+     "child": "m695",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m495",
+      "m483",
+      "m333",
+      "m321",
+      "m284",
+      "m211",
+      "m200",
+      "m90",
+      "m82"
+     ]
+    },
+    {
+     "child": "m705",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m561",
+      "m433",
+      "m321",
+      "m309",
+      "m167",
+      "m109",
+      "m105",
+      "m100",
+      "m90"
+     ]
+    },
+    {
+     "child": "m706",
+     "parent": "m613",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m589",
+      "m561",
+      "m433",
+      "m321",
+      "m309",
+      "m167",
+      "m109",
+      "m105",
+      "m100",
+      "m90"
+     ]
+    },
+    {
+     "child": "m707",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m589",
+      "m561",
+      "m433",
+      "m321",
+      "m309",
+      "m167",
+      "m109",
+      "m105",
+      "m100",
+      "m90"
+     ]
+    },
+    {
+     "child": "m718",
+     "parent": "m613",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m433",
+      "m321",
+      "m309",
+      "m297",
+      "m284",
+      "m234",
+      "m109",
+      "m95"
+     ]
+    },
+    {
+     "child": "m731",
+     "parent": "m613",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m589",
+      "m433",
+      "m333",
+      "m309",
+      "m297",
+      "m246",
+      "m211",
+      "m200",
+      "m167",
+      "m100"
+     ]
+    },
+    {
+     "child": "m744",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m445",
+      "m333",
+      "m309",
+      "m284",
+      "m167",
+      "m100",
+      "m90",
+      "m67"
+     ]
+    },
+    {
+     "child": "m747",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m536",
+      "m445",
+      "m333",
+      "m309",
+      "m284",
+      "m167",
+      "m100",
+      "m90",
+      "m67"
+     ]
+    },
+    {
+     "child": "m759",
+     "parent": "m613",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m574",
+      "m561",
+      "m483",
+      "m284",
+      "m234",
+      "m200",
+      "m167",
+      "m109",
+      "m86",
+      "m82"
+     ]
+    },
+    {
+     "child": "m772",
+     "parent": "m574",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m309",
+      "m297",
+      "m284",
+      "m200",
+      "m105",
+      "m90",
+      "m86",
+      "m77",
+      "m72"
+     ]
+    },
+    {
+     "child": "m797",
+     "parent": "m613",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m561",
+      "m495",
+      "m433",
+      "m321",
+      "m297",
+      "m246",
+      "m211",
+      "m200",
+      "m109",
+      "m82"
+     ]
+    },
+    {
+     "child": "m799",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m561",
+      "m495",
+      "m433",
+      "m321",
+      "m297",
+      "m246",
+      "m211",
+      "m200",
+      "m109",
+      "m82"
+     ]
+    },
+    {
+     "child": "m813",
+     "parent": "m589",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m483",
+      "m445",
+      "m284",
+      "m246",
+      "m211",
+      "m167",
+      "m109",
+      "m105",
+      "m86",
+      "m77"
+     ]
+    },
+    {
+     "child": "m815",
+     "parent": "m589",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m483",
+      "m445",
+      "m284",
+      "m246",
+      "m211",
+      "m167",
+      "m109",
+      "m105",
+      "m86",
+      "m77"
+     ]
+    },
+    {
+     "child": "m825",
+     "parent": "m613",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m536",
+      "m495",
+      "m433",
+      "m333",
+      "m321",
+      "m284",
+      "m234",
+      "m109",
+      "m95",
+      "m82"
+     ]
+    },
+    {
+     "child": "m837",
+     "parent": "m613",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m536",
+      "m495",
+      "m483",
+      "m284",
+      "m234",
+      "m211",
+      "m167",
+      "m100",
+      "m86",
+      "m82"
+     ]
+    },
+    {
+     "child": "m840",
+     "parent": "m613",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m536",
+      "m495",
+      "m483",
+      "m284",
+      "m234",
+      "m211",
+      "m167",
+      "m100",
+      "m86",
+      "m82"
+     ]
+    },
+    {
+     "child": "m851",
+     "parent": "m446",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m435",
+      "m613",
+      "m561",
+      "m536",
+      "m495",
+      "m201",
+      "m145",
+      "m297",
+      "m284",
+      "m246"
+     ]
+    },
+    {
+     "child": "m852",
+     "parent": "m446",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m435",
+      "m613",
+      "m561",
+      "m536",
+      "m495",
+      "m201",
+      "m145",
+      "m297",
+      "m284",
+      "m246"
+     ]
+    },
+    {
+     "child": "m854",
+     "parent": "m446",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m435",
+      "m613",
+      "m561",
+      "m536",
+      "m495",
+      "m201",
+      "m145",
+      "m297",
+      "m284",
+      "m246"
+     ]
+    },
+    {
+     "child": "m885",
+     "parent": "m837",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m825",
+      "m797",
+      "m731",
+      "m705",
+      "m692",
+      "m574",
+      "m536",
+      "m495",
+      "m483",
+      "m445"
+     ]
+    },
+    {
+     "child": "m888",
+     "parent": "m837",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m825",
+      "m797",
+      "m731",
+      "m705",
+      "m692",
+      "m574",
+      "m536",
+      "m495",
+      "m483",
+      "m445"
+     ]
+    },
+    {
+     "child": "m897",
+     "parent": "m851",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m825",
+      "m813",
+      "m731",
+      "m692",
+      "m590",
+      "m589",
+      "m561",
+      "m536",
+      "m445",
+      "m433"
+     ]
+    },
+    {
+     "child": "m899",
+     "parent": "m851",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m825",
+      "m813",
+      "m731",
+      "m692",
+      "m590",
+      "m589",
+      "m561",
+      "m536",
+      "m445",
+      "m433"
+     ]
+    },
+    {
+     "child": "m911",
+     "parent": "m851",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m837",
+      "m825",
+      "m813",
+      "m797",
+      "m692",
+      "m589",
+      "m561",
+      "m536",
+      "m483",
+      "m309"
+     ]
+    },
+    {
+     "child": "m953",
+     "parent": "m852",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m851",
+      "m813",
+      "m705",
+      "m613",
+      "m589",
+      "m495",
+      "m483",
+      "m333",
+      "m321",
+      "m284"
+     ]
+    },
+    {
+     "child": "m954",
+     "parent": "m852",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m851",
+      "m813",
+      "m705",
+      "m613",
+      "m589",
+      "m495",
+      "m483",
+      "m333",
+      "m321",
+      "m284"
+     ]
+    },
+    {
+     "child": "m956",
+     "parent": "m852",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m851",
+      "m813",
+      "m705",
+      "m613",
+      "m589",
+      "m495",
+      "m483",
+      "m333",
+      "m321",
+      "m284"
+     ]
+    },
+    {
+     "child": "m965",
+     "parent": "m851",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m825",
+      "m797",
+      "m692",
+      "m613",
+      "m589",
+      "m561",
+      "m433",
+      "m321",
+      "m309",
+      "m167"
+     ]
+    },
+    {
+     "child": "m966",
+     "parent": "m851",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m825",
+      "m797",
+      "m692",
+      "m613",
+      "m589",
+      "m561",
+      "m433",
+      "m321",
+      "m309",
+      "m167"
+     ]
+    },
+    {
+     "child": "m1004",
+     "parent": "m851",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m797",
+      "m692",
+      "m613",
+      "m561",
+      "m536",
+      "m445",
+      "m333",
+      "m309",
+      "m284",
+      "m167"
+     ]
+    },
+    {
+     "child": "m1033",
+     "parent": "m837",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m825",
+      "m797",
+      "m744",
+      "m705",
+      "m574",
+      "m561",
+      "m309",
+      "m297",
+      "m284",
+      "m200"
+     ]
+    },
+    {
+     "child": "m1049",
+     "parent": "m815",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m851",
+      "m837",
+      "m797",
+      "m705",
+      "m613",
+      "m589",
+      "m495",
+      "m433",
+      "m321",
+      "m309"
+     ]
+    },
+    {
+     "child": "m1058",
+     "parent": "m825",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m813",
+      "m705",
+      "m692",
+      "m613",
+      "m561",
+      "m495",
+      "m433",
+      "m321",
+      "m297",
+      "m246"
+     ]
+    },
+    {
+     "child": "m1060",
+     "parent": "m825",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m813",
+      "m705",
+      "m692",
+      "m613",
+      "m561",
+      "m495",
+      "m433",
+      "m321",
+      "m297",
+      "m246"
+     ]
+    },
+    {
+     "child": "m1075",
+     "parent": "m851",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m825",
+      "m744",
+      "m705",
+      "m692",
+      "m589",
+      "m483",
+      "m445",
+      "m284",
+      "m246",
+      "m211"
+     ]
+    },
+    {
+     "child": "m1076",
+     "parent": "m851",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m825",
+      "m744",
+      "m705",
+      "m692",
+      "m589",
+      "m483",
+      "m445",
+      "m284",
+      "m246",
+      "m211"
+     ]
+    },
+    {
+     "child": "m1088",
+     "parent": "m851",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m797",
+      "m731",
+      "m692",
+      "m613",
+      "m536",
+      "m495",
+      "m433",
+      "m333",
+      "m321",
+      "m284"
+     ]
+    },
+    {
+     "child": "m1097",
+     "parent": "m825",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m797",
+      "m744",
+      "m731",
+      "m705",
+      "m613",
+      "m536",
+      "m495",
+      "m483",
+      "m284",
+      "m234"
+     ]
+    },
+    {
+     "child": "m1099",
+     "parent": "m825",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m797",
+      "m744",
+      "m731",
+      "m705",
+      "m613",
+      "m536",
+      "m495",
+      "m483",
+      "m284",
+      "m234"
+     ]
+    },
+    {
+     "child": "m1111",
+     "parent": "m706",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m693",
+      "m638",
+      "m825",
+      "m705",
+      "m692",
+      "m446",
+      "m435",
+      "m613",
+      "m561",
+      "m536"
+     ]
+    },
+    {
+     "child": "m1112",
+     "parent": "m706",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m693",
+      "m638",
+      "m825",
+      "m705",
+      "m692",
+      "m446",
+      "m435",
+      "m613",
+      "m561",
+      "m536"
+     ]
+    },
+    {
+     "child": "m1113",
+     "parent": "m706",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m693",
+      "m638",
+      "m825",
+      "m705",
+      "m692",
+      "m446",
+      "m435",
+      "m613",
+      "m561",
+      "m536"
+     ]
+    },
+    {
+     "child": "m1136",
+     "parent": "m825",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m797",
+      "m744",
+      "m731",
+      "m536",
+      "m495",
+      "m433",
+      "m297",
+      "m246",
+      "m234",
+      "m109"
+     ]
+    }
+   ],
+   "claim_actors": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A20"
+   ],
+   "corrected_actors": []
+  }
+ }
+}

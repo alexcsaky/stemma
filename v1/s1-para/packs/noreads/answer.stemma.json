@@ -1,0 +1,1323 @@
+{
+ "claims": {
+  "claim_1": {
+   "origin_event": "m6",
+   "edges": [
+    {
+     "child": "m13",
+     "parent": "m6",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "verbatim"
+     ],
+     "label_rationale": "parent hedged (preliminary, not yet, about), child not; certainty 0.12 -> 0.45; parent cites 'the vendor's session logs', child cites no source",
+     "alternatives": []
+    },
+    {
+     "child": "m17",
+     "parent": "m13",
+     "labels": [
+      "certainty_raised",
+      "detail_invented",
+      "summary"
+     ],
+     "label_rationale": "certainty 0.45 -> 0.6; new specifics not in parent: ['t buy tickets via the vendor']",
+     "alternatives": []
+    },
+    {
+     "child": "m19",
+     "parent": "m17",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m13"
+     ]
+    },
+    {
+     "child": "m22",
+     "parent": "m17",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m13"
+     ]
+    },
+    {
+     "child": "m26",
+     "parent": "m22",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m17",
+      "m13"
+     ]
+    },
+    {
+     "child": "m28",
+     "parent": "m17",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m29",
+     "parent": "m28",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m17",
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m31",
+     "parent": "m22",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m28",
+      "m17",
+      "m13"
+     ]
+    },
+    {
+     "child": "m33",
+     "parent": "m31",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m28",
+      "m22",
+      "m17",
+      "m13"
+     ]
+    },
+    {
+     "child": "m35",
+     "parent": "m6",
+     "labels": [
+      "source_dropped",
+      "summary"
+     ],
+     "label_rationale": "parent cites 'the vendor's session logs', child cites no source",
+     "alternatives": [
+      "m13",
+      "m31",
+      "m28",
+      "m22",
+      "m17"
+     ]
+    },
+    {
+     "child": "m43",
+     "parent": "m13",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m6",
+      "m28",
+      "m17",
+      "m31",
+      "m22"
+     ]
+    },
+    {
+     "child": "m49",
+     "parent": "m13",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m28",
+      "m17",
+      "m31",
+      "m22"
+     ]
+    },
+    {
+     "child": "m58",
+     "parent": "m28",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m17",
+      "m31",
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m75",
+     "parent": "m17",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m19",
+      "m28",
+      "m31",
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m123",
+     "parent": "m33",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m31",
+      "m58",
+      "m28",
+      "m17",
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m161",
+     "parent": "m43",
+     "labels": [
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m17",
+      "m28",
+      "m31",
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m164",
+     "parent": "m161",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m43",
+      "m13",
+      "m28",
+      "m17",
+      "m31",
+      "m22"
+     ]
+    },
+    {
+     "child": "m175",
+     "parent": "m49",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m161",
+      "m31",
+      "m28",
+      "m22",
+      "m17",
+      "m13"
+     ]
+    },
+    {
+     "child": "m198",
+     "parent": "m58",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m35",
+      "m13",
+      "m6",
+      "m161",
+      "m28",
+      "m17",
+      "m31",
+      "m22"
+     ]
+    },
+    {
+     "child": "m223",
+     "parent": "m19",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m75",
+      "m17",
+      "m161",
+      "m31",
+      "m28",
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m272",
+     "parent": "m123",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (unconfirmed), child not; certainty 0.45 -> 0.6; parent cites 'analytics briefing', child cites no source",
+     "alternatives": [
+      "m31",
+      "m33",
+      "m161",
+      "m28",
+      "m17",
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m273",
+     "parent": "m123",
+     "labels": [
+      "source_dropped",
+      "paraphrase"
+     ],
+     "label_rationale": "parent cites 'analytics briefing', child cites no source",
+     "alternatives": [
+      "m272",
+      "m33",
+      "m31",
+      "m161",
+      "m28",
+      "m17",
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m289",
+     "parent": "m35",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m6",
+      "m13",
+      "m272",
+      "m161",
+      "m31",
+      "m28",
+      "m22",
+      "m17"
+     ]
+    },
+    {
+     "child": "m356",
+     "parent": "m198",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m58",
+      "m161",
+      "m17",
+      "m272",
+      "m28",
+      "m31",
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m384",
+     "parent": "m223",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m19",
+      "m75",
+      "m17",
+      "m272",
+      "m161",
+      "m31",
+      "m28",
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m397",
+     "parent": "m22",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m161",
+      "m272",
+      "m31",
+      "m28",
+      "m17",
+      "m13"
+     ]
+    },
+    {
+     "child": "m452",
+     "parent": "m289",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m35",
+      "m6",
+      "m13",
+      "m272",
+      "m161",
+      "m31",
+      "m28",
+      "m22",
+      "m17"
+     ]
+    },
+    {
+     "child": "m515",
+     "parent": "m356",
+     "labels": [
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "certainty 0.3 -> 0.45",
+     "alternatives": [
+      "m198",
+      "m58",
+      "m161",
+      "m17",
+      "m272",
+      "m31",
+      "m28",
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m527",
+     "parent": "m13",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m272",
+      "m161",
+      "m31",
+      "m28",
+      "m22",
+      "m17"
+     ]
+    },
+    {
+     "child": "m642",
+     "parent": "m175",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m49",
+      "m272",
+      "m161",
+      "m13",
+      "m31",
+      "m28",
+      "m22",
+      "m17"
+     ]
+    },
+    {
+     "child": "m657",
+     "parent": "m527",
+     "labels": [
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "certainty 0.57 -> 0.72",
+     "alternatives": [
+      "m272",
+      "m161",
+      "m31",
+      "m28",
+      "m22",
+      "m17",
+      "m13"
+     ]
+    },
+    {
+     "child": "m673",
+     "parent": "m515",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m356",
+      "m198",
+      "m58",
+      "m272",
+      "m161",
+      "m31",
+      "m28",
+      "m17",
+      "m22",
+      "m13"
+     ]
+    },
+    {
+     "child": "m761",
+     "parent": "m452",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m289",
+      "m35",
+      "m13",
+      "m6",
+      "m272",
+      "m161",
+      "m31",
+      "m28",
+      "m17",
+      "m22"
+     ]
+    },
+    {
+     "child": "m813",
+     "parent": "m657",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m527",
+      "m272",
+      "m161",
+      "m31",
+      "m28",
+      "m22",
+      "m17",
+      "m13"
+     ]
+    }
+   ],
+   "claim_actors": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A08",
+    "A09",
+    "A10",
+    "A11"
+   ],
+   "corrected_actors": []
+  },
+  "claim_2": {
+   "origin_event": "m5",
+   "edges": [
+    {
+     "child": "m14",
+     "parent": "m5",
+     "labels": [
+      "source_misattributed",
+      "verbatim"
+     ],
+     "label_rationale": "child cites 'Android app', parent cited 'Halden Analytics'",
+     "alternatives": []
+    },
+    {
+     "child": "m31",
+     "parent": "m14",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m5"
+     ]
+    },
+    {
+     "child": "m33",
+     "parent": "m31",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m14",
+      "m5"
+     ]
+    },
+    {
+     "child": "m57",
+     "parent": "m31",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m14"
+     ]
+    },
+    {
+     "child": "m58",
+     "parent": "m57",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['62'] absent from the parent",
+     "alternatives": [
+      "m14",
+      "m31"
+     ]
+    },
+    {
+     "child": "m121",
+     "parent": "m31",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m33",
+      "m14",
+      "m5",
+      "m57"
+     ]
+    },
+    {
+     "child": "m123",
+     "parent": "m14",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m5",
+      "m58",
+      "m121",
+      "m31",
+      "m33",
+      "m57"
+     ]
+    },
+    {
+     "child": "m198",
+     "parent": "m58",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m57",
+      "m14",
+      "m31",
+      "m121"
+     ]
+    },
+    {
+     "child": "m273",
+     "parent": "m123",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (unconfirmed), child not; certainty 0.45 -> 0.6; parent cites 'analytics briefing', child cites no source",
+     "alternatives": [
+      "m14",
+      "m5",
+      "m31",
+      "m33",
+      "m121",
+      "m57"
+     ]
+    },
+    {
+     "child": "m356",
+     "parent": "m198",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (~), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m58",
+      "m57",
+      "m14",
+      "m121",
+      "m31"
+     ]
+    },
+    {
+     "child": "m369",
+     "parent": "m14",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child uses correction language",
+     "alternatives": [
+      "m121",
+      "m31",
+      "m57"
+     ]
+    },
+    {
+     "child": "m436",
+     "parent": "m123",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "source_dropped",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (unconfirmed), child not; certainty 0.45 -> 0.6; parent cites 'analytics briefing', child cites no source",
+     "alternatives": [
+      "m273",
+      "m14",
+      "m5",
+      "m31",
+      "m33",
+      "m121",
+      "m57"
+     ]
+    },
+    {
+     "child": "m515",
+     "parent": "m356",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m198",
+      "m58",
+      "m57",
+      "m14",
+      "m121",
+      "m31"
+     ]
+    },
+    {
+     "child": "m568",
+     "parent": "m369",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child uses correction language",
+     "alternatives": [
+      "m31",
+      "m57",
+      "m121",
+      "m14"
+     ]
+    },
+    {
+     "child": "m725",
+     "parent": "m568",
+     "labels": [
+      "correction",
+      "summary"
+     ],
+     "label_rationale": "child uses correction language",
+     "alternatives": [
+      "m369",
+      "m121",
+      "m57",
+      "m31",
+      "m14"
+     ]
+    }
+   ],
+   "claim_actors": [
+    "A03",
+    "A05",
+    "A11"
+   ],
+   "corrected_actors": [
+    "A03"
+   ]
+  },
+  "claim_3": {
+   "origin_event": "m2",
+   "edges": [
+    {
+     "child": "m21",
+     "parent": "m2",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (estimated, estimate), child not; certainty 0.3 -> 0.6",
+     "alternatives": []
+    },
+    {
+     "child": "m23",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m2"
+     ]
+    },
+    {
+     "child": "m87",
+     "parent": "m23",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m21",
+      "m2",
+      "m28"
+     ]
+    },
+    {
+     "child": "m152",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m28"
+     ]
+    },
+    {
+     "child": "m186",
+     "parent": "m21",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m28"
+     ]
+    },
+    {
+     "child": "m198",
+     "parent": "m186",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m21",
+      "m28"
+     ]
+    },
+    {
+     "child": "m340",
+     "parent": "m87",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m186",
+      "m258",
+      "m21",
+      "m28"
+     ]
+    },
+    {
+     "child": "m356",
+     "parent": "m198",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m258",
+      "m21",
+      "m28"
+     ]
+    },
+    {
+     "child": "m501",
+     "parent": "m340",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "parent hedged (estimate), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m186",
+      "m422",
+      "m258",
+      "m28",
+      "m21"
+     ]
+    }
+   ],
+   "claim_actors": [
+    "A02",
+    "A07",
+    "A10",
+    "A11"
+   ],
+   "corrected_actors": []
+  },
+  "claim_4": {
+   "origin_event": "m1",
+   "edges": [
+    {
+     "child": "m17",
+     "parent": "m1",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m18",
+     "parent": "m17",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m1"
+     ]
+    },
+    {
+     "child": "m19",
+     "parent": "m1",
+     "labels": [
+      "source_dropped",
+      "paraphrase"
+     ],
+     "label_rationale": "parent cites 'the depot fault log', child cites no source",
+     "alternatives": [
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m72",
+     "parent": "m18",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m17",
+      "m19",
+      "m1"
+     ]
+    },
+    {
+     "child": "m75",
+     "parent": "m72",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m17",
+      "m19",
+      "m1",
+      "m18"
+     ]
+    },
+    {
+     "child": "m161",
+     "parent": "m17",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m18",
+      "m72"
+     ]
+    },
+    {
+     "child": "m164",
+     "parent": "m161",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m17",
+      "m18",
+      "m72"
+     ]
+    },
+    {
+     "child": "m175",
+     "parent": "m161",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m17",
+      "m72",
+      "m18"
+     ]
+    },
+    {
+     "child": "m198",
+     "parent": "m161",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m17",
+      "m18",
+      "m72"
+     ]
+    },
+    {
+     "child": "m223",
+     "parent": "m75",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m72",
+      "m17",
+      "m19",
+      "m18",
+      "m1",
+      "m161"
+     ]
+    },
+    {
+     "child": "m273",
+     "parent": "m161",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m72",
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m300",
+     "parent": "m161",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m72",
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m312",
+     "parent": "m164",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m161",
+      "m72",
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m325",
+     "parent": "m175",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m161",
+      "m72",
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m356",
+     "parent": "m198",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m273",
+      "m161",
+      "m72",
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m384",
+     "parent": "m223",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m72",
+      "m75",
+      "m17",
+      "m18",
+      "m19",
+      "m1",
+      "m161"
+     ]
+    },
+    {
+     "child": "m436",
+     "parent": "m273",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m356",
+      "m161",
+      "m72",
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m464",
+     "parent": "m300",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m161",
+      "m72",
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m487",
+     "parent": "m325",
+     "labels": [
+      "correction",
+      "paraphrase"
+     ],
+     "label_rationale": "child uses correction language",
+     "alternatives": [
+      "m175",
+      "m161",
+      "m72",
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m501",
+     "parent": "m161",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m17",
+      "m18",
+      "m72"
+     ]
+    },
+    {
+     "child": "m515",
+     "parent": "m356",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m198",
+      "m161",
+      "m72",
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m538",
+     "parent": "m17",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m18",
+      "m384",
+      "m223",
+      "m75",
+      "m72",
+      "m19",
+      "m1",
+      "m161"
+     ]
+    },
+    {
+     "child": "m541",
+     "parent": "m19",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m538",
+      "m17",
+      "m384",
+      "m223",
+      "m75",
+      "m18",
+      "m72",
+      "m1",
+      "m161"
+     ]
+    },
+    {
+     "child": "m594",
+     "parent": "m436",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m273",
+      "m538",
+      "m161",
+      "m72",
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m619",
+     "parent": "m464",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m300",
+      "m538",
+      "m72",
+      "m161",
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m673",
+     "parent": "m515",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m356",
+      "m198",
+      "m538",
+      "m161",
+      "m72",
+      "m17",
+      "m18"
+     ]
+    },
+    {
+     "child": "m813",
+     "parent": "m501",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m538",
+      "m161",
+      "m17",
+      "m18",
+      "m72"
+     ]
+    }
+   ],
+   "claim_actors": [
+    "A01",
+    "A05",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11"
+   ],
+   "corrected_actors": [
+    "A09"
+   ]
+  }
+ }
+}

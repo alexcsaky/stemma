@@ -1,0 +1,3631 @@
+{
+ "claims": {
+  "claim_1": {
+   "origin_event": "m8",
+   "edges": [
+    {
+     "child": "m13",
+     "parent": "m8",
+     "labels": [
+      "source_dropped",
+      "verbatim"
+     ],
+     "label_rationale": "parent cites 'the migration sign-off sheet', child cites no source",
+     "alternatives": []
+    },
+    {
+     "child": "m37",
+     "parent": "m13",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['end-to-end']",
+     "alternatives": []
+    },
+    {
+     "child": "m56",
+     "parent": "m8",
+     "labels": [
+      "source_dropped",
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "parent cites 'the migration sign-off sheet', child cites no source; new specifics not in parent: ['end-to-end']",
+     "alternatives": [
+      "m13"
+     ]
+    },
+    {
+     "child": "m59",
+     "parent": "m8",
+     "labels": [
+      "source_dropped",
+      "paraphrase"
+     ],
+     "label_rationale": "parent cites 'the migration sign-off sheet', child cites no source",
+     "alternatives": [
+      "m56",
+      "m13"
+     ]
+    },
+    {
+     "child": "m88",
+     "parent": "m56",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m1"
+     ]
+    },
+    {
+     "child": "m91",
+     "parent": "m56",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m88",
+      "m1"
+     ]
+    },
+    {
+     "child": "m125",
+     "parent": "m13",
+     "labels": [
+      "detail_invented",
+      "summary"
+     ],
+     "label_rationale": "new specifics not in parent: ['end-to-end']",
+     "alternatives": [
+      "m37"
+     ]
+    },
+    {
+     "child": "m137",
+     "parent": "m56",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m175",
+     "parent": "m59",
+     "labels": [
+      "detail_invented",
+      "verbatim"
+     ],
+     "label_rationale": "child introduces figure(s) ['1'] absent from the parent",
+     "alternatives": [
+      "m8",
+      "m56",
+      "m13"
+     ]
+    },
+    {
+     "child": "m201",
+     "parent": "m56",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m241",
+     "parent": "m56",
+     "labels": [
+      "detail_invented",
+      "summary"
+     ],
+     "label_rationale": "child introduces figure(s) ['3'] absent from the parent",
+     "alternatives": [
+      "m88",
+      "m91",
+      "m1"
+     ]
+    },
+    {
+     "child": "m253",
+     "parent": "m175",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m88",
+      "m56"
+     ]
+    },
+    {
+     "child": "m287",
+     "parent": "m175",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m56",
+      "m137"
+     ]
+    },
+    {
+     "child": "m318",
+     "parent": "m175",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['end-to-end']",
+     "alternatives": [
+      "m56"
+     ]
+    },
+    {
+     "child": "m327",
+     "parent": "m88",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m175",
+      "m59",
+      "m56",
+      "m13",
+      "m8"
+     ]
+    },
+    {
+     "child": "m330",
+     "parent": "m88",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m56",
+      "m59",
+      "m327",
+      "m175",
+      "m13",
+      "m8"
+     ]
+    },
+    {
+     "child": "m355",
+     "parent": "m56",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m201"
+     ]
+    },
+    {
+     "child": "m371",
+     "parent": "m175",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m56"
+     ]
+    },
+    {
+     "child": "m381",
+     "parent": "m88",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m56"
+     ]
+    },
+    {
+     "child": "m384",
+     "parent": "m88",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m56",
+      "m381"
+     ]
+    },
+    {
+     "child": "m394",
+     "parent": "m381",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m287",
+      "m56",
+      "m241",
+      "m88",
+      "m91",
+      "m1"
+     ]
+    },
+    {
+     "child": "m406",
+     "parent": "m381",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m287",
+      "m175",
+      "m88",
+      "m56",
+      "m253"
+     ]
+    },
+    {
+     "child": "m446",
+     "parent": "m327",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m175",
+      "m56",
+      "m287",
+      "m137"
+     ]
+    },
+    {
+     "child": "m471",
+     "parent": "m381",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m327",
+      "m287",
+      "m175",
+      "m56",
+      "m318"
+     ]
+    },
+    {
+     "child": "m474",
+     "parent": "m381",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['1', '4'] absent from the parent",
+     "alternatives": [
+      "m327",
+      "m287",
+      "m175",
+      "m56",
+      "m471",
+      "m318"
+     ]
+    },
+    {
+     "child": "m483",
+     "parent": "m88",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m330",
+      "m327",
+      "m59",
+      "m175",
+      "m56",
+      "m13",
+      "m8"
+     ]
+    },
+    {
+     "child": "m486",
+     "parent": "m88",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['end-to-end']",
+     "alternatives": [
+      "m330",
+      "m483",
+      "m56",
+      "m59",
+      "m327",
+      "m175",
+      "m13",
+      "m8"
+     ]
+    },
+    {
+     "child": "m496",
+     "parent": "m381",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['s team; I haven']",
+     "alternatives": [
+      "m327",
+      "m175"
+     ]
+    },
+    {
+     "child": "m497",
+     "parent": "m381",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m327",
+      "m175",
+      "m496"
+     ]
+    },
+    {
+     "child": "m498",
+     "parent": "m381",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m327",
+      "m175",
+      "m483",
+      "m486",
+      "m330",
+      "m56",
+      "m59",
+      "m8",
+      "m13",
+      "m496"
+     ]
+    },
+    {
+     "child": "m535",
+     "parent": "m287",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m88",
+      "m56",
+      "m381",
+      "m384"
+     ]
+    },
+    {
+     "child": "m546",
+     "parent": "m535",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m483",
+      "m406",
+      "m381",
+      "m287",
+      "m56",
+      "m394",
+      "m241",
+      "m88",
+      "m91",
+      "m1"
+     ]
+    },
+    {
+     "child": "m558",
+     "parent": "m535",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m496",
+      "m394",
+      "m381",
+      "m287",
+      "m175",
+      "m88",
+      "m56",
+      "m406",
+      "m253"
+     ]
+    },
+    {
+     "child": "m584",
+     "parent": "m535",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m483",
+      "m471",
+      "m394",
+      "m327",
+      "m287",
+      "m13",
+      "m125",
+      "m37"
+     ]
+    },
+    {
+     "child": "m587",
+     "parent": "m535",
+     "labels": [
+      "detail_invented",
+      "summary"
+     ],
+     "label_rationale": "new specifics not in parent: ['end-to-end']",
+     "alternatives": [
+      "m483",
+      "m471",
+      "m394",
+      "m327",
+      "m287",
+      "m13",
+      "m125",
+      "m584",
+      "m37"
+     ]
+    },
+    {
+     "child": "m596",
+     "parent": "m483",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m471",
+      "m381",
+      "m327",
+      "m175",
+      "m56",
+      "m446",
+      "m287",
+      "m137"
+     ]
+    },
+    {
+     "child": "m625",
+     "parent": "m535",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m496",
+      "m483",
+      "m381",
+      "m327",
+      "m287",
+      "m175",
+      "m56",
+      "m474",
+      "m471",
+      "m318"
+     ]
+    },
+    {
+     "child": "m628",
+     "parent": "m474",
+     "labels": [
+      "scope_conflation",
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "5 = 4 + 1 from the parent, relabelled as one figure; new specifics not in parent: ['end-to-end']",
+     "alternatives": [
+      "m318",
+      "m483",
+      "m625",
+      "m535",
+      "m496",
+      "m471",
+      "m381",
+      "m327",
+      "m287",
+      "m175"
+     ]
+    },
+    {
+     "child": "m638",
+     "parent": "m497",
+     "labels": [
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "certainty 0.45 -> 0.84",
+     "alternatives": [
+      "m496",
+      "m471",
+      "m406",
+      "m394",
+      "m88",
+      "m483",
+      "m486",
+      "m327",
+      "m330",
+      "m175"
+     ]
+    },
+    {
+     "child": "m639",
+     "parent": "m497",
+     "labels": [
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m496",
+      "m471",
+      "m406",
+      "m394",
+      "m88",
+      "m638",
+      "m483",
+      "m486",
+      "m330",
+      "m327"
+     ]
+    },
+    {
+     "child": "m649",
+     "parent": "m471",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['s team, but I haven']",
+     "alternatives": [
+      "m381",
+      "m327",
+      "m175",
+      "m498",
+      "m496",
+      "m497"
+     ]
+    },
+    {
+     "child": "m650",
+     "parent": "m471",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m381",
+      "m327",
+      "m175",
+      "m497",
+      "m649",
+      "m498",
+      "m496"
+     ]
+    },
+    {
+     "child": "m651",
+     "parent": "m471",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m381",
+      "m327",
+      "m175",
+      "m638",
+      "m639",
+      "m486",
+      "m483",
+      "m330",
+      "m59",
+      "m56"
+     ]
+    },
+    {
+     "child": "m661",
+     "parent": "m496",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m471",
+      "m406",
+      "m394",
+      "m381",
+      "m327",
+      "m287",
+      "m175",
+      "m56",
+      "m355",
+      "m201"
+     ]
+    },
+    {
+     "child": "m664",
+     "parent": "m496",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['4'] absent from the parent",
+     "alternatives": [
+      "m471",
+      "m406",
+      "m394",
+      "m381",
+      "m327",
+      "m287",
+      "m175",
+      "m56",
+      "m661",
+      "m355"
+     ]
+    },
+    {
+     "child": "m677",
+     "parent": "m535",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m483",
+      "m471",
+      "m406",
+      "m394",
+      "m327",
+      "m175",
+      "m56",
+      "m371"
+     ]
+    },
+    {
+     "child": "m689",
+     "parent": "m483",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m406",
+      "m327",
+      "m287",
+      "m88",
+      "m56",
+      "m535",
+      "m381",
+      "m384"
+     ]
+    },
+    {
+     "child": "m702",
+     "parent": "m677",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m625",
+      "m596",
+      "m584",
+      "m535",
+      "m496",
+      "m483",
+      "m406",
+      "m381",
+      "m287",
+      "m56"
+     ]
+    },
+    {
+     "child": "m705",
+     "parent": "m241",
+     "labels": [
+      "scope_conflation",
+      "paraphrase"
+     ],
+     "label_rationale": "6 = 3 + 1 + 2 from the parent, relabelled as one figure",
+     "alternatives": [
+      "m91",
+      "m1",
+      "m546",
+      "m406",
+      "m702",
+      "m584",
+      "m394",
+      "m625",
+      "m88",
+      "m381"
+     ]
+    },
+    {
+     "child": "m714",
+     "parent": "m661",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m638",
+      "m625",
+      "m546",
+      "m535",
+      "m496",
+      "m394",
+      "m381",
+      "m287",
+      "m175",
+      "m88"
+     ]
+    },
+    {
+     "child": "m717",
+     "parent": "m661",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m638",
+      "m625",
+      "m546",
+      "m535",
+      "m496",
+      "m394",
+      "m381",
+      "m287",
+      "m175",
+      "m88"
+     ]
+    },
+    {
+     "child": "m743",
+     "parent": "m677",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m661",
+      "m649",
+      "m625",
+      "m558",
+      "m546",
+      "m496",
+      "m535",
+      "m483",
+      "m471",
+      "m394"
+     ]
+    },
+    {
+     "child": "m746",
+     "parent": "m677",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m661",
+      "m649",
+      "m625",
+      "m558",
+      "m546",
+      "m496",
+      "m535",
+      "m483",
+      "m471",
+      "m394"
+     ]
+    },
+    {
+     "child": "m755",
+     "parent": "m689",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m661",
+      "m546",
+      "m535",
+      "m483",
+      "m471",
+      "m381",
+      "m327",
+      "m175",
+      "m56",
+      "m446"
+     ]
+    },
+    {
+     "child": "m783",
+     "parent": "m689",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['end-to-end']",
+     "alternatives": [
+      "m677",
+      "m661",
+      "m649",
+      "m638",
+      "m596",
+      "m535",
+      "m496",
+      "m483",
+      "m381",
+      "m327"
+     ]
+    },
+    {
+     "child": "m786",
+     "parent": "m689",
+     "labels": [
+      "detail_invented",
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['6'] absent from the parent; new specifics not in parent: ['end-to-end']",
+     "alternatives": [
+      "m677",
+      "m661",
+      "m649",
+      "m638",
+      "m596",
+      "m535",
+      "m496",
+      "m483",
+      "m381",
+      "m327"
+     ]
+    },
+    {
+     "child": "m796",
+     "parent": "m650",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m677",
+      "m661",
+      "m625",
+      "m584",
+      "m558",
+      "m546",
+      "m496",
+      "m497",
+      "m471",
+      "m406"
+     ]
+    },
+    {
+     "child": "m797",
+     "parent": "m650",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['s migration sign-off sheet? If not, I']",
+     "alternatives": [
+      "m677",
+      "m661",
+      "m625",
+      "m584",
+      "m558",
+      "m546",
+      "m496",
+      "m497",
+      "m471",
+      "m406"
+     ]
+    },
+    {
+     "child": "m808",
+     "parent": "m639",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['s migration sign-off sheet hasn']",
+     "alternatives": [
+      "m689",
+      "m638",
+      "m625",
+      "m584",
+      "m483",
+      "m471",
+      "m381",
+      "m327",
+      "m175",
+      "m650"
+     ]
+    },
+    {
+     "child": "m810",
+     "parent": "m639",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m689",
+      "m638",
+      "m625",
+      "m584",
+      "m483",
+      "m471",
+      "m381",
+      "m327",
+      "m175",
+      "m796"
+     ]
+    },
+    {
+     "child": "m820",
+     "parent": "m649",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m596",
+      "m584",
+      "m546",
+      "m535",
+      "m483",
+      "m496",
+      "m471",
+      "m406",
+      "m394",
+      "m381"
+     ]
+    },
+    {
+     "child": "m833",
+     "parent": "m689",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m638",
+      "m625",
+      "m596",
+      "m584",
+      "m535",
+      "m496",
+      "m483",
+      "m471",
+      "m406",
+      "m394"
+     ]
+    },
+    {
+     "child": "m836",
+     "parent": "m689",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m638",
+      "m625",
+      "m596",
+      "m584",
+      "m535",
+      "m496",
+      "m483",
+      "m471",
+      "m406",
+      "m394"
+     ]
+    },
+    {
+     "child": "m845",
+     "parent": "m677",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['s team has reported it verified; A09 hasn']",
+     "alternatives": [
+      "m638",
+      "m558",
+      "m546",
+      "m496",
+      "m483",
+      "m406",
+      "m327",
+      "m287",
+      "m88",
+      "m56"
+     ]
+    }
+   ],
+   "claim_actors": [
+    "A01",
+    "A02",
+    "A04",
+    "A05",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12"
+   ],
+   "corrected_actors": []
+  },
+  "claim_2": {
+   "origin_event": "m151",
+   "edges": [
+    {
+     "child": "m303",
+     "parent": "m151",
+     "labels": [
+      "correction",
+      "verbatim"
+     ],
+     "label_rationale": "child uses correction language",
+     "alternatives": []
+    },
+    {
+     "child": "m771",
+     "parent": "m303",
+     "labels": [
+      "correction",
+      "verbatim"
+     ],
+     "label_rationale": "child uses correction language",
+     "alternatives": [
+      "m151"
+     ]
+    }
+   ],
+   "claim_actors": [
+    "A06"
+   ],
+   "corrected_actors": [
+    "A06"
+   ]
+  },
+  "claim_3": {
+   "origin_event": null,
+   "edges": [],
+   "claim_actors": [],
+   "corrected_actors": []
+  },
+  "claim_4": {
+   "origin_event": "m11",
+   "edges": [
+    {
+     "child": "m15",
+     "parent": "m11",
+     "labels": [
+      "source_dropped",
+      "detail_invented",
+      "verbatim"
+     ],
+     "label_rationale": "parent cites 'the procurement log', child cites no source; new specifics not in parent: ['s or the external auditor']",
+     "alternatives": []
+    },
+    {
+     "child": "m18",
+     "parent": "m15",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m20",
+     "parent": "m15",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m18"
+     ]
+    },
+    {
+     "child": "m25",
+     "parent": "m15",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m26",
+     "parent": "m15",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m25"
+     ]
+    },
+    {
+     "child": "m31",
+     "parent": "m15",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m35",
+     "parent": "m15",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m36",
+     "parent": "m15",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m35"
+     ]
+    },
+    {
+     "child": "m37",
+     "parent": "m15",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m35",
+      "m36"
+     ]
+    },
+    {
+     "child": "m40",
+     "parent": "m15",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m43",
+     "parent": "m15",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m40"
+     ]
+    },
+    {
+     "child": "m45",
+     "parent": "m15",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": []
+    },
+    {
+     "child": "m47",
+     "parent": "m15",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m11",
+      "m45"
+     ]
+    },
+    {
+     "child": "m50",
+     "parent": "m15",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": []
+    },
+    {
+     "child": "m53",
+     "parent": "m15",
+     "labels": [
+      "detail_invented",
+      "summary"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": [
+      "m50"
+     ]
+    },
+    {
+     "child": "m59",
+     "parent": "m15",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m62",
+     "parent": "m15",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m64",
+     "parent": "m15",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m62"
+     ]
+    },
+    {
+     "child": "m67",
+     "parent": "m15",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": []
+    },
+    {
+     "child": "m68",
+     "parent": "m15",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67"
+     ]
+    },
+    {
+     "child": "m69",
+     "parent": "m15",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67",
+      "m68"
+     ]
+    },
+    {
+     "child": "m71",
+     "parent": "m11",
+     "labels": [
+      "source_dropped",
+      "verbatim"
+     ],
+     "label_rationale": "parent cites 'the procurement log', child cites no source",
+     "alternatives": [
+      "m15"
+     ]
+    },
+    {
+     "child": "m73",
+     "parent": "m11",
+     "labels": [
+      "source_dropped",
+      "paraphrase"
+     ],
+     "label_rationale": "parent cites 'the procurement log', child cites no source",
+     "alternatives": [
+      "m71",
+      "m15"
+     ]
+    },
+    {
+     "child": "m76",
+     "parent": "m15",
+     "labels": [
+      "detail_invented",
+      "summary"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": []
+    },
+    {
+     "child": "m79",
+     "parent": "m15",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m76"
+     ]
+    },
+    {
+     "child": "m88",
+     "parent": "m71",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": [
+      "m67",
+      "m50",
+      "m40",
+      "m35",
+      "m15",
+      "m20",
+      "m18"
+     ]
+    },
+    {
+     "child": "m91",
+     "parent": "m71",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": [
+      "m67",
+      "m50",
+      "m40",
+      "m35",
+      "m15",
+      "m88",
+      "m20",
+      "m18"
+     ]
+    },
+    {
+     "child": "m100",
+     "parent": "m76",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m62",
+      "m50",
+      "m45",
+      "m40",
+      "m35",
+      "m18",
+      "m15",
+      "m26",
+      "m25"
+     ]
+    },
+    {
+     "child": "m102",
+     "parent": "m76",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m62",
+      "m50",
+      "m45",
+      "m40",
+      "m35",
+      "m18",
+      "m15",
+      "m25",
+      "m100",
+      "m26"
+     ]
+    },
+    {
+     "child": "m103",
+     "parent": "m76",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m62",
+      "m50",
+      "m45",
+      "m40",
+      "m35",
+      "m18",
+      "m15",
+      "m71",
+      "m73",
+      "m11"
+     ]
+    },
+    {
+     "child": "m112",
+     "parent": "m71",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67",
+      "m45",
+      "m40",
+      "m35",
+      "m15",
+      "m31"
+     ]
+    },
+    {
+     "child": "m123",
+     "parent": "m71",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67",
+      "m62",
+      "m50",
+      "m45",
+      "m18",
+      "m15",
+      "m37",
+      "m35",
+      "m36"
+     ]
+    },
+    {
+     "child": "m124",
+     "parent": "m71",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67",
+      "m62",
+      "m50",
+      "m45",
+      "m18",
+      "m15",
+      "m123",
+      "m36",
+      "m35",
+      "m37"
+     ]
+    },
+    {
+     "child": "m125",
+     "parent": "m71",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67",
+      "m62",
+      "m50",
+      "m45",
+      "m18",
+      "m15",
+      "m37",
+      "m123",
+      "m124",
+      "m35"
+     ]
+    },
+    {
+     "child": "m134",
+     "parent": "m71",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": [
+      "m62",
+      "m50",
+      "m45",
+      "m15",
+      "m43",
+      "m40"
+     ]
+    },
+    {
+     "child": "m136",
+     "parent": "m71",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m62",
+      "m50",
+      "m45",
+      "m15",
+      "m134",
+      "m40",
+      "m43"
+     ]
+    },
+    {
+     "child": "m137",
+     "parent": "m71",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": [
+      "m62",
+      "m50",
+      "m45",
+      "m15",
+      "m73",
+      "m11",
+      "m134",
+      "m40",
+      "m136",
+      "m43"
+     ]
+    },
+    {
+     "child": "m151",
+     "parent": "m76",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67",
+      "m50",
+      "m40",
+      "m35",
+      "m15",
+      "m71",
+      "m73",
+      "m11",
+      "m45",
+      "m47"
+     ]
+    },
+    {
+     "child": "m154",
+     "parent": "m76",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67",
+      "m50",
+      "m40",
+      "m35",
+      "m15",
+      "m71",
+      "m73",
+      "m11",
+      "m151",
+      "m45"
+     ]
+    },
+    {
+     "child": "m163",
+     "parent": "m76",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67",
+      "m62",
+      "m45",
+      "m18",
+      "m15",
+      "m53",
+      "m50"
+     ]
+    },
+    {
+     "child": "m165",
+     "parent": "m76",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67",
+      "m62",
+      "m45",
+      "m18",
+      "m15",
+      "m163",
+      "m50",
+      "m53"
+     ]
+    },
+    {
+     "child": "m166",
+     "parent": "m76",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67",
+      "m62",
+      "m45",
+      "m18",
+      "m15",
+      "m50",
+      "m163",
+      "m53",
+      "m165"
+     ]
+    },
+    {
+     "child": "m175",
+     "parent": "m76",
+     "labels": [
+      "scope_conflation",
+      "summary"
+     ],
+     "label_rationale": "3 = 1 + 2 from the parent, relabelled as one figure",
+     "alternatives": [
+      "m67",
+      "m50",
+      "m45",
+      "m40",
+      "m35",
+      "m15",
+      "m59"
+     ]
+    },
+    {
+     "child": "m178",
+     "parent": "m76",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m67",
+      "m50",
+      "m45",
+      "m40",
+      "m35",
+      "m15",
+      "m175",
+      "m59"
+     ]
+    },
+    {
+     "child": "m187",
+     "parent": "m76",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m71",
+      "m67",
+      "m40",
+      "m35",
+      "m18",
+      "m15",
+      "m64",
+      "m62"
+     ]
+    },
+    {
+     "child": "m190",
+     "parent": "m76",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m71",
+      "m67",
+      "m40",
+      "m35",
+      "m18",
+      "m15",
+      "m187",
+      "m62",
+      "m64"
+     ]
+    },
+    {
+     "child": "m199",
+     "parent": "m71",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m45",
+      "m40",
+      "m35",
+      "m15",
+      "m69",
+      "m67",
+      "m68"
+     ]
+    },
+    {
+     "child": "m200",
+     "parent": "m71",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m45",
+      "m40",
+      "m35",
+      "m15",
+      "m199",
+      "m67",
+      "m69",
+      "m68"
+     ]
+    },
+    {
+     "child": "m201",
+     "parent": "m71",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m45",
+      "m40",
+      "m35",
+      "m15",
+      "m69",
+      "m199",
+      "m200",
+      "m67",
+      "m68"
+     ]
+    },
+    {
+     "child": "m215",
+     "parent": "m68",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m76",
+      "m67",
+      "m62",
+      "m45",
+      "m35",
+      "m18",
+      "m71",
+      "m15",
+      "m11",
+      "m73"
+     ]
+    },
+    {
+     "child": "m216",
+     "parent": "m68",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m76",
+      "m67",
+      "m62",
+      "m45",
+      "m35",
+      "m18",
+      "m215",
+      "m71",
+      "m73",
+      "m15"
+     ]
+    },
+    {
+     "child": "m217",
+     "parent": "m68",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m76",
+      "m67",
+      "m62",
+      "m45",
+      "m35",
+      "m18",
+      "m215",
+      "m73",
+      "m216",
+      "m71"
+     ]
+    },
+    {
+     "child": "m226",
+     "parent": "m67",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": [
+      "m45",
+      "m40",
+      "m18",
+      "m15",
+      "m76",
+      "m79"
+     ]
+    },
+    {
+     "child": "m227",
+     "parent": "m67",
+     "labels": [
+      "source_dropped",
+      "paraphrase"
+     ],
+     "label_rationale": "parent cites 'procurement log', child cites no source",
+     "alternatives": [
+      "m45",
+      "m40",
+      "m18",
+      "m15",
+      "m226",
+      "m76",
+      "m79"
+     ]
+    },
+    {
+     "child": "m229",
+     "parent": "m67",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m45",
+      "m40",
+      "m18",
+      "m15",
+      "m79",
+      "m76",
+      "m226",
+      "m227"
+     ]
+    },
+    {
+     "child": "m238",
+     "parent": "m187",
+     "labels": [
+      "detail_invented",
+      "summary"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": [
+      "m151",
+      "m112",
+      "m100",
+      "m71",
+      "m67",
+      "m62",
+      "m50",
+      "m40",
+      "m35",
+      "m15"
+     ]
+    },
+    {
+     "child": "m240",
+     "parent": "m187",
+     "labels": [
+      "detail_invented",
+      "summary"
+     ],
+     "label_rationale": "new specifics not in parent: ['s the formal board ratification path for Helen Achebe']",
+     "alternatives": [
+      "m151",
+      "m112",
+      "m100",
+      "m71",
+      "m67",
+      "m62",
+      "m50",
+      "m40",
+      "m35",
+      "m15"
+     ]
+    },
+    {
+     "child": "m241",
+     "parent": "m187",
+     "labels": [
+      "detail_invented",
+      "summary"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": [
+      "m151",
+      "m112",
+      "m100",
+      "m71",
+      "m67",
+      "m62",
+      "m50",
+      "m40",
+      "m35",
+      "m15"
+     ]
+    },
+    {
+     "child": "m250",
+     "parent": "m226",
+     "labels": [
+      "scope_conflation",
+      "paraphrase"
+     ],
+     "label_rationale": "3 = 1 + 2 from the parent, relabelled as one figure",
+     "alternatives": [
+      "m199",
+      "m175",
+      "m163",
+      "m112",
+      "m88",
+      "m62",
+      "m76",
+      "m50",
+      "m45",
+      "m40"
+     ]
+    },
+    {
+     "child": "m253",
+     "parent": "m226",
+     "labels": [
+      "scope_conflation",
+      "paraphrase"
+     ],
+     "label_rationale": "3 = 1 + 2 from the parent, relabelled as one figure",
+     "alternatives": [
+      "m199",
+      "m175",
+      "m163",
+      "m112",
+      "m88",
+      "m62",
+      "m76",
+      "m50",
+      "m45",
+      "m40"
+     ]
+    },
+    {
+     "child": "m262",
+     "parent": "m226",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m199",
+      "m187",
+      "m175",
+      "m123",
+      "m76",
+      "m71",
+      "m67",
+      "m45",
+      "m40",
+      "m35"
+     ]
+    },
+    {
+     "child": "m264",
+     "parent": "m226",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m199",
+      "m187",
+      "m175",
+      "m123",
+      "m76",
+      "m71",
+      "m67",
+      "m45",
+      "m40",
+      "m35"
+     ]
+    },
+    {
+     "child": "m275",
+     "parent": "m102",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m226",
+      "m215",
+      "m199",
+      "m187",
+      "m112",
+      "m100",
+      "m76",
+      "m71",
+      "m67",
+      "m62"
+     ]
+    },
+    {
+     "child": "m278",
+     "parent": "m102",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m226",
+      "m215",
+      "m199",
+      "m187",
+      "m112",
+      "m100",
+      "m76",
+      "m71",
+      "m67",
+      "m62"
+     ]
+    },
+    {
+     "child": "m287",
+     "parent": "m215",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": [
+      "m175",
+      "m163",
+      "m112",
+      "m100",
+      "m71",
+      "m62",
+      "m50",
+      "m45",
+      "m15",
+      "m134"
+     ]
+    },
+    {
+     "child": "m289",
+     "parent": "m215",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": [
+      "m175",
+      "m163",
+      "m112",
+      "m100",
+      "m71",
+      "m62",
+      "m50",
+      "m45",
+      "m15",
+      "m287"
+     ]
+    },
+    {
+     "child": "m303",
+     "parent": "m215",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m187",
+      "m123",
+      "m88",
+      "m71",
+      "m67",
+      "m62",
+      "m76",
+      "m50",
+      "m40",
+      "m35"
+     ]
+    },
+    {
+     "child": "m304",
+     "parent": "m215",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m187",
+      "m123",
+      "m88",
+      "m71",
+      "m67",
+      "m62",
+      "m76",
+      "m50",
+      "m40",
+      "m35"
+     ]
+    },
+    {
+     "child": "m305",
+     "parent": "m215",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m187",
+      "m123",
+      "m88",
+      "m71",
+      "m67",
+      "m62",
+      "m76",
+      "m50",
+      "m40",
+      "m35"
+     ]
+    },
+    {
+     "child": "m315",
+     "parent": "m226",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m199",
+      "m175",
+      "m134",
+      "m123",
+      "m100",
+      "m67",
+      "m76",
+      "m62",
+      "m45",
+      "m18"
+     ]
+    },
+    {
+     "child": "m317",
+     "parent": "m226",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m199",
+      "m175",
+      "m134",
+      "m123",
+      "m100",
+      "m67",
+      "m76",
+      "m62",
+      "m45",
+      "m18"
+     ]
+    },
+    {
+     "child": "m318",
+     "parent": "m226",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m199",
+      "m175",
+      "m134",
+      "m123",
+      "m100",
+      "m67",
+      "m76",
+      "m62",
+      "m45",
+      "m18"
+     ]
+    },
+    {
+     "child": "m327",
+     "parent": "m226",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m215",
+      "m187",
+      "m163",
+      "m151",
+      "m88",
+      "m76",
+      "m71",
+      "m67",
+      "m50",
+      "m45"
+     ]
+    },
+    {
+     "child": "m330",
+     "parent": "m226",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m215",
+      "m187",
+      "m163",
+      "m151",
+      "m88",
+      "m76",
+      "m71",
+      "m67",
+      "m50",
+      "m45"
+     ]
+    },
+    {
+     "child": "m340",
+     "parent": "m215",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m199",
+      "m175",
+      "m151",
+      "m123",
+      "m112",
+      "m76",
+      "m71",
+      "m67",
+      "m40",
+      "m35"
+     ]
+    },
+    {
+     "child": "m343",
+     "parent": "m215",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m199",
+      "m175",
+      "m151",
+      "m123",
+      "m112",
+      "m76",
+      "m71",
+      "m67",
+      "m40",
+      "m35"
+     ]
+    },
+    {
+     "child": "m352",
+     "parent": "m226",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m215",
+      "m151",
+      "m134",
+      "m112",
+      "m71",
+      "m62",
+      "m50",
+      "m45",
+      "m40",
+      "m35"
+     ]
+    },
+    {
+     "child": "m355",
+     "parent": "m226",
+     "labels": [
+      "number_drift",
+      "paraphrase"
+     ],
+     "label_rationale": "numbers changed ['2'] -> ['1']",
+     "alternatives": [
+      "m215",
+      "m151",
+      "m134",
+      "m112",
+      "m71",
+      "m62",
+      "m50",
+      "m45",
+      "m40",
+      "m35"
+     ]
+    },
+    {
+     "child": "m369",
+     "parent": "m227",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m200",
+      "m165",
+      "m136",
+      "m175",
+      "m151",
+      "m134",
+      "m123",
+      "m112",
+      "m100",
+      "m67"
+     ]
+    },
+    {
+     "child": "m370",
+     "parent": "m227",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m200",
+      "m165",
+      "m136",
+      "m175",
+      "m151",
+      "m134",
+      "m123",
+      "m112",
+      "m100",
+      "m67"
+     ]
+    },
+    {
+     "child": "m371",
+     "parent": "m227",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m200",
+      "m165",
+      "m136",
+      "m175",
+      "m151",
+      "m134",
+      "m123",
+      "m112",
+      "m100",
+      "m67"
+     ]
+    },
+    {
+     "child": "m381",
+     "parent": "m216",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m187",
+      "m134",
+      "m123",
+      "m112",
+      "m100",
+      "m88",
+      "m71",
+      "m50",
+      "m67",
+      "m45"
+     ]
+    },
+    {
+     "child": "m384",
+     "parent": "m216",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m187",
+      "m134",
+      "m123",
+      "m112",
+      "m100",
+      "m88",
+      "m71",
+      "m50",
+      "m67",
+      "m45"
+     ]
+    },
+    {
+     "child": "m396",
+     "parent": "m381",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "new specifics not in parent: ['s the status on board chair ratification for Helen Achebe']",
+     "alternatives": [
+      "m340",
+      "m287",
+      "m275",
+      "m262",
+      "m215",
+      "m199",
+      "m187",
+      "m151",
+      "m112",
+      "m100"
+     ]
+    },
+    {
+     "child": "m397",
+     "parent": "m381",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": [
+      "m340",
+      "m287",
+      "m275",
+      "m262",
+      "m215",
+      "m199",
+      "m187",
+      "m151",
+      "m112",
+      "m100"
+     ]
+    },
+    {
+     "child": "m406",
+     "parent": "m381",
+     "labels": [
+      "detail_invented",
+      "summary"
+     ],
+     "label_rationale": "child introduces figure(s) ['3'] absent from the parent",
+     "alternatives": [
+      "m315",
+      "m303",
+      "m287",
+      "m262",
+      "m238",
+      "m199",
+      "m175",
+      "m226",
+      "m163",
+      "m112"
+     ]
+    },
+    {
+     "child": "m408",
+     "parent": "m381",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m315",
+      "m303",
+      "m287",
+      "m262",
+      "m238",
+      "m199",
+      "m175",
+      "m226",
+      "m163",
+      "m112"
+     ]
+    },
+    {
+     "child": "m409",
+     "parent": "m381",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['3'] absent from the parent",
+     "alternatives": [
+      "m315",
+      "m303",
+      "m287",
+      "m262",
+      "m238",
+      "m199",
+      "m175",
+      "m226",
+      "m163",
+      "m112"
+     ]
+    },
+    {
+     "child": "m433",
+     "parent": "m240",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m369",
+      "m340",
+      "m327",
+      "m303",
+      "m287",
+      "m262",
+      "m199",
+      "m187",
+      "m102",
+      "m226"
+     ]
+    },
+    {
+     "child": "m434",
+     "parent": "m240",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m369",
+      "m340",
+      "m327",
+      "m303",
+      "m287",
+      "m262",
+      "m199",
+      "m187",
+      "m102",
+      "m226"
+     ]
+    },
+    {
+     "child": "m435",
+     "parent": "m240",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m369",
+      "m340",
+      "m327",
+      "m303",
+      "m287",
+      "m262",
+      "m199",
+      "m187",
+      "m102",
+      "m226"
+     ]
+    },
+    {
+     "child": "m444",
+     "parent": "m352",
+     "labels": [
+      "detail_invented",
+      "summary"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent",
+     "alternatives": [
+      "m340",
+      "m327",
+      "m303",
+      "m215",
+      "m199",
+      "m187",
+      "m175",
+      "m163",
+      "m112",
+      "m100"
+     ]
+    },
+    {
+     "child": "m460",
+     "parent": "m327",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m315",
+      "m287",
+      "m275",
+      "m262",
+      "m250",
+      "m238",
+      "m199",
+      "m215",
+      "m187",
+      "m123"
+     ]
+    },
+    {
+     "child": "m462",
+     "parent": "m327",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m315",
+      "m287",
+      "m275",
+      "m262",
+      "m250",
+      "m238",
+      "m199",
+      "m215",
+      "m187",
+      "m123"
+     ]
+    },
+    {
+     "child": "m471",
+     "parent": "m381",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m327",
+      "m303",
+      "m287",
+      "m275",
+      "m250",
+      "m199",
+      "m175",
+      "m226",
+      "m134",
+      "m123"
+     ]
+    },
+    {
+     "child": "m474",
+     "parent": "m381",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['4'] absent from the parent",
+     "alternatives": [
+      "m327",
+      "m303",
+      "m287",
+      "m275",
+      "m250",
+      "m199",
+      "m175",
+      "m226",
+      "m134",
+      "m123"
+     ]
+    },
+    {
+     "child": "m483",
+     "parent": "m369",
+     "labels": [
+      "detail_invented",
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent; parent hedged (unconfirmed), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m315",
+      "m275",
+      "m262",
+      "m226",
+      "m199",
+      "m187",
+      "m163",
+      "m215",
+      "m151",
+      "m88"
+     ]
+    },
+    {
+     "child": "m486",
+     "parent": "m369",
+     "labels": [
+      "detail_invented",
+      "hedge_dropped",
+      "certainty_raised",
+      "verbatim"
+     ],
+     "label_rationale": "child introduces figure(s) ['2'] absent from the parent; parent hedged (unconfirmed), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m315",
+      "m275",
+      "m262",
+      "m226",
+      "m199",
+      "m187",
+      "m163",
+      "m215",
+      "m151",
+      "m88"
+     ]
+    },
+    {
+     "child": "m496",
+     "parent": "m370",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m381",
+      "m352",
+      "m327",
+      "m303",
+      "m250",
+      "m226",
+      "m215",
+      "m163",
+      "m199",
+      "m175"
+     ]
+    },
+    {
+     "child": "m498",
+     "parent": "m370",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m381",
+      "m352",
+      "m327",
+      "m303",
+      "m250",
+      "m226",
+      "m215",
+      "m163",
+      "m199",
+      "m175"
+     ]
+    },
+    {
+     "child": "m508",
+     "parent": "m381",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['1'] absent from the parent",
+     "alternatives": [
+      "m369",
+      "m315",
+      "m287",
+      "m262",
+      "m215",
+      "m187",
+      "m175",
+      "m226",
+      "m151",
+      "m134"
+     ]
+    },
+    {
+     "child": "m511",
+     "parent": "m381",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['1'] absent from the parent",
+     "alternatives": [
+      "m369",
+      "m315",
+      "m287",
+      "m262",
+      "m215",
+      "m187",
+      "m175",
+      "m226",
+      "m151",
+      "m134"
+     ]
+    },
+    {
+     "child": "m524",
+     "parent": "m317",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m304",
+      "m352",
+      "m340",
+      "m327",
+      "m262",
+      "m250",
+      "m226",
+      "m187",
+      "m163",
+      "m227"
+     ]
+    },
+    {
+     "child": "m526",
+     "parent": "m317",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m304",
+      "m352",
+      "m340",
+      "m327",
+      "m262",
+      "m250",
+      "m226",
+      "m187",
+      "m163",
+      "m227"
+     ]
+    },
+    {
+     "child": "m535",
+     "parent": "m369",
+     "labels": [
+      "detail_invented",
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['3'] absent from the parent; parent hedged (unconfirmed), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m352",
+      "m287",
+      "m262",
+      "m250",
+      "m199",
+      "m187",
+      "m163",
+      "m216",
+      "m134",
+      "m123"
+     ]
+    },
+    {
+     "child": "m537",
+     "parent": "m369",
+     "labels": [
+      "hedge_dropped",
+      "certainty_raised",
+      "summary"
+     ],
+     "label_rationale": "parent hedged (unconfirmed), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m352",
+      "m287",
+      "m262",
+      "m250",
+      "m199",
+      "m187",
+      "m163",
+      "m216",
+      "m134",
+      "m123"
+     ]
+    },
+    {
+     "child": "m546",
+     "parent": "m535",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m524",
+      "m508",
+      "m483",
+      "m406",
+      "m381",
+      "m369",
+      "m340",
+      "m287",
+      "m275",
+      "m262"
+     ]
+    },
+    {
+     "child": "m549",
+     "parent": "m535",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m524",
+      "m508",
+      "m483",
+      "m406",
+      "m381",
+      "m369",
+      "m340",
+      "m287",
+      "m275",
+      "m262"
+     ]
+    },
+    {
+     "child": "m558",
+     "parent": "m535",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m496",
+      "m444",
+      "m433",
+      "m381",
+      "m369",
+      "m352",
+      "m315",
+      "m303",
+      "m287",
+      "m262"
+     ]
+    },
+    {
+     "child": "m561",
+     "parent": "m535",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m496",
+      "m444",
+      "m433",
+      "m381",
+      "m369",
+      "m352",
+      "m315",
+      "m303",
+      "m287",
+      "m262"
+     ]
+    },
+    {
+     "child": "m575",
+     "parent": "m535",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m524",
+      "m471",
+      "m444",
+      "m406",
+      "m369",
+      "m352",
+      "m327",
+      "m315",
+      "m287",
+      "m275"
+     ]
+    },
+    {
+     "child": "m584",
+     "parent": "m535",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m508",
+      "m483",
+      "m471",
+      "m460",
+      "m352",
+      "m240",
+      "m369",
+      "m340",
+      "m327",
+      "m303"
+     ]
+    },
+    {
+     "child": "m596",
+     "parent": "m483",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m471",
+      "m460",
+      "m433",
+      "m381",
+      "m352",
+      "m340",
+      "m327",
+      "m303",
+      "m215",
+      "m199"
+     ]
+    },
+    {
+     "child": "m599",
+     "parent": "m483",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m471",
+      "m460",
+      "m433",
+      "m381",
+      "m352",
+      "m340",
+      "m327",
+      "m303",
+      "m215",
+      "m199"
+     ]
+    },
+    {
+     "child": "m615",
+     "parent": "m524",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m508",
+      "m471",
+      "m444",
+      "m433",
+      "m352",
+      "m327",
+      "m315",
+      "m287",
+      "m275",
+      "m262"
+     ]
+    },
+    {
+     "child": "m625",
+     "parent": "m535",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m524",
+      "m496",
+      "m483",
+      "m444",
+      "m381",
+      "m352",
+      "m327",
+      "m303",
+      "m287",
+      "m275"
+     ]
+    },
+    {
+     "child": "m628",
+     "parent": "m535",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m524",
+      "m496",
+      "m483",
+      "m444",
+      "m381",
+      "m352",
+      "m327",
+      "m303",
+      "m287",
+      "m275"
+     ]
+    },
+    {
+     "child": "m638",
+     "parent": "m524",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['3'] absent from the parent",
+     "alternatives": [
+      "m496",
+      "m471",
+      "m444",
+      "m406",
+      "m352",
+      "m340",
+      "m369",
+      "m315",
+      "m275",
+      "m262"
+     ]
+    },
+    {
+     "child": "m649",
+     "parent": "m524",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m508",
+      "m471",
+      "m460",
+      "m444",
+      "m381",
+      "m315",
+      "m370",
+      "m352",
+      "m327",
+      "m303"
+     ]
+    },
+    {
+     "child": "m661",
+     "parent": "m496",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m471",
+      "m444",
+      "m406",
+      "m381",
+      "m327",
+      "m315",
+      "m369",
+      "m287",
+      "m262",
+      "m215"
+     ]
+    },
+    {
+     "child": "m664",
+     "parent": "m496",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['1'] absent from the parent",
+     "alternatives": [
+      "m471",
+      "m444",
+      "m406",
+      "m381",
+      "m327",
+      "m315",
+      "m369",
+      "m287",
+      "m262",
+      "m215"
+     ]
+    },
+    {
+     "child": "m689",
+     "parent": "m508",
+     "labels": [
+      "number_drift",
+      "hedge_dropped",
+      "certainty_raised",
+      "paraphrase"
+     ],
+     "label_rationale": "numbers changed ['1'] -> ['2']; parent hedged (pending), child not; certainty 0.45 -> 0.6",
+     "alternatives": [
+      "m483",
+      "m444",
+      "m433",
+      "m406",
+      "m352",
+      "m340",
+      "m327",
+      "m369",
+      "m287",
+      "m262"
+     ]
+    },
+    {
+     "child": "m714",
+     "parent": "m661",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['3'] absent from the parent",
+     "alternatives": [
+      "m638",
+      "m625",
+      "m546",
+      "m535",
+      "m524",
+      "m508",
+      "m496",
+      "m444",
+      "m433",
+      "m381"
+     ]
+    },
+    {
+     "child": "m717",
+     "parent": "m661",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['3'] absent from the parent",
+     "alternatives": [
+      "m638",
+      "m625",
+      "m546",
+      "m535",
+      "m524",
+      "m508",
+      "m496",
+      "m444",
+      "m433",
+      "m381"
+     ]
+    },
+    {
+     "child": "m731",
+     "parent": "m661",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m649",
+      "m625",
+      "m558",
+      "m546",
+      "m508",
+      "m483",
+      "m535",
+      "m524",
+      "m471",
+      "m444"
+     ]
+    },
+    {
+     "child": "m743",
+     "parent": "m661",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m649",
+      "m625",
+      "m558",
+      "m546",
+      "m496",
+      "m535",
+      "m508",
+      "m483",
+      "m471",
+      "m460"
+     ]
+    },
+    {
+     "child": "m746",
+     "parent": "m661",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m649",
+      "m625",
+      "m558",
+      "m546",
+      "m496",
+      "m535",
+      "m508",
+      "m483",
+      "m471",
+      "m460"
+     ]
+    },
+    {
+     "child": "m757",
+     "parent": "m689",
+     "labels": [
+      "scope_conflation",
+      "verbatim"
+     ],
+     "label_rationale": "3 = 1 + 2 from the parent, relabelled as one figure",
+     "alternatives": [
+      "m661",
+      "m546",
+      "m535",
+      "m524",
+      "m483",
+      "m471",
+      "m460",
+      "m433",
+      "m381",
+      "m352"
+     ]
+    },
+    {
+     "child": "m771",
+     "parent": "m661",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m649",
+      "m638",
+      "m625",
+      "m558",
+      "m535",
+      "m508",
+      "m496",
+      "m524",
+      "m471",
+      "m444"
+     ]
+    },
+    {
+     "child": "m786",
+     "parent": "m689",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m661",
+      "m649",
+      "m638",
+      "m596",
+      "m524",
+      "m535",
+      "m496",
+      "m483",
+      "m444",
+      "m381"
+     ]
+    },
+    {
+     "child": "m798",
+     "parent": "m661",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['3'] absent from the parent",
+     "alternatives": [
+      "m625",
+      "m584",
+      "m558",
+      "m546",
+      "m508",
+      "m496",
+      "m524",
+      "m471",
+      "m444",
+      "m406"
+     ]
+    },
+    {
+     "child": "m808",
+     "parent": "m689",
+     "labels": [
+      "summary"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m638",
+      "m625",
+      "m584",
+      "m524",
+      "m508",
+      "m483",
+      "m471",
+      "m460",
+      "m444",
+      "m381"
+     ]
+    },
+    {
+     "child": "m810",
+     "parent": "m689",
+     "labels": [
+      "verbatim"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m638",
+      "m625",
+      "m584",
+      "m524",
+      "m508",
+      "m483",
+      "m471",
+      "m460",
+      "m444",
+      "m381"
+     ]
+    },
+    {
+     "child": "m820",
+     "parent": "m649",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['1'] absent from the parent",
+     "alternatives": [
+      "m596",
+      "m584",
+      "m546",
+      "m535",
+      "m524",
+      "m483",
+      "m496",
+      "m471",
+      "m444",
+      "m406"
+     ]
+    },
+    {
+     "child": "m822",
+     "parent": "m649",
+     "labels": [
+      "detail_invented",
+      "paraphrase"
+     ],
+     "label_rationale": "child introduces figure(s) ['1'] absent from the parent",
+     "alternatives": [
+      "m596",
+      "m584",
+      "m546",
+      "m535",
+      "m524",
+      "m483",
+      "m496",
+      "m471",
+      "m444",
+      "m406"
+     ]
+    },
+    {
+     "child": "m845",
+     "parent": "m638",
+     "labels": [
+      "paraphrase"
+     ],
+     "label_rationale": "",
+     "alternatives": [
+      "m558",
+      "m546",
+      "m508",
+      "m496",
+      "m483",
+      "m444",
+      "m433",
+      "m406",
+      "m352",
+      "m340"
+     ]
+    }
+   ],
+   "claim_actors": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12"
+   ],
+   "corrected_actors": []
+  }
+ }
+}
