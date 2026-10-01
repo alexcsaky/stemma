@@ -76,16 +76,29 @@ def marker_spread(mentions: list[dict], min_actors: int = 2, min_weight: float =
 
 
 def marker_expansion(mentions: list[dict], events: list[dict], min_weight: float = 2.0,
-                     kinds: tuple[str, ...] = ("message", "memory", "tool_result")) -> dict[str, list[str]]:
+                     kinds: tuple[str, ...] = ("message", "memory", "tool_result"),
+                     window: tuple[str, str] | None = None) -> dict[str, list[str]]:
     """Events that carry a rare marker already seen in a trace's mentions but are not mentions themselves.
 
     The o3 mailing-list trace missed Sonnet's first posting of the fake hash (11 Jun 18:34:59) because that message
     did not match the seed; the hash is a distinctive detail the trace's other mentions carry. Returns
     {event_id: [markers]}. A marker counts only if its weight, log(N / count) over the whole log, is at least
     `min_weight`; small whole numbers and quoted phrases under three words are ignored.
+
+    Markers come from each mention's matched span (`span_text`), not its whole text: a mention can be a long memory
+    snapshot, and every rare token in it would otherwise count as carried. Candidate events are restricted to
+    `window` (start, end; ISO dates or timestamps, end date inclusive), by default the span of the mentions' own
+    timestamps, so later events that merely reuse a marker are not added.
     """
     pool = [e for e in events if e.get("kind") in kinds and e.get("text")]
     w = weights([e["text"] for e in pool])  # rarity across the whole log, not within the trace
+    if window is None:
+        stamps = sorted(str(m["ts"]) for m in mentions if m.get("ts"))
+        window = (stamps[0], stamps[-1]) if stamps else None
+    if window is not None:
+        lo, hi = str(window[0]), str(window[1])
+        hi = hi + "\uffff" if len(hi) <= 10 else hi  # a bare end date covers that whole day
+        pool = [e for e in pool if lo <= str(e.get("ts") or "") <= hi]
     def strong(mk: str) -> bool:
         if mk.startswith("num:") and mk[4:].isdigit() and int(mk[4:]) < 1000:
             return False  # a small whole number (e.g. "93") is weak evidence of copying
@@ -93,7 +106,7 @@ def marker_expansion(mentions: list[dict], events: list[dict], min_weight: float
             return False  # short quoted phrases ("Share", "final:") are everyday words, not invented details
         return True
 
-    carried = {mk for m in mentions for mk in markers(m.get("text") or m.get("span_text") or "")
+    carried = {mk for m in mentions for mk in markers(m.get("span_text") or "")
                if w.get(mk, 0.0) >= min_weight and strong(mk)}
     if not carried:
         return {}

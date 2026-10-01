@@ -183,9 +183,11 @@ def find_mentions(events: list[dict], seed: Seed, dedupe_memory: bool = True) ->
         if st == "correct" and ev["kind"] == "memory":
             # a memory snapshot that adds a correction while still holding the claim elsewhere in the same snapshot
             full = ev["text"] or ""
-            for p in pats:
+            for i, p in enumerate(pats):
                 for cm in p.finditer(full):
                     sent = tu.sentence_around(full, cm.start(), cm.end())
+                    if i < n_val and ctx is not None and not ctx.search(sent):
+                        continue  # the same figure about something else (a decoy), as for mentions
                     if not any(cp.search(sent) for cp in cpats):
                         holds_claim = sent
                         break

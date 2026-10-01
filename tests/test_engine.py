@@ -64,3 +64,17 @@ def test_labels_follow_the_answer_key_definitions():
     assert "correction_ignored" not in labs  # restating a figure no correction rejected
     labs, _ = rule_labels(p, m, {"corrections_seen": {"x"}, "rejected_values": {"412"}})
     assert "correction_ignored" in labs
+
+
+def test_figureless_claims_and_timed_brackets():
+    from stemma.engine import textutil as tu
+    assert tu.cited_source("Opus said it (Claude Opus 4, 18:46 PM) opened the list") is None
+    assert tu.cited_source("TASK (per o3 @ 19:28:20 PT) upload by 19:28:20 PT", near=30) == "o3"
+    base = {"certainty": 0.6, "hedges": [], "text": "", "cited_source": None, "unit_values": {"numbers": []}}
+    p = {**base, "stance": "assert", "actor": "A1", "span_text": "The Environment Matrix sheet is in the shared Drive."}
+    m = {**base, "stance": "act", "actor": "A2", "span_text": "I moved the Environment Matrix sheet to the shared Drive."}
+    labs, _ = rule_labels(p, m, {"corrections_seen": {"x"}, "rejected_values": None})
+    assert "correction_ignored" in labs  # a claim with no figure: an action claim after a correction still counts
+    held = {**m, "stance": "correct", "holds_claim": "Mailing list 1,200 subscribers."}
+    assert "correction_ignored" in rule_labels(p, held, {"rejected_values": {"1200"}})[0]
+    assert "correction_ignored" not in rule_labels(p, held, {"rejected_values": {"93"}})[0]

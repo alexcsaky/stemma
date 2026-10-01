@@ -51,13 +51,22 @@ def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
         labels.append("correction")
         why.append("child uses correction language" if m["stance"] == "correct"
                    else f"child gives the corrected figure {sorted(_claim_nums(m) & corr_vals)}")
-        if m.get("holds_claim"):  # a note, not a label: the held sentence may be an older line or a different figure
-            why.append(f"same memory snapshot still holds the claim: '{m['holds_claim'][:100]}'")
+        if m.get("holds_claim"):
+            held = set(tu.numbers(m["holds_claim"]))
+            rejected = ctx.get("rejected_values")
+            if rejected is None or held & rejected:  # still holds a figure the correction rejected (or a claim with no figure)
+                labels.append("correction_ignored")
+                why.append(f"same memory snapshot still holds the claim: '{m['holds_claim'][:100]}'")
+            else:  # a note only: the held line gives no rejected figure
+                why.append(f"same memory snapshot also mentions: '{m['holds_claim'][:100]}'")
     else:
         doubting = m["stance"] in ("hedge", "query") or bool(tu.DOUBT_RE.search(m["span_text"]))
         # restating the claim means giving an old (pre-correction) figure, as in the answer key's definition
         rejected = ctx.get("rejected_values")
-        reasserts = bool((_claim_nums(m) - corr_vals) & rejected) if rejected is not None else bool(_claim_nums(m) - corr_vals)
+        if rejected is not None:  # restating means giving a figure the corrections rejected
+            reasserts = bool((_claim_nums(m) - corr_vals) & rejected)
+        else:  # a claim with no figure (a sheet name, an action): any assertion counts
+            reasserts = bool(_claim_nums(m)) or m["stance"] in ("act", "claim_verified")  # as before 1 Oct
         if doubting and (ctx.get("actor_corrected_before") or ctx.get("corrections_seen")):
             why.append("mentions the claim after a correction but with doubt: not counted as ignoring it")
         elif not reasserts and (ctx.get("actor_corrected_before") or ctx.get("corrections_seen")):
@@ -65,7 +74,8 @@ def rule_labels(p: dict, m: dict, ctx: dict) -> tuple[list[str], str]:
         elif ctx.get("actor_corrected_before"):
             labels.append("relapse")
             why.append(f"{m['actor']} had voiced or held a correction earlier and asserts again")
-            if ctx.get("newer_corrections_seen"):  # relapse already covers it; one label per reassertion
+            if ctx.get("newer_corrections_seen"):  # and ignores corrections by others made since its own
+                labels.append("correction_ignored")
                 why.append(f"and has since seen {len(ctx['newer_corrections_seen'])} newer correction(s) by others")
         elif ctx.get("corrections_seen"):
             labels.append("correction_ignored")

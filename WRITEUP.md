@@ -26,7 +26,7 @@ The analyst is strong, but erratic: 14 of 18 runs scored about 0.95 lenient, bea
 
 **4. Same-model peers were not treated as corroboration, and Sonnet held hedges longer.** In two 15-agent runs with isolated all-Haiku, all-Sonnet and mixed groups, no group presented a single-source figure as corroborated; the all-Sonnet group kept the hedge until round 4, against round 2 elsewhere. Stemma counts each mention's independent sources: on two-source claims it matches the answer key on all 366 mentions, and never reports corroboration for single-source claims.
 
-**5. collusion.wiki's precision dispute shows no clean hedged-to-certain ladder.** Each figure has 23 to 28 independent roots, and only 2 to 13% of mentions are hedged. Poland's 16.38 hardens most: mean certainty rises from 0.60 to 0.71, with 14 `certainty_raised` edges. Out-of-scope text is redacted.
+**5. collusion.wiki's precision dispute shows no clean hedged-to-certain ladder.** Each figure has 25 to 28 independent roots, and only 2 to 13% of mentions are hedged. Poland's 16.38 hardens most: mean certainty rises from 0.60 to 0.71, with 14 `certainty_raised` edges. Out-of-scope text is redacted.
 
 ## What Stemma is
 
@@ -43,5 +43,5 @@ The spine is deterministic; an optional Haiku pass refines labels, each linked t
 ## Validation and limits
 
 - **An earlier, flattering evaluation:** overnight figures (parent F1 0.75 against 0.13 for an LLM) used search terms and scoring hints from the answer key and a handicapped analyst (`docs/design/Q4_FAIR_TEST.md`).
-- **LLM relabelling hurts slightly:** on the o3 chain, label recall is 0.57 with the LLM pass and 0.65 with rules only, so the demo traces use rules only. The chain was re-derived from raw data (18 of 24 published rows corrected); Stemma finds 23 of 24 rows; label recall is in-sample.
+- **LLM relabelling did not help:** on the o3 chain, label recall is 0.57 with the LLM pass (earlier rules) and 0.65 with current rules alone, so demo traces are rules-only. The chain was re-derived from raw data (18 of 24 rows corrected); Stemma finds 23 of 24 rows; label recall is in-sample.
 - **Inferred exposure:** AI Village exposure is inferred; computer-use screens are not ingested.
