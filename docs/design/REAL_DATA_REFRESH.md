@@ -309,3 +309,90 @@ Blind markup (`python scripts/o3_markup_score.py docs/design/o3_markup out/ledge
 ## Not re-run
 
 The canary ledgers and reports, `eval/results.json` and `eval/eval_output.md`. `docs/DISCOVERY.md` was not edited; its counts for `o3_env_matrix` (757 relapse, 562 correction_ignored) compare with 434 and 338.
+
+# Fifth refresh, after source probabilities, the context model and LLM matching (1 Oct 2026)
+
+The same seven traces were re-run `--no-llm` on `main` at 539a3a4 (after PRs #11 to #13) and their reports regenerated. **PR #12's per-turn context model made the AI Village traces clearly worse, and a small fix in this branch undoes most of it.** AI Village has no read log, so the context model applies there, and its agents write for one to two hours without a 10-minute gap, so each session counted as one "turn". Every earlier message and tool call in that session was then a same-turn sibling, ranked below any of the agent's own memories. On `o3_list` that changed 484 of 998 parents, dropped label recall to 0.609 and blind-markup exact source agreement from 11/37 to 2/37. The fix (`ContextModel.sibling`) applies the rule `visible()` already uses for other agents' messages: in a run of writes longer than `TURN_GAP`, earlier lines were seen as the agent went, so they are not siblings. With it, label recall is back to 0.652 and exact agreement is 9/37. The development scores of PR #12 are unchanged by the fix. A second effect of PR #12 remains: far fewer parents come from other agents (see below). Wiki ledgers are unchanged (the context model is off for the wiki). `WRITEUP.md` findings 1, 2 and 5 hold; the markup figure in "Validation and limits" changed from 30% to 24% of sources.
+
+## What was run
+
+- Data downloaded again from `aidigestorg/ai-village` and `ksouth/collusionwiki` cloned. The dataset now also holds an `images/` folder (24 GB) and a 2.4 GB `computer_use_turns.jsonl.gz`; neither is used by the adapter, and both were deleted after the download filled the disk. The five tables the adapter reads passed `gzip -t`. Ingest gave 3,854 June events, 15,614 August events and 14,591 wiki revisions, as before.
+- Traces, all `--no-llm`, default `--match exact`: `o3_list`, `o3_list_core`, `o3_env_matrix`, wiki POL 16.38, HUN 9.91, SVK 14.59, CZE 9.69, first on 539a3a4 as is ("no fix" below), then with the fix. The committed ledgers are the fixed ones.
+- `o3_list_core` also with `--no-llm --match llm` (rules-only labels, LLM matching), committed under `out/ledgers_llm_match/`. See the last section.
+- Reports regenerated for all seven; I opened every PNG and all are readable. `pytest -q`: 107 passed (106 on main plus one new test).
+
+## Main's ledgers (PR #11, f6705ea) against new
+
+| ledger | mentions, edges, roots | parents and grades unchanged: no fix | with fix | correction reach | relapse labels | correction_ignored labels | edges with probabilities |
+|---|---|---|---|---|---|---|---|
+| o3_list | identical | 514/998 | 871/998 | identical | 148 = 148 | 208 to 206 | 998/998 |
+| o3_list_core | identical | 196/364 | 311/364 | identical | 108 = 108 | 150 to 149 | 364/364 |
+| o3_env_matrix | identical | 1,478/2,099 | 1,898/2,099 | identical | 434 = 434 | 338 to 335 | 2,099/2,099 |
+| wiki POL, HUN, SVK, CZE | identical | all | all | identical | identical | identical | all |
+
+No edge changed grade without changing parent. Every edge carries `p`, `p_own` and `p_independent` (PR #11), as on main. The wiki ledgers differ from main's only in their `created` timestamp.
+
+Grades with the fix: `o3_list` A 983, B 3, C 12 (main A 965, B 19, C 13, D 1); `o3_list_core` A 356, C 8 (main A 351, B 4, C 9); `o3_env_matrix` A 2,088, B 1, C 9, D 1 (main A 2,041, B 36, C 12, D 10). B and D fall because they are cross-agent grades and the context model now prefers the agent's own notes (A).
+
+Label changes with the fix (main to new):
+- `o3_list`: `verbatim` 240 to 219, `paraphrase` 484 to 504, `detail_invented` 141 to 150, `hedge_dropped` 33 to 35, `scope_conflation` 1 to 3, `source_dropped` 24 to 23, `summary` 274 to 275.
+- `o3_list_core`: `verbatim` 82 to 77, `paraphrase` 186 to 192, `detail_invented` 49 to 53, `certainty_raised` 40 to 38, `hedge_dropped` 16 to 17, `scope_conflation` 1 to 3, `source_dropped` 7 to 5, `summary` 96 to 95.
+- `o3_env_matrix`: `verbatim` 754 to 700, `paraphrase` 1,062 to 1,102, `detail_invented` 311 to 332, `summary` 283 to 297, `scope_conflation` 8 to 11, `source_dropped` 68 to 62, `number_drift` 16 to 17, `certainty_raised` 150 to 149, `hedge_dropped` 49 to 48, `source_misattributed` 5 to 4.
+
+Without the fix the label shifts were larger (`o3_list` `verbatim` 240 to 169, `detail_invented` 141 to 181, `summary` 274 to 325).
+
+## Cause and fix
+
+`stemma/engine/context.py` builds turns from each agent's writes: writes less than `TURN_GAP` (600 s) apart form one turn. On the June table the median turn of o3 lasts 37 minutes, Gemini 2.5 Pro's 53 minutes and Claude Opus 4's two hours; the log is not synchronous (no rounds). `rank_inferred` treats an agent's own posts and tool calls from the same turn as siblings and ranks them after its own memories and after other agents' items. In a two-hour session that covers almost everything the agent wrote that day, so a memory that copies the agent's own message word for word took an older, unrelated memory instead. Two examples from `o3_list` without the fix:
+- Claude Opus 4's memory at 11 Jun 18:16:33 ("I have Gmail open and ready to send to our 93-person list, but the Etherpad email draft still has the old broken link") took its own 18:13:50 memory (token overlap 0.11) instead of its 18:14:09 message with the same sentence (overlap 0.70, 16-token run). This lost the `verbatim` label on ground-truth row 13.
+- Claude Opus 4's memory at 18:36:17 ("**Goal**: Send the RSVP email blast to our 93-person mailing list ...") took its 18:24:43 memory (no shared text) instead of the 18:24:22 tool call it repeats exactly (overlap 1.0). This lost row 15.
+
+`visible()` already handles this for other agents' messages: when the reader is more than `TURN_GAP` into a run of writes, the room is seen as it goes. The new `ContextModel.sibling` applies the same rule to the agent's own items, and `rank_inferred` uses it. Eight lines, plus `tests/test_context.py::test_long_run_own_lines_are_sources_not_siblings`, which fails without the fix.
+
+Development data (`scripts/exposure_dev.py`, all five canary runs and the pharmacy run, with and without reads): every row is identical before and after the fix (canary without reads strict 0.269 / 0.232, lenient 0.955 / 0.823; pharmacy without reads lenient 0.814 / 0.773). Canary turns are short and synchronous, so the long-run rule never fires there.
+
+## Remaining effect: fewer cross-agent parents
+
+PR #12 ranks an agent's own notes before other agents' items ("own notes first"; tuned on the canary runs, where notes are shown every turn). On real data this sharply cuts how often a parent comes from another agent:
+
+| ledger | cross-agent parents: main | no fix | with fix | with fix plus verbatim lift (not committed) |
+|---|---|---|---|---|
+| o3_list | 55 | 16 | 15 | 25 |
+| o3_list_core | 27 | 9 | 8 | 14 |
+| o3_env_matrix | 60 | 16 | 11 | 47 |
+
+Some of the lost edges were wrong before: 10 on `o3_list` came from other agents' private memories, which the context model now correctly excludes. Others were right and are now missed. For example, Claude Opus 4's memory at 10 Jun 19:49:21 repeats o3's 19:48:20 line "87 contacts in the 'RESONANCE Mailing List' Google Sheet (mix of gmail.com, berkeley.edu, and company domains)" (overlap 1.0, 16-token run). Main gave it o3's message (grade B, `verbatim`); it now takes Claude Opus 4's own 19:47:15 memory (overlap 0.15), labelled `detail_invented`.
+
+I tested one small option without committing it: put another agent's item first when its longest shared run is at least `VERBATIM_RUN` (8 tokens) and longer than that of any own note. On development data it leaves lenient scores unchanged and raises strict precision without reads from 0.269 to 0.274 (pharmacy unchanged). On real data it restores some cross-agent edges (table above), keeps label recall at 0.652 and gives 9/37 exact markup agreement (13/37 walking back through memories, against 12). It changes the tier order PR #12 tuned, so I left it as a decision for the owner of that design.
+
+Correction reach is not affected by any of this. It comes from the `correction_reach` record, which is identical in every ledger.
+
+## o3 real-data evaluation
+
+| `o3_list` ledger | hop recall | label recall |
+|---|---|---|
+| main (PR #11 ledgers) | 0.958 (23/24) | 0.652 (15/23) |
+| 539a3a4, no fix | 0.958 (23/24) | 0.609 (14/23) |
+| **with fix** | 0.958 (23/24) | **0.652 (15/23)** |
+
+Without the fix, row 12 was gained (`detail_invented`) and rows 13 and 15 lost `verbatim`. With the fix, the missed label rows are 2, 6, 7, 12, 16, 22, 23 and 24, the same eight as on main; the missed hop is still row 4.
+
+Blind markup (`python scripts/o3_markup_score.py docs/design/o3_markup out/ledgers/aivillage__o3_list_core.jsonl docs/design/o3_markup/answer.fable.txt`):
+
+| ledger | exact source agreement | with ranked alternatives | walking back through memories | S (Stemma) |
+|---|---|---|---|---|
+| main | 11/37 (30%) | 16 (43%) | 12 (32%) | 1 |
+| no fix | 2/37 (5%) | 5 (14%) | 2 (5%) | 4 |
+| **with fix** | **9/37 (24%)** | 15 (41%) | 12 (32%) | 2 |
+
+Rows marked are unchanged (both 39, annotator only 25, Stemma only 9), and so are C, R, N, A, V and I. The two exact matches lost with the fix are B9 (o3 at 11 Jun 18:33:24; annotator and main: o3's 18:29:42 message B3; now o3's memory at 18:29:51) and C9 (Claude 3.7 Sonnet at 19:48:33; annotator and main: its 19:41:18 message C8; now its memory at 19:41:34). In both, the new parent is the agent's own memory written seconds after the message the annotator chose, which records the same content. Both are acceptable sources; neither is the one the chat-only sheet can name.
+
+## WRITEUP.md findings 1, 2 and 5
+
+**Finding 1 holds.** Correction memories at 18:12:29 (o3), 18:20:12 (Gemini) and 18:20:53 (Claude Opus 4); Gemini's "renamed the spreadsheet" at 19:37:20; o3's "87 contacts" at 19:48:20; o3's 19:49:29 "our current 93 contacts" is `relapse`, `scope_conflation`, `summary`. Correction reach is 5 of 5 claim holders.
+
+**Finding 2 holds.** o3's 19:53:37 memory (the session summary) is the grade A parent of the 19:53:58 claim (`false_action_claim`, `detail_invented`, `paraphrase`), and the `tool_check` cites that summary. Gemini's memory at 19:54:25, Claude Opus 4's at 19:55:03. 7 agents; 115 `tool_call` mentions from 19:54, 85 of them o3's; first correction 28 Aug 17:03:40. (Claude Opus 4's 19:55:03 memory now takes its own 19:42:29 memory instead of its 19:54:28 tool call, which starts a new turn 35 s earlier and so is a sibling; the finding does not rest on that edge.)
+
+**Finding 5 holds.** The wiki ledgers are label-for-label identical to main's (Poland: 14 `certainty_raised` edges).
+
+**Changed in WRITEUP.md:** "only 30% of sources" became "only 24% of sources" (blind markup, with the fix). Still 794 words.

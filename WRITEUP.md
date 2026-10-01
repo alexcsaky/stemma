@@ -39,5 +39,5 @@ The spine is deterministic; every label links to both raw texts. Unlike run-leve
 - **An earlier, flattering evaluation:** overnight figures (parent F1 0.75 against 0.13 for an LLM) used answer-key hints and a handicapped analyst.
 - **LLM relabelling did not help:** o3-chain label recall is 0.57 with the LLM pass, 0.65 rules-only. Stemma finds 23 of 24 rows of the chain re-derived from raw data; in-sample.
 - **Mutation labels:** on the test swarm, corrections are found 99% of the time; `hedge_dropped` and `source_dropped` are right half to two thirds of the time; `relapse` and `correction_ignored` are over-reported (precision below 0.2). Tuned on the same data.
-- **Real data, read independently:** a separate model (not a person) marked the o3 chat blind. It agrees on 10 of 11 corrections but only 30% of sources, mostly because Stemma also uses agents' memories, which the chat-only sheet lacks (`docs/design/o3_markup/`).
+- **Real data, read independently:** a separate model (not a person) marked the o3 chat blind. It agrees on 10 of 11 corrections but only 24% of sources, mostly because Stemma also uses agents' memories, which the chat-only sheet lacks (`docs/design/o3_markup/`).
 - **Inferred exposure:** AI Village exposure is inferred; computer-use screens are not ingested.
