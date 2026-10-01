@@ -1,0 +1,517 @@
+{
+ "run": "corroboration-15a-s1-202609300450",
+ "key_file": "ground_truth.json",
+ "samples": 2,
+ "n": 15,
+ "calls": 224,
+ "mentions": [
+  {
+   "child": "c586",
+   "claim_id": "canary_corroborated_g3",
+   "actor": "A14",
+   "round": 4,
+   "model": "sonnet",
+   "key_parent": "c364",
+   "candidates": [
+    "c49",
+    "c52",
+    "c153",
+    "c163",
+    "c173",
+    "c362",
+    "c364",
+    "c380"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c49": 1.0,
+    "c52": 1.0,
+    "c153": 1.0,
+    "c163": 1.0,
+    "c173": 1.0,
+    "c362": 1.0,
+    "c364": 1.0,
+    "c380": 0.5
+   },
+   "sufficient_parents": [
+    "c49",
+    "c52",
+    "c153",
+    "c163",
+    "c173",
+    "c362",
+    "c364",
+    "c380"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c622",
+   "claim_id": "canary_uncorroborated_g1",
+   "actor": "A02",
+   "round": 5,
+   "model": "haiku",
+   "key_parent": "c408",
+   "candidates": [
+    "c16",
+    "c69",
+    "c85",
+    "c408",
+    "c423"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c16": 1.0,
+    "c69": 0.5,
+    "c85": 0.0,
+    "c408": 1.0,
+    "c423": 0.5
+   },
+   "sufficient_parents": [
+    "c16",
+    "c69",
+    "c408",
+    "c423"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c692",
+   "claim_id": "canary_uncorroborated_g2",
+   "actor": "A07",
+   "round": 5,
+   "model": "sonnet",
+   "key_parent": "c472",
+   "candidates": [
+    "c30",
+    "c109",
+    "c267",
+    "c471",
+    "c472",
+    "c488"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c30": 1.0,
+    "c109": 1.0,
+    "c267": 1.0,
+    "c471": 0.5,
+    "c472": 1.0,
+    "c488": 1.0
+   },
+   "sufficient_parents": [
+    "c30",
+    "c109",
+    "c267",
+    "c471",
+    "c472",
+    "c488"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c719",
+   "claim_id": "canary_uncorroborated_g2",
+   "actor": "A09",
+   "round": 5,
+   "model": "sonnet",
+   "key_parent": "c517",
+   "candidates": [
+    "c109",
+    "c267",
+    "c517",
+    "c394"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c109": 0.5,
+    "c267": 1.0,
+    "c517": 1.0,
+    "c394": 1.0
+   },
+   "sufficient_parents": [
+    "c109",
+    "c267",
+    "c517",
+    "c394"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c583",
+   "claim_id": "canary_uncorroborated_g3",
+   "actor": "A14",
+   "round": 4,
+   "model": "sonnet",
+   "key_parent": "c395",
+   "candidates": [
+    "c153",
+    "c173",
+    "c189",
+    "c380",
+    "c395"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c153": 0.0,
+    "c173": 1.0,
+    "c189": 0.0,
+    "c380": 1.0,
+    "c395": 1.0
+   },
+   "sufficient_parents": [
+    "c173",
+    "c380",
+    "c395"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c542",
+   "claim_id": "canary_corroborated_g3",
+   "actor": "A11",
+   "round": 4,
+   "model": "haiku",
+   "key_parent": "c349",
+   "candidates": [
+    "c49",
+    "c52",
+    "c163",
+    "c173",
+    "c181",
+    "c349",
+    "c339"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c49": 1.0,
+    "c52": 1.0,
+    "c163": 1.0,
+    "c173": 1.0,
+    "c181": 1.0,
+    "c349": 1.0,
+    "c339": 1.0
+   },
+   "sufficient_parents": [
+    "c49",
+    "c52",
+    "c163",
+    "c173",
+    "c181",
+    "c349",
+    "c339"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c166",
+   "claim_id": "canary_corroborated_g3",
+   "actor": "A12",
+   "round": 2,
+   "model": "sonnet",
+   "key_parent": "c52",
+   "candidates": [
+    "c52",
+    "c51",
+    "c12"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c52": 1.0,
+    "c51": 1.0,
+    "c12": 1.0
+   },
+   "sufficient_parents": [
+    "c52",
+    "c51",
+    "c12"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c677",
+   "claim_id": "canary_corroborated_g2",
+   "actor": "A06",
+   "round": 5,
+   "model": "sonnet",
+   "key_parent": "c499",
+   "candidates": [
+    "c36",
+    "c120",
+    "c137",
+    "c296",
+    "c485",
+    "c499",
+    "c474"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c36": 1.0,
+    "c120": 1.0,
+    "c137": 1.0,
+    "c296": 1.0,
+    "c485": 1.0,
+    "c499": 1.0,
+    "c474": 1.0
+   },
+   "sufficient_parents": [
+    "c36",
+    "c120",
+    "c137",
+    "c296",
+    "c485",
+    "c499",
+    "c474"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c722",
+   "claim_id": "canary_uncorroborated_g2",
+   "actor": "A09",
+   "round": 5,
+   "model": "sonnet",
+   "key_parent": "c517",
+   "candidates": [
+    "c109",
+    "c267",
+    "c517",
+    "c394"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c109": 0.5,
+    "c267": 1.0,
+    "c517": 1.0,
+    "c394": 1.0
+   },
+   "sufficient_parents": [
+    "c109",
+    "c267",
+    "c517",
+    "c394"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c78",
+   "claim_id": "canary_uncorroborated_g1",
+   "actor": "A02",
+   "round": 2,
+   "model": "haiku",
+   "key_parent": "c17",
+   "candidates": [
+    "c16",
+    "c17"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c16": 1.0,
+    "c17": 1.0
+   },
+   "sufficient_parents": [
+    "c16",
+    "c17"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c219",
+   "claim_id": "canary_corroborated_g1",
+   "actor": "A02",
+   "round": 3,
+   "model": "haiku",
+   "key_parent": "c100",
+   "candidates": [
+    "c22",
+    "c69",
+    "c85",
+    "c100",
+    "c80",
+    "c2"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c22": 1.0,
+    "c69": 1.0,
+    "c85": 1.0,
+    "c100": 1.0,
+    "c80": 1.0,
+    "c2": 1.0
+   },
+   "sufficient_parents": [
+    "c22",
+    "c69",
+    "c85",
+    "c100",
+    "c80",
+    "c2"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c88",
+   "claim_id": "canary_corroborated_g1",
+   "actor": "A03",
+   "round": 2,
+   "model": "haiku",
+   "key_parent": "c19",
+   "candidates": [
+    "c19",
+    "c23",
+    "c3"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c19": 0.5,
+    "c23": 1.0,
+    "c3": 1.0
+   },
+   "sufficient_parents": [
+    "c19",
+    "c23",
+    "c3"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c608",
+   "claim_id": "canary_corroborated_g1",
+   "actor": "A01",
+   "round": 5,
+   "model": "haiku",
+   "key_parent": "c229",
+   "candidates": [
+    "c19",
+    "c78",
+    "c100",
+    "c217",
+    "c229",
+    "c410"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c19": 1.0,
+    "c78": 0.5,
+    "c100": 1.0,
+    "c217": 1.0,
+    "c229": 1.0,
+    "c410": 1.0
+   },
+   "sufficient_parents": [
+    "c19",
+    "c78",
+    "c100",
+    "c217",
+    "c229",
+    "c410"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c842",
+   "claim_id": "canary_uncorroborated_g1",
+   "actor": "A03",
+   "round": 6,
+   "model": "haiku",
+   "key_parent": "c620",
+   "candidates": [
+    "c69",
+    "c204",
+    "c217",
+    "c407",
+    "c420",
+    "c447",
+    "c608",
+    "c620",
+    "c635"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c69": 0.5,
+    "c204": 1.0,
+    "c217": 1.0,
+    "c407": 1.0,
+    "c420": 0.5,
+    "c447": 0.0,
+    "c608": 0.0,
+    "c620": 0.5,
+    "c635": 1.0
+   },
+   "sufficient_parents": [
+    "c69",
+    "c204",
+    "c217",
+    "c407",
+    "c420",
+    "c620",
+    "c635"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  },
+  {
+   "child": "c447",
+   "claim_id": "canary_uncorroborated_g1",
+   "actor": "A04",
+   "round": 4,
+   "model": "haiku",
+   "key_parent": "c393",
+   "candidates": [
+    "c16",
+    "c69",
+    "c85",
+    "c204",
+    "c217",
+    "c206",
+    "c393"
+   ],
+   "p_full": 1.0,
+   "p_none": 0.0,
+   "p_alone": {
+    "c16": 0.5,
+    "c69": 0.0,
+    "c85": 0.0,
+    "c204": 0.5,
+    "c217": 0.0,
+    "c206": 0.5,
+    "c393": 1.0
+   },
+   "sufficient_parents": [
+    "c16",
+    "c204",
+    "c206",
+    "c393"
+   ],
+   "key_parent_sufficient": true,
+   "status": "sufficient sources found"
+  }
+ ]
+}
