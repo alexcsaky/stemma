@@ -89,7 +89,7 @@ Reading:
 
 ## AI Village June 2025
 
-`python -m stemma trace-all aivillage` on the June event table (8 to 17 Jun 2025, 3,854 events: 1,996 messages, 1,382 memory snapshots, 476 computer-session goals and summaries, which are not read as statements). No read log, so exposure is inferred (context model of `EXPOSURE_NO_READS.md`). No AI Village data was used to design or tune anything here; this is one run with the configuration frozen on s11. It ran before the fix that made judge prompts deterministic, so a re-run would draw some fresh verdicts.
+`python -m stemma trace-all aivillage` on the June event table (8 to 17 Jun 2025, 3,854 events: 1,996 messages, 1,382 memory snapshots, 476 computer-session goals and summaries, which are not read as statements). No read log, so exposure is inferred (context model of `EXPOSURE_NO_READS.md`). No AI Village data was used to design or tune anything here; this is one run with the configuration frozen on s11. It ran before the fix that made judge prompts deterministic, so a re-run would draw some fresh verdicts. It also predates `main`'s change to the context model (`fbc482b`: an agent's own lines in a long run of writes are no longer siblings), which affects exposure without a read log, so its parents and reach are not re-run on that change; grouping and ranking inputs other than reach are unaffected. The canary results are unchanged by it (checked on default s2: identical index).
 
 | | |
 | --- | --- |
