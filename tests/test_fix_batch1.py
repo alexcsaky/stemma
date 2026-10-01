@@ -194,7 +194,8 @@ def test_verbatim_lift_puts_a_copied_item_first(monkeypatch):
 
 def test_membership_check_takes_out_a_different_member(monkeypatch):
     sts = [{"statement_id": f"s{i}", "event_id": f"e{i}", "actor": "A01", "ts": f"2026-09-01T09:{i:02d}:00Z",
-            "sentence": t, "about": a, "value": None} for i, (t, a) in enumerate(
+            "sentence": t, "about": a, "value": "27%" if "taff" in t or "Loans fell" in t else None, "stance": "asserts"}
+           for i, (t, a) in enumerate(
         [("Loans fell.", "loans fall")] * 4 + [("Loans dropped.", "loan drop")] * 3 + [("Loans declined.", "loan decline")] * 2
         + [("Staff asked for flexible hours.", "staff hours")] + [("Staff want flexi time.", "staff flexi")])]
     micro = cl.micro_claims(sts)
@@ -212,6 +213,8 @@ def test_membership_check_takes_out_a_different_member(monkeypatch):
     st = cl.membership_check(sts, micro, G, r1)
     groups = sorted(sorted(m) for m in G.members.values())
     assert st["left"] == 2 and sorted(staff) in groups and len(groups) == 2
+    # a member without a figure is never checked (questions, corrections, references)
+    assert st["members_checked"] == 2
 
 
 # ------------------------------------------------------------------------------------- development swarms

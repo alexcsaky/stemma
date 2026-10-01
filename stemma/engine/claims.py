@@ -448,41 +448,60 @@ def _rule_verdict(pairs: list[tuple[int, int, float]]) -> dict[tuple[int, int], 
 
 CHECK = os.environ.get("STEMMA_TRACEALL_CHECK", "1") == "1"
 CHECK_MIN_MICRO, CHECK_MIN_STATEMENTS, CORE_SHARE, CORE_MAX = 4, 8, 0.3, 3
+CHECK_VIEWS = int(os.environ.get("STEMMA_TRACEALL_CHECK_VIEWS", "2"))
 
 
 def membership_check(statements: list[dict], micro: list[list[int]], G: "Groups", r1: dict[tuple[int, int], str],
                      workers: int = 4) -> dict:
     """Purity check after grouping (docs/design/FIX_BATCH_1.md, item 4). Most impure joins are a small micro-claim
-    pulled into a large claim by a single "same" verdict against one member. For every claim with at least
-    CHECK_MIN_MICRO micro-claims and CHECK_MIN_STATEMENTS statements, its core (its largest micro-claims, up to
-    CORE_MAX, until they hold CORE_SHARE of its statements) is shown to the judge next to each other member; members
-    judged "different" leave the claim. Members that left the same claim are regrouped among themselves by their
-    round-1 "same" verdicts (so a second claim merged into a big one comes out whole, not as fragments). A member the
-    judge did not answer for stays."""
+    pulled into a large claim by "same" verdicts against one or two members, judged on two example sentences each.
+    For every claim with at least CHECK_MIN_MICRO micro-claims and CHECK_MIN_STATEMENTS statements, every member
+    outside its core that asserts a figure (the shape of a same-number decoy; questions, corrections and references
+    without a figure were the members this check wrongly removed on development data) is shown to the judge next to
+    two views of the core: the claim's largest micro-claims (up to
+    CORE_MAX, until they hold CORE_SHARE of its statements), and the next largest ones, three examples each. A member
+    judged "different" in both views leaves the claim; members that left the same claim are regrouped among
+    themselves by their round-1 "same" verdicts (so a second claim merged into a big one comes out whole). A member
+    the judge did not answer for in either view stays."""
     units, pairs, owner = [], [], []
     for g, mem in sorted(G.members.items()):
         n_st = sum(len(micro[j]) for j in mem)
         if len(mem) < CHECK_MIN_MICRO or n_st < CHECK_MIN_STATEMENTS:
             continue
-        core, cov = [], 0
-        for j in sorted(mem, key=lambda j: (-len(micro[j]), j)):
-            core.append(j)
-            cov += len(micro[j])
-            if cov >= CORE_SHARE * n_st or len(core) == CORE_MAX:
-                break
-        core_unit = len(units)
-        units.append([i for j in core for i in micro[j]])
-        for j in sorted(set(mem) - set(core)):
-            pairs.append((core_unit, len(units), 0.0))
-            units.append(micro[j])
-            owner.append((g, j))
+        order = sorted(mem, key=lambda j: (-len(micro[j]), j))
+        views: list[list[int]] = []
+        for _ in range(CHECK_VIEWS):
+            core, cov = [], 0
+            for j in order:
+                if any(j in v for v in views):
+                    continue
+                core.append(j)
+                cov += len(micro[j])
+                if cov >= CORE_SHARE * n_st or len(core) == CORE_MAX:
+                    break
+            if core:
+                views.append(core)
+        in_view = {j for v in views for j in v}
+        for core in views:
+            cu = len(units)
+            units.append([i for j in core for i in micro[j]])
+            for j in sorted(set(mem) - in_view):
+                if not any(values(statements[i]) and statements[i].get("stance") in ("asserts", None)
+                           for i in micro[j]):
+                    continue  # questions, corrections and references without a figure are left alone
+                pairs.append((cu, len(units), 0.0))
+                units.append(micro[j])
+                owner.append((g, (j,)))
     if not pairs:
         return {"claims_checked": 0, "members_checked": 0, "left": 0}
     verdict = judge_pairs(statements, units, pairs, workers, n_ex=3)
+    votes: dict[tuple[int, int], list[str | None]] = defaultdict(list)
+    for (a, b, _), gj in zip(pairs, owner):
+        votes[gj].append(verdict.get((a, b)))
     leave: dict[int, list[int]] = defaultdict(list)
-    for (a, b, _), (g, j) in zip(pairs, owner):
-        if verdict.get((a, b)) == "different":
-            leave[g].append(j)
+    for (g, comp), vs in votes.items():
+        if vs and all(v == "different" for v in vs):
+            leave[g].extend(comp)
     nxt = max(G.members) + 1
     for g, js in leave.items():
         G.members[g] = [j for j in G.members[g] if j not in set(js)]
@@ -504,7 +523,7 @@ def membership_check(statements: list[dict], micro: list[list[int]], G: "Groups"
             for j in comp:
                 G.of[j] = nxt
             nxt += 1
-    return {"claims_checked": len({g for g, _ in owner}), "members_checked": len(pairs),
+    return {"claims_checked": len({g for g, _ in owner}), "members_checked": len(votes), "pairs_judged": len(pairs),
             "left": sum(len(v) for v in leave.values()), "claims_split": len(leave)}
 
 
