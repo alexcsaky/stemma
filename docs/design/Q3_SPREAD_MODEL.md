@@ -1,6 +1,6 @@
 # Q3: Tracing how every claim spreads and changes
 
-Status: agreed in principle with the owner on 30 Sep 2026 (trace all claims, per-agent timelines, probabilities on links, copying versus independent discovery). This note says how. Not yet implemented.
+Status: agreed in principle with the owner on 30 Sep 2026 (trace all claims, per-agent timelines, probabilities on links, copying versus independent discovery). This note says how. Not yet implemented. Update 1 Oct 2026: section 3's probabilities and section 4's independent-origin option are built; see [Q3_PROBABILITIES.md](Q3_PROBABILITIES.md).
 
 ## 1. Trace all claims, not only named ones
 

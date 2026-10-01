@@ -3,8 +3,8 @@
 
 The mapping file (YAML) names the fields of the input rows; only `id`, `time`, `sender` and `text` are required:
 
-    id: event_id            # unique row id
-    time: ts                # ISO 8601 or epoch milliseconds
+    id: event_id            # unique row id (`_row`: the row number)
+    time: ts                # ISO 8601 or epoch milliseconds (`_row`: one second per row from 2000-01-01, order only)
     sender: actor
     text: text
     channel: channel        # optional; default "general"
@@ -15,7 +15,9 @@ The mapping file (YAML) names the fields of the input rows; only `id`, `time`, `
       memory: [memory]
       read: [read]
     read_target: refs[0].target   # for read rows: the id of the item read (dotted path, [n] for list items)
+    reply_to: parent_id     # optional: id of the message this one replies to (written as reply_to_id)
     swarm: my-swarm         # village id to write
+    confirmed: true         # `stemma map` writes false until a person confirms the mapping; false stops convert
 
     python -m stemma convert log.jsonl stemma-map.yaml out/swarm
 """
@@ -29,6 +31,9 @@ from pathlib import Path
 import yaml
 
 from stemma.schema import iso
+
+
+ROW_BASE_MS = 946684800000  # 2000-01-01T00:00:00Z: `time: _row` gives one second per row from here
 
 
 def _get(row: dict, path: str | None):
@@ -65,11 +70,17 @@ def convert(log: Path, mapping: dict, out: Path) -> dict[str, int]:
         return next((k for k, vals in kinds.items() if v in vals), "skip")
 
     messages, memories, reads, senders, models, rooms = [], [], [], set(), {}, set()
-    for r in rows:
+    skipped_no_time = 0
+    for n, r in enumerate(rows):
         k = kind_of(r)
         if k == "skip":
             continue
-        rid, ts, who = str(_get(r, mapping["id"])), iso(_get(r, mapping["time"])), str(_get(r, mapping["sender"]))
+        rid = str(n) if mapping["id"] == "_row" else str(_get(r, mapping["id"]))
+        t = ROW_BASE_MS + 1000 * n if mapping["time"] == "_row" else _get(r, mapping["time"])
+        if t is None:
+            skipped_no_time += 1
+            continue
+        ts, who = iso(t), str(_get(r, mapping["sender"]))
         senders.add(who)
         if mapping.get("model") and _get(r, mapping["model"]):
             models[who] = _get(r, mapping["model"])
@@ -84,8 +95,14 @@ def convert(log: Path, mapping: dict, out: Path) -> dict[str, int]:
             continue
         room = str(_get(r, mapping.get("channel")) or "general")
         rooms.add(room)
-        messages.append({"id": rid, "room_id": room, "created_at": ts, "content": text,
-                         "speaker_type": "agent", "agent_speaker_id": who})
+        msg = {"id": rid, "room_id": room, "created_at": ts, "content": text,
+               "speaker_type": "agent", "agent_speaker_id": who}
+        reply = _get(r, mapping.get("reply_to"))
+        if reply not in (None, ""):
+            msg["reply_to_id"] = str(reply)
+        messages.append(msg)
+    if skipped_no_time:
+        print(f"warning: {skipped_no_time} rows have no time and were skipped")
     if rows and not (messages or memories or reads):
         print(f"warning: all {len(rows)} rows were skipped; check the mapping's `kind` and `kinds`")
     out.mkdir(parents=True, exist_ok=True)
@@ -101,6 +118,11 @@ def convert(log: Path, mapping: dict, out: Path) -> dict[str, int]:
 
 
 def convert_cmd(args) -> int:
-    counts = convert(Path(args.log), yaml.safe_load(Path(args.mapping).read_text()), Path(args.out))
+    mapping = yaml.safe_load(Path(args.mapping).read_text())
+    if mapping.get("confirmed") is False:
+        print(f"{args.mapping} is an unconfirmed draft (confirmed: false). Check every field against your log, "
+              "then set confirmed: true.")
+        return 1
+    counts = convert(Path(args.log), mapping, Path(args.out))
     print(counts)
     return 0

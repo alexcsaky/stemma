@@ -16,7 +16,7 @@ Built for the AI Village x Grove Research "AI Swarm Dynamics Hackathon" (3 and 4
 
 ## Status (30 Sep 2026)
 
-What it is: a working prototype that traces a named claim through AI Village logs, collusion.wiki and a test swarm with exact ground truth, and writes an offline report per claim. Other swarms load through the Hugging Face AI Village layout (`stemma convert` for flat logs, `stemma validate` to check a folder).
+What it is: a working prototype that traces a named claim through AI Village logs, collusion.wiki and a test swarm with exact ground truth, and writes an offline report per claim. Other swarms load through the Hugging Face AI Village layout (`stemma import` for OpenTelemetry, Inspect AI, LangSmith, AutoGen and CrewAI logs, `stemma convert` for flat logs, `stemma validate` to check a folder).
 
 What it is not, yet:
 - **Not proven better than asking a strong LLM.** In a blind test against Claude Opus sessions given the same logs, Stemma was ahead on strict parent accuracy and on look-alike decoys, and behind at naming plausible sources when the claims' distinctive names were hidden (`WRITEUP.md`, finding 3). It is much cheaper and fully reproducible.
@@ -59,11 +59,15 @@ LLM calls go through `claude -p` (a Claude plan, no API key needed). They are ca
 ## Other swarms and the fair test (branch `design/v2`)
 
 ```bash
-# convert one flat JSON Lines log with a field mapping (example: docs/examples/stemma-map.canary.yaml)
+# import another framework's logs: OpenTelemetry GenAI traces, Inspect AI, LangSmith/LangGraph, AutoGen, CrewAI
+python -m stemma import auto trace.json path/to/swarm          # docs/design/Q1_IMPORTERS.md
+# or convert one flat JSON Lines log with a field mapping (example: docs/examples/stemma-map.canary.yaml);
+# `stemma map` drafts the mapping with an LLM from sample rows, and a person confirms it
+python -m stemma map log.jsonl --out stemma-map.yaml
 python -m stemma convert log.jsonl stemma-map.yaml path/to/swarm
-# check a swarm folder in the default (Hugging Face AI Village) layout, then load it
+# check a swarm folder in the default (Hugging Face AI Village) layout, then load it (`ingest aivillage` is an alias)
 python -m stemma validate path/to/swarm
-python -m stemma ingest aivillage --source path/to/swarm --village <village_id> --start 2026-09-01 --end 2026-09-30
+python -m stemma ingest hf --source path/to/swarm --name myswarm --start 2026-09-01 --end 2026-09-30
 
 # fair test: task pack for one canary run (swarm folder + TASK.md, answer key kept outside), Stemma's answer, its score
 python -m stemma fairtest pack runs/canary/<run> out/fairtest/<run>-masked --mask
@@ -80,7 +84,8 @@ Design notes and experiment results: `docs/design/README.md`.
 
 | Path | What |
 | --- | --- |
-| `stemma/adapters/` | one adapter per dataset, writing the common event table (`data/events/<dataset>.parquet`) |
+| `stemma/adapters/` | one adapter per dataset, writing the common event table (`data/events/<dataset>.parquet`); `hf.py` reads any swarm folder in the Hugging Face layout |
+| `stemma/importers/`, `stemma/mapper.py` | converters from other frameworks' logs into a swarm folder, and the assisted field mapper |
 | `stemma/engine/` | mentions, exposure, parent inference, labels, corrections, trace orchestration |
 | `stemma/canary/` | the synthetic canary swarm and its ground truth |
 | `stemma/evaluate.py`, `stemma/baselines.py` | evaluation against the timestamp and LLM-analyst baselines |
