@@ -6,7 +6,8 @@ For each run's planted claims (the answer key's non-decoy mentions, event level)
 - best claim: the traced trace-all claim holding most of the key's events; its rank in the index;
 - completeness: share of the key's events in the best claim; reachable: share in any statement at all
   (the extraction ceiling);
-- purity: share of the best claim's events that are key events of this claim; impurity split into this claim's
+- purity: share of the best claim's events that are key events of this claim (purity_family: of this claim in any
+  group, for corroboration runs, whose isolated groups carry the same claims); impurity split into this claim's
   decoys, other planted claims (or their decoys), and events the key does not tag for any planted claim;
 - fragments: other traced claims holding at least 2 of the key's events;
 - parent edges of the best claim's ledger against the key (stemma.evaluate.score_system, every lineage), next to the
@@ -18,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -45,6 +47,7 @@ def score_run(run_dir: Path, root: Path, seeded_llm: bool = False) -> dict:
     key_decoy = {c["claim_id"]: {m["event_id"] for m in gt["mentions"] if m["claim_id"] == c["claim_id"] and m["is_decoy"]}
                  for c in gt["claims"]}
     any_key = set().union(*key_true.values(), *key_decoy.values())
+    fam = lambda c: re.sub(r"_g\d+$", "", c)  # corroboration runs: the same claim planted in isolated groups
     rows, best_ids = [], set()
     for c in gt["claims"]:
         cid = c["claim_id"]
@@ -67,6 +70,8 @@ def score_run(run_dir: Path, root: Path, seeded_llm: bool = False) -> dict:
             "completeness": round(n_best / len(T), 3) if T else None,
             "reachable": round(len(T & set(ev_claims)) / len(T), 3) if T else None,
             "best_events": len(D), "purity": round(len(D & T) / len(D), 3) if D else None,
+            "purity_family": round(len(D & set().union(*(key_true[o] for o in key_true if fam(o) == fam(cid)))) / len(D), 3)
+            if D else None,
             "impure_decoy": len(D & key_decoy[cid] - T), "impure_other_claim": len(D & other - key_decoy[cid]),
             "impure_untagged": len(D - any_key),
             "fragments": sum(1 for n, k in ov[1:] if n >= 2),

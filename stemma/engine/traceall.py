@@ -255,7 +255,8 @@ def trace_all(swarm: str, use_llm: bool = True, min_agents: int = 2, start: str 
             "counts": {"events": len(events), "texts": len(pieces), **gstats, "claims_traced": len(rows_out),
                        "claims_one_agent": len(groups) - len(rows_out)},
             "llm": {"extract_prompts": cl.STATS["extract_prompts"] - stats0["extract_prompts"],
-                    "judge_prompts": cl.STATS["judge_prompts"] - stats0["judge_prompts"], **cost},
+                    "judge_prompts": cl.STATS["judge_prompts"] - stats0["judge_prompts"],
+                    "judge_failed": cl.STATS["judge_failed"] - stats0["judge_failed"], **cost},
             "seconds": {"texts": round(t1 - t0, 1), "statements": round(t2 - t1, 1), "grouping": round(t3 - t2, 1),
                         "tracing": round(t4 - t3, 1), "total": round(t4 - t0, 1)}}
     write_jsonl([meta] + rows_out, out / "claims.jsonl")

@@ -1,5 +1,6 @@
 """Tracing every claim without seeds (stemma/engine/claims.py, stemma/engine/traceall.py), with a stubbed LLM."""
 import json
+from collections import Counter
 import re
 from argparse import Namespace
 
@@ -166,3 +167,13 @@ def test_trace_all_rules_only_on_dry_run(tmp_path):
 def test_cli_parses_trace_all():
     a = build_parser().parse_args(["trace-all", "runs/x", "--no-llm", "--min-agents", "3"])
     assert a.cmd == "trace-all" and a.swarm == "runs/x" and a.no_llm and a.min_agents == 3
+
+
+def test_groups_refuse_to_join_different_units(monkeypatch):
+    monkeypatch.setattr(cl, "UNIT_GUARD", True)
+    units = [Counter({"money": 3}), Counter({"percent": 3}), Counter({"percent": 1})]
+    g = cl.Groups(3, units)
+    g.add(0, 1, 5)
+    g.add(1, 2, 1)
+    assert g.agglomerate() == 1 and g.refused >= 1
+    assert g.of[1] == g.of[2] != g.of[0]

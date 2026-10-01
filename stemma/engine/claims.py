@@ -37,7 +37,7 @@ K = int(os.environ.get("STEMMA_TRACEALL_K", "4"))      # shortlisted neighbours 
 TAU = float(os.environ.get("STEMMA_TRACEALL_TAU", "0.3"))  # minimum shortlist score
 RULE_MERGE = 0.9                                         # rules-only grouping: join pairs scoring at least this
 KINDS = ("message", "memory", "revision", "file")
-STATS = {"extract_prompts": 0, "judge_prompts": 0, "pairs": 0, "pairs_same": 0}
+STATS = {"extract_prompts": 0, "judge_prompts": 0, "judge_failed": 0, "pairs": 0, "pairs_same": 0}
 
 STOP = set(("the a an of to in on for and or is are was were be by with at as from that this it its our we you i "
             "per vs via about than more less has have had not no their there they them which who what when how "
@@ -209,16 +209,35 @@ def need(size_a: int, size_b: int) -> int:
 
 
 SUPPORT = float(os.environ.get("STEMMA_TRACEALL_SUPPORT", "0.2"))
+# off by default: tried on all development runs, mixed result (docs/design/TRACE_ALL.md, "Unit guard")
+UNIT_GUARD = os.environ.get("STEMMA_TRACEALL_UNIT_GUARD") == "1"
+
+
+UNITS = {"percent": "percent", "percentage": "percent", "pct": "percent", "%": "percent", "money": "money",
+         "currency": "money", "gbp": "money", "usd": "money", "eur": "money", "£": "money", "$": "money",
+         "count": "count", "number": "count"}
+
+
+def unit(s: dict) -> str | None:
+    """The statement's unit family, when it gives a value."""
+    if not s.get("value"):
+        return None
+    u = str(s.get("unit") or "").strip().lower()
+    return UNITS.get(u, u or None)
 
 
 class Groups:
     """Agglomeration over micro-claims driven by judged evidence. `evidence[a][b]` is the net verdict count between
-    groups a and b; groups join, best margin first, while the net reaches `need` for their sizes."""
+    groups a and b; groups join, best margin first, while the net reaches `need` for their sizes. With the unit
+    guard (STEMMA_TRACEALL_UNIT_GUARD=1, off by default) they never join when both have an established unit and the
+    units differ (a money figure and a percentage). `units[j]`: unit counts of micro-claim j."""
 
-    def __init__(self, n: int):
+    def __init__(self, n: int, units: list[Counter] | None = None):
+        self.units: dict[int, Counter] = {j: Counter(units[j]) if units else Counter() for j in range(n)}
         self.members: dict[int, list[int]] = {j: [j] for j in range(n)}
         self.evidence: dict[int, dict[int, float]] = defaultdict(lambda: defaultdict(float))
         self.of = list(range(n))
+        self.refused = 0
 
     def add(self, a: int, b: int, w: float) -> None:
         ga, gb = self.of[a], self.of[b]
@@ -228,6 +247,20 @@ class Groups:
 
     def size(self, g: int) -> int:
         return len(self.members[g])
+
+    def established(self, g: int) -> str | None:
+        """A group's unit when at least 3 of its valued statements, and 60% of them, share it."""
+        c = self.units[g]
+        if not c:
+            return None
+        u, n = c.most_common(1)[0]
+        return u if n >= 3 and n >= 0.6 * sum(c.values()) else None
+
+    def compatible(self, a: int, b: int) -> bool:
+        if not UNIT_GUARD:
+            return True
+        ua, ub = self.established(a), self.established(b)
+        return ua is None or ub is None or ua == ub
 
     def agglomerate(self) -> int:
         import heapq
@@ -242,11 +275,15 @@ class Groups:
             m, a, b = heapq.heappop(heap)
             if a not in self.members or b not in self.members or -m != margin(a, b):
                 continue
+            if not self.compatible(a, b):
+                self.refused += 1
+                continue
             if self.size(a) < self.size(b):
                 a, b = b, a
             for j in self.members.pop(b):
                 self.of[j] = a
                 self.members[a].append(j)
+            self.units[a] += self.units.pop(b)
             for k, w in self.evidence.pop(b).items():
                 del self.evidence[k][b]
                 if k != a:
@@ -349,7 +386,7 @@ def _show(statements: list[dict], g: list[int], n_ex: int = 2) -> str:
     """A unit for the judge: its commonest `about`, its values, and up to `n_ex` distinct example sentences
     (the first, then those giving the commonest values)."""
     abouts = Counter(" ".join((statements[i].get("about") or "").split()) for i in g if statements[i].get("about"))
-    vc = Counter(v for i in g for v in values(statements[i]))
+    vc = Counter(v for i in g for v in sorted(values(statements[i])))  # sorted: prompts must not depend on hash order
     order = [g[0]] + sorted(g[1:], key=lambda i: -max((vc[v] for v in values(statements[i])), default=0))
     sents = []
     for i in order:
@@ -380,6 +417,7 @@ def judge_pairs(statements: list[dict], units: list[list[int]], pairs: list[tupl
         try:
             res = complete(PAIR_PROMPT.format(n=len(chunk), items=items), model=JUDGE_MODEL, purpose="traceall:pairs")
         except LLMError:
+            STATS["judge_failed"] += 1
             return {}
         out = {}
         for a in (res.get("answers") if isinstance(res, dict) else None) or []:
@@ -417,7 +455,7 @@ def group(statements: list[dict], use_llm: bool = True, workers: int = 4,
     micro = micro_claims(statements)
     st = {"statements": len(statements), "micro_claims": len(micro), "pairs_shortlisted": 0, "pairs_same": 0,
           "pairs_covers": 0, "rounds": 0}
-    G = Groups(len(micro))
+    G = Groups(len(micro), [Counter(u for i in g if (u := unit(statements[i]))) for g in micro])
     judged: set[frozenset] = set()                   # group pairs (by content) already judged
     covers: list[tuple[list[int], list[int]]] = []   # (broad statements, narrow statements)
     for r in range(rounds):
@@ -452,6 +490,7 @@ def group(statements: list[dict], use_llm: bool = True, workers: int = 4,
         st[f"round{r + 1}"] = {"units": len(units), "pairs": len(pairs), "joined": joined}
         if not joined and r > 0:
             break
+    st["joins_refused_unit"] = G.refused
     claims = [sorted((i for j in m for i in micro[j]), key=lambda i: (statements[i]["ts"], statements[i]["statement_id"]))
               for m in G.members.values()]
     claims.sort(key=lambda g: (statements[g[0]]["ts"], statements[g[0]]["statement_id"]))
