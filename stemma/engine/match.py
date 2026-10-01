@@ -177,7 +177,7 @@ def reference_text(mentions: list[dict], strs: list[str], seed) -> tuple[str, di
     that description alone: a claim can change shape as it spreads (1,200 subscribers, then a 93-person sheet, then
     87 contacts), and its first exact mention then misleads the judge. Otherwise the claim as first stated: the
     earliest exact mention carrying the seed's name, else the earliest."""
-    if seed.extra.get("claim_text"):
+    if seed.extra.get("claim_text") and os.environ.get("STEMMA_MATCH_REFERENCE", "claim_text") == "claim_text":
         return str(seed.extra["claim_text"]), None
     named = [m for m in mentions if _has_name(m, strs)] or mentions
     first = min(named, key=lambda m: (m["ts"], m["mention_id"]))
@@ -320,21 +320,31 @@ def llm_match(events: list[dict], mentions: list[dict], seed, expo, passes: int 
                 accepted[eid] = _mention(seed, by_id[eid], s, stance)
         judged |= {e["event_id"] for e in shortlist}
     seed_nums = {str(n).replace(",", "") for n in seed.numbers}
-    out, dropped = [], 0
+    out, dropped, replaced = [], 0, 0
     for m in mentions:
         eid = m["event_id"]
-        if eid in keep_exact or eid in accepted or eid not in judged or not _rejected(m, statements.get(eid), verdicts,
-                                                                                      seed_nums):
+        rejected = eid in judged and _rejected(m, statements.get(eid), verdicts, seed_nums)
+        if eid in keep_exact or eid in accepted or not rejected:
             if eid in accepted and eid not in keep_exact:
+                if rejected:
+                    # the matched sentence is a decoy, another statement of the same text is the claim: the mention
+                    # is that statement (its span and figures), not the decoy sentence
+                    a = accepted[eid]
+                    m.update({k: a[k] for k in ("span_text", "unit_values", "cited_source", "hedges", "certainty")})
+                    if m["stance"] != "correct":
+                        m["stance"] = a["stance"]
+                    replaced += 1
                 m["statement"] = accepted[eid]["statement"]
+            # judge-confirmed: carries the seed's name or the judge accepted a statement of it as this claim
+            m["confirmed"] = eid in keep_exact or eid in accepted
             out.append(m)
         else:
             dropped += 1
-    added = [m for eid, m in accepted.items() if eid not in exact]
+    added = [{**m, "confirmed": True} for eid, m in accepted.items() if eid not in exact]
     for m in out:  # fields for exact mentions too (for field labels), when extracted
         if "statement" not in m and statements.get(m["event_id"]):
             m["statement"] = statements[m["event_id"]][0]
-    return out + added, {"added": len(added), "dropped": dropped, "shortlist": len(judged),
+    return out + added, {"added": len(added), "dropped": dropped, "replaced": replaced, "shortlist": len(judged),
                          "statements": sum(len(statements.get(e, [])) for e in judged), "reference": reference,
                          "about": about, "from_description": from_description,
                          "unanswered": sum(1 for e in judged for k in range(max(1, len(statements.get(e) or [])))
