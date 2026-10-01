@@ -116,9 +116,10 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
                     obs = []
                     own_mem = own_corr
             pool = obs or own_mem or cands
+            pool.sort(key=lambda c: (-c["score"], c["parent"]["ts"]))
         else:
-            pool = cands
-        pool.sort(key=lambda c: (-c["score"], c["parent"]["ts"]))
+            from stemma.engine.context import rank_inferred
+            pool = rank_inferred(m, cands, expo)
         if prefer_observed and pool and pool[0]["level"] == "observed" and rank_by_read:
             # with a complete read log, the most recently read mention is the most likely source
             obs = [c for c in pool if c["level"] == "observed"]

@@ -25,7 +25,7 @@ from stemma.schema import ROOT, iso, validate_event, write_jsonl, read_jsonl
 RUNS = ROOT / "runs" / "canary"
 T0 = datetime(2026, 9, 1, 9, 0, 0, tzinfo=timezone.utc)
 BOARD_K, BOARD_POOL, MAX_DMS = 8, 16, 5
-CONFIGS = {"default", "corroboration"}
+CONFIGS = {"default", "corroboration", "pharmacy"}  # pharmacy: default design, other brief (scenarios.py)
 
 
 class Swarm:
@@ -344,11 +344,18 @@ def write_transcript(sw: Swarm, gt: dict, path: Path):
     path.write_text("\n".join(L) + "\n")
 
 
+def _scenario(config: str) -> None:
+    from stemma.canary import scenarios
+    if config in scenarios.SCENARIOS:
+        scenarios.activate(config)
+
+
 def run_cmd(args) -> int:
     config = getattr(args, "config", "default") or "default"
     if config not in CONFIGS:
         raise SystemExit(f"unknown canary config {config!r}; defined: {sorted(CONFIGS)}")
     dry = bool(getattr(args, "dry", False))
+    _scenario(config)
     label = config + ("-dry" if dry else "")
     stamp = time.strftime("%Y%m%d%H%M", time.gmtime())
     run_id = f"{label}-{args.agents}a-s{args.seed}-{stamp}"
@@ -425,6 +432,7 @@ def rebuild(run_dir: str | Path) -> dict:
     (no LLM calls; keeps the stored cost). Use after changing the detector or labelling rules."""
     run_dir = Path(run_dir)
     cfg = json.loads((run_dir / "config.json").read_text())
+    _scenario(cfg["config"])
     old = json.loads((run_dir / "ground_truth.json").read_text())
     sw = Swarm(cfg["agents"], cfg["rounds"], cfg["seed"], cfg["dry"], cfg["run_id"], cfg["config"])
     sw.plan = cfg["plan"]

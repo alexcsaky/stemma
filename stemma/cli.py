@@ -34,7 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     cr.add_argument("--agents", type=int, default=12)
     cr.add_argument("--rounds", type=int, default=6)
     cr.add_argument("--seed", type=int, default=0)
-    cr.add_argument("--config", default="default", help="default | corroboration")
+    cr.add_argument("--config", default="default", help="default | corroboration | pharmacy")
     cr.add_argument("--out", default=None)
     cr.add_argument("--dry", action="store_true", help="scripted agents, no LLM calls (for tests)")
     csub.add_parser("list", help="list canary runs")

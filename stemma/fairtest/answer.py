@@ -94,6 +94,12 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
             roots = sorted((m for k, m in mby.items() if k in sel and m["is_root"]), key=lambda m: m["ts"])
             actors = sorted({m["actor"] for k, m in mby.items() if k in sel})
             corrected = sorted({m["actor"] for k, m in mby.items() if k in sel and m["stance"] == "correct"})
+            cr = next((r for r in rows if r["type"] == "correction_reach"), None)
+            if cr and os.environ.get("STEMMA_REACH_EXPOSURE", "1") == "1":
+                # the task asks for every agent that SAW or repeated the claim (and saw or made a correction): add
+                # the agents the trace's exposure model says were reached, not only those who wrote a mention
+                actors = sorted(set(actors) | set(cr.get("claim_actors") or []))
+                corrected = sorted((set(corrected) | set(cr.get("corrected_actors") or [])) & set(actors))
             out["claims"][key] = {
                 "origin_event": roots[0]["event_id"] if roots else None,
                 "edges": [{"child": mby[r["child_mention"]]["event_id"], "parent": mby[r["parent_mention"]]["event_id"],
