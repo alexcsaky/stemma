@@ -16,3 +16,4 @@ include = ["stemma*"]
 
 [tool.setuptools.package-data]
 "stemma.engine" = ["prob_weights.json"]
+"stemma.explorer" = ["static/css/*", "static/js/*.js", "static/js/components/*.js", "static/vendor/*"]

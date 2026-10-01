@@ -97,6 +97,33 @@ def build_parser() -> argparse.ArgumentParser:
     mp.add_argument("--model", default="sonnet", help="claude -p model alias (default sonnet)")
     mp.add_argument("--no-llm", action="store_true", help="rule-based guess only")
     mp.add_argument("--yes", action="store_true", help="confirm without asking (still refused if checks fail)")
+    sv = sub.add_parser("serve", help="the explorer: a local web app over stored traces (docs/design/Q7_EXPLORER.md)")
+    sv.add_argument("workspace", nargs="?", default="workspace", help="workspace folder (created if missing; default ./workspace)")
+    sv.add_argument("--port", type=int, default=8765)
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--ledgers", action="append", default=None, help="extra folder of seeded ledgers (repeatable)")
+    sv.add_argument("--traceall", action="append", default=None, help="extra folder of trace-all output (repeatable)")
+    sv.add_argument("--no-browser", action="store_true", help="do not open a browser")
+    vw = sub.add_parser("views", help="explorer views from the command line: generate defaults, ask, export, gallery")
+    vsub = vw.add_subparsers(dest="views_cmd", required=True)
+    for name, hlp in (("defaults", "generate and check the default view of each trace (LLM; falls back to the fixed layout)"),
+                      ("ask", "answer a question with a new checked view"), ("export", "export a view as self-contained HTML"),
+                      ("gallery", "render the default view of every trace to <workspace>/gallery"), ("list", "list saved views")):
+        x = vsub.add_parser(name, help=hlp)
+        x.add_argument("workspace", nargs="?", default="workspace")
+        x.add_argument("--swarm", default=None)
+        x.add_argument("--claim", default=None)
+        if name == "defaults":
+            x.add_argument("--force", action="store_true", help="regenerate even when a checked default exists")
+            x.add_argument("--no-llm", action="store_true", help="only check and render the fixed layouts")
+            x.add_argument("--workers", type=int, default=3)
+        if name == "ask":
+            x.add_argument("--question", "-q", required=True)
+        if name == "export":
+            x.add_argument("--view", default="default")
+            x.add_argument("--out", default=None)
+        if name == "gallery":
+            x.add_argument("--fixed", action="store_true", help="render the fixed layouts, not the generated defaults")
     va = sub.add_parser("validate", help="check a swarm folder against the default (Hugging Face AI Village) layout")
     va.add_argument("folder")
     return p
@@ -117,6 +144,8 @@ COMMANDS = {
     "import": ("stemma.importers", "import_cmd"),
     "map": ("stemma.mapper", "map_cmd"),
     "fairtest": ("stemma.fairtest.cli", "fairtest_cmd"),
+    "serve": ("stemma.explorer.server", "serve_cmd"),
+    "views": ("stemma.explorer.cli", "views_cmd"),
 }
 
 
