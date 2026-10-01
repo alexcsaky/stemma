@@ -5,9 +5,14 @@ Levels, strongest first:
   own        A wrote E itself (own memory snapshots are always in A's context)
   inferred   E was in a channel A could see at time t (shared chat room, same wiki page, audience list)
   none       no exposure path known
+
+Without a read log, chat exposure is narrowed by a per-turn context model (stemma/engine/context.py): items written
+during the reader's turn, concurrent items in a synchronous round, and rooms addressed to other agents are not
+exposure. Set STEMMA_CONTEXT=0 for the earlier channel-and-timing rule.
 """
 from __future__ import annotations
 
+import os
 from collections import defaultdict
 
 from stemma.schema import parse_ts
@@ -58,6 +63,10 @@ class Exposure:
         for e in events:
             if e["kind"] == "revision":
                 self.edits[e["actor"]].append((e["ts"], e["channel"]))
+        self.context = None
+        if not self.has_reads and dataset != "wiki" and os.environ.get("STEMMA_CONTEXT", "1") == "1":
+            from stemma.engine.context import ContextModel
+            self.context = ContextModel(events)
 
     def last_read(self, actor: str, ev_id: str, before: str) -> str | None:
         ts = [t for t in self.read_times.get(actor, {}).get(ev_id, []) if t < before]
@@ -94,6 +103,10 @@ class Exposure:
         if e["kind"] == "message":
             aud = e.get("audience")
             if not aud or actor in aud or e["channel"] == child_channel:
+                if self.context is not None:
+                    ok, why = self.context.visible(actor, ts, e)
+                    if not ok:
+                        return "none", why
                 dt = (parse_ts(ts) - parse_ts(e["ts"])).total_seconds()
                 if dt <= self.chat_window:
                     return "inferred", f"shared channel {e['channel']}, {dt / 3600:.1f} h earlier"

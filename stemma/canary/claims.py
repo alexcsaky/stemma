@@ -92,7 +92,7 @@ class Claim:
 
     def seed(self) -> dict:
         v = re.escape(self.fmt(self.value))
-        unit_pat = {"pct": r"\s*(?:%|per ?cent|percent)", "stores": r"\s*(?:UK\s+)?(?:supermarkets?|stores?)",
+        unit_pat = {"pct": r"\s*(?:%|per ?cent|percent)", "stores": r"\s*(?:UK\s+)?(?:supermarkets?|stores?|branches)",
                     "money_m": r"\s*(?:m\b|mn\b|million)"}[self.unit]
         pre = "£\\s?" if self.unit == "money_m" else ""
         vals = [self.fmt(self.value)]
