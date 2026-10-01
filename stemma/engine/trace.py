@@ -198,7 +198,7 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
     corrections = [m for m in mentions if m["stance"] == "correct" or set(m["unit_values"].get("numbers", [])) & fixes]
     claim_corrected = bool(corrections)
     actors_all = {e["actor"] for e in events if e.get("actor")}
-    rejected = rejected_values(seed, [c["span_text"] for c in corrections])
+    rejected = rejected_values(seed, [c["span_text"] for c in corrections]) if seed.numbers else None
     for e in edges:
         m, p = mby[e["child_mention"]], mby[e["parent_mention"]]
         seen = {c["mention_id"] for c in corrections if c["ts"] < m["ts"] and c["mention_id"] != m["mention_id"]

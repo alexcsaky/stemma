@@ -26,7 +26,7 @@ The analyst is erratic: 14 of 18 runs scored about 0.95 lenient, beating Stemma,
 
 **4. Same-model peers were not treated as corroboration, and Sonnet held hedges longer.** In two 15-agent runs with isolated all-Haiku, all-Sonnet and mixed groups, no group called a single-source figure corroborated; all-Sonnet kept the hedge until round 4, others until round 2. Stemma's independent-source count matches the key on all 366 two-source mentions and never claims corroboration for single-source ones.
 
-**5. collusion.wiki's precision dispute shows no clean hedged-to-certain ladder.** Each figure has 23 to 28 independent roots; only 2 to 13% of mentions are hedged. Poland's 16.38 hardens most: mean certainty rises from 0.60 to 0.71, with 14 `certainty_raised` edges. Out-of-scope text is redacted.
+**5. collusion.wiki's precision dispute shows no clean hedged-to-certain ladder.** Each figure has 25 to 28 independent roots; only 2 to 13% of mentions are hedged. Poland's 16.38 hardens most: mean certainty rises from 0.60 to 0.71, with 14 `certainty_raised` edges. Out-of-scope text is redacted.
 
 ## What Stemma is
 
@@ -37,7 +37,7 @@ The spine is deterministic; every label links to both raw texts. Unlike run-leve
 ## Validation and limits
 
 - **An earlier, flattering evaluation:** overnight figures (parent F1 0.75 against 0.13 for an LLM) used answer-key hints and a handicapped analyst.
-- **LLM relabelling hurts slightly:** o3-chain label recall is 0.57 with the LLM pass, 0.65 without, so demo traces are rules only. Stemma finds 23 of 24 rows of the chain re-derived from raw data; in-sample.
+- **LLM relabelling did not help:** o3-chain label recall is 0.57 with the LLM pass, 0.65 rules-only. Stemma finds 23 of 24 rows of the chain re-derived from raw data; in-sample.
 - **Mutation labels:** on the test swarm, corrections are found 99% of the time; `hedge_dropped` and `source_dropped` are right half to two thirds of the time; `relapse` and `correction_ignored` are over-reported (precision below 0.2). Tuned on the same data.
 - **Real data, read independently:** a separate model (not a person) marked the o3 chat blind. It agrees on 10 of 11 corrections but only 30% of sources, mostly because Stemma also uses agents' memories, which the chat-only sheet lacks (`docs/design/o3_markup/`).
 - **Inferred exposure:** AI Village exposure is inferred; computer-use screens are not ingested.

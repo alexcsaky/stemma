@@ -74,19 +74,26 @@ def certainty(text: str) -> float:
 PAREN_SOURCE_RE = re.compile(r"\(\s*([A-Z][a-z]+(?:\s+(?:&\s+|and\s+|of\s+)?[A-Z][a-z]+)+\b|\[source\])[^()]{0,60}\)")
 
 
+_TIME_RE = re.compile(r"\d{1,2}:\d\d|\b[AP]M\b|\bPT\b|\bUTC\b")
+
+
 def cited_source(text: str, near: int | None = None) -> str | None:
-    """The source a text credits. With `near` (a position in the text, e.g. the claim's figure), the credit
-    closest to it: "23.8% (Orrin Index), 37.4% (Veltrane Q2)" credits Veltrane for 37.4%."""
+    """The source a text credits: an attribution ("per X", "(via X)") or a named source in brackets, ignoring
+    brackets that hold a time ("(Claude Opus 4, 18:46 PM)"). With `near` (a position, e.g. the claim's figure), the
+    candidate closest to it: "23.8% (Orrin Index), 37.4% (Veltrane Q2)" credits Veltrane."""
     text = text or ""
-    hits = [(m.start(), (m.group(1) or m.group(2) or "").strip()) for m in ATTRIB_RE.finditer(text)]
-    hits += [(m.start(), m.group(1).strip()) for m in PAREN_SOURCE_RE.finditer(text)]
-    hits = [h for h in hits if h[1]]
-    if not hits:
-        return None
-    if near is None:  # attribution phrases ("per X") first, as before
-        a = ATTRIB_RE.search(text)
-        return ((a.group(1) or a.group(2) or "").strip() or None) if a else hits[0][1]
-    return min(hits, key=lambda h: abs(h[0] - near))[1]
+    def pick(hits):
+        hits = [h for h in hits if h[1]]
+        if not hits:
+            return None
+        return hits[0][1] if near is None else min(hits, key=lambda h: abs(h[0] - near))[1]
+    attrib = [(m.start(), re.split(r"\s*[@,;]", (m.group(1) or m.group(2) or "").strip())[0].strip())
+              for m in ATTRIB_RE.finditer(text)]
+    attrib = [a for a in attrib if not _TIME_RE.search(a[1]) and re.search(r"[A-Za-z]", a[1])]  # "(from 19:28:20 PT)" is a time
+    paren = [(m.start(), m.group(1).strip()) for m in PAREN_SOURCE_RE.finditer(text) if not _TIME_RE.search(m.group(0))]
+    if near is None:  # attribution phrases ("per X") first
+        return pick(attrib) or pick(paren)
+    return pick(attrib + paren)
 
 
 def stance(text: str) -> str:
