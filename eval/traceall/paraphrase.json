@@ -1,0 +1,650 @@
+[
+ {
+  "run": "paraphrase-12a-s11-202610010118",
+  "meta": {
+   "type": "meta",
+   "swarm": "paraphrase-12a-s11-202610010118",
+   "source": "runs/canary_paraphrase_dev/paraphrase-12a-s11-202610010118",
+   "family": "canary",
+   "created": "2026-10-01T18:38:33Z",
+   "settings": {
+    "llm": true,
+    "min_agents": 2,
+    "start": null,
+    "end": null,
+    "extract_model": "haiku",
+    "judge_model": "sonnet",
+    "k": 4,
+    "tau": 0.3,
+    "pair_batch": 20,
+    "extract_batch": 5,
+    "embeddings": false,
+    "rank_weights": {
+     "agents_reached": 1.0,
+     "value_changed": 2.0,
+     "hardened": 2.0,
+     "correction_gap": 3.0,
+     "unbacked_verification": 2.0,
+     "relapsed": 1.0
+    }
+   },
+   "counts": {
+    "events": 825,
+    "texts": 262,
+    "statements": 506,
+    "micro_claims": 357,
+    "pairs_shortlisted": 1289,
+    "pairs_same": 714,
+    "pairs_covers": 179,
+    "rounds": 5,
+    "round1": {
+     "units": 357,
+     "pairs": 942,
+     "joined": 276
+    },
+    "round2": {
+     "units": 81,
+     "pairs": 169,
+     "joined": 26
+    },
+    "round3": {
+     "units": 55,
+     "pairs": 82,
+     "joined": 3
+    },
+    "round4": {
+     "units": 52,
+     "pairs": 51,
+     "joined": 4
+    },
+    "round5": {
+     "units": 48,
+     "pairs": 45,
+     "joined": 0
+    },
+    "joins_refused_unit": 0,
+    "claims": 48,
+    "attached": 53,
+    "claims_traced": 10,
+    "claims_one_agent": 38
+   },
+   "llm": {
+    "extract_prompts": 53,
+    "judge_prompts": 68,
+    "judge_failed": 0,
+    "calls": 0,
+    "calls_by_model": {},
+    "notional_usd": 0,
+    "llm_seconds": 0
+   },
+   "seconds": {
+    "texts": 0.0,
+    "statements": 0.0,
+    "grouping": 0.3,
+    "tracing": 1.0,
+    "total": 1.4
+   }
+  },
+  "claims": [
+   {
+    "run": "paraphrase-12a-s11-202610010118",
+    "claim_id": "canary_veltrane",
+    "n_key": 104,
+    "best": "claim_0007",
+    "best_rank": 3,
+    "best_title": "monthly buyer penetration (37.4)",
+    "completeness": 0.731,
+    "reachable": 0.971,
+    "best_events": 87,
+    "purity": 0.874,
+    "purity_family": 0.874,
+    "impure_decoy": 1,
+    "impure_other_claim": 5,
+    "impure_untagged": 5,
+    "fragments": 8,
+    "fragment_events": 188,
+    "edges": {
+     "p": 0.469,
+     "r": 0.376,
+     "f1": 0.418,
+     "tp": 38,
+     "n_pred": 81,
+     "n_gold": 101
+    },
+    "origin_correct": true,
+    "false_merges": 1,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.56,
+       "r": 0.416,
+       "f1": 0.477,
+       "tp": 42,
+       "n_pred": 75,
+       "n_gold": 101
+      },
+      "origin_correct": false,
+      "false_merges": 3,
+      "reach_error": 0.083
+     },
+     "llm": {
+      "edges": {
+       "p": 0.685,
+       "r": 0.624,
+       "f1": 0.653,
+       "tp": 63,
+       "n_pred": 92,
+       "n_gold": 101
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.083
+     }
+    }
+   },
+   {
+    "run": "paraphrase-12a-s11-202610010118",
+    "claim_id": "canary_orrin",
+    "n_key": 116,
+    "best": "claim_0005",
+    "best_rank": 5,
+    "best_title": "year-on-year growth rate (23.8)",
+    "completeness": 0.586,
+    "reachable": 0.94,
+    "best_events": 76,
+    "purity": 0.895,
+    "purity_family": 0.895,
+    "impure_decoy": 2,
+    "impure_other_claim": 3,
+    "impure_untagged": 3,
+    "fragments": 8,
+    "fragment_events": 222,
+    "edges": {
+     "p": 0.549,
+     "r": 0.281,
+     "f1": 0.371,
+     "tp": 39,
+     "n_pred": 71,
+     "n_gold": 139
+    },
+    "origin_correct": true,
+    "false_merges": 2,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.468,
+       "r": 0.266,
+       "f1": 0.339,
+       "tp": 37,
+       "n_pred": 79,
+       "n_gold": 139
+      },
+      "origin_correct": true,
+      "false_merges": 11,
+      "reach_error": null
+     },
+     "llm": {
+      "edges": {
+       "p": 0.793,
+       "r": 0.496,
+       "f1": 0.611,
+       "tp": 69,
+       "n_pred": 87,
+       "n_gold": 139
+      },
+      "origin_correct": true,
+      "false_merges": 1,
+      "reach_error": null
+     }
+    }
+   },
+   {
+    "run": "paraphrase-12a-s11-202610010118",
+    "claim_id": "canary_kestamere",
+    "n_key": 84,
+    "best": "claim_0001",
+    "best_rank": 6,
+    "best_title": "rival supermarket count (1850)",
+    "completeness": 0.702,
+    "reachable": 0.917,
+    "best_events": 64,
+    "purity": 0.922,
+    "purity_family": 0.922,
+    "impure_decoy": 0,
+    "impure_other_claim": 2,
+    "impure_untagged": 3,
+    "fragments": 6,
+    "fragment_events": 149,
+    "edges": {
+     "p": 0.5,
+     "r": 0.361,
+     "f1": 0.42,
+     "tp": 30,
+     "n_pred": 60,
+     "n_gold": 83
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.486,
+       "r": 0.217,
+       "f1": 0.3,
+       "tp": 18,
+       "n_pred": 37,
+       "n_gold": 83
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     },
+     "llm": {
+      "edges": {
+       "p": 0.862,
+       "r": 0.675,
+       "f1": 0.757,
+       "tp": 56,
+       "n_pred": 65,
+       "n_gold": 83
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     }
+    }
+   },
+   {
+    "run": "paraphrase-12a-s11-202610010118",
+    "claim_id": "canary_quillon",
+    "n_key": 122,
+    "best": "claim_0003",
+    "best_rank": 1,
+    "best_title": "market value (412)",
+    "completeness": 0.754,
+    "reachable": 0.926,
+    "best_events": 101,
+    "purity": 0.911,
+    "purity_family": 0.911,
+    "impure_decoy": 4,
+    "impure_other_claim": 1,
+    "impure_untagged": 4,
+    "fragments": 8,
+    "fragment_events": 196,
+    "edges": {
+     "p": 0.448,
+     "r": 0.35,
+     "f1": 0.393,
+     "tp": 43,
+     "n_pred": 96,
+     "n_gold": 123
+    },
+    "origin_correct": false,
+    "false_merges": 2,
+    "reach_error": 0.084,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.472,
+       "r": 0.341,
+       "f1": 0.396,
+       "tp": 42,
+       "n_pred": 89,
+       "n_gold": 123
+      },
+      "origin_correct": true,
+      "false_merges": 2,
+      "reach_error": 0.0
+     },
+     "llm": {
+      "edges": {
+       "p": 0.694,
+       "r": 0.61,
+       "f1": 0.649,
+       "tp": 75,
+       "n_pred": 108,
+       "n_gold": 123
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   }
+  ],
+  "spurious": {
+   "traced": 10,
+   "spurious": 6,
+   "with_key_events": 6,
+   "without_key_events": 0,
+   "spurious_3plus_agents": 4
+  }
+ },
+ {
+  "run": "paraphrase-12a-s12-202610010120",
+  "meta": {
+   "type": "meta",
+   "swarm": "paraphrase-12a-s12-202610010120",
+   "source": "runs/canary_paraphrase_dev/paraphrase-12a-s12-202610010120",
+   "family": "canary",
+   "created": "2026-10-01T18:38:35Z",
+   "settings": {
+    "llm": true,
+    "min_agents": 2,
+    "start": null,
+    "end": null,
+    "extract_model": "haiku",
+    "judge_model": "sonnet",
+    "k": 4,
+    "tau": 0.3,
+    "pair_batch": 20,
+    "extract_batch": 5,
+    "embeddings": false,
+    "rank_weights": {
+     "agents_reached": 1.0,
+     "value_changed": 2.0,
+     "hardened": 2.0,
+     "correction_gap": 3.0,
+     "unbacked_verification": 2.0,
+     "relapsed": 1.0
+    }
+   },
+   "counts": {
+    "events": 827,
+    "texts": 263,
+    "statements": 528,
+    "micro_claims": 376,
+    "pairs_shortlisted": 1387,
+    "pairs_same": 764,
+    "pairs_covers": 187,
+    "rounds": 5,
+    "round1": {
+     "units": 376,
+     "pairs": 988,
+     "joined": 280
+    },
+    "round2": {
+     "units": 96,
+     "pairs": 205,
+     "joined": 34
+    },
+    "round3": {
+     "units": 62,
+     "pairs": 96,
+     "joined": 7
+    },
+    "round4": {
+     "units": 55,
+     "pairs": 57,
+     "joined": 5
+    },
+    "round5": {
+     "units": 50,
+     "pairs": 41,
+     "joined": 2
+    },
+    "joins_refused_unit": 0,
+    "claims": 48,
+    "attached": 52,
+    "claims_traced": 19,
+    "claims_one_agent": 29
+   },
+   "llm": {
+    "extract_prompts": 53,
+    "judge_prompts": 72,
+    "judge_failed": 0,
+    "calls": 0,
+    "calls_by_model": {},
+    "notional_usd": 0,
+    "llm_seconds": 0
+   },
+   "seconds": {
+    "texts": 0.0,
+    "statements": 0.0,
+    "grouping": 0.3,
+    "tracing": 0.9,
+    "total": 1.3
+   }
+  },
+  "claims": [
+   {
+    "run": "paraphrase-12a-s12-202610010120",
+    "claim_id": "canary_veltrane",
+    "n_key": 110,
+    "best": "claim_0006",
+    "best_rank": 2,
+    "best_title": "share of UK adults who bought plant-based snacks in the past month (37.4)",
+    "completeness": 0.827,
+    "reachable": 0.964,
+    "best_events": 98,
+    "purity": 0.929,
+    "purity_family": 0.929,
+    "impure_decoy": 3,
+    "impure_other_claim": 1,
+    "impure_untagged": 3,
+    "fragments": 14,
+    "fragment_events": 185,
+    "edges": {
+     "p": 0.548,
+     "r": 0.477,
+     "f1": 0.51,
+     "tp": 51,
+     "n_pred": 93,
+     "n_gold": 107
+    },
+    "origin_correct": true,
+    "false_merges": 3,
+    "reach_error": 0.167,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.431,
+       "r": 0.29,
+       "f1": 0.346,
+       "tp": 31,
+       "n_pred": 72,
+       "n_gold": 107
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.75
+     },
+     "llm": {
+      "edges": {
+       "p": 0.724,
+       "r": 0.664,
+       "f1": 0.693,
+       "tp": 71,
+       "n_pred": 98,
+       "n_gold": 107
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.417
+     }
+    }
+   },
+   {
+    "run": "paraphrase-12a-s12-202610010120",
+    "claim_id": "canary_orrin",
+    "n_key": 141,
+    "best": "claim_0004",
+    "best_rank": 1,
+    "best_title": "market value (412)",
+    "completeness": 0.752,
+    "reachable": 0.965,
+    "best_events": 137,
+    "purity": 0.774,
+    "purity_family": 0.774,
+    "impure_decoy": 8,
+    "impure_other_claim": 19,
+    "impure_untagged": 4,
+    "fragments": 14,
+    "fragment_events": 217,
+    "edges": {
+     "p": 0.454,
+     "r": 0.376,
+     "f1": 0.411,
+     "tp": 59,
+     "n_pred": 130,
+     "n_gold": 157
+    },
+    "origin_correct": true,
+    "false_merges": 7,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.422,
+       "r": 0.172,
+       "f1": 0.244,
+       "tp": 27,
+       "n_pred": 64,
+       "n_gold": 157
+      },
+      "origin_correct": true,
+      "false_merges": 3,
+      "reach_error": null
+     },
+     "llm": {
+      "edges": {
+       "p": 0.855,
+       "r": 0.637,
+       "f1": 0.73,
+       "tp": 100,
+       "n_pred": 117,
+       "n_gold": 157
+      },
+      "origin_correct": true,
+      "false_merges": 1,
+      "reach_error": null
+     }
+    }
+   },
+   {
+    "run": "paraphrase-12a-s12-202610010120",
+    "claim_id": "canary_kestamere",
+    "n_key": 70,
+    "best": "claim_0005",
+    "best_rank": 9,
+    "best_title": "number of supermarkets (1850)",
+    "completeness": 0.814,
+    "reachable": 0.986,
+    "best_events": 62,
+    "purity": 0.919,
+    "purity_family": 0.919,
+    "impure_decoy": 0,
+    "impure_other_claim": 3,
+    "impure_untagged": 2,
+    "fragments": 11,
+    "fragment_events": 145,
+    "edges": {
+     "p": 0.807,
+     "r": 0.687,
+     "f1": 0.742,
+     "tp": 46,
+     "n_pred": 57,
+     "n_gold": 67
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.424,
+       "r": 0.209,
+       "f1": 0.28,
+       "tp": 14,
+       "n_pred": 33,
+       "n_gold": 67
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     },
+     "llm": {
+      "edges": {
+       "p": 0.893,
+       "r": 0.746,
+       "f1": 0.813,
+       "tp": 50,
+       "n_pred": 56,
+       "n_gold": 67
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     }
+    }
+   },
+   {
+    "run": "paraphrase-12a-s12-202610010120",
+    "claim_id": "canary_quillon",
+    "n_key": 117,
+    "best": "claim_0004",
+    "best_rank": 1,
+    "best_title": "market value (412)",
+    "completeness": 0.803,
+    "reachable": 0.966,
+    "best_events": 137,
+    "purity": 0.686,
+    "purity_family": 0.686,
+    "impure_decoy": 5,
+    "impure_other_claim": 34,
+    "impure_untagged": 4,
+    "fragments": 13,
+    "fragment_events": 182,
+    "edges": {
+     "p": 0.431,
+     "r": 0.475,
+     "f1": 0.452,
+     "tp": 56,
+     "n_pred": 130,
+     "n_gold": 118
+    },
+    "origin_correct": false,
+    "false_merges": 2,
+    "reach_error": 0.583,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.395,
+       "r": 0.288,
+       "f1": 0.333,
+       "tp": 34,
+       "n_pred": 86,
+       "n_gold": 118
+      },
+      "origin_correct": true,
+      "false_merges": 4,
+      "reach_error": 0.167
+     },
+     "llm": {
+      "edges": {
+       "p": 0.598,
+       "r": 0.517,
+       "f1": 0.555,
+       "tp": 61,
+       "n_pred": 102,
+       "n_gold": 118
+      },
+      "origin_correct": true,
+      "false_merges": 1,
+      "reach_error": 0.167
+     }
+    }
+   }
+  ],
+  "spurious": {
+   "traced": 19,
+   "spurious": 16,
+   "with_key_events": 16,
+   "without_key_events": 0,
+   "spurious_3plus_agents": 10
+  }
+ }
+]
