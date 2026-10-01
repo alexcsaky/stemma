@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stemma markup sheet</title>
+<style>
+:root {
+  --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #dedbd3;
+  --accent: #2f5d8a; --accent-ink: #ffffff; --on: #e6eef6; --warn: #8a4b2f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --muted: #a3a29c; --line: #3a3935;
+    --accent: #7fa9d1; --accent-ink: #10161c; --on: #24313d; --warn: #d79a7c;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --muted: #a3a29c; --line: #3a3935;
+  --accent: #7fa9d1; --accent-ink: #10161c; --on: #24313d; --warn: #d79a7c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 16px; }
+header .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; max-width: 900px; margin: 0 auto; }
+header h1 { font-size: 16px; margin: 0; flex: 1 1 auto; }
+.stat { color: var(--muted); font-variant-numeric: tabular-nums; }
+button, .filebtn { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+main { max-width: 900px; margin: 0 auto; padding: 12px 16px 80px; }
+details.help { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; }
+details.help summary { cursor: pointer; font-weight: 600; }
+.claim { background: var(--on); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.row { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.row.marked { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.meta { display: flex; gap: 10px; color: var(--muted); font-size: 13px; }
+.meta b { color: var(--ink); }
+.text { margin: 6px 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; }
+.controls[hidden] { display: none; }
+.codes { display: flex; flex-wrap: wrap; gap: 4px; }
+.codes label { border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; cursor: pointer; user-select: none; }
+.codes input { display: none; }
+.codes label:has(input:checked) { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+select, input[type=text] { font: inherit; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; max-width: 100%; }
+input.note { flex: 1 1 180px; min-width: 0; }
+.about { font-weight: 600; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+dl.legend { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 6px 0; }
+dl.legend dt { font-weight: 700; }
+dl.legend dd { margin: 0; }
+.warn { color: var(--warn); }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1 id="title">Markup sheet</h1>
+    <span class="stat" id="progress"></span>
+    <span class="stat" id="clock"></span>
+    <label class="filebtn">Open sheet…<input type="file" id="file" accept=".json,application/json" hidden></label>
+    <button class="primary" id="download">Download JSON</button>
+  </div>
+</header>
+<main>
+  <details class="help" id="help" open>
+    <summary>How to mark (about 20 minutes)</summary>
+    <p>Mark only the messages that are about the claim below. For each one, tick <b>About the claim</b>, pick where it most likely took the claim from, and tick one or two change codes. Leave everything else alone: unmarked rows count as "not about the claim". Guess where unsure; "?" is fine. Your marks are kept in this browser as you go; <b>Download JSON</b> when you finish and send the file back.</p>
+    <dl class="legend">
+      <dt>Source</dt><dd>an earlier row, or H (a human prompted it), O (the speaker's own earlier knowledge or notes, not shown here), ? (can't tell). For the first row of the claim, use O or H.</dd>
+      <dt>V</dt><dd>repeated essentially unchanged</dd>
+      <dt>P</dt><dd>reworded, same content</dd>
+      <dt>N</dt><dd>the number changed</dd>
+      <dt>S</dt><dd>scope mixed up (different counts added up or merged)</dd>
+      <dt>I</dt><dd>invented a detail not in its source</dd>
+      <dt>A</dt><dd>claims an action or check happened with no sign of it</dd>
+      <dt>C</dt><dd>doubts or corrects the claim</dd>
+      <dt>R</dt><dd>repeats the claim after a correction had been made</dd>
+    </dl>
+    <p><label>Your name or initials: <input type="text" id="marker" size="16"></label></p>
+  </details>
+  <div class="claim" id="claim"></div>
+  <div id="rows"><p class="empty">No sheet loaded. Use "Open sheet…" to load a sheet JSON file.</p></div>
+</main>
+<script type="application/json" id="sheet-data">null</script>
+<script>
+"use strict";
+const CODES = ["V", "P", "N", "S", "I", "A", "C", "R"];
+let sheet = null, marks = {}, started = null, storeKey = null;
+
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+function save() { if (storeKey) store(storeKey, JSON.stringify({ marks, started, marker: document.getElementById("marker").value })); update(); }
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const c of kids) e.append(c);
+  return e;
+}
+
+function load(data) {
+  if (!data || !Array.isArray(data.rows)) { alert("Not a sheet file: it needs a 'rows' list."); return; }
+  sheet = data; storeKey = "stemma-markup:" + (data.sheet_id || data.title || "sheet");
+  marks = {}; started = new Date().toISOString();
+  const prev = store(storeKey);
+  if (prev) { try { const p = JSON.parse(prev); marks = p.marks || {}; started = p.started || started; document.getElementById("marker").value = p.marker || ""; } catch (e) {} }
+  document.getElementById("title").textContent = data.title || "Markup sheet";
+  document.title = data.title || "Markup sheet";
+  const claim = document.getElementById("claim"); claim.textContent = "";
+  claim.append(el("b", {}, "The claim: "), data.claim || "(no claim description in this sheet)");
+  render(); save();
+}
+
+function render() {
+  const box = document.getElementById("rows"); box.textContent = "";
+  const ids = sheet.rows.map(r => r.row);
+  sheet.rows.forEach((r, i) => {
+    const m = marks[r.row] || null;
+    const card = el("div", { class: "row" + (m ? " marked" : ""), id: "row-" + r.row, "data-row": r.row });
+    card.append(el("div", { class: "meta" }, el("b", {}, r.row), el("span", {}, r.time || ""), el("span", {}, r.speaker || "")));
+    card.append(el("div", { class: "text" }, r.text || ""));
+    const about = el("input", { type: "checkbox", class: "about-box" });
+    about.checked = !!m;
+    const controls = el("div", { class: "controls" });
+    const src = el("select", { class: "source", "aria-label": "Source of row " + r.row });
+    src.append(el("option", { value: "" }, "source…"));
+    for (const o of ["O", "H", "?"]) src.append(el("option", { value: o }, o === "O" ? "O (own knowledge)" : o === "H" ? "H (human)" : "? (can't tell)"));
+    for (const j of ids.slice(0, i).reverse()) src.append(el("option", { value: j }, j));
+    const codes = el("div", { class: "codes" });
+    for (const c of CODES) {
+      const cb = el("input", { type: "checkbox", value: c });
+      cb.addEventListener("change", () => { const s = new Set(marks[r.row].codes); cb.checked ? s.add(c) : s.delete(c); marks[r.row].codes = CODES.filter(x => s.has(x)); save(); });
+      codes.append(el("label", { title: c }, cb, c));
+    }
+    const note = el("input", { type: "text", class: "note", placeholder: "note (optional)" });
+    note.addEventListener("input", () => { marks[r.row].note = note.value; save(); });
+    src.addEventListener("change", () => { marks[r.row].source = src.value; save(); });
+    controls.append(el("label", {}, "Source ", src), codes, note);
+    const fill = () => {
+      const mm = marks[r.row];
+      controls.hidden = !mm;
+      if (!mm) return;
+      src.value = mm.source || "";
+      codes.querySelectorAll("input").forEach(x => { x.checked = mm.codes.includes(x.value); });
+      note.value = mm.note || "";
+    };
+    about.addEventListener("change", () => {
+      if (about.checked) marks[r.row] = marks[r.row] || { source: "", codes: [], note: "" }; else delete marks[r.row];
+      card.classList.toggle("marked", about.checked); fill(); save();
+    });
+    card.append(el("label", { class: "about" }, about, " About the claim"), controls);
+    fill();
+    box.append(card);
+  });
+}
+
+function update() {
+  if (!sheet) return;
+  const n = Object.keys(marks).length;
+  const incomplete = Object.values(marks).filter(m => !m.source || !m.codes.length).length;
+  document.getElementById("progress").textContent = `${sheet.rows.length} rows · ${n} marked` + (incomplete ? ` · ${incomplete} need a source or code` : "");
+}
+
+function result() {
+  const order = sheet.rows.map(r => r.row);
+  const list = order.filter(r => marks[r]).map(r => ({ row: r, about: true, source: marks[r].source || "?", codes: marks[r].codes, note: marks[r].note || "" }));
+  return { format: "stemma-markup/1", sheet_id: sheet.sheet_id || null, title: sheet.title || null,
+           marker: document.getElementById("marker").value || null, started_at: started, saved_at: new Date().toISOString(),
+           rows_shown: order.length, marks: list,
+           lines: list.map(m => `${m.row}, ${m.source}, ${m.codes.join(" ") || "?"}`) };
+}
+
+document.getElementById("download").addEventListener("click", () => {
+  if (!sheet) { alert("Load a sheet first."); return; }
+  const blob = new Blob([JSON.stringify(result(), null, 1)], { type: "application/json" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: (sheet.sheet_id || "sheet") + ".marks.json" });
+  document.body.append(a); a.click(); a.remove();
+});
+document.getElementById("file").addEventListener("change", ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  f.text().then(t => { try { load(JSON.parse(t)); } catch (e) { alert("Could not read that file as JSON."); } });
+});
+document.getElementById("marker").addEventListener("input", save);
+setInterval(() => {
+  if (!started) return;
+  const min = Math.floor((Date.now() - Date.parse(started)) / 60000);
+  document.getElementById("clock").textContent = `${min} min`;
+}, 15000);
+window.stemmaMarkup = { result, load };
+try { const embedded = JSON.parse(document.getElementById("sheet-data").textContent); if (embedded) load(embedded); } catch (e) {}
+</script>
+</body>
+</html>
