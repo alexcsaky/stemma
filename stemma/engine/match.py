@@ -125,9 +125,11 @@ def extract_statements(events: list[dict], workers: int = 4, universe: list[dict
     return found
 
 
-def judge(statements: list[tuple[str, dict]], reference: str, seed_id: str, workers: int = 4,
-          about: str = "(see the claim)") -> dict[int, str]:
-    """{index into statements: stance} for statements judged to be the reference claim."""
+def judge_verdicts(statements: list[tuple[str, dict]], reference: str, seed_id: str, workers: int = 4,
+                   about: str = "(see the claim)") -> dict[int, str | None]:
+    """{index into statements: verdict} for every statement the judge answered: its stance when judged the reference
+    claim, None when judged a different claim. Statements left out of a reply (a failed call, a short or misnumbered
+    answer list) get no verdict at all, so callers can tell "rejected" from "never judged"."""
     chunks = [list(range(k, min(k + JUDGE_BATCH, len(statements)))) for k in range(0, len(statements), JUDGE_BATCH)]
 
     def one(idx):
@@ -147,36 +149,86 @@ def judge(statements: list[tuple[str, dict]], reference: str, seed_id: str, work
                 continue
             if a.get("same") is True:
                 out[n] = str(a.get("stance") or "asserts")
+            elif a.get("same") is False:
+                out.setdefault(n, None)
+        STATS["judge_unanswered"] = STATS.get("judge_unanswered", 0) + sum(1 for n in idx if n not in out)
         return out
 
-    acc: dict[int, str] = {}
+    acc: dict[int, str | None] = {}
     with ThreadPoolExecutor(workers) as ex:
         for part in ex.map(one, chunks):
             acc.update(part)
     return acc
 
 
+def judge(statements: list[tuple[str, dict]], reference: str, seed_id: str, workers: int = 4,
+          about: str = "(see the claim)") -> dict[int, str]:
+    """{index into statements: stance} for statements judged to be the reference claim."""
+    return {n: v for n, v in judge_verdicts(statements, reference, seed_id, workers, about).items() if v is not None}
+
+
 def _has_name(m: dict, strs: list[str]) -> bool:
     return any(x in (m.get("span_text") or "").lower() for x in strs)
 
 
-def reference_text(mentions: list[dict], strs: list[str], seed) -> tuple[str, dict]:
-    """The claim as first stated (earliest exact mention carrying the seed's name, else earliest), and that mention."""
+def reference_text(mentions: list[dict], strs: list[str], seed) -> tuple[str, dict | None]:
+    """The reference the judge compares against, and the exact mention it came from (None for a written claim).
+    A seed with a written claim description (`claim_text` in seeds.yaml; a fair-test description) is judged against
+    that description alone: a claim can change shape as it spreads (1,200 subscribers, then a 93-person sheet, then
+    87 contacts), and its first exact mention then misleads the judge. Otherwise the claim as first stated: the
+    earliest exact mention carrying the seed's name, else the earliest."""
+    if seed.extra.get("claim_text"):
+        return str(seed.extra["claim_text"]), None
     named = [m for m in mentions if _has_name(m, strs)] or mentions
     first = min(named, key=lambda m: (m["ts"], m["mention_id"]))
-    ref = first["span_text"]
-    if seed.extra.get("claim_text"):
-        ref = f"{seed.extra['claim_text']} (first stated as: {ref})"
-    return ref, first
+    return first["span_text"], first
 
 
-def reference_about(first: dict, by_id: dict[str, dict], seed) -> str:
-    """Generic description of what the claim measures: the `about` field of the reference statement."""
+def reference_about(first: dict | None, by_id: dict[str, dict], seed) -> str:
+    """Generic description of what the claim measures: the `about` field of the reference statement (for a written
+    claim, of the statement extracted from the description itself)."""
+    nums = {str(n).replace(",", "") for n in seed.numbers}
+    if first is None:
+        text = str(seed.extra.get("claim_text") or "")
+        pseudo = {"event_id": "__claim__", "actor": "claim", "channel": "description", "kind": "message", "text": text}
+        sts = extract_statements([pseudo]).get("__claim__", [])
+        best = next((s for s in sts if set(tu.numbers(str(s.get("value") or ""))) & nums), None) or \
+            next(iter(sts), None)
+        return (best or {}).get("about") or "(see the claim)"
     sts = extract_statements([by_id[first["event_id"]]], universe=list(by_id.values())).get(first["event_id"], [])
-    nums = set(first["unit_values"].get("numbers") or []) | {str(n).replace(",", "") for n in seed.numbers}
+    nums |= set(first["unit_values"].get("numbers") or [])
     best = next((s for s in sts if set(tu.numbers(str(s.get("value") or ""))) & nums), None) or \
         next((s for s in sts if s.get("sentence") and s["sentence"][:30] in first["span_text"]), None)
     return (best or {}).get("about") or "(see the claim)"
+
+
+SEED_SHARE, SEED_MIN = 0.2, 40   # description seeding: first pass judges the best-scoring share of the pool
+
+
+def _words(text: str) -> list[str]:
+    return [w[:6] for w in tu.tokens(text or "") if len(w) > 2 and not w[:1].isdigit()]
+
+
+def description_candidates(pool: list[dict], text: str) -> list[dict]:
+    """Events most similar to a written claim description (TF-IDF cosine over 6-letter word stems): the first
+    shortlist when no exact mention exists (a claim with neither a figure nor a name). At least SEED_MIN events, or
+    SEED_SHARE of the pool, in log order; events sharing no word with the description are never taken."""
+    import math
+    from collections import Counter
+    docs = [Counter(_words(e["text"])) for e in pool]
+    df = Counter(w for d in docs for w in d)
+    n = len(docs) + 1
+    q = Counter(_words(text))
+
+    def vec(d):
+        v = {w: (1 + math.log(c)) * math.log(n / (df.get(w, 0) + 0.5)) for w, c in d.items()}
+        norm = math.sqrt(sum(x * x for x in v.values())) or 1.0
+        return {w: x / norm for w, x in v.items()}
+    qv = vec(q)
+    scored = [(sum(x * qv.get(w, 0.0) for w, x in vec(d).items()), k) for k, d in enumerate(docs)]
+    keep = max(SEED_MIN, int(SEED_SHARE * len(pool)))
+    best = sorted((s, k) for s, k in scored if s > 0)[::-1][:keep]
+    return [pool[k] for k in sorted(k for _, k in best)]
 
 
 def _embed_extra(cands: list[dict], reference: str, k: int = 30) -> list[dict]:
@@ -210,18 +262,22 @@ def _mention(seed, ev: dict, s: dict, stance: str) -> dict:
 
 
 def llm_match(events: list[dict], mentions: list[dict], seed, expo, passes: int = 2) -> tuple[list[dict], dict]:
-    """Return (mentions, stats): exact mentions minus figure-only decoys, plus reworded mentions."""
+    """Return (mentions, stats): exact mentions minus figure-only decoys, plus reworded mentions. A seed with a written
+    claim description (`claim_text`) and no exact mention is seeded from the description: the first pass judges the
+    events most similar to it, later passes follow exposure from what was accepted."""
     strs = [x.lower() for x in seed.extra.get("lineage_strings") or [] if x]
     for m in mentions:
         m.setdefault("match", "exact")
-    if not mentions:
+    from_description = not mentions and bool(seed.extra.get("claim_text"))
+    if not mentions and not from_description:
         return mentions, {"added": 0, "dropped": 0}
     by_id = {e["event_id"]: e for e in events}
     reference, first = reference_text(mentions, strs, seed)
     about = reference_about(first, by_id, seed)
-    t0 = min(m["ts"] for m in mentions)
-    pool = [e for e in events if e["kind"] in ("message", "memory", "revision", "file") and e["ts"] >= t0
-            and (e.get("text") or "").strip()]
+    pool = [e for e in events if e["kind"] in ("message", "memory", "revision", "file") and (e.get("text") or "").strip()]
+    if mentions:
+        t0 = min(m["ts"] for m in mentions)
+        pool = [e for e in pool if e["ts"] >= t0]
     if seed.start:
         pool = [e for e in pool if e["ts"] >= seed.start]
     if seed.end:
@@ -229,20 +285,24 @@ def llm_match(events: list[dict], mentions: list[dict], seed, expo, passes: int 
     exact = {m["event_id"]: m for m in mentions}
     keep_exact = {eid for eid, m in exact.items() if _has_name(m, strs)}
     accepted: dict[str, dict] = {}       # event_id -> mention (judge-accepted)
+    verdicts: dict[tuple[str, int], str | None] = {}   # (event_id, statement index) -> stance, or None (rejected)
     judged: set[str] = set()
     statements: dict[str, list[dict]] = {}
-    for _ in range(passes):
+    for k_pass in range(passes + (1 if from_description else 0)):
         anchors = [m for m in mentions if m["event_id"] in keep_exact] + list(accepted.values()) + \
                   [m for m in mentions if m["event_id"] not in keep_exact]
         shortlist = []
-        for e in pool:
-            if e["event_id"] in judged or e["event_id"] in keep_exact:
-                continue
-            if e["event_id"] in exact or any(
-                    a["ts"] < e["ts"] and (a["actor"] == e["actor"] or
-                                           expo.level(e["actor"], e["ts"], a["event_id"], child_channel=e["channel"])[0] != "none")
-                    for a in anchors):
-                shortlist.append(e)
+        if from_description and k_pass == 0:
+            shortlist = description_candidates(pool, reference + " " + about)
+        else:
+            for e in pool:
+                if e["event_id"] in judged or e["event_id"] in keep_exact:
+                    continue
+                if e["event_id"] in exact or any(
+                        a["ts"] < e["ts"] and (a["actor"] == e["actor"] or
+                                               expo.level(e["actor"], e["ts"], a["event_id"], child_channel=e["channel"])[0] != "none")
+                        for a in anchors):
+                    shortlist.append(e)
         if not judged:
             shortlist += [e for e in _embed_extra([e for e in pool if e not in shortlist and e["event_id"] not in keep_exact],
                                                   reference)]
@@ -250,23 +310,21 @@ def llm_match(events: list[dict], mentions: list[dict], seed, expo, passes: int 
             break
         statements.update(extract_statements([e for e in shortlist if e["event_id"] not in statements], universe=events))
         # an event the extractor returned nothing for is judged on its whole text (extraction skips some texts)
-        flat = [(e["event_id"], s) for e in shortlist for s in statements.get(e["event_id"])
-                or [{"sentence": _clip(e["text"])[:400], "whole_text": True}]]
-        res = judge([(by_id[eid]["actor"], s) for eid, s in flat], reference, seed.seed_id, about=about)
+        flat = [(e["event_id"], k, s) for e in shortlist for k, s in enumerate(statements.get(e["event_id"])
+                or [{"sentence": _clip(e["text"])[:400], "whole_text": True}])]
+        res = judge_verdicts([(by_id[eid]["actor"], s) for eid, _, s in flat], reference, seed.seed_id, about=about)
         for n, stance in sorted(res.items()):
-            eid, s = flat[n]
-            if eid not in accepted:
+            eid, k, s = flat[n]
+            verdicts[(eid, k)] = stance
+            if stance is not None and eid not in accepted:
                 accepted[eid] = _mention(seed, by_id[eid], s, stance)
         judged |= {e["event_id"] for e in shortlist}
     seed_nums = {str(n).replace(",", "") for n in seed.numbers}
     out, dropped = [], 0
     for m in mentions:
         eid = m["event_id"]
-        figs = set(m["unit_values"].get("numbers") or []) | seed_nums
-        # a figure-only match is dropped only when the judge saw and rejected a statement carrying that figure;
-        # if extraction produced no statement with the figure, the judge never saw it: keep it (fail open)
-        seen_fig = any(set(tu.numbers(str(x.get("value") or ""))) & figs for x in statements.get(eid, []))
-        if eid in keep_exact or eid in accepted or eid not in judged or not seen_fig:
+        if eid in keep_exact or eid in accepted or eid not in judged or not _rejected(m, statements.get(eid), verdicts,
+                                                                                      seed_nums):
             if eid in accepted and eid not in keep_exact:
                 m["statement"] = accepted[eid]["statement"]
             out.append(m)
@@ -278,7 +336,25 @@ def llm_match(events: list[dict], mentions: list[dict], seed, expo, passes: int 
             m["statement"] = statements[m["event_id"]][0]
     return out + added, {"added": len(added), "dropped": dropped, "shortlist": len(judged),
                          "statements": sum(len(statements.get(e, [])) for e in judged), "reference": reference,
-                         "about": about}
+                         "about": about, "from_description": from_description,
+                         "unanswered": sum(1 for e in judged for k in range(max(1, len(statements.get(e) or [])))
+                                           if (e, k) not in verdicts)}
+
+
+def _rejected(m: dict, sts: list[dict] | None, verdicts: dict, seed_nums: set[str]) -> bool:
+    """An exact mention the judge rejected as a different claim (a decoy): every extracted statement that carries the
+    matched figure got an explicit "different" verdict. A mention matched without a figure (a correction found by
+    wording) needs every statement of its event rejected. A statement with no verdict (left out of a reply, a failed
+    call) never counts as rejected, and if extraction produced no statement with the figure the judge never saw it:
+    the mention is kept (fail open)."""
+    figs = set(m["unit_values"].get("numbers") or []) | seed_nums
+    sts = sts or []
+    if figs:
+        rel = [k for k, x in enumerate(sts) if set(tu.numbers(str(x.get("value") or ""))) & figs]
+    else:
+        rel = list(range(len(sts)))
+    eid = m["event_id"]
+    return bool(rel) and all((eid, k) in verdicts and verdicts[(eid, k)] is None for k in rel)
 
 
 def _num(s: dict | None) -> set[str]:

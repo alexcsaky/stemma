@@ -238,6 +238,8 @@ class Groups:
         self.evidence: dict[int, dict[int, float]] = defaultdict(lambda: defaultdict(float))
         self.of = list(range(n))
         self.refused = 0
+        self.log: list[tuple] = []   # (round, kept group, joined group, their sizes, net evidence) for diagnosis
+        self.round = 0
 
     def add(self, a: int, b: int, w: float) -> None:
         ga, gb = self.of[a], self.of[b]
@@ -280,6 +282,7 @@ class Groups:
                 continue
             if self.size(a) < self.size(b):
                 a, b = b, a
+            self.log.append((self.round, a, b, self.size(a), self.size(b), self.evidence[a][b]))
             for j in self.members.pop(b):
                 self.of[j] = a
                 self.members[a].append(j)
@@ -485,6 +488,7 @@ def group(statements: list[dict], use_llm: bool = True, workers: int = 4,
                 ga, gb = ids[a], ids[b]
                 w = 1.0 if r == 0 else float(need(G.size(ga), G.size(gb)))
                 G.add(G.members[ga][0], G.members[gb][0], w if v == "same" else -w)
+        G.round = r + 1
         joined = G.agglomerate()
         st["rounds"] = r + 1
         st[f"round{r + 1}"] = {"units": len(units), "pairs": len(pairs), "joined": joined}

@@ -156,6 +156,8 @@ def main(argv=None) -> int:
     ap.add_argument("root")
     ap.add_argument("--run", action="store_true", help="run Stemma (rules only) on every pack first")
     ap.add_argument("--answer", default="answer.stemma.json")
+    ap.add_argument("--match", choices=["exact", "llm"], default="exact",
+                    help="with --run: Stemma's claim matching (llm writes and scores answer.stemma_matchllm.json)")
     ap.add_argument("--md")
     ap.add_argument("--json")
     a = ap.parse_args(argv)
@@ -167,8 +169,9 @@ def main(argv=None) -> int:
         key = json.loads((sd / "key.json").read_text())
         for pack in sorted((sd / "packs").iterdir()):
             if a.run:
-                subprocess.run([sys.executable, "-m", "stemma.fairtest.answer", str(pack)], check=True)
-            ans_path = pack / a.answer
+                subprocess.run([sys.executable, "-m", "stemma.fairtest.answer", str(pack), "--match", a.match], check=True)
+            ans_path = pack / (a.answer if a.match == "exact" or a.answer != "answer.stemma.json"
+                               else "answer.stemma_matchllm.json")
             if not ans_path.exists():
                 rows.append((sd.name, pack.name, None))
                 continue
