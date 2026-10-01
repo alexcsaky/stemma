@@ -16,7 +16,15 @@ TIME = re.compile(r"(?<![\w:.])(\d{1,2}):(\d{2})(?![\w:])")
 NUMBER = re.compile(r"(?<![\w.,\-])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?![\w])(\s?%| per ?cent)?")
 QUOTE = re.compile(r"[\"“]([^\"“”]{3,300})[\"”]")
 MONTHS = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec"
-DAY_MONTH = re.compile(rf"(?<!\d)(\d{{1,2}})\s+({MONTHS})[a-z]*", re.I)
+MONTH_WORD = (r"(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|"
+              r"Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b")
+DAY_MONTH = re.compile(r"(?<!\d)(\d{1,2})\s+" + MONTH_WORD, re.I)
+ANCHOR_LIST = re.compile(r"\[((?:m|e|ev|c):[^\]\s,;]+(?:\s*[,;]\s*(?:m|e|ev|c):[^\]\s,;]+)+)\]")
+
+
+def split_anchor_lists(text: str) -> str:
+    """[m:a, m:b] -> [m:a] [m:b]: models often list several anchors in one bracket."""
+    return ANCHOR_LIST.sub(lambda m: " ".join(f"[{a.strip()}]" for a in re.split(r"[,;]", m.group(1))), text)
 WORD_NUM = re.compile(r"(?<![\w-])(\d+)(?:st|nd|rd|th)\b")
 
 
@@ -62,17 +70,16 @@ def _fold(s: str) -> str:
 def check_takeaway(text: str, ws, swarm: str, lo=None, prof: dict | None = None) -> dict:
     """Returns {"ok", "problems", "anchors", "numbers", "quotes"}; `lo` is the claim's Loaded ledger (None for a
     swarm view)."""
+    text = split_anchor_lists(text)
     problems: list[str] = []
     anchors = ANCHOR.findall(text)
     unresolved = [a for a in anchors if not Q.resolve(lo, a, ws, swarm)]
     for a in unresolved:
         problems.append(f"anchor [{a}] does not resolve")
     if not anchors:
-        problems.append("no anchors: every sentence must cite one")
-    else:
-        for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", text.strip()):
-            if s.strip() and not ANCHOR.search(s) and re.search(r"\d", ANCHOR.sub("", s)):
-                problems.append(f"sentence with a figure but no anchor: {s.strip()[:80]!r}")
+        problems.append("no anchors: a takeaway must cite at least one mark")
+    for b in re.findall(r"\[([^\]]{1,120})\]", ANCHOR.sub(" ", text)):
+        problems.append(f"[{b[:40]}] is not an anchor (write [m:...], [e:...], [ev:...] or [c:...], one per bracket)")
 
     facts: set[str] = set()
     pcts: set[str] = set()

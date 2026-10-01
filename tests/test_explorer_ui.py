@@ -80,7 +80,11 @@ def _open(browser, url, width=1200, dark=False):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(url)
-    page.wait_for_function("window.__stemmaRender && window.__stemmaRender.ready && window.__stemmaRender.unresolved", timeout=30000)
+    try:
+        page.wait_for_function("window.__stemmaRender && window.__stemmaRender.ready && window.__stemmaRender.unresolved", timeout=30000)
+    except Exception as exc:  # say which components never reported, rather than only "timeout"
+        state = page.evaluate("[window.__stemmaRender, [...document.querySelectorAll('.card')].map(c => c.dataset.component + ':' + c.innerText.slice(0, 80))]")
+        raise AssertionError(f"{url} did not finish rendering: {state} {errors}") from exc
     page.wait_for_timeout(300)
     return page, errors
 

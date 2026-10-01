@@ -31,7 +31,7 @@ from stemma import llm
 from stemma.explorer import queries as Q
 from stemma.explorer import store
 from stemma.explorer.profile import profile
-from stemma.explorer.provenance import check_takeaway
+from stemma.explorer.provenance import check_takeaway, split_anchor_lists
 from stemma.explorer.specs import CATALOGUE, check_schema, describe_catalogue, view_id
 from stemma.explorer.workspace import Workspace
 
@@ -91,12 +91,14 @@ def _call_image(ws: Workspace, prompt: str, png: Path, model: str, purpose: str)
         t0 = time.time()
         with llm._SEM:
             proc = subprocess.run(cmd, input=json.dumps(msg) + "\n", capture_output=True, text=True, timeout=300, env=env)
-        res = None
+        res, init_model = None, None
         for line in proc.stdout.splitlines():
             try:
                 d = json.loads(line)
             except json.JSONDecodeError:
                 continue
+            if d.get("type") == "system" and d.get("model"):
+                init_model = d["model"]  # the model answering; modelUsage also lists a small internal Haiku call
             if d.get("type") == "result":
                 res = d
         if not res:
@@ -104,7 +106,7 @@ def _call_image(ws: Workspace, prompt: str, png: Path, model: str, purpose: str)
             time.sleep(5 * (attempt + 1))
             continue
         u = res.get("usage") or {}
-        models = list((res.get("modelUsage") or {}).keys())
+        models = [init_model] if init_model else []
         llm.log_cost({"purpose": f"explorer:{purpose}", "model": model, "resolved_model": models[0] if models else None,
                       "input_tokens": u.get("input_tokens", 0), "cache_read_input_tokens": u.get("cache_read_input_tokens", 0),
                       "cache_creation_input_tokens": u.get("cache_creation_input_tokens", 0),
@@ -276,6 +278,7 @@ def check_provenance(ws: Workspace, spec: dict, prof: dict | None) -> tuple[list
     spec["_provenance"] = []
     for i, it in enumerate(spec["layout"]):
         if it.get("component") == "takeaway":
+            it["text"] = split_anchor_lists(it.get("text") or "")
             r = check_takeaway(it.get("text") or "", ws, fo["swarm"], lo, prof)
             spec["_provenance"].append({"layout": i, "ok": r["ok"], "anchors": r["anchors"], "numbers": r["numbers"],
                                         "quotes": r["quotes"]})

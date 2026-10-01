@@ -121,6 +121,9 @@ def test_provenance_catches_bad_numbers_quotes_anchors_and_times(ws):
     bad = check_takeaway("o3 said “a list of doom” with 9417 names at 03:33 [m:nope].", ws, "aivillage", lo, prof)
     probs = " ".join(bad["problems"])
     assert "does not resolve" in probs and "quote" in probs and "9417" in probs and "03:33" in probs
+    assert not check_takeaway(f"It spread [claim_0046] [{first_corr['anchor']}].", ws, "aivillage", lo, prof)["ok"]
+    listed = check_takeaway(f"Two marks [{first_corr['anchor']}, {first_corr['anchor']}] and 5 separate roots.", ws, "aivillage", lo, prof)
+    assert not any("date" in p or "not an anchor" in p for p in listed["problems"]), listed["problems"]
 
 
 def test_store_saves_lists_and_marks_stale(ws):
