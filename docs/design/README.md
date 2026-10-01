@@ -14,3 +14,5 @@ Also: [O3_GROUND_TRUTH_CHECK.md](O3_GROUND_TRUTH_CHECK.md) (three re-derived o3 
 Correction: an earlier claim that the o3 trace missed the fake hash's first posting was wrong (see the Q3 note).
 
 Refresh: [REAL_DATA_REFRESH.md](REAL_DATA_REFRESH.md) (real-data traces re-run with the current engine and rules-only labels; old against new numbers; marker expansion on the o3 core trace adds 1,086 events, mostly noise).
+
+Validation: [VALIDATION_PROTOCOL.md](VALIDATION_PROTOCOL.md) (development against held-out data, freeze rules, what may be tuned, how results are reported) and [HELDOUT_V1_RESULTS_2026-10-01.md](HELDOUT_V1_RESULTS_2026-10-01.md) (frozen baseline of `main` at `c0403b0` on held-out set v1: lenient edge F1 0.61 with a read log, 0.18 without; recall is the gap). Scorer: `scripts/heldout_score.py`. Human markup kit: `tools/markup/`.
