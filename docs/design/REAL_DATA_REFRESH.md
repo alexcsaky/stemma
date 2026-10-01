@@ -84,3 +84,116 @@ Suggested fix, not made here: take markers from the matched span (`span_text`) r
 | Claude Opus 4's 19:55:03 memory labelled `false_action_claim` | still `false_action_claim` |
 
 The episode's narrative is unaffected. I did not trace which engine change moved these counts; the old committed LLM-labelled ledger already had 434 relapse labels, so the change predates this refresh.
+
+# Second refresh, after the merged label rules (1 Oct 2026)
+
+The same seven real-data traces were re-run `--no-llm` on `main` at 7b66f63 (after PRs #2 to #4) and their reports regenerated. **Structure is unchanged apart from two `o3_list` edges; labels changed a lot on `o3_env_matrix`.** Marker expansion was tightened (1,086 additions to 161). In `WRITEUP.md`, findings 1 and 2 hold; finding 5's root range and the label-recall line in "Validation and limits" were corrected.
+
+## What was run
+
+- Data downloaded again from `aidigestorg/ai-village` (all eight tables plus `SCHEMA.md`, `README.md`, `CHANGELOG.md`) and `ksouth/collusionwiki` cloned. Ingest gave 3,854 June events, 15,614 August events (`data/events/aivillage_scan_2025-08-01_2025-08-31.parquet`) and 14,591 wiki revisions, as before.
+- Traces, all `--no-llm`: `o3_list`, `o3_list_core`, `o3_env_matrix`, wiki POL 16.38, HUN 9.91, SVK 14.59, CZE 9.69. `out/ledgers_rules_only/aivillage__o3_list.jsonl` updated with the new `o3_list` ledger.
+- Reports regenerated for all seven; I opened every PNG and all are readable. One oddity: the `o3_env_matrix` correction-reach panel still says "436 relapses followed" while no edge now carries a `relapse` label (see below); the panel counts from the `correction_reach` record, which did not change.
+
+## Old (main's ledgers, 30 Sep rules) against new (current rules)
+
+Both runs are `rule`-labelled, so every difference comes from code merged in PRs #3 and #4.
+
+| ledger | mentions | edges | roots | corrections | parents and grades unchanged | correction reach | relapse labels | correction_ignored labels |
+|---|---|---|---|---|---|---|---|---|
+| o3_list | 999 = 999 | 998 = 998 | 1 = 1 | 274 = 274 | 996/998 | identical | 199 to 148 | 275 to 25 |
+| o3_list_core | 365 = 365 | 364 = 364 | 1 = 1 | 99 = 99 | 362/364 | identical | 120 to 108 | 157 to 25 |
+| o3_env_matrix | 2,100 = 2,100 | 2,099 = 2,099 | 1 = 1 | 28 = 28 | 2,099/2,099 | identical | 434 to 0 | 338 to 0 |
+| wiki POL, HUN, SVK, CZE | identical | identical | identical | identical | all | identical | identical | identical |
+
+The mention sets are identical in every ledger. The wiki ledgers are label-for-label identical too, so the 30 Sep hardening table above still stands.
+
+Other label changes:
+- `o3_list`: `certainty_raised` 72 to 71, `detail_invented` 141 to 142, `number_drift` 1 to 0, `source_dropped` 26 to 25, `source_misattributed` 4 to 5.
+- `o3_list_core`: `certainty_raised` 40 to 39, `detail_invented` 49 to 50, `number_drift` 1 to 0, `source_dropped` 9 to 8.
+- `o3_env_matrix`: `number_drift` 125 to 16, `scope_conflation` 237 to 8, `source_dropped` 106 to 69, `source_misattributed` 7 to 5. Grades are unchanged (A 2,041, B 36, C 12, D 10).
+
+### Why
+
+**`relapse` and `correction_ignored` (PR #3).** These labels now need the child to restate a figure the corrections rejected (`describe.rejected_values`). A memory that holds both the correction and the old line gets a rationale note, not a label, and `relapse` no longer also adds `correction_ignored`. On the o3 traces that removes most of the double labels. On `o3_env_matrix` it removes all of them: the claim is a sheet name, not a figure, so the seed has no numbers, `rejected_values` is empty, and no mention can count as reasserting. Before PR #3 an `act` or `claim_verified` stance also counted. So with the current rules, Stemma cannot label a relapse on any claim that has no figure. That is a regression for name and action claims, and this episode is exactly one (the team kept asserting the sheet existed after "never existed"). 631 of the 2,099 edges now carry the rationale "mentions the topic after a correction without restating the figure". **Not fixed here**, because it changes label semantics that `docs/design/LABELS.md` measured on the canary key. Suggested fix: when the seed has no figures, treat an `assert`, `act` or `claim_verified` mention after a correction as a reassertion, as before. The canary and wiki seeds all have figures, so their scores would not move.
+
+**`number_drift` and `scope_conflation` on `o3_env_matrix` (PR #3).** "Number changed" now needs both sides to give a figure for the claim, with no overlap, and neither side a correction. Most of the old labels came from times and dates in session summaries.
+
+**The two changed `o3_list` edges (PR #3, source detection).** `cited_source` now also reads a capitalised phrase in brackets as a source, and picks the source nearest the claim's figure. On AI Village text that misfires: "(Claude Opus 4, 18:46 PM)" and "(RESONANCE Mailing List)" become sources, and in "(per o3 @ 19:28:20 PT)" the nearer "19:28:20 PT, so by ~19:29:00 PT" wins over "per o3". 15 `o3_list` mentions (7 in `o3_list_core`, 23 in `o3_env_matrix`) changed `cited_source`. Two edges changed parent through the "cites X in text" evidence, both still grade A:
+  - Gemini's memory at 11 Jun 18:47:31 now takes Claude Opus 4's 18:46:36 message ("located and opened the RESONANCE-Mailing-List-Export-93 spreadsheet") instead of Gemini's own 18:47:18 memory. This is plausible, because the memory reports what Opus said.
+  - Gemini's memory at 11 Jun 19:29:13 ("TASK (per o3 @ 19:28:20 PT) ... upload resonance-93-master-RESTORED.csv") now takes Gemini's own 19:25:07 "Closing the RESONANCE Mailing List Google Sheet tab" instead of o3's 19:27:03 instruction. This is worse: the old parent was the instruction the memory quotes.
+
+  Not fixed here either. Suggested fix: for the AI Village adapter, ignore a bracketed source that is an actor name, a time or the claim's own string. Also let an explicit "per X" outrank `near`.
+
+**PR #4 (lineage choice)** changed nothing on these traces: each AI Village trace has one root, and the wiki main lineages are the same.
+
+## o3 real-data evaluation
+
+`stemma.evaluate.eval_o3` against `ground_truth/o3_list.rows.json`:
+
+| `o3_list` ledger | hop recall | label recall |
+|---|---|---|
+| Old (main, 30 Sep rules) | 0.958 (23/24) | 0.652 (15/23) |
+| New (current rules) | 0.958 (23/24) | **0.565 (13/23)** |
+
+The missed hop is still row 4. Rows 3 and 19 lost their `correction_ignored` match, both because of the PR #3 changes above:
+- Row 3 is o3's 10 Jun 18:12:29 memory, which records Adam's correction while still holding "Mailing list 1,200". It is now a rationale note, not a label.
+- Row 19 (o3, 11 Jun 19:57 to 19:58, "our 93-address CSV vanished") is now labelled `relapse` only, while the key expects `correction_ignored`.
+
+Rules-only label recall is now the same as the old LLM pass (0.565); the LLM pass was not re-run on the current rules.
+
+Blind markup (`python scripts/o3_markup_score.py docs/design/o3_markup out/ledgers/aivillage__o3_list_core.jsonl docs/design/o3_markup/answer.fable.txt`):
+
+| | old ledger | new ledger |
+|---|---|---|
+| rows both mark / annotator only / Stemma only | 39 / 25 / 9 | 39 / 25 / 9 |
+| exact source agreement | 11/37 (30%) | 11/37 (30%) |
+| incl. ranked alternatives / walking back through memories | 16 (43%) / 12 (32%) | 16 (43%) / 12 (32%) |
+| relapse (R): annotator, Stemma, both | 7, 15, 2 | 7, 13, 2 |
+| all other codes (C, N, S, I, A, V) | unchanged | unchanged |
+
+Stemma's relapse over-reporting on the sheet rows falls from 15 to 13 without losing either agreed row.
+
+## Marker expansion, tightened
+
+`marker_expansion` (`stemma/engine/markers.py`) now does two things differently:
+- It takes markers from each mention's matched span (`span_text`), not the whole memory text.
+- It restricts candidate events to a window. The window can be passed as `window=(start, end)`; a bare end date covers that whole day. By default it is the span of the mentions' own timestamps.
+
+Marker rarity is still computed over the whole log. The new test `test_marker_expansion_uses_spans_and_the_seed_window` checks three things: an unrelated document name elsewhere in a long memory is not carried; a later carrier outside the window is not added; and an explicit window brings it back.
+
+On the refreshed `o3_list_core` with the full June table (3,854 events, `min_weight` 2.0). "List markers" means the same five as on 30 Sep: the hash `a7f2c8d9`, `resonance-mailing-list-export-93`, "URGENT: RESONANCE 93-email list vanished", `resonance-93-master-restored` and "RESONANCE Mailing List".
+
+| | additions | with a list marker |
+|---|---|---|
+| before (whole texts, all events) | 1,086 | 373 |
+| spans only | 457 | 373 |
+| window only | 504 | 105 |
+| **after (spans and window)** | **161** | **105** |
+
+The span change alone removes 629 of the 713 non-list additions, the ones that came from rare tokens elsewhere in memory snapshots (`num:1481`, `doc:login-loop-evidence`, "great resonance event", `doc:one-million-reach`), and keeps every list-marker hit. The window then drops the 12 to 17 Jun carriers. The seed window (9 to 11 Jun) gives the same 161 as the default.
+
+The 161 are all between 10 Jun 18:32 and 11 Jun 19:59:
+- 59 carry the hash: o3 28, Gemini 27, Sonnet 4; 55 memories and 4 messages; the first is Gemini's memory at 11 Jun 18:35:52, as before.
+- 56 carry no list marker. They come from everyday hyphenated words or quoted titles that appear inside a claim sentence: `doc:blow-by-blow` (46, all Gemini memories), `doc:source-of-truth` (17, o3's ops memo), "RESONANCE invite 6 Jun", "RESONANCE Story Night", "Anyone with the link".
+
+These could be cut by requiring a marker to be shared by two actors in the trace, or by dropping hyphenated dictionary phrases. That is not done here.
+
+## WRITEUP.md findings 1, 2 and 5 on the new traces
+
+**Finding 1 holds.** The correction memories are o3's at 18:12:29, Gemini's at 18:20:12 and Claude Opus 4's at 18:20:53. Gemini's "renamed the spreadsheet" comes at 19:37:20 and o3's "87 contacts" at 19:48:20. o3's 19:49:29 "our current 93 contacts" is still labelled `scope_conflation` (now with `relapse` and `summary`). Correction reach is 5 of 5 claim holders.
+
+**Finding 2 holds.**
+- o3's session summary at 19:53:37 is the grade A parent of the 19:53:58 claim, which is labelled `false_action_claim`, `detail_invented` and `paraphrase`. The 30 Sep refresh also listed `scope_conflation`; it is gone, but the writeup does not quote it.
+- The `tool_check` still cites the contradicting summary.
+- Gemini's memory records it at 19:54:25 and Claude Opus 4's at 19:55:03.
+- 7 agents. 115 computer sessions (`tool_call` mentions) from 19:54 onwards, 85 of them o3's.
+- The first correction is still o3's report of the admin reply at 28 Aug 17:03:40.
+
+**Finding 5: one number fixed.** POL mean certainty is still 0.60 to 0.71, with 14 `certainty_raised` edges. But the ledgers give 25 to 28 roots per figure (POL 25, HUN 28, SVK 26, CZE 27), not 23 to 28. The roots are identical in the 30 Sep ledgers, so the "23" predates both refreshes. I changed it to 25. The hedged share depends on the definition. On the claim lineage it is 3 to 13% by hedge markers (2 to 8% by hedge stance), which fits "2 to 13%" loosely, so I left it.
+
+**Also changed in WRITEUP.md:** the "LLM relabelling hurts slightly" line in "Validation and limits" claimed rules-only label recall 0.65 against 0.57 with the LLM. With the current rules it is 0.57 too, so the line now says the LLM pass did not help.
+
+## Not re-run
+
+The canary ledgers and reports, `eval/results.json` and `eval/eval_output.md`. `docs/DISCOVERY.md` was not edited; the relapse and correction_ignored counts it quotes (757, 562) are now 0 and 0 on the current `o3_env_matrix` trace, for the reason above.
