@@ -14,6 +14,7 @@ from stemma.engine.exposure import Exposure
 from stemma.engine.labels import llm_label, rule_labels
 from stemma.engine.mentions import Seed, canary_seeds, find_mentions, load_seeds
 from stemma.engine.parents import infer_parents
+from stemma.engine.describe import rejected_values
 from stemma.schema import ROOT, events_path, read_events, read_jsonl, write_jsonl
 
 LEDGERS = ROOT / "out" / "ledgers"
@@ -193,8 +194,11 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
                 break
             veto |= more
     mby = {m["mention_id"]: m for m in mentions}
-    corrections = [m for m in mentions if m["stance"] == "correct"]
+    fixes = {str(v).replace(",", "") for v in seed.extra.get("learned_values") or ()}
+    corrections = [m for m in mentions if m["stance"] == "correct" or set(m["unit_values"].get("numbers", [])) & fixes]
     claim_corrected = bool(corrections)
+    actors_all = {e["actor"] for e in events if e.get("actor")}
+    rejected = rejected_values(seed, [c["span_text"] for c in corrections])
     for e in edges:
         m, p = mby[e["child_mention"]], mby[e["parent_mention"]]
         seen = {c["mention_id"] for c in corrections if c["ts"] < m["ts"] and c["mention_id"] != m["mention_id"]
@@ -203,7 +207,9 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
         own_corr = bool(own_ts)
         newer = {cid for cid in seen if own_ts and mby[cid]["actor"] != m["actor"] and mby[cid]["ts"] > max(own_ts)}
         e["labels"], e["label_rationale"] = rule_labels(p, m, {"corrections_seen": seen, "actor_corrected_before": own_corr, "newer_corrections_seen": newer,
-                                                               "claim_corrected": claim_corrected})
+                                                               "claim_corrected": claim_corrected,
+                                                               "correction_values": seed.extra.get("learned_values"),
+                                                               "actors": actors_all, "rejected_values": rejected})
     n_red = redact(mentions, edges, seed)
     mby = {m["mention_id"]: m for m in mentions}
     n_llm = 0
