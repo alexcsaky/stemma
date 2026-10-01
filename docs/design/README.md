@@ -22,3 +22,5 @@ Refresh: [REAL_DATA_REFRESH.md](REAL_DATA_REFRESH.md) (real-data traces re-run w
 Validation: [VALIDATION_PROTOCOL.md](VALIDATION_PROTOCOL.md) (development against held-out data, freeze rules, what may be tuned, how results are reported) and [HELDOUT_V1_RESULTS_2026-10-01.md](HELDOUT_V1_RESULTS_2026-10-01.md) (frozen baseline of `main` at `c0403b0` on held-out set v1: lenient edge F1 0.61 with a read log, 0.18 without; recall is the gap). Scorer: `scripts/heldout_score.py`. Human markup kit: `tools/markup/`.
 
 Exposure without a read log: [EXPOSURE_NO_READS.md](EXPOSURE_NO_READS.md) (per-turn context windows: turns, synchronous rounds checked against copied markers, rooms named after agents, recency; own notes ranked first. Development data with reads removed: lenient parent precision 0.31 to 0.96 on the canary runs, 0.27 to 0.81 on a new pharmacy-brief swarm; correction reach error 0.30 to 0.02. Not yet scored on held-out data).
+
+Held-out rescoring after matching, probabilities and exposure: [HELDOUT_V1_RESCORE_2026-10-01.md](HELDOUT_V1_RESCORE_2026-10-01.md).
