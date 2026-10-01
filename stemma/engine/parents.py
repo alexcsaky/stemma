@@ -13,6 +13,7 @@ from __future__ import annotations
 import math
 import re
 
+from stemma.engine import probs
 from stemma.engine import textutil as tu
 from stemma.engine.exposure import Exposure
 from stemma.schema import parse_ts
@@ -60,10 +61,13 @@ def _cites(m: dict, event: dict) -> set[str]:
 def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exposure,
                   prefer_observed: bool | None = None, max_alternatives: int = 10,
                   rank_by_read: bool = True, veto: set[tuple[str, str]] | None = None,
-                  claim_strings: list[str] | None = None) -> list[dict]:
-    """Return edges; mutates mentions with is_root and cluster."""
+                  claim_strings: list[str] | None = None, collect: list | None = None) -> list[dict]:
+    """Return edges; mutates mentions with is_root and cluster. With frozen weights (probs.py), edges and mentions also
+    get link probabilities. `collect`, if given, receives every mention's full candidate list (for fitting)."""
     if prefer_observed is None:
         prefer_observed = expo.has_reads
+    weights = probs.load_weights()
+    marker_w = probs.marker_weights(list(events_by_id.values())) if weights or collect is not None else {}
     ms = sorted(mentions, key=lambda m: (m["ts"], m["mention_id"]))
     edges = []
     cluster: dict[str, str] = {}
@@ -126,20 +130,32 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
             obs.sort(key=lambda c: ((c["parent"]["stance"] == "correct") == (m["stance"] == "correct"),
                                     c["read_ts"] or "", c["score"]), reverse=True)
             pool = obs + [c for c in pool if c["level"] != "observed"]
+        if collect is not None:
+            collect.append({"mention": m, "cands": cands, "chosen": pool[0] if pool else None,
+                            "marker_w": marker_w, "has_reads": expo.has_reads})
         if not pool:
+            if weights:
+                m["p_independent"] = 1.0
             m["is_root"] = True
             cluster[m["mention_id"]] = m["mention_id"]
             m["cluster"] = m["mention_id"]
             continue
-        best = pool[0]
+        # ranking by Stemma's rules: the ranked pool first, then other candidates by score
+        in_pool = {id(c) for c in pool}
+        ranked = pool + sorted((c for c in cands if id(c) not in in_pool), key=lambda c: -c["score"])
+        pr = probs.probabilities(m, cands, marker_w, expo.has_reads, weights, ranked[0]) if weights else None
+        by_p = bool(pr) and probs.choose_by_probability(expo.has_reads)
+        if by_p:
+            # with a read log the chosen parent is the most probable candidate, so the probabilities never
+            # contradict the choice; the rule order breaks ties (the sort is stable)
+            pm = {id(c): x for c, x in zip(cands, pr[0])}
+            ranked.sort(key=lambda c: -pm[id(c)])
+        best = ranked[0]
         p = best["parent"]
         m["is_root"] = False
         cluster[m["mention_id"]] = cluster.get(p["mention_id"], p["mention_id"])
         m["cluster"] = cluster[m["mention_id"]]
-        # alternatives in the order the choice itself uses (the ranked pool first, then other candidates by score),
-        # so "top 3" means the next best by Stemma's own ranking
-        in_pool = {id(c) for c in pool}
-        ranked = pool + sorted((c for c in cands if id(c) not in in_pool), key=lambda c: -c["score"])
+        # alternatives in the order the choice itself uses, so "top 3" means the next best by Stemma's own ranking
         alts = [{"parent_mention": c["parent"]["mention_id"], "grade": c["grade"], "score": c["score"]}
                 for c in ranked if c is not best][:max_alternatives]
         edges.append({
@@ -156,6 +172,8 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
             "alternatives": alts,
             "ctx": best["ctx"],
         })
+        if pr:
+            probs.annotate(edges[-1], m, cands, *pr, chosen_by="probability" if by_p else "rule")
     # name clusters: the claim lineage is the one holding the earliest mention of the seed's own strings (e.g. a
     # canary token), unless another lineage holds at least three times as many of them; without strings, the
     # largest lineage. Others keep their root id.

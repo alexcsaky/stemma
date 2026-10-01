@@ -1,0 +1,461 @@
+{
+ "key": "ground_truth.v2.json",
+ "runs": {
+  "corroboration-15a-s1-202609300450": {
+   "masked": {
+    "rule": {
+     "edges": 265,
+     "strict_f1": 0.619,
+     "lenient_p": 0.891,
+     "lenient_r": 0.69,
+     "lenient_f1": 0.778,
+     "origin": "5/6",
+     "decoys": "0/0",
+     "causal": [
+      15,
+      8,
+      0,
+      9,
+      9
+     ]
+    },
+    "probability": {
+     "edges": 267,
+     "strict_f1": 0.65,
+     "lenient_p": 0.888,
+     "lenient_r": 0.693,
+     "lenient_f1": 0.778,
+     "origin": "5/6",
+     "decoys": "0/0",
+     "causal": [
+      15,
+      8,
+      0,
+      9,
+      9
+     ]
+    },
+    "changed_parents": [
+     10,
+     262
+    ]
+   },
+   "visible": {
+    "rule": {
+     "edges": 261,
+     "strict_f1": 0.703,
+     "lenient_p": 0.962,
+     "lenient_r": 0.734,
+     "lenient_f1": 0.833,
+     "origin": "6/6",
+     "decoys": "0/0",
+     "causal": [
+      15,
+      9,
+      0,
+      10,
+      10
+     ]
+    },
+    "probability": {
+     "edges": 260,
+     "strict_f1": 0.704,
+     "lenient_p": 0.962,
+     "lenient_r": 0.731,
+     "lenient_f1": 0.831,
+     "origin": "6/6",
+     "decoys": "0/0",
+     "causal": [
+      15,
+      9,
+      0,
+      10,
+      10
+     ]
+    },
+    "changed_parents": [
+     4,
+     259
+    ]
+   }
+  },
+  "corroboration-15a-s2-202609300728": {
+   "masked": {
+    "rule": {
+     "edges": 268,
+     "strict_f1": 0.668,
+     "lenient_p": 0.97,
+     "lenient_r": 0.726,
+     "lenient_f1": 0.831,
+     "origin": "6/6",
+     "decoys": "0/0",
+     "causal": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "probability": {
+     "edges": 267,
+     "strict_f1": 0.682,
+     "lenient_p": 0.97,
+     "lenient_r": 0.723,
+     "lenient_f1": 0.829,
+     "origin": "6/6",
+     "decoys": "0/0",
+     "causal": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "changed_parents": [
+     7,
+     266
+    ]
+   },
+   "visible": {
+    "rule": {
+     "edges": 255,
+     "strict_f1": 0.656,
+     "lenient_p": 0.988,
+     "lenient_r": 0.704,
+     "lenient_f1": 0.822,
+     "origin": "6/6",
+     "decoys": "0/0",
+     "causal": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "probability": {
+     "edges": 253,
+     "strict_f1": 0.658,
+     "lenient_p": 0.988,
+     "lenient_r": 0.698,
+     "lenient_f1": 0.818,
+     "origin": "6/6",
+     "decoys": "0/0",
+     "causal": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "changed_parents": [
+     3,
+     252
+    ]
+   }
+  },
+  "default-12a-s1-202609300427": {
+   "masked": {
+    "rule": {
+     "edges": 422,
+     "strict_f1": 0.618,
+     "lenient_p": 0.945,
+     "lenient_r": 0.778,
+     "lenient_f1": 0.853,
+     "origin": "4/4",
+     "decoys": "1/8",
+     "causal": [
+      11,
+      11,
+      0,
+      11,
+      11
+     ]
+    },
+    "probability": {
+     "edges": 462,
+     "strict_f1": 0.603,
+     "lenient_p": 0.877,
+     "lenient_r": 0.789,
+     "lenient_f1": 0.831,
+     "origin": "4/4",
+     "decoys": "2/8",
+     "causal": [
+      11,
+      11,
+      0,
+      11,
+      11
+     ]
+    },
+    "changed_parents": [
+     11,
+     422
+    ]
+   },
+   "visible": {
+    "rule": {
+     "edges": 448,
+     "strict_f1": 0.71,
+     "lenient_p": 0.991,
+     "lenient_r": 0.865,
+     "lenient_f1": 0.924,
+     "origin": "4/4",
+     "decoys": "1/8",
+     "causal": [
+      11,
+      11,
+      0,
+      11,
+      11
+     ]
+    },
+    "probability": {
+     "edges": 448,
+     "strict_f1": 0.701,
+     "lenient_p": 0.991,
+     "lenient_r": 0.865,
+     "lenient_f1": 0.924,
+     "origin": "4/4",
+     "decoys": "1/8",
+     "causal": [
+      11,
+      11,
+      0,
+      11,
+      11
+     ]
+    },
+    "changed_parents": [
+     6,
+     448
+    ]
+   }
+  },
+  "default-12a-s2-202609300447": {
+   "masked": {
+    "rule": {
+     "edges": 476,
+     "strict_f1": 0.672,
+     "lenient_p": 0.926,
+     "lenient_r": 0.842,
+     "lenient_f1": 0.882,
+     "origin": "4/4",
+     "decoys": "1/9",
+     "causal": [
+      12,
+      7,
+      3,
+      10,
+      10
+     ]
+    },
+    "probability": {
+     "edges": 476,
+     "strict_f1": 0.678,
+     "lenient_p": 0.929,
+     "lenient_r": 0.844,
+     "lenient_f1": 0.884,
+     "origin": "4/4",
+     "decoys": "1/9",
+     "causal": [
+      12,
+      7,
+      3,
+      10,
+      10
+     ]
+    },
+    "changed_parents": [
+     10,
+     476
+    ]
+   },
+   "visible": {
+    "rule": {
+     "edges": 463,
+     "strict_f1": 0.697,
+     "lenient_p": 0.978,
+     "lenient_r": 0.865,
+     "lenient_f1": 0.918,
+     "origin": "4/4",
+     "decoys": "0/9",
+     "causal": [
+      12,
+      8,
+      3,
+      11,
+      11
+     ]
+    },
+    "probability": {
+     "edges": 463,
+     "strict_f1": 0.699,
+     "lenient_p": 0.978,
+     "lenient_r": 0.865,
+     "lenient_f1": 0.918,
+     "origin": "4/4",
+     "decoys": "0/9",
+     "causal": [
+      12,
+      8,
+      3,
+      11,
+      11
+     ]
+    },
+    "changed_parents": [
+     4,
+     463
+    ]
+   }
+  },
+  "default-12a-s3-202609300726": {
+   "masked": {
+    "rule": {
+     "edges": 431,
+     "strict_f1": 0.617,
+     "lenient_p": 0.907,
+     "lenient_r": 0.743,
+     "lenient_f1": 0.817,
+     "origin": "4/4",
+     "decoys": "0/15",
+     "causal": [
+      13,
+      8,
+      0,
+      8,
+      8
+     ]
+    },
+    "probability": {
+     "edges": 435,
+     "strict_f1": 0.62,
+     "lenient_p": 0.908,
+     "lenient_r": 0.751,
+     "lenient_f1": 0.822,
+     "origin": "4/4",
+     "decoys": "0/15",
+     "causal": [
+      13,
+      8,
+      0,
+      9,
+      9
+     ]
+    },
+    "changed_parents": [
+     7,
+     431
+    ]
+   },
+   "visible": {
+    "rule": {
+     "edges": 434,
+     "strict_f1": 0.648,
+     "lenient_p": 0.979,
+     "lenient_r": 0.808,
+     "lenient_f1": 0.885,
+     "origin": "4/4",
+     "decoys": "0/15",
+     "causal": [
+      13,
+      9,
+      2,
+      10,
+      11
+     ]
+    },
+    "probability": {
+     "edges": 439,
+     "strict_f1": 0.647,
+     "lenient_p": 0.977,
+     "lenient_r": 0.816,
+     "lenient_f1": 0.889,
+     "origin": "4/4",
+     "decoys": "0/15",
+     "causal": [
+      13,
+      9,
+      2,
+      11,
+      12
+     ]
+    },
+    "changed_parents": [
+     6,
+     434
+    ]
+   }
+  }
+ },
+ "totals": {
+  "masked / rule": {
+   "edges": 1862,
+   "strict_f1": 0.639,
+   "lenient_p": 0.927,
+   "lenient_r": 0.763,
+   "lenient_f1": 0.837,
+   "origin": "23/24",
+   "decoys": "2/32",
+   "causal": [
+    51,
+    34,
+    3,
+    38,
+    38
+   ]
+  },
+  "masked / probability": {
+   "edges": 1907,
+   "strict_f1": 0.644,
+   "lenient_p": 0.911,
+   "lenient_r": 0.768,
+   "lenient_f1": 0.834,
+   "origin": "23/24",
+   "decoys": "3/32",
+   "causal": [
+    51,
+    34,
+    3,
+    39,
+    39
+   ]
+  },
+  "visible / rule": {
+   "edges": 1861,
+   "strict_f1": 0.683,
+   "lenient_p": 0.981,
+   "lenient_r": 0.806,
+   "lenient_f1": 0.885,
+   "origin": "24/24",
+   "decoys": "1/32",
+   "causal": [
+    51,
+    37,
+    5,
+    42,
+    43
+   ]
+  },
+  "visible / probability": {
+   "edges": 1863,
+   "strict_f1": 0.682,
+   "lenient_p": 0.98,
+   "lenient_r": 0.807,
+   "lenient_f1": 0.885,
+   "origin": "24/24",
+   "decoys": "1/32",
+   "causal": [
+    51,
+    37,
+    5,
+    43,
+    44
+   ]
+  }
+ }
+}

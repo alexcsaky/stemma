@@ -30,6 +30,15 @@ def _village(folder: Path) -> str:
         return json.loads(f.readline())["village_id"]
 
 
+def _probabilities(edge: dict, mby: dict) -> dict:
+    """Link probabilities (stemma/engine/probs.py), when the ledger has them: the chosen parent's, each alternative's
+    (same order as `alternatives`), the actor's own earlier belief and independent origin."""
+    if "p" not in edge:
+        return {}
+    return {"p": edge["p"], "alternatives_p": [a.get("p") for a in edge.get("alternatives", []) if a["parent_mention"] in mby],
+            "p_own": edge.get("p_own"), "p_independent": edge.get("p_independent"), "p_unlisted": edge.get("p_unlisted")}
+
+
 def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool = False) -> dict:
     folder = pack / "swarm"
     tmp = Path(tempfile.mkdtemp(prefix="stemma_answer_"))
@@ -105,7 +114,8 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
                 "edges": [{"child": mby[r["child_mention"]]["event_id"], "parent": mby[r["parent_mention"]]["event_id"],
                            "labels": r["labels"], "label_rationale": r.get("label_rationale", ""),
                            "alternatives": [mby[a["parent_mention"]]["event_id"] for a in r.get("alternatives", [])
-                                            if a["parent_mention"] in mby]}
+                                            if a["parent_mention"] in mby],
+                           **_probabilities(r, mby)}
                           for r in rows if r["type"] == "edge" and r["child_mention"] in sel],
                 "claim_actors": actors, "corrected_actors": corrected}
     finally:

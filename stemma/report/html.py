@@ -1226,6 +1226,7 @@ source_misattributed:'hard',detail_invented:'hard',false_action_claim:'false',fa
 correction_ignored:'bad',relapse:'bad'}[l]||'flat';}
 function dl(pairs){var d=el('dl');pairs.forEach(function(p){if(p[1]===undefined||p[1]===null||p[1]==='')return;d.appendChild(el('dt',null,p[0]));
 var v=typeof p[1]==='object'?JSON.stringify(p[1]):p[1];d.appendChild(el('dd',null,v));});return d;}
+function pct(x){return (x===undefined||x===null)?'':(x<0.001&&x>0?'<0.1%':(Math.round(x*1000)/10)+'%');}
 function link(id){var a=el('a',null,(D.mentions[id]?(D.mentions[id].actor+' · '+(D.mentions[id].ts||'')):id));a.addEventListener('click',function(){show(id);});return a;}
 function mentionBlock(title,m){var f=document.createDocumentFragment();f.appendChild(el('h3',null,title));
 if(!m){f.appendChild(el('p','muted','Mention not in ledger.'));return f;}
@@ -1242,10 +1243,12 @@ body.appendChild(el('h2',null,m.actor+(ed?' ← '+((D.mentions[ed.parent_mention
 if(ed){var p=el('p');var g=el('span','gpill g'+ed.grade,'grade '+ed.grade);p.appendChild(g);
 (ed.labels||[]).forEach(function(l){p.appendChild(el('span','chip k-'+kinds(l),l.replace(/_/g,' ')));});body.appendChild(p);
 var ev=ed.evidence||{};
-body.appendChild(dl([['score',ed.score],['labeller',ed.labeller],['rationale',ed.label_rationale],['evidence',typeof ev==='string'?ev:ev.text],
+body.appendChild(dl([['probability',pct(ed.p)+(ed.p_rank>1?' (rank '+ed.p_rank+'; chosen by rule)':'')],['score',ed.score],['labeller',ed.labeller],['rationale',ed.label_rationale],['evidence',typeof ev==='string'?ev:ev.text],
 ['raw_refs',(ev.raw_refs||[]).join('\n')]]));
+if(ed.p!==undefined){body.appendChild(el('h3',null,'Where it came from (probabilities)'));
+body.appendChild(dl([['this parent',pct(ed.p)],['own earlier belief',pct(ed.p_own)],['independent origin',pct(ed.p_independent)],['other candidates',ed.p_unlisted?pct(ed.p_unlisted):'']]));}
 if(ed.alternatives&&ed.alternatives.length){body.appendChild(el('h3',null,'Alternative parents'));var ul=el('ul');
-ed.alternatives.forEach(function(a){var li=el('li');li.appendChild(link(a.parent_mention));li.appendChild(document.createTextNode(' · grade '+a.grade+' · score '+a.score));ul.appendChild(li);});body.appendChild(ul);}}
+ed.alternatives.forEach(function(a){var li=el('li');li.appendChild(link(a.parent_mention));li.appendChild(document.createTextNode((a.p!==undefined?' · p '+pct(a.p):'')+' · grade '+a.grade+' · score '+a.score));ul.appendChild(li);});body.appendChild(ul);}}
 body.appendChild(mentionBlock(ed?'Child (this mention)':'This mention',m));
 if(ed)body.appendChild(mentionBlock('Parent',D.mentions[ed.parent_mention]));
 var kids=D.children[id]||[];if(kids.length){body.appendChild(el('h3',null,'Children'));var ul2=el('ul');kids.forEach(function(k){var li=el('li');li.appendChild(link(k));ul2.appendChild(li);});body.appendChild(ul2);}

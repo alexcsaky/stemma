@@ -6,10 +6,13 @@ requires-python = ">=3.11"
 dependencies = ["pyarrow", "duckdb", "pyyaml"]
 
 [project.optional-dependencies]
-dev = ["pytest", "playwright", "huggingface_hub"]
+dev = ["pytest", "playwright", "huggingface_hub", "numpy"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.setuptools.packages.find]
 include = ["stemma*"]
+
+[tool.setuptools.package-data]
+"stemma.engine" = ["prob_weights.json"]
