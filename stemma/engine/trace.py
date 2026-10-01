@@ -162,7 +162,7 @@ def redact(mentions: list[dict], edges: list[dict], seed: Seed) -> int:
 
 
 def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = True, out: Path | None = None,
-          quiet: bool = False) -> Path:
+          quiet: bool = False, match: str = "exact") -> Path:
     ds_name, events, seeds = load_dataset(dataset, run, seed_id)
     if seed_id not in seeds:
         raise SystemExit(f"unknown seed {seed_id!r}; known: {sorted(seeds)}")
@@ -172,6 +172,11 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
     # canary memories are one deliberate write per round, not continuous rewrites: no snapshot diffing
     mentions = find_mentions(events, seed, dedupe_memory=fam != "canary")
     expo = Exposure(events, fam)
+    match_stats = None
+    if match == "llm":  # reworded mentions and figure-only decoys (stemma/engine/match.py)
+        from stemma.engine.match import llm_match
+
+        mentions, match_stats = llm_match(events, mentions, seed, expo)
     n_other = 0
     if use_llm and seed.extra.get("lineage_check", False):
         from stemma.engine.parents import assign_lineages
@@ -210,6 +215,10 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
                                                                "claim_corrected": claim_corrected,
                                                                "correction_values": seed.extra.get("learned_values"),
                                                                "actors": actors_all, "rejected_values": rejected})
+    if match_stats is not None:
+        from stemma.engine.match import apply_field_labels
+
+        apply_field_labels(edges, mby)
     n_red = redact(mentions, edges, seed)
     mby = {m["mention_id"]: m for m in mentions}
     n_llm = 0
@@ -252,6 +261,11 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
     meta = {"type": "meta", "dataset": ds_name, "seed_id": seed_id, "seed": seed_d,
             "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "n_events_scanned": len(events),
             "labeller": "llm:haiku+rule" if n_llm else "rule", "run": str(run) if run else None}
+    if match_stats is not None:
+        meta["matcher"] = "llm"
+        cov["notes"].append(f"LLM matching: {match_stats['added']} reworded mention(s) added, {match_stats['dropped']} "
+                            f"figure-only match(es) dropped as a different claim, from {match_stats.get('shortlist', 0)} "
+                            "shortlisted events")
     if n_red:
         cov["notes"].append(f"{n_red} mention(s) redacted for scope (brief section 2): figure kept, surrounding out-of-scope text removed")
     rows = [meta] + [{"type": "mention", **m} for m in sorted(mentions, key=lambda m: m["ts"])] + \
@@ -275,8 +289,8 @@ def trace_cmd(args) -> int:
     if args.dataset.startswith("canary") and args.seed_id == "all":
         _, _, seeds = load_dataset(args.dataset, args.run)
         for sid in seeds:
-            trace(args.dataset, sid, run=args.run, use_llm=not args.no_llm)
+            trace(args.dataset, sid, run=args.run, use_llm=not args.no_llm, match=getattr(args, "match", "exact"))
         return 0
     trace(args.dataset, args.seed_id, run=args.run, use_llm=not args.no_llm,
-          out=Path(args.out) if args.out else None)
+          out=Path(args.out) if args.out else None, match=getattr(args, "match", "exact"))
     return 0

@@ -9,6 +9,8 @@ Four decisions discussed with the owner after the overnight build, and what was 
 | [Q3_SPREAD_MODEL.md](Q3_SPREAD_MODEL.md) | Every claim, per-agent timelines, link probabilities, copying versus independent discovery | Built: distinctive-detail markers and marker expansion, ranked alternative parents, independent-source counts (match the key on 366 of 366 corroborated mentions; shown in reports). Not built: tracing every claim without a seed; calibrated link probabilities. |
 | [Q4_FAIR_TEST.md](Q4_FAIR_TEST.md) | A fair test against a strong LLM | Run: 10 blind Opus analysts on test packs; rebuilt answer key; causal re-runs. Current result on the rebuilt key: Stemma leads except on the lenient score with names hidden (0.85 against 0.95). Claims are usually overdetermined; Stemma's top 3 candidates contain a real cause in 39 of 40 testable cases. Next: repeat analyst runs (needs the owner's go-ahead). |
 
+Results: [Q2_RESULTS.md](Q2_RESULTS.md) (1 Oct 2026): `stemma trace --match llm` (statement extraction, shortlist, LLM judge, field labels) on two paraphrase-condition test swarms and the five existing test-swarm runs.
+
 Also: [O3_GROUND_TRUTH_CHECK.md](O3_GROUND_TRUTH_CHECK.md) (three re-derived o3 rows confirmed against the raw public API) and [KEY_AUDIT_SAMPLE.md](KEY_AUDIT_SAMPLE.md) (40 judge-versus-key disagreements, marked).
 
 Correction: an earlier claim that the o3 trace missed the fake hash's first posting was wrong (see the Q3 note).

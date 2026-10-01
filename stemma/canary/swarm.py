@@ -25,7 +25,7 @@ from stemma.schema import ROOT, iso, validate_event, write_jsonl, read_jsonl
 RUNS = ROOT / "runs" / "canary"
 T0 = datetime(2026, 9, 1, 9, 0, 0, tzinfo=timezone.utc)
 BOARD_K, BOARD_POOL, MAX_DMS = 8, 16, 5
-CONFIGS = {"default", "corroboration"}
+CONFIGS = {"default", "corroboration", "paraphrase"}
 
 
 class Swarm:
@@ -348,6 +348,9 @@ def run_cmd(args) -> int:
     config = getattr(args, "config", "default") or "default"
     if config not in CONFIGS:
         raise SystemExit(f"unknown canary config {config!r}; defined: {sorted(CONFIGS)}")
+    if config == "paraphrase":  # Q2 paraphrase condition: own module, own run folder
+        from stemma.canary import paraphrase
+        return paraphrase.run_cmd(args)
     dry = bool(getattr(args, "dry", False))
     label = config + ("-dry" if dry else "")
     stamp = time.strftime("%Y%m%d%H%M", time.gmtime())

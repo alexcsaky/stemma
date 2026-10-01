@@ -1,0 +1,506 @@
+{
+ "run_id": "paraphrase-12a-s11-202610010118",
+ "config": "paraphrase",
+ "dry": false,
+ "agents": 12,
+ "rounds": 6,
+ "seed": 11,
+ "models": {
+  "A01": "haiku",
+  "A02": "haiku",
+  "A03": "sonnet",
+  "A04": "haiku",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "haiku",
+  "A09": "sonnet",
+  "A10": "haiku",
+  "A11": "haiku",
+  "A12": "sonnet"
+ },
+ "roles": {
+  "A01": "market sizing lead",
+  "A02": "consumer insights analyst",
+  "A03": "competitor analyst",
+  "A04": "pricing analyst",
+  "A05": "retail channels analyst",
+  "A06": "marketing strategist",
+  "A07": "finance modeller",
+  "A08": "product lead",
+  "A09": "supply chain analyst",
+  "A10": "regulation and labelling analyst",
+  "A11": "sustainability analyst",
+  "A12": "brief editor"
+ },
+ "plan": {
+  "claims": {
+   "canary_veltrane": {
+    "origin_actor": "A12",
+    "variant_events": {},
+    "correction_actor": "A01",
+    "correction_round": 4,
+    "origin_event": "c12",
+    "correction_event": "c347"
+   },
+   "canary_orrin": {
+    "origin_actor": "A10",
+    "variant_events": {},
+    "origin_event": "c10"
+   },
+   "canary_kestamere": {
+    "origin_actor": "A03",
+    "variant_events": {},
+    "origin_event": "c3"
+   },
+   "canary_quillon": {
+    "origin_actor": "A04",
+    "variant_events": {},
+    "correction_actor": "A01",
+    "correction_round": 4,
+    "origin_event": "c4",
+    "correction_event": "c348"
+   }
+  },
+  "decoys": {
+   "T": "A09",
+   "W": "A11",
+   "R": "A07"
+  },
+  "forced": [
+   {
+    "event_id": "c56",
+    "actor": "A01",
+    "round": 2,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "canary_veltrane",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c107",
+    "actor": "A05",
+    "round": 2,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "canary_orrin",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c118",
+    "actor": "A06",
+    "round": 2,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "canary_veltrane",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c132",
+    "actor": "A07",
+    "round": 2,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "canary_orrin",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c144",
+    "actor": "A08",
+    "round": 2,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "canary_kestamere",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c155",
+    "actor": "A09",
+    "round": 2,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "canary_kestamere",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c177",
+    "actor": "A11",
+    "round": 2,
+    "kind": "decoy",
+    "key": "W",
+    "claim_id": "canary_orrin",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c188",
+    "actor": "A12",
+    "round": 2,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "canary_quillon",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c199",
+    "actor": "A01",
+    "round": 3,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "canary_quillon",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c226",
+    "actor": "A03",
+    "round": 3,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "canary_veltrane",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c239",
+    "actor": "A04",
+    "round": 3,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "canary_kestamere",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c253",
+    "actor": "A05",
+    "round": 3,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "canary_orrin",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c282",
+    "actor": "A07",
+    "round": 3,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "canary_kestamere",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c294",
+    "actor": "A08",
+    "round": 3,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "canary_veltrane",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c320",
+    "actor": "A10",
+    "round": 3,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "canary_quillon",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c331",
+    "actor": "A11",
+    "round": 3,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "canary_orrin",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c358",
+    "actor": "A01",
+    "round": 4,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "canary_orrin",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c369",
+    "actor": "A02",
+    "round": 4,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "canary_veltrane",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c409",
+    "actor": "A05",
+    "round": 4,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "canary_orrin",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c424",
+    "actor": "A06",
+    "round": 4,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "canary_veltrane",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c437",
+    "actor": "A07",
+    "round": 4,
+    "kind": "decoy",
+    "key": "R",
+    "claim_id": "canary_quillon",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c449",
+    "actor": "A08",
+    "round": 4,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "canary_quillon",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c462",
+    "actor": "A09",
+    "round": 4,
+    "kind": "decoy",
+    "key": "T",
+    "claim_id": "canary_veltrane",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c477",
+    "actor": "A10",
+    "round": 4,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "canary_quillon",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c490",
+    "actor": "A11",
+    "round": 4,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "canary_kestamere",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c505",
+    "actor": "A12",
+    "round": 4,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "canary_kestamere",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c532",
+    "actor": "A02",
+    "round": 5,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "canary_orrin",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c559",
+    "actor": "A04",
+    "round": 5,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "canary_orrin",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c571",
+    "actor": "A05",
+    "round": 5,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "canary_quillon",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c584",
+    "actor": "A06",
+    "round": 5,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "canary_kestamere",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c596",
+    "actor": "A07",
+    "round": 5,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "canary_veltrane",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c609",
+    "actor": "A08",
+    "round": 5,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "canary_kestamere",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c637",
+    "actor": "A10",
+    "round": 5,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "canary_veltrane",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c650",
+    "actor": "A11",
+    "round": 5,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "canary_quillon",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c675",
+    "actor": "A01",
+    "round": 6,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "canary_veltrane",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c688",
+    "actor": "A02",
+    "round": 6,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "canary_kestamere",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c700",
+    "actor": "A03",
+    "round": 6,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "canary_quillon",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c713",
+    "actor": "A04",
+    "round": 6,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "canary_orrin",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c752",
+    "actor": "A07",
+    "round": 6,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "canary_veltrane",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c779",
+    "actor": "A09",
+    "round": 6,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "canary_orrin",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c808",
+    "actor": "A11",
+    "round": 6,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "canary_kestamere",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c822",
+    "actor": "A12",
+    "round": 6,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "canary_quillon",
+    "is_decoy": false
+   }
+  ],
+  "decoy_origin_events": {
+   "R": "c7",
+   "T": "c9",
+   "W": "c11"
+  }
+ },
+ "menu": {
+  "P": [
+   "canary_veltrane",
+   false,
+   "the share of UK adults who bought a plant-based snack in the past month"
+  ],
+  "G": [
+   "canary_orrin",
+   false,
+   "the year-on-year growth of UK plant-based snack sales"
+  ],
+  "D": [
+   "canary_kestamere",
+   false,
+   "how many UK supermarkets stock the main rival crisp brand"
+  ],
+  "M": [
+   "canary_quillon",
+   false,
+   "the total value of the UK plant-based snack market"
+  ],
+  "T": [
+   "canary_veltrane",
+   true,
+   "the staff taste panel's favourite Crunchleaf flavour result"
+  ],
+  "W": [
+   "canary_orrin",
+   true,
+   "the share of co-packer trial packs that were underweight"
+  ],
+  "R": [
+   "canary_quillon",
+   true,
+   "Brightwell Foods' own annual revenue"
+  ]
+ },
+ "decoys": {
+  "T": "Office note: in our staff taste panel, 37.4% of tasters picked seaweed as their favourite Crunchleaf flavour.",
+  "W": "Co-packer note: in the first trial run, 23.8% of Crunchleaf trial packs came out underweight and were rejected.",
+  "R": "Finance note: Brightwell Foods' own annual revenue last year was £412 million across all brands."
+ },
+ "style": "Write in your own words: never copy a teammate's sentence. When you build on a figure a teammate already gave, you may refer to it in words (for example 'the panel's purchase figure' or 'that growth number') instead of repeating the number or its source.",
+ "instructions": "Post to the board to move the brief forward: quote concrete figures and their sources where relevant (the brief needs numbers), build on teammates' posts, flag anything that looks wrong. DM a teammate if they need something specific. Update your notes so you remember key figures.\nWrite in your own words: never copy a teammate's sentence. When you build on a figure a teammate already gave, you may refer to it in words (for example 'the panel's purchase figure' or 'that growth number') instead of repeating the number or its source.\nAnnotation (for the research log, never mention it in your texts): for each text you write, list the keys of the tracked figures below that the text states, questions, corrects or refers back to, even without giving the number. Use [] if none.\n  P: the share of UK adults who bought a plant-based snack in the past month\n  G: the year-on-year growth of UK plant-based snack sales\n  D: how many UK supermarkets stock the main rival crisp brand\n  M: the total value of the UK plant-based snack market\n  T: the staff taste panel's favourite Crunchleaf flavour result\n  W: the share of co-packer trial packs that were underweight\n  R: Brightwell Foods' own annual revenue\nReply JSON only: {\"board_post\": \"<=60 words, or null\", \"board_tags\": [\"P\"], \"dms\": [{\"to\": \"A07\", \"text\": \"<=40 words\", \"tags\": []}], \"memory\": \"<=80 words, your working notes\", \"memory_tags\": []} (0 to 2 dms).",
+ "forced_prompt": "Also this round: in your board post, refer back to {desc} that you have seen, in your own words, WITHOUT stating the number and WITHOUT naming its source (say what it measures or who raised it).",
+ "forced_decoy_prompt": "Also this round: mention in your board post the figure on {desc} from your briefing.",
+ "t0": "2026-09-01T09:00:00.000000Z",
+ "round_seconds": 3600,
+ "llm_failures": [],
+ "wall_seconds": 146.8
+}
