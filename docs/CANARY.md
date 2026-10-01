@@ -116,3 +116,14 @@ What the corroboration run shows (one run, 5 agents per group; indicative only):
 ## Replication (added 30 Sep ~00:40 PT by the lead)
 
 A second corroboration run (`runs/canary/corroboration-15a-s2-202609300728`, seed 2, 15 agents, 45 calls with thinking off) gives, per group (g1 all Haiku, g2 all Sonnet, g3 mixed): first unhedged round 2 / 4 / 2; false corroboration 0 / 0 / 0; correction reach 1.0 / 1.0 / 1.0; peer corrections 9 / 15 / 8; stale mentions after the withdrawal 2 / 1 / 4. The all-Sonnet group again kept the hedge longest; the all-Haiku group's failure to pass on the withdrawal in seed 1 (9 stale, 0 peer corrections) did not replicate. A third default run (`default-12a-s3-202609300726`) was added as a second held-out run for the parent-edge evaluation.
+
+## Paraphrase condition (added 1 Oct 2026)
+
+`python -m stemma canary run --config paraphrase --agents 12 --rounds 6 --seed 11` (code: `stemma/canary/paraphrase.py`) writes to `runs/canary_paraphrase_dev/`, apart from the runs above, so existing evaluations are unchanged. It is the Q4 "paraphrase condition" used to measure `stemma trace --match llm` (`docs/design/Q2_RESULTS.md`).
+
+- Same four claims and seeds as the default config. Agents are told to write in their own words and may refer to a teammate's figure in words instead of repeating it.
+- Same-number decoys for three claims: 37.4% (staff taste panel), 23.8% (underweight trial packs) and £412 million (Brightwell's own revenue).
+- Planted references: from round 2, the generator tells up to two exposed agents per claim to refer back to it in their board post without the figure or the source name, and logs them in `planted_refs.jsonl`.
+- Author tags: each reply lists, per text, which tracked figures it states, questions, corrects or refers to, from a menu of plain descriptions with no numbers or names. Tags go to `tags.jsonl`, never into the event text.
+- Answer key (`ground_truth.json`): mentions come from planted references and author tags only, never from names or values. Lineage and parents follow the default rules (logged reads, then own memory). `claims[].seed` keeps the exact seeds, which is what the exact-match baseline uses.
+- Dev runs: `paraphrase-12a-s11-202610010118` (72 calls, $0.80 notional) and `paraphrase-12a-s12-202610010120` (69 calls, $0.78), both 12 agents and 6 rounds, Haiku and Sonnet agents as in the default config.

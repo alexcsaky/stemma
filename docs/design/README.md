@@ -11,6 +11,8 @@ Four decisions discussed with the owner after the overnight build, and what was 
 | [Q4_FAIR_TEST.md](Q4_FAIR_TEST.md) | A fair test against a strong LLM | Run: 10 blind Opus analysts on test packs; rebuilt answer key; causal re-runs. Current result on the rebuilt key: Stemma leads except on the lenient score with names hidden (0.85 against 0.95). Claims are usually overdetermined; Stemma's top 3 candidates contain a real cause in 39 of 40 testable cases. Next: repeat analyst runs (needs the owner's go-ahead). |
 | [Q7_EXPLORER.md](Q7_EXPLORER.md) | A local explorer with generated views | Design agreed in outline (1 Oct 2026): `stemma serve`, fixed chrome plus LLM-written view specifications over a Stemma component library, stored per trace with on-demand views, checked before saving; phases: explore, run jobs, generated cards. Not built; starts after tracing every claim and source probabilities land. |
 
+Results: [Q2_RESULTS.md](Q2_RESULTS.md) (1 Oct 2026): `stemma trace --match llm` (statement extraction, shortlist, LLM judge, field labels) on two paraphrase-condition test swarms and the five existing test-swarm runs.
+
 Also: [O3_GROUND_TRUTH_CHECK.md](O3_GROUND_TRUTH_CHECK.md) (three re-derived o3 rows confirmed against the raw public API) and [KEY_AUDIT_SAMPLE.md](KEY_AUDIT_SAMPLE.md) (40 judge-versus-key disagreements, marked).
 
 Correction: an earlier claim that the o3 trace missed the fake hash's first posting was wrong (see the Q3 note).

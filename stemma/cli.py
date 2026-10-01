@@ -34,7 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     cr.add_argument("--agents", type=int, default=12)
     cr.add_argument("--rounds", type=int, default=6)
     cr.add_argument("--seed", type=int, default=0)
-    cr.add_argument("--config", default="default", help="default | corroboration | pharmacy")
+    cr.add_argument("--config", default="default", help="default | corroboration | pharmacy | paraphrase")
     cr.add_argument("--out", default=None)
     cr.add_argument("--dry", action="store_true", help="scripted agents, no LLM calls (for tests)")
     csub.add_parser("list", help="list canary runs")
@@ -44,6 +44,8 @@ def build_parser() -> argparse.ArgumentParser:
     tr.add_argument("--seed-id", required=True)
     tr.add_argument("--run", default=None, help="canary run folder")
     tr.add_argument("--no-llm", action="store_true", help="rule-based labels only")
+    tr.add_argument("--match", choices=["exact", "llm"], default="exact",
+                    help="exact: names and figures only (default); llm: also reworded mentions via an LLM judge")
     tr.add_argument("--out", default=None)
 
     ev = sub.add_parser("eval", help="evaluate Stemma against baselines")

@@ -20,7 +20,7 @@ What it is: a working prototype that traces a named claim through AI Village log
 
 What it is not, yet:
 - **Not proven better than asking a strong LLM.** In a blind test against Claude Opus sessions given the same logs, Stemma was ahead on strict parent accuracy and on look-alike decoys, and behind at naming plausible sources when the claims' distinctive names were hidden (`WRITEUP.md`, finding 3). It is much cheaper and fully reproducible.
-- **Weak on reworded claims.** Mentions are found by names, numbers and phrases; an optional LLM judge adds reworded references (`python -m stemma.fairtest.answer <pack> --expand`).
+- **Weak on reworded claims.** Mentions are found by names, numbers and phrases. `stemma trace --match llm` adds reworded references and drops same-number decoys with LLM statement extraction plus a judge; on test swarms built to reword, it finds 58% of the reworded mentions (exact matching 5%) (`docs/design/Q2_RESULTS.md`).
 - **One parent per mention is often the wrong question.** Re-running agents' turns showed most claims had several sufficient sources (`docs/design/Q4_FAIR_TEST.md`).
 - **You name the claim.** The discovery scan that proposes claims is rough.
 
@@ -38,11 +38,13 @@ git clone https://github.com/ksouth/collusionwiki data/collusionwiki
 python -m stemma ingest aivillage --start 2025-06-08 --end 2025-06-17
 python -m stemma ingest wiki
 python -m stemma canary run --agents 12 --rounds 6 --seed 1     # synthetic swarm with exact ground truth
+python -m stemma canary run --config paraphrase --seed 11        # paraphrase condition -> runs/canary_paraphrase_dev/
 python -m stemma ingest canary
 
 python -m stemma trace --dataset aivillage --seed-id o3_list_core
 python -m stemma trace --dataset wiki --seed-id wiki_precision_POL_16_38
 python -m stemma trace --dataset canary --seed-id all
+python -m stemma trace --dataset canary --seed-id all --match llm   # also reworded mentions (LLM, cached)
 python -m stemma eval
 python -m stemma report          # HTML + PNG per ledger in out/reports/
 python -m stemma export          # PROV-JSON and Docent-style metadata in out/export/
