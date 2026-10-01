@@ -60,3 +60,13 @@ A "mention" is event-level: one mention per (event, claim). Ground-truth mention
 - `{"type": "check", "mention_id", "check_type": "verification_claim_without_check"|"tool_check", "detail": str}`
 
 The "main chain" for the hardening ladder is the root-to-leaf path with the most edges carrying mutation labels (ties: longest).
+
+## 4. Trace-all output (`stemma trace-all <swarm>` writes; the explorer's `claims()` query reads)
+
+`out/traceall/<swarm>/`, written whole on every run (`docs/design/TRACE_ALL.md`):
+
+- `claims.jsonl`: one `meta` row, then one `claim` row per claim stated by at least `--min-agents` agents, in rank order.
+  - `{"type": "meta", "swarm", "source", "family", "created", "settings": {"llm", "min_agents", "start", "end", "extract_model", "judge_model", "k", "tau", "pair_batch", "extract_batch", "embeddings", "rank_weights"}, "counts": {"events", "texts", "statements", "micro_claims", "pairs_shortlisted", "pairs_same", "pairs_covers", "rounds", "round<N>": {"units", "pairs", "joined"}, "claims", "attached", "claims_traced", "claims_one_agent"}, "llm": {"extract_prompts", "judge_prompts", "judge_failed", "calls" (real, uncached calls in this process), "calls_by_model", "notional_usd", "llm_seconds"}, "seconds": {"texts", "statements", "grouping", "tracing", "total"}}`
+  - `{"type": "claim", "claim_id": "claim_<n>", "rank", "title", "score", "signals": {"agents_reached", "value_changed", "hardened", "correction_gap", "unbacked_verification", "relapsed"}, "agents", "n_agents", "agents_reached", "n_reached", "mentions", "statements", "hops", "roots", "first_ts", "last_ts", "values", "certainty_trend", "labels": {label: count}, "grades": {grade: count}, "corrections", "correction_reach", "not_reached_by_correction", "relapses", "relapse_share", "unbacked_verifications", "independent_sources", "statement_ids", "attached_statement_ids", "ledger": "ledgers/<claim_id>.jsonl"}`
+- `statements.jsonl`: every statement, `{"type": "statement", "statement_id": "<event_id>[@<piece>]#<k>", "event_id", "actor", "ts", "channel", "kind", "sentence", "about", "value", "unit", "hedged", "negated", "source", "stance", "claim_id"}`. Claims stated by one agent only appear here and nowhere else.
+- `ledgers/<claim_id>.jsonl`: a trace ledger as in section 3, with `meta.seed_id` = the claim id, `meta.claim.title`, `meta.matcher: "traceall"`, and on each mention `statement_id` and `statement` (the fields above; `attached: true` for a statement about several facts that covers this claim but belongs to another).

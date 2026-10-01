@@ -54,10 +54,14 @@ def extract_json(text: str):
     raise LLMError(f"no JSON in reply: {text[:200]!r}")
 
 
+CALLS: list[dict] = []  # this process's real calls (costs.jsonl is shared by every process)
+
+
 def log_cost(rec: dict) -> None:
     rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **rec}
     with _LOCK, open(COSTS, "a") as f:
         f.write(json.dumps(rec) + "\n")
+        CALLS.append(rec)
 
 
 def complete(prompt: str, model: str = "haiku", system: str = DEFAULT_SYSTEM, purpose: str = "",

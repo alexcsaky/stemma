@@ -48,6 +48,16 @@ def build_parser() -> argparse.ArgumentParser:
                     help="exact: names and figures only (default); llm: also reworded mentions via an LLM judge")
     tr.add_argument("--out", default=None)
 
+    ta = sub.add_parser("trace-all", help="find and trace every claim in a swarm without seeds; writes one ledger per "
+                                          "claim and a ranked index (claims.jsonl)")
+    ta.add_argument("swarm", help="a run folder with events.jsonl, an events file, or an ingested dataset name")
+    ta.add_argument("--no-llm", action="store_true", help="rule-based statements and grouping (no LLM calls)")
+    ta.add_argument("--min-agents", type=int, default=2, help="trace claims stated by at least this many agents")
+    ta.add_argument("--start", default=None, help="first timestamp or date to read (inclusive)")
+    ta.add_argument("--end", default=None, help="last timestamp or date to read (inclusive)")
+    ta.add_argument("--workers", type=int, default=4, help="parallel LLM prompts")
+    ta.add_argument("--out", default=None, help="output folder (default out/traceall/<swarm>)")
+
     ev = sub.add_parser("eval", help="evaluate Stemma against baselines")
     ev.add_argument("--no-llm-baseline", action="store_true")
     ev.add_argument("--out", default="eval/results.json")
@@ -96,6 +106,7 @@ COMMANDS = {
     "ingest": ("stemma.adapters", "ingest_cmd"),
     "canary": ("stemma.canary.swarm", "canary_cmd"),
     "trace": ("stemma.engine.trace", "trace_cmd"),
+    "trace-all": ("stemma.engine.traceall", "trace_all_cmd"),
     "eval": ("stemma.evaluate", "eval_cmd"),
     "report": ("stemma.report.html", "report_cmd"),
     "status": ("stemma.status", "status_cmd"),

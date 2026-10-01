@@ -61,13 +61,16 @@ def _cites(m: dict, event: dict) -> set[str]:
 def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exposure,
                   prefer_observed: bool | None = None, max_alternatives: int = 10,
                   rank_by_read: bool = True, veto: set[tuple[str, str]] | None = None,
-                  claim_strings: list[str] | None = None, collect: list | None = None) -> list[dict]:
+                  claim_strings: list[str] | None = None, collect: list | None = None,
+                  marker_w: dict | None = None) -> list[dict]:
     """Return edges; mutates mentions with is_root and cluster. With frozen weights (probs.py), edges and mentions also
-    get link probabilities. `collect`, if given, receives every mention's full candidate list (for fitting)."""
+    get link probabilities. `collect`, if given, receives every mention's full candidate list (for fitting).
+    `marker_w`: marker rarity weights over the whole log (probs.marker_weights), when the caller already has them."""
     if prefer_observed is None:
         prefer_observed = expo.has_reads
     weights = probs.load_weights()
-    marker_w = probs.marker_weights(list(events_by_id.values())) if weights or collect is not None else {}
+    if marker_w is None:
+        marker_w = probs.marker_weights(list(events_by_id.values())) if weights or collect is not None else {}
     ms = sorted(mentions, key=lambda m: (m["ts"], m["mention_id"]))
     edges = []
     cluster: dict[str, str] = {}

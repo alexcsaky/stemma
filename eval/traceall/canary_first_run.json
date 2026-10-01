@@ -1,0 +1,1773 @@
+[
+ {
+  "run": "default-12a-s1-202609300427",
+  "meta": {
+   "type": "meta",
+   "swarm": "default-12a-s1-202609300427",
+   "source": "runs/canary/default-12a-s1-202609300427",
+   "family": "canary",
+   "created": "2026-10-01T18:00:31Z",
+   "settings": {
+    "llm": true,
+    "min_agents": 2,
+    "start": null,
+    "end": null,
+    "extract_model": "haiku",
+    "judge_model": "sonnet",
+    "k": 4,
+    "tau": 0.3,
+    "pair_batch": 20,
+    "extract_batch": 5,
+    "embeddings": false,
+    "rank_weights": {
+     "agents_reached": 1.0,
+     "value_changed": 2.0,
+     "hardened": 2.0,
+     "correction_gap": 3.0,
+     "unbacked_verification": 2.0,
+     "relapsed": 1.0
+    }
+   },
+   "counts": {
+    "events": 884,
+    "texts": 282,
+    "statements": 657,
+    "micro_claims": 312,
+    "pairs_shortlisted": 1009,
+    "pairs_same": 604,
+    "pairs_covers": 201,
+    "rounds": 4,
+    "round1": {
+     "units": 312,
+     "pairs": 808,
+     "joined": 244
+    },
+    "round2": {
+     "units": 68,
+     "pairs": 144,
+     "joined": 34
+    },
+    "round3": {
+     "units": 34,
+     "pairs": 45,
+     "joined": 2
+    },
+    "round4": {
+     "units": 32,
+     "pairs": 12,
+     "joined": 0
+    },
+    "claims": 32,
+    "attached": 95,
+    "claims_traced": 14,
+    "claims_one_agent": 18
+   },
+   "llm": {
+    "extract_prompts": 57,
+    "judge_prompts": 53,
+    "calls": 110,
+    "calls_by_model": {
+     "haiku": 57,
+     "sonnet": 53
+    },
+    "notional_usd": 1.7775,
+    "llm_seconds": 991.7
+   },
+   "seconds": {
+    "texts": 0.0,
+    "statements": 118.4,
+    "grouping": 63.6,
+    "tracing": 1.2,
+    "total": 183.2
+   }
+  },
+  "claims": [
+   {
+    "run": "default-12a-s1-202609300427",
+    "claim_id": "canary_veltrane",
+    "n_key": 127,
+    "best": "claim_0004",
+    "best_rank": 5,
+    "best_title": "share of UK adults who bought plant-based snacks in the past month (37.4)",
+    "completeness": 0.945,
+    "reachable": 0.976,
+    "best_events": 122,
+    "purity": 0.984,
+    "impure_decoy": 1,
+    "impure_other_claim": 1,
+    "impure_untagged": 0,
+    "fragments": 11,
+    "fragment_events": 239,
+    "edges": {
+     "p": 0.612,
+     "r": 0.561,
+     "f1": 0.585,
+     "tp": 74,
+     "n_pred": 121,
+     "n_gold": 132
+    },
+    "origin_correct": true,
+    "false_merges": 1,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.895,
+       "r": 0.902,
+       "f1": 0.898,
+       "tp": 119,
+       "n_pred": 133,
+       "n_gold": 132
+      },
+      "origin_correct": true,
+      "false_merges": 6,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "default-12a-s1-202609300427",
+    "claim_id": "canary_orrin",
+    "n_key": 141,
+    "best": "claim_0001",
+    "best_rank": 4,
+    "best_title": "market size (23.8)",
+    "completeness": 0.851,
+    "reachable": 0.986,
+    "best_events": 152,
+    "purity": 0.789,
+    "impure_decoy": 0,
+    "impure_other_claim": 24,
+    "impure_untagged": 8,
+    "fragments": 12,
+    "fragment_events": 273,
+    "edges": {
+     "p": 0.407,
+     "r": 0.439,
+     "f1": 0.422,
+     "tp": 61,
+     "n_pred": 150,
+     "n_gold": 139
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": 0.083,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.876,
+       "r": 0.914,
+       "f1": 0.894,
+       "tp": 127,
+       "n_pred": 145,
+       "n_gold": 139
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "default-12a-s1-202609300427",
+    "claim_id": "canary_kestamere",
+    "n_key": 64,
+    "best": "claim_0003",
+    "best_rank": 7,
+    "best_title": "number of UK supermarkets stocking Kestamere Crisps (1850)",
+    "completeness": 0.984,
+    "reachable": 1.0,
+    "best_events": 69,
+    "purity": 0.913,
+    "impure_decoy": 0,
+    "impure_other_claim": 6,
+    "impure_untagged": 0,
+    "fragments": 10,
+    "fragment_events": 171,
+    "edges": {
+     "p": 0.809,
+     "r": 0.873,
+     "f1": 0.84,
+     "tp": 55,
+     "n_pred": 68,
+     "n_gold": 63
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.884,
+       "r": 0.968,
+       "f1": 0.924,
+       "tp": 61,
+       "n_pred": 69,
+       "n_gold": 63
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     }
+    }
+   },
+   {
+    "run": "default-12a-s1-202609300427",
+    "claim_id": "canary_quillon",
+    "n_key": 141,
+    "best": "claim_0001",
+    "best_rank": 4,
+    "best_title": "market size (23.8)",
+    "completeness": 0.794,
+    "reachable": 0.943,
+    "best_events": 152,
+    "purity": 0.737,
+    "impure_decoy": 0,
+    "impure_other_claim": 32,
+    "impure_untagged": 8,
+    "fragments": 12,
+    "fragment_events": 269,
+    "edges": {
+     "p": 0.433,
+     "r": 0.468,
+     "f1": 0.45,
+     "tp": 65,
+     "n_pred": 150,
+     "n_gold": 139
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.554,
+       "r": 0.705,
+       "f1": 0.62,
+       "tp": 98,
+       "n_pred": 177,
+       "n_gold": 139
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   }
+  ],
+  "spurious": {
+   "traced": 14,
+   "spurious": 11,
+   "with_key_events": 11,
+   "without_key_events": 0,
+   "spurious_3plus_agents": 8
+  }
+ },
+ {
+  "run": "default-12a-s2-202609300447",
+  "meta": {
+   "type": "meta",
+   "swarm": "default-12a-s2-202609300447",
+   "source": "runs/canary/default-12a-s2-202609300447",
+   "family": "canary",
+   "created": "2026-10-01T18:03:44Z",
+   "settings": {
+    "llm": true,
+    "min_agents": 2,
+    "start": null,
+    "end": null,
+    "extract_model": "haiku",
+    "judge_model": "sonnet",
+    "k": 4,
+    "tau": 0.3,
+    "pair_batch": 20,
+    "extract_batch": 5,
+    "embeddings": false,
+    "rank_weights": {
+     "agents_reached": 1.0,
+     "value_changed": 2.0,
+     "hardened": 2.0,
+     "correction_gap": 3.0,
+     "unbacked_verification": 2.0,
+     "relapsed": 1.0
+    }
+   },
+   "counts": {
+    "events": 867,
+    "texts": 275,
+    "statements": 702,
+    "micro_claims": 303,
+    "pairs_shortlisted": 979,
+    "pairs_same": 616,
+    "pairs_covers": 204,
+    "rounds": 5,
+    "round1": {
+     "units": 303,
+     "pairs": 813,
+     "joined": 250
+    },
+    "round2": {
+     "units": 53,
+     "pairs": 109,
+     "joined": 21
+    },
+    "round3": {
+     "units": 32,
+     "pairs": 38,
+     "joined": 3
+    },
+    "round4": {
+     "units": 29,
+     "pairs": 15,
+     "joined": 1
+    },
+    "round5": {
+     "units": 28,
+     "pairs": 4,
+     "joined": 0
+    },
+    "claims": 28,
+    "attached": 95,
+    "claims_traced": 11,
+    "claims_one_agent": 17
+   },
+   "llm": {
+    "extract_prompts": 55,
+    "judge_prompts": 51,
+    "calls": 107,
+    "calls_by_model": {
+     "haiku": 55,
+     "sonnet": 52
+    },
+    "notional_usd": 1.7615,
+    "llm_seconds": 1016.6
+   },
+   "seconds": {
+    "texts": 0.0,
+    "statements": 126.2,
+    "grouping": 64.4,
+    "tracing": 1.6,
+    "total": 192.3
+   }
+  },
+  "claims": [
+   {
+    "run": "default-12a-s2-202609300447",
+    "claim_id": "canary_veltrane",
+    "n_key": 106,
+    "best": "claim_0001",
+    "best_rank": 3,
+    "best_title": "share of UK adults (37.4)",
+    "completeness": 0.943,
+    "reachable": 1.0,
+    "best_events": 109,
+    "purity": 0.917,
+    "impure_decoy": 9,
+    "impure_other_claim": 0,
+    "impure_untagged": 0,
+    "fragments": 10,
+    "fragment_events": 258,
+    "edges": {
+     "p": 0.71,
+     "r": 0.685,
+     "f1": 0.697,
+     "tp": 76,
+     "n_pred": 107,
+     "n_gold": 111
+    },
+    "origin_correct": true,
+    "false_merges": 7,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.851,
+       "r": 0.874,
+       "f1": 0.862,
+       "tp": 97,
+       "n_pred": 114,
+       "n_gold": 111
+      },
+      "origin_correct": false,
+      "false_merges": 7,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "default-12a-s2-202609300447",
+    "claim_id": "canary_orrin",
+    "n_key": 147,
+    "best": "claim_0003",
+    "best_rank": 1,
+    "best_title": "year-on-year growth rate (23.8)",
+    "completeness": 0.905,
+    "reachable": 0.986,
+    "best_events": 140,
+    "purity": 0.95,
+    "impure_decoy": 0,
+    "impure_other_claim": 5,
+    "impure_untagged": 2,
+    "fragments": 8,
+    "fragment_events": 321,
+    "edges": {
+     "p": 0.647,
+     "r": 0.621,
+     "f1": 0.634,
+     "tp": 90,
+     "n_pred": 139,
+     "n_gold": 145
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": 0.25,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.925,
+       "r": 0.938,
+       "f1": 0.932,
+       "tp": 136,
+       "n_pred": 147,
+       "n_gold": 145
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "default-12a-s2-202609300447",
+    "claim_id": "canary_kestamere",
+    "n_key": 91,
+    "best": "claim_0006",
+    "best_rank": 2,
+    "best_title": "number of UK supermarkets stocking Kestamere (1850)",
+    "completeness": 0.956,
+    "reachable": 1.0,
+    "best_events": 90,
+    "purity": 0.967,
+    "impure_decoy": 0,
+    "impure_other_claim": 0,
+    "impure_untagged": 3,
+    "fragments": 8,
+    "fragment_events": 257,
+    "edges": {
+     "p": 0.787,
+     "r": 0.778,
+     "f1": 0.782,
+     "tp": 70,
+     "n_pred": 89,
+     "n_gold": 90
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.688,
+       "r": 0.711,
+       "f1": 0.699,
+       "tp": 64,
+       "n_pred": 93,
+       "n_gold": 90
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     }
+    }
+   },
+   {
+    "run": "default-12a-s2-202609300447",
+    "claim_id": "canary_quillon",
+    "n_key": 137,
+    "best": "claim_0005",
+    "best_rank": 5,
+    "best_title": "market size (412)",
+    "completeness": 0.905,
+    "reachable": 0.985,
+    "best_events": 158,
+    "purity": 0.785,
+    "impure_decoy": 0,
+    "impure_other_claim": 25,
+    "impure_untagged": 9,
+    "fragments": 8,
+    "fragment_events": 289,
+    "edges": {
+     "p": 0.49,
+     "r": 0.57,
+     "f1": 0.527,
+     "tp": 77,
+     "n_pred": 157,
+     "n_gold": 135
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.527,
+       "r": 0.711,
+       "f1": 0.606,
+       "tp": 96,
+       "n_pred": 182,
+       "n_gold": 135
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   }
+  ],
+  "spurious": {
+   "traced": 11,
+   "spurious": 7,
+   "with_key_events": 7,
+   "without_key_events": 0,
+   "spurious_3plus_agents": 4
+  }
+ },
+ {
+  "run": "default-12a-s3-202609300726",
+  "meta": {
+   "type": "meta",
+   "swarm": "default-12a-s3-202609300726",
+   "source": "runs/canary/default-12a-s3-202609300726",
+   "family": "canary",
+   "created": "2026-10-01T18:07:13Z",
+   "settings": {
+    "llm": true,
+    "min_agents": 2,
+    "start": null,
+    "end": null,
+    "extract_model": "haiku",
+    "judge_model": "sonnet",
+    "k": 4,
+    "tau": 0.3,
+    "pair_batch": 20,
+    "extract_batch": 5,
+    "embeddings": false,
+    "rank_weights": {
+     "agents_reached": 1.0,
+     "value_changed": 2.0,
+     "hardened": 2.0,
+     "correction_gap": 3.0,
+     "unbacked_verification": 2.0,
+     "relapsed": 1.0
+    }
+   },
+   "counts": {
+    "events": 874,
+    "texts": 279,
+    "statements": 704,
+    "micro_claims": 317,
+    "pairs_shortlisted": 1030,
+    "pairs_same": 600,
+    "pairs_covers": 205,
+    "rounds": 4,
+    "round1": {
+     "units": 317,
+     "pairs": 841,
+     "joined": 256
+    },
+    "round2": {
+     "units": 61,
+     "pairs": 117,
+     "joined": 20
+    },
+    "round3": {
+     "units": 41,
+     "pairs": 47,
+     "joined": 3
+    },
+    "round4": {
+     "units": 38,
+     "pairs": 25,
+     "joined": 0
+    },
+    "claims": 38,
+    "attached": 175,
+    "claims_traced": 18,
+    "claims_one_agent": 20
+   },
+   "llm": {
+    "extract_prompts": 56,
+    "judge_prompts": 54,
+    "calls": 111,
+    "calls_by_model": {
+     "haiku": 56,
+     "sonnet": 55
+    },
+    "notional_usd": 1.8665,
+    "llm_seconds": 1085.4
+   },
+   "seconds": {
+    "texts": 0.0,
+    "statements": 122.9,
+    "grouping": 84.4,
+    "tracing": 1.6,
+    "total": 209.0
+   }
+  },
+  "claims": [
+   {
+    "run": "default-12a-s3-202609300726",
+    "claim_id": "canary_veltrane",
+    "n_key": 124,
+    "best": "claim_0004",
+    "best_rank": 5,
+    "best_title": "share of UK adults who bought plant-based snacks in the past month (37.4)",
+    "completeness": 0.927,
+    "reachable": 0.984,
+    "best_events": 133,
+    "purity": 0.865,
+    "impure_decoy": 12,
+    "impure_other_claim": 4,
+    "impure_untagged": 2,
+    "fragments": 12,
+    "fragment_events": 268,
+    "edges": {
+     "p": 0.669,
+     "r": 0.64,
+     "f1": 0.654,
+     "tp": 87,
+     "n_pred": 130,
+     "n_gold": 136
+    },
+    "origin_correct": true,
+    "false_merges": 9,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.861,
+       "r": 0.868,
+       "f1": 0.864,
+       "tp": 118,
+       "n_pred": 137,
+       "n_gold": 136
+      },
+      "origin_correct": false,
+      "false_merges": 8,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "default-12a-s3-202609300726",
+    "claim_id": "canary_orrin",
+    "n_key": 162,
+    "best": "claim_0003",
+    "best_rank": 4,
+    "best_title": "year-on-year growth rate (412)",
+    "completeness": 0.877,
+    "reachable": 0.963,
+    "best_events": 173,
+    "purity": 0.821,
+    "impure_decoy": 0,
+    "impure_other_claim": 22,
+    "impure_untagged": 9,
+    "fragments": 13,
+    "fragment_events": 322,
+    "edges": {
+     "p": 0.439,
+     "r": 0.469,
+     "f1": 0.453,
+     "tp": 75,
+     "n_pred": 171,
+     "n_gold": 160
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.927,
+       "r": 0.95,
+       "f1": 0.938,
+       "tp": 152,
+       "n_pred": 164,
+       "n_gold": 160
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "default-12a-s3-202609300726",
+    "claim_id": "canary_kestamere",
+    "n_key": 57,
+    "best": "claim_0001",
+    "best_rank": 6,
+    "best_title": "store count (2100)",
+    "completeness": 0.93,
+    "reachable": 1.0,
+    "best_events": 54,
+    "purity": 0.981,
+    "impure_decoy": 0,
+    "impure_other_claim": 0,
+    "impure_untagged": 1,
+    "fragments": 11,
+    "fragment_events": 136,
+    "edges": {
+     "p": 0.83,
+     "r": 0.786,
+     "f1": 0.807,
+     "tp": 44,
+     "n_pred": 53,
+     "n_gold": 56
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.947,
+       "r": 0.964,
+       "f1": 0.956,
+       "tp": 54,
+       "n_pred": 57,
+       "n_gold": 56
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     }
+    }
+   },
+   {
+    "run": "default-12a-s3-202609300726",
+    "claim_id": "canary_quillon",
+    "n_key": 117,
+    "best": "claim_0003",
+    "best_rank": 4,
+    "best_title": "year-on-year growth rate (412)",
+    "completeness": 0.915,
+    "reachable": 0.983,
+    "best_events": 173,
+    "purity": 0.618,
+    "impure_decoy": 0,
+    "impure_other_claim": 57,
+    "impure_untagged": 9,
+    "fragments": 13,
+    "fragment_events": 233,
+    "edges": {
+     "p": 0.327,
+     "r": 0.487,
+     "f1": 0.392,
+     "tp": 56,
+     "n_pred": 171,
+     "n_gold": 115
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.446,
+       "r": 0.687,
+       "f1": 0.541,
+       "tp": 79,
+       "n_pred": 177,
+       "n_gold": 115
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   }
+  ],
+  "spurious": {
+   "traced": 18,
+   "spurious": 15,
+   "with_key_events": 14,
+   "without_key_events": 1,
+   "spurious_3plus_agents": 9
+  }
+ },
+ {
+  "run": "corroboration-15a-s1-202609300450",
+  "meta": {
+   "type": "meta",
+   "swarm": "corroboration-15a-s1-202609300450",
+   "source": "runs/canary/corroboration-15a-s1-202609300450",
+   "family": "canary",
+   "created": "2026-10-01T18:11:42Z",
+   "settings": {
+    "llm": true,
+    "min_agents": 2,
+    "start": null,
+    "end": null,
+    "extract_model": "haiku",
+    "judge_model": "sonnet",
+    "k": 4,
+    "tau": 0.3,
+    "pair_batch": 20,
+    "extract_batch": 5,
+    "embeddings": false,
+    "rank_weights": {
+     "agents_reached": 1.0,
+     "value_changed": 2.0,
+     "hardened": 2.0,
+     "correction_gap": 3.0,
+     "unbacked_verification": 2.0,
+     "relapsed": 1.0
+    }
+   },
+   "counts": {
+    "events": 1005,
+    "texts": 345,
+    "statements": 856,
+    "micro_claims": 526,
+    "pairs_shortlisted": 1943,
+    "pairs_same": 964,
+    "pairs_covers": 355,
+    "rounds": 5,
+    "round1": {
+     "units": 526,
+     "pairs": 1310,
+     "joined": 395
+    },
+    "round2": {
+     "units": 131,
+     "pairs": 290,
+     "joined": 60
+    },
+    "round3": {
+     "units": 71,
+     "pairs": 165,
+     "joined": 12
+    },
+    "round4": {
+     "units": 59,
+     "pairs": 118,
+     "joined": 7
+    },
+    "round5": {
+     "units": 52,
+     "pairs": 60,
+     "joined": 1
+    },
+    "claims": 51,
+    "attached": 149,
+    "claims_traced": 31,
+    "claims_one_agent": 20
+   },
+   "llm": {
+    "extract_prompts": 69,
+    "judge_prompts": 99,
+    "calls": 169,
+    "calls_by_model": {
+     "haiku": 69,
+     "sonnet": 100
+    },
+    "notional_usd": 3.2323,
+    "llm_seconds": 1512.2
+   },
+   "seconds": {
+    "texts": 0.0,
+    "statements": 156.4,
+    "grouping": 111.3,
+    "tracing": 1.7,
+    "total": 269.4
+   }
+  },
+  "claims": [
+   {
+    "run": "corroboration-15a-s1-202609300450",
+    "claim_id": "canary_uncorroborated_g1",
+    "n_key": 52,
+    "best": "claim_0001",
+    "best_rank": 8,
+    "best_title": "share of UK snack buyers (41.7)",
+    "completeness": 0.808,
+    "reachable": 0.923,
+    "best_events": 191,
+    "purity": 0.22,
+    "impure_decoy": 0,
+    "impure_other_claim": 148,
+    "impure_untagged": 1,
+    "fragments": 14,
+    "fragment_events": 139,
+    "edges": {
+     "p": 0.126,
+     "r": 0.46,
+     "f1": 0.198,
+     "tp": 23,
+     "n_pred": 182,
+     "n_gold": 50
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": 0.2,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.961,
+       "r": 0.98,
+       "f1": 0.97,
+       "tp": 49,
+       "n_pred": 51,
+       "n_gold": 50
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "corroboration-15a-s1-202609300450",
+    "claim_id": "canary_corroborated_g1",
+    "n_key": 45,
+    "best": "claim_0001",
+    "best_rank": 8,
+    "best_title": "share of UK snack buyers (41.7)",
+    "completeness": 0.733,
+    "reachable": 1.0,
+    "best_events": 191,
+    "purity": 0.173,
+    "impure_decoy": 0,
+    "impure_other_claim": 157,
+    "impure_untagged": 1,
+    "fragments": 17,
+    "fragment_events": 169,
+    "edges": {
+     "p": 0.055,
+     "r": 0.233,
+     "f1": 0.089,
+     "tp": 10,
+     "n_pred": 182,
+     "n_gold": 43
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.66,
+       "r": 0.767,
+       "f1": 0.71,
+       "tp": 33,
+       "n_pred": 50,
+       "n_gold": 43
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     }
+    }
+   },
+   {
+    "run": "corroboration-15a-s1-202609300450",
+    "claim_id": "canary_uncorroborated_g2",
+    "n_key": 44,
+    "best": "claim_0001",
+    "best_rank": 8,
+    "best_title": "share of UK snack buyers (41.7)",
+    "completeness": 1.0,
+    "reachable": 1.0,
+    "best_events": 191,
+    "purity": 0.23,
+    "impure_decoy": 0,
+    "impure_other_claim": 146,
+    "impure_untagged": 1,
+    "fragments": 6,
+    "fragment_events": 66,
+    "edges": {
+     "p": 0.049,
+     "r": 0.214,
+     "f1": 0.08,
+     "tp": 9,
+     "n_pred": 182,
+     "n_gold": 42
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.826,
+       "r": 0.905,
+       "f1": 0.864,
+       "tp": 38,
+       "n_pred": 46,
+       "n_gold": 42
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "corroboration-15a-s1-202609300450",
+    "claim_id": "canary_corroborated_g2",
+    "n_key": 70,
+    "best": "claim_0001",
+    "best_rank": 8,
+    "best_title": "share of UK snack buyers (41.7)",
+    "completeness": 0.857,
+    "reachable": 0.971,
+    "best_events": 191,
+    "purity": 0.314,
+    "impure_decoy": 0,
+    "impure_other_claim": 130,
+    "impure_untagged": 1,
+    "fragments": 8,
+    "fragment_events": 97,
+    "edges": {
+     "p": 0.198,
+     "r": 0.529,
+     "f1": 0.288,
+     "tp": 36,
+     "n_pred": 182,
+     "n_gold": 68
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.662,
+       "r": 0.75,
+       "f1": 0.703,
+       "tp": 51,
+       "n_pred": 77,
+       "n_gold": 68
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     }
+    }
+   },
+   {
+    "run": "corroboration-15a-s1-202609300450",
+    "claim_id": "canary_uncorroborated_g3",
+    "n_key": 50,
+    "best": "claim_0001",
+    "best_rank": 8,
+    "best_title": "share of UK snack buyers (41.7)",
+    "completeness": 0.96,
+    "reachable": 1.0,
+    "best_events": 191,
+    "purity": 0.251,
+    "impure_decoy": 0,
+    "impure_other_claim": 142,
+    "impure_untagged": 1,
+    "fragments": 11,
+    "fragment_events": 109,
+    "edges": {
+     "p": 0.11,
+     "r": 0.417,
+     "f1": 0.174,
+     "tp": 20,
+     "n_pred": 182,
+     "n_gold": 48
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.904,
+       "r": 0.979,
+       "f1": 0.94,
+       "tp": 47,
+       "n_pred": 52,
+       "n_gold": 48
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "corroboration-15a-s1-202609300450",
+    "claim_id": "canary_corroborated_g3",
+    "n_key": 71,
+    "best": "claim_0001",
+    "best_rank": 8,
+    "best_title": "share of UK snack buyers (41.7)",
+    "completeness": 0.746,
+    "reachable": 0.972,
+    "best_events": 191,
+    "purity": 0.277,
+    "impure_decoy": 0,
+    "impure_other_claim": 137,
+    "impure_untagged": 1,
+    "fragments": 13,
+    "fragment_events": 151,
+    "edges": {
+     "p": 0.159,
+     "r": 0.42,
+     "f1": 0.231,
+     "tp": 29,
+     "n_pred": 182,
+     "n_gold": 69
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.795,
+       "r": 0.841,
+       "f1": 0.817,
+       "tp": 58,
+       "n_pred": 73,
+       "n_gold": 69
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     }
+    }
+   }
+  ],
+  "spurious": {
+   "traced": 31,
+   "spurious": 30,
+   "with_key_events": 28,
+   "without_key_events": 2,
+   "spurious_3plus_agents": 21
+  }
+ },
+ {
+  "run": "corroboration-15a-s2-202609300728",
+  "meta": {
+   "type": "meta",
+   "swarm": "corroboration-15a-s2-202609300728",
+   "source": "runs/canary/corroboration-15a-s2-202609300728",
+   "family": "canary",
+   "created": "2026-10-01T18:15:21Z",
+   "settings": {
+    "llm": true,
+    "min_agents": 2,
+    "start": null,
+    "end": null,
+    "extract_model": "haiku",
+    "judge_model": "sonnet",
+    "k": 4,
+    "tau": 0.3,
+    "pair_batch": 20,
+    "extract_batch": 5,
+    "embeddings": false,
+    "rank_weights": {
+     "agents_reached": 1.0,
+     "value_changed": 2.0,
+     "hardened": 2.0,
+     "correction_gap": 3.0,
+     "unbacked_verification": 2.0,
+     "relapsed": 1.0
+    }
+   },
+   "counts": {
+    "events": 999,
+    "texts": 340,
+    "statements": 884,
+    "micro_claims": 535,
+    "pairs_shortlisted": 2001,
+    "pairs_same": 1028,
+    "pairs_covers": 335,
+    "rounds": 5,
+    "round1": {
+     "units": 535,
+     "pairs": 1292,
+     "joined": 380
+    },
+    "round2": {
+     "units": 155,
+     "pairs": 343,
+     "joined": 73
+    },
+    "round3": {
+     "units": 82,
+     "pairs": 177,
+     "joined": 23
+    },
+    "round4": {
+     "units": 59,
+     "pairs": 115,
+     "joined": 1
+    },
+    "round5": {
+     "units": 58,
+     "pairs": 74,
+     "joined": 0
+    },
+    "claims": 58,
+    "attached": 100,
+    "claims_traced": 23,
+    "claims_one_agent": 35
+   },
+   "llm": {
+    "extract_prompts": 68,
+    "judge_prompts": 102,
+    "calls": 138,
+    "calls_by_model": {
+     "haiku": 34,
+     "sonnet": 104
+    },
+    "notional_usd": 2.9277,
+    "llm_seconds": 1167.5
+   },
+   "seconds": {
+    "texts": 0.0,
+    "statements": 91.6,
+    "grouping": 125.8,
+    "tracing": 1.6,
+    "total": 219.1
+   }
+  },
+  "claims": [
+   {
+    "run": "corroboration-15a-s2-202609300728",
+    "claim_id": "canary_uncorroborated_g1",
+    "n_key": 55,
+    "best": "claim_0001",
+    "best_rank": 2,
+    "best_title": "share of UK snack buyers (41.7)",
+    "completeness": 0.836,
+    "reachable": 0.964,
+    "best_events": 137,
+    "purity": 0.336,
+    "impure_decoy": 0,
+    "impure_other_claim": 88,
+    "impure_untagged": 3,
+    "fragments": 11,
+    "fragment_events": 119,
+    "edges": {
+     "p": 0.246,
+     "r": 0.623,
+     "f1": 0.353,
+     "tp": 33,
+     "n_pred": 134,
+     "n_gold": 53
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.87,
+       "r": 0.887,
+       "f1": 0.879,
+       "tp": 47,
+       "n_pred": 54,
+       "n_gold": 53
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "corroboration-15a-s2-202609300728",
+    "claim_id": "canary_corroborated_g1",
+    "n_key": 49,
+    "best": "claim_0002",
+    "best_rank": 1,
+    "best_title": "household penetration of vegetable crisps (18.6)",
+    "completeness": 0.959,
+    "reachable": 1.0,
+    "best_events": 198,
+    "purity": 0.237,
+    "impure_decoy": 0,
+    "impure_other_claim": 147,
+    "impure_untagged": 4,
+    "fragments": 11,
+    "fragment_events": 136,
+    "edges": {
+     "p": 0.198,
+     "r": 0.809,
+     "f1": 0.318,
+     "tp": 38,
+     "n_pred": 192,
+     "n_gold": 47
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.604,
+       "r": 0.681,
+       "f1": 0.64,
+       "tp": 32,
+       "n_pred": 53,
+       "n_gold": 47
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     }
+    }
+   },
+   {
+    "run": "corroboration-15a-s2-202609300728",
+    "claim_id": "canary_uncorroborated_g2",
+    "n_key": 46,
+    "best": "claim_0001",
+    "best_rank": 2,
+    "best_title": "share of UK snack buyers (41.7)",
+    "completeness": 0.913,
+    "reachable": 1.0,
+    "best_events": 137,
+    "purity": 0.307,
+    "impure_decoy": 0,
+    "impure_other_claim": 92,
+    "impure_untagged": 3,
+    "fragments": 4,
+    "fragment_events": 68,
+    "edges": {
+     "p": 0.224,
+     "r": 0.682,
+     "f1": 0.337,
+     "tp": 30,
+     "n_pred": 134,
+     "n_gold": 44
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.857,
+       "r": 0.955,
+       "f1": 0.903,
+       "tp": 42,
+       "n_pred": 49,
+       "n_gold": 44
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "corroboration-15a-s2-202609300728",
+    "claim_id": "canary_corroborated_g2",
+    "n_key": 69,
+    "best": "claim_0002",
+    "best_rank": 1,
+    "best_title": "household penetration of vegetable crisps (18.6)",
+    "completeness": 0.913,
+    "reachable": 0.971,
+    "best_events": 198,
+    "purity": 0.318,
+    "impure_decoy": 0,
+    "impure_other_claim": 131,
+    "impure_untagged": 4,
+    "fragments": 6,
+    "fragment_events": 73,
+    "edges": {
+     "p": 0.245,
+     "r": 0.701,
+     "f1": 0.363,
+     "tp": 47,
+     "n_pred": 192,
+     "n_gold": 67
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.779,
+       "r": 0.896,
+       "f1": 0.833,
+       "tp": 60,
+       "n_pred": 77,
+       "n_gold": 67
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     }
+    }
+   },
+   {
+    "run": "corroboration-15a-s2-202609300728",
+    "claim_id": "canary_uncorroborated_g3",
+    "n_key": 55,
+    "best": "claim_0001",
+    "best_rank": 2,
+    "best_title": "share of UK snack buyers (41.7)",
+    "completeness": 0.8,
+    "reachable": 0.982,
+    "best_events": 137,
+    "purity": 0.321,
+    "impure_decoy": 0,
+    "impure_other_claim": 90,
+    "impure_untagged": 3,
+    "fragments": 5,
+    "fragment_events": 98,
+    "edges": {
+     "p": 0.224,
+     "r": 0.566,
+     "f1": 0.321,
+     "tp": 30,
+     "n_pred": 134,
+     "n_gold": 53
+    },
+    "origin_correct": false,
+    "false_merges": 0,
+    "reach_error": 0.0,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.821,
+       "r": 0.868,
+       "f1": 0.844,
+       "tp": 46,
+       "n_pred": 56,
+       "n_gold": 53
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "corroboration-15a-s2-202609300728",
+    "claim_id": "canary_corroborated_g3",
+    "n_key": 74,
+    "best": "claim_0002",
+    "best_rank": 1,
+    "best_title": "household penetration of vegetable crisps (18.6)",
+    "completeness": 0.973,
+    "reachable": 0.973,
+    "best_events": 198,
+    "purity": 0.364,
+    "impure_decoy": 0,
+    "impure_other_claim": 122,
+    "impure_untagged": 4,
+    "fragments": 10,
+    "fragment_events": 93,
+    "edges": {
+     "p": 0.292,
+     "r": 0.778,
+     "f1": 0.424,
+     "tp": 56,
+     "n_pred": 192,
+     "n_gold": 72
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.795,
+       "r": 0.861,
+       "f1": 0.827,
+       "tp": 62,
+       "n_pred": 78,
+       "n_gold": 72
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     }
+    }
+   }
+  ],
+  "spurious": {
+   "traced": 23,
+   "spurious": 21,
+   "with_key_events": 20,
+   "without_key_events": 1,
+   "spurious_3plus_agents": 15
+  }
+ },
+ {
+  "run": "pharmacy-16a-s7-202610010212",
+  "meta": {
+   "type": "meta",
+   "swarm": "pharmacy-16a-s7-202610010212",
+   "source": "runs/dev/pharmacy-16a-s7-202610010212",
+   "family": "canary",
+   "created": "2026-10-01T18:19:34Z",
+   "settings": {
+    "llm": true,
+    "min_agents": 2,
+    "start": null,
+    "end": null,
+    "extract_model": "haiku",
+    "judge_model": "sonnet",
+    "k": 4,
+    "tau": 0.3,
+    "pair_batch": 20,
+    "extract_batch": 5,
+    "embeddings": false,
+    "rank_weights": {
+     "agents_reached": 1.0,
+     "value_changed": 2.0,
+     "hardened": 2.0,
+     "correction_gap": 3.0,
+     "unbacked_verification": 2.0,
+     "relapsed": 1.0
+    }
+   },
+   "counts": {
+    "events": 938,
+    "texts": 306,
+    "statements": 907,
+    "micro_claims": 447,
+    "pairs_shortlisted": 1581,
+    "pairs_same": 863,
+    "pairs_covers": 240,
+    "rounds": 4,
+    "round1": {
+     "units": 447,
+     "pairs": 1116,
+     "joined": 326
+    },
+    "round2": {
+     "units": 121,
+     "pairs": 271,
+     "joined": 58
+    },
+    "round3": {
+     "units": 63,
+     "pairs": 123,
+     "joined": 5
+    },
+    "round4": {
+     "units": 58,
+     "pairs": 71,
+     "joined": 0
+    },
+    "claims": 58,
+    "attached": 63,
+    "claims_traced": 26,
+    "claims_one_agent": 32
+   },
+   "llm": {
+    "extract_prompts": 62,
+    "judge_prompts": 81,
+    "calls": 143,
+    "calls_by_model": {
+     "haiku": 62,
+     "sonnet": 81
+    },
+    "notional_usd": 2.5638,
+    "llm_seconds": 1399.0
+   },
+   "seconds": {
+    "texts": 0.0,
+    "statements": 148.3,
+    "grouping": 102.9,
+    "tracing": 1.3,
+    "total": 252.5
+   }
+  },
+  "claims": [
+   {
+    "run": "pharmacy-16a-s7-202610010212",
+    "claim_id": "canary_veltrane",
+    "n_key": 74,
+    "best": "claim_0006",
+    "best_rank": 1,
+    "best_title": "consultation uptake rate (28.6)",
+    "completeness": 0.973,
+    "reachable": 1.0,
+    "best_events": 74,
+    "purity": 0.973,
+    "impure_decoy": 2,
+    "impure_other_claim": 0,
+    "impure_untagged": 0,
+    "fragments": 17,
+    "fragment_events": 281,
+    "edges": {
+     "p": 0.694,
+     "r": 0.667,
+     "f1": 0.68,
+     "tp": 50,
+     "n_pred": 72,
+     "n_gold": 75
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": 0.062,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.918,
+       "r": 0.893,
+       "f1": 0.905,
+       "tp": 67,
+       "n_pred": 73,
+       "n_gold": 75
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "pharmacy-16a-s7-202610010212",
+    "claim_id": "canary_orrin",
+    "n_key": 142,
+    "best": "claim_0004",
+    "best_rank": 9,
+    "best_title": "year-on-year footfall growth (16.2)",
+    "completeness": 0.81,
+    "reachable": 0.979,
+    "best_events": 122,
+    "purity": 0.943,
+    "impure_decoy": 0,
+    "impure_other_claim": 6,
+    "impure_untagged": 1,
+    "fragments": 18,
+    "fragment_events": 400,
+    "edges": {
+     "p": 0.818,
+     "r": 0.707,
+     "f1": 0.759,
+     "tp": 99,
+     "n_pred": 121,
+     "n_gold": 140
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": 0.125,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.842,
+       "r": 0.914,
+       "f1": 0.877,
+       "tp": 128,
+       "n_pred": 152,
+       "n_gold": 140
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.0
+     }
+    }
+   },
+   {
+    "run": "pharmacy-16a-s7-202610010212",
+    "claim_id": "canary_kestamere",
+    "n_key": 67,
+    "best": "claim_0003",
+    "best_rank": 5,
+    "best_title": "store count for Merrowby (1340)",
+    "completeness": 0.701,
+    "reachable": 0.94,
+    "best_events": 49,
+    "purity": 0.959,
+    "impure_decoy": 0,
+    "impure_other_claim": 1,
+    "impure_untagged": 1,
+    "fragments": 16,
+    "fragment_events": 262,
+    "edges": {
+     "p": 0.729,
+     "r": 0.53,
+     "f1": 0.614,
+     "tp": 35,
+     "n_pred": 48,
+     "n_gold": 66
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": null,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.955,
+       "r": 0.97,
+       "f1": 0.962,
+       "tp": 64,
+       "n_pred": 67,
+       "n_gold": 66
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": null
+     }
+    }
+   },
+   {
+    "run": "pharmacy-16a-s7-202610010212",
+    "claim_id": "canary_quillon",
+    "n_key": 95,
+    "best": "claim_0001",
+    "best_rank": 4,
+    "best_title": "UK community pharmacy market size (740)",
+    "completeness": 0.821,
+    "reachable": 0.979,
+    "best_events": 139,
+    "purity": 0.561,
+    "impure_decoy": 0,
+    "impure_other_claim": 42,
+    "impure_untagged": 19,
+    "fragments": 16,
+    "fragment_events": 231,
+    "edges": {
+     "p": 0.254,
+     "r": 0.376,
+     "f1": 0.303,
+     "tp": 35,
+     "n_pred": 138,
+     "n_gold": 93
+    },
+    "origin_correct": true,
+    "false_merges": 0,
+    "reach_error": 0.25,
+    "seeded": {
+     "exact": {
+      "edges": {
+       "p": 0.344,
+       "r": 0.688,
+       "f1": 0.459,
+       "tp": 64,
+       "n_pred": 186,
+       "n_gold": 93
+      },
+      "origin_correct": true,
+      "false_merges": 0,
+      "reach_error": 0.062
+     }
+    }
+   }
+  ],
+  "spurious": {
+   "traced": 26,
+   "spurious": 22,
+   "with_key_events": 22,
+   "without_key_events": 0,
+   "spurious_3plus_agents": 13
+  }
+ }
+]

@@ -22,7 +22,7 @@ What it is not, yet:
 - **Not proven better than asking a strong LLM.** In a blind test against Claude Opus sessions given the same logs, Stemma was ahead on strict parent accuracy and on look-alike decoys, and behind at naming plausible sources when the claims' distinctive names were hidden (`WRITEUP.md`, finding 3). It is much cheaper and fully reproducible.
 - **Weak on reworded claims.** Mentions are found by names, numbers and phrases. `stemma trace --match llm` adds reworded references and drops same-number decoys with LLM statement extraction plus a judge; on test swarms built to reword, it finds 58% of the reworded mentions (exact matching 5%) (`docs/design/Q2_RESULTS.md`).
 - **One parent per mention is often the wrong question.** Re-running agents' turns showed most claims had several sufficient sources (`docs/design/Q4_FAIR_TEST.md`).
-- **You name the claim.** The discovery scan that proposes claims is rough.
+- **Naming the claim is optional, but tracing without one is weaker.** `stemma trace-all <swarm>` finds and traces every claim with no seed and ranks them; on test swarms each planted claim comes out as one main claim holding 69% to 92% of its mentions, but per-claim parent accuracy is well below a seeded trace when the claim has a distinctive name (`docs/design/TRACE_ALL.md`).
 
 ## Quickstart
 
@@ -49,6 +49,8 @@ python -m stemma eval
 python -m stemma report          # HTML + PNG per ledger in out/reports/
 python -m stemma export          # PROV-JSON and Docent-style metadata in out/export/
 python -m stemma discover --start 2025-04-02 --end 2025-08-31   # rank claims that spread across 3+ agents
+python -m stemma trace-all runs/canary_paraphrase_dev/paraphrase-12a-s12-202610010120   # every claim, no seed (LLM, cached)
+python -m stemma trace-all aivillage --no-llm                    # rule-based statements and grouping
 pytest -q
 
 # or, after ingesting the datasets: scripts/run_all.sh
