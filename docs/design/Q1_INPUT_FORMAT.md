@@ -39,7 +39,7 @@ The Hugging Face release does not record who read what, or what a message replie
 - Done: `python -m stemma.canary.export_hf <run> <folder> [--mask]` writes a canary run in this layout (without the answer key). A round-trip test checks that message, memory and read counts survive export and ingest.
 - Done: ingest reads plain `.jsonl` tables as well as `.jsonl.gz` (round-trip test).
 - Done: `stemma convert <log.jsonl> <mapping.yaml> <folder>` turns one flat JSON Lines log into a swarm folder using a YAML field mapping (id, time, sender, text, optional channel, model, kind and read target; dotted paths such as `refs[0].target`). Example: `docs/examples/stemma-map.canary.yaml`; a test converts a canary run's raw log and ingests it with message, memory and read counts intact.
-- Not done: `reply_to_id` as link evidence; renaming the adapter to `hf`; an LLM-assisted mapper; importers for common trace formats.
+- Done (1 Oct 2026, branch `input/importers`, see `Q1_IMPORTERS.md`): `reply_to_id` as link evidence (a reply is an observed read); the adapter renamed to `hf` with `aivillage` as an alias; `stemma map` (an LLM drafts `stemma-map.yaml` from sample rows, a person confirms); importers for OpenTelemetry GenAI traces, Inspect AI logs, LangSmith / LangGraph runs, AutoGen AgentChat and CrewAI logs (`stemma import`).
 
 ## Changes needed in code
 
