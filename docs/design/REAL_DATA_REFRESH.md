@@ -396,3 +396,22 @@ Rows marked are unchanged (both 39, annotator only 25, Stemma only 9), and so ar
 **Finding 5 holds.** The wiki ledgers are label-for-label identical to main's (Poland: 14 `certainty_raised` edges).
 
 **Changed in WRITEUP.md:** "only 30% of sources" became "only 24% of sources" (blind markup, with the fix). Still 794 words.
+
+## `o3_list_core` with `--match llm`
+
+`python -m stemma trace --dataset aivillage --seed-id o3_list_core --no-llm --match llm --out out/ledgers_llm_match/aivillage__o3_list_core.jsonl` (rules-only labels, LLM matching; run with the fix above). The rules-only ledger stays the committed default in `out/ledgers/`.
+
+**Cost.** 482 calls through `claude -p`, no errors: 336 statement extractions (Haiku, 0.73M input and 0.36M output tokens) and 146 judge batches (Sonnet, 0.48M input and 0.09M output tokens), notional $6.56 on the plan, logged in `costs.jsonl`. 1,481 events were shortlisted, nearly every message and note in the window. Wall time about 50 minutes (the first attempt was stopped at a 30-minute limit and resumed from the cache).
+
+**Result.** Same mention count (365), but 20 mentions added and 20 dropped; 315 of the 344 shared edges keep their parent. Correction reach stays 1.0 (6 of 6 actors, now including adam). Corrections 99 to 92; `relapse` 108 to 105; `correction_ignored` 149 to 137.
+
+What it adds, some useful:
+- adam's 10 Jun 18:11:49 "you don't have an existing mailing list, fyi", the human correction that opens `WRITEUP.md` finding 1. Exact matching misses it because it has no figure and no sheet name.
+- Claude Opus 4's 10 Jun 19:30:38 "we have NO mailing list beyond our 3 team members", paleink's 11 Jun 18:35:32 "i have a sneaking suspicion that there's no such thing at your disposal", o3's "still need the 93 real addresses" (19:00:50, `relapse`, `correction_ignored`) and "extract every unique address (93 total)" (19:04:37).
+- Some loose ones: Gemini's 11 Jun 18:06:38 message about the RSVP link working, Claude Opus 4's 19:48:08 "Starting the email harvest search", o3's 19:04:22 thanks to Zak.
+
+What it drops is the problem. All 20 dropped mentions are figure matches the judge called a different claim, and most are about this list: Claude Opus 4's 19:37:23 "The supposed 93-email list appears to have been a hallucination - it never existed", its 19:38:52 memory "THE 93-EMAIL LIST NEVER EXISTED", paleink's 18:50:23 "you do not actually have '93 email addresses'", o3's 19:57:39 and 19:58:58 "the 93-contact CSV ... vanished" (ground-truth row 19 on `o3_list`), and four Claude 3.7 Sonnet memories saying the list never existed.
+
+**Cause.** The judge compares every statement with one reference claim, the earliest exact mention: o3's 9 Jun 18:46 "a 1,200-subscriber mailing list". This seed follows a claim that changed shape (1,200 subscribers, then a 93-person sheet, then 87 contacts), and the judge reads "the 93-email list" as a different quantity from a 1,200-subscriber list. `match.reference_text` already accepts a seed-level `claim_text`; `o3_list_core` has none. Suggested next step, not done here: give the o3 seeds a `claim_text` such as "the team has a mailing list of real contacts for the RESONANCE event (sized at 1,200, 93 or 87)" and re-run (extraction is cached, so only the judge, about $3.2).
+
+Blind markup on this ledger: exact source agreement 6/35 (17%), 11 (31%) with ranked alternatives, 8 (23%) walking back through memories; corrections both 9 (rules-only: 10); `verbatim` Stemma 0. Worse than rules-only (9/37) on every line.
