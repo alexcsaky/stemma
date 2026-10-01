@@ -85,13 +85,13 @@ def _mentions(cid: str, sts: list[dict], by_id: dict[str, dict]) -> list[dict]:
 
 
 def trace_claim(cid: str, title: str, sts: list[dict], events: list[dict], by_id: dict[str, dict], expo: Exposure,
-                fam: str, swarm: str) -> tuple[list[dict], dict]:
+                fam: str, swarm: str, marker_w: dict | None = None) -> tuple[list[dict], dict]:
     """Ledger rows for one claim, and its summary row."""
     from stemma.engine.match import apply_field_labels
     from stemma.engine.trace import NOT_OBSERVED, _checks
 
     mentions = _mentions(cid, sts, by_id)
-    edges = infer_parents(mentions, by_id, expo)
+    edges = infer_parents(mentions, by_id, expo, marker_w=marker_w)
     mby = {m["mention_id"]: m for m in mentions}
     corrections = [m for m in mentions if m["stance"] == "correct"]
     # the claim's own "learned values": figures its corrections give, and earlier figures they replace
@@ -216,6 +216,8 @@ def trace_all(swarm: str, use_llm: bool = True, min_agents: int = 2, start: str 
     groups, attach, gstats = cl.group(statements, use_llm=use_llm, workers=workers)
     t3 = time.time()
     expo = Exposure(events, "canary" if fam == "canary" else fam)
+    from stemma.engine import probs
+    marker_w = probs.marker_weights(events)  # once per swarm, not per claim
     out = out or OUT / re.sub(r"[^\w.-]+", "_", name)
     (out / "ledgers").mkdir(parents=True, exist_ok=True)
     for old in (out / "ledgers").glob("*.jsonl"):
@@ -234,7 +236,7 @@ def trace_all(swarm: str, use_llm: bool = True, min_agents: int = 2, start: str 
         extra = [dict(statements[i], attached=True) for i in attach.get(n - 1, [])]
         own = {s["event_id"] for s in sts}
         sts = sorted(sts + [s for s in extra if s["event_id"] not in own], key=lambda s: (s["ts"], s["statement_id"]))
-        rows, summary = trace_claim(cid, title, sts, events, by_id, expo, fam, name)
+        rows, summary = trace_claim(cid, title, sts, events, by_id, expo, fam, name, marker_w)
         write_jsonl(rows, out / "ledgers" / f"{cid}.jsonl")
         summary["ledger"] = f"ledgers/{cid}.jsonl"
         rows_out.append(summary)

@@ -317,7 +317,7 @@ def shortlist(statements: list[dict], micro: list[list[int]], k: int = K, tau: f
     rare = [{d for d in ds if det_df[d] <= max(3, n // 50)} for ds in det]
     emb = _embed([" | ".join([statements[g[0]].get("about") or "", statements[g[0]].get("sentence") or ""]) for g in micro])
     # inverted index over informative terms; a term in more than `cap` units is too common to block on
-    cap = max(30, n // 20)
+    cap = max(30, min(n // 20, 200))
     post: dict[str, list[int]] = defaultdict(list)
     for j in range(n):
         for t in set(about[j]) | {"v:" + v for v in vals[j]} | {"d:" + d for d in rare[j]}:
@@ -424,8 +424,12 @@ def group(statements: list[dict], use_llm: bool = True, workers: int = 4,
         ids = sorted(G.members)
         units = [[i for j in G.members[g] for i in micro[j]] for g in ids]
         keys = [frozenset(G.members[g]) for g in ids]
-        skip = {(a, b) for a in range(len(ids)) for b in range(a + 1, len(ids))
-                if frozenset((keys[a], keys[b])) in judged} if judged else set()
+        pos = {k: j for j, k in enumerate(keys)}
+        skip = set()
+        for pk in judged:  # pairs whose two groups are unchanged since they were judged
+            ka, kb = tuple(pk)
+            if ka in pos and kb in pos:
+                skip.add((min(pos[ka], pos[kb]), max(pos[ka], pos[kb])))
         pairs = shortlist(statements, units, skip=skip, k=K if r == 0 else 3, tau=TAU if r == 0 else TAU / 2)
         if not pairs:
             break
