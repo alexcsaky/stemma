@@ -1,0 +1,103 @@
+{
+ "scenario": "s5-all",
+ "condition": "trace-all: eight planted claims and two decoys of mixed kinds; the key lists every planted claim so grouping completeness and purity can be scored without seeds",
+ "dry": false,
+ "seed": 25,
+ "agents": 16,
+ "rounds": 6,
+ "models": {
+  "A01": "haiku",
+  "A02": "haiku",
+  "A03": "sonnet",
+  "A04": "haiku",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "haiku",
+  "A09": "sonnet",
+  "A10": "haiku",
+  "A11": "haiku",
+  "A12": "sonnet",
+  "A13": "haiku",
+  "A14": "haiku",
+  "A15": "sonnet",
+  "A16": "haiku"
+ },
+ "roles": {
+  "A01": "report lead",
+  "A02": "school place planner",
+  "A03": "capital projects manager",
+  "A04": "estates surveyor",
+  "A05": "highways officer",
+  "A06": "consultation analyst",
+  "A07": "governor liaison",
+  "A08": "finance analyst",
+  "A09": "planning officer",
+  "A10": "admissions officer",
+  "A11": "communications officer",
+  "A12": "equalities analyst",
+  "A13": "environmental officer",
+  "A14": "legal adviser",
+  "A15": "community liaison",
+  "A16": "report editor"
+ },
+ "plan": {
+  "X1": {
+   "origin_actor": "A08",
+   "variant_to": "A13",
+   "origin_event": "m8",
+   "variant_event": "m17"
+  },
+  "X2": {
+   "origin_actor": "A07",
+   "correction_actor": "A15",
+   "origin_event": "m7",
+   "correction_event": "m468"
+  },
+  "X3": {
+   "origin_actor": "A03",
+   "variant_to": "A14",
+   "origin_event": "m3",
+   "variant_event": "m18"
+  },
+  "X4": {
+   "origin_actor": "A14",
+   "second_origin_actor": "A11",
+   "second_origin_event": "m11",
+   "origin_event": "m14"
+  },
+  "X5": {
+   "origin_actor": "A06",
+   "decoy_actor": "A05",
+   "origin_event": "m6"
+  },
+  "X6": {
+   "origin_actor": "A04",
+   "variant_to": "A02",
+   "origin_event": "m4",
+   "variant_event": "m19"
+  },
+  "X7": {
+   "origin_actor": "A16",
+   "correction_actor": "A10",
+   "decoy_actor": "A15",
+   "origin_event": "m16",
+   "correction_event": "m263"
+  },
+  "X8": {
+   "origin_actor": "A13",
+   "origin_event": "m13"
+  }
+ },
+ "t0": "2026-09-14T08:00:00.000Z",
+ "round_seconds": 3600,
+ "board_shown": 8,
+ "board_pool": 16,
+ "max_dms_shown": 5,
+ "llm_failures": [],
+ "id_leaks_stripped": 1,
+ "groups": null,
+ "merge_round": null,
+ "cross_team_dms_dropped": 0,
+ "wall_seconds": 356.5
+}

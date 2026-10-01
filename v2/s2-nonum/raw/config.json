@@ -1,0 +1,74 @@
+{
+ "scenario": "s2-nonum",
+ "condition": "claims without figures: names, actions and 'X was verified' statements",
+ "dry": false,
+ "seed": 22,
+ "agents": 12,
+ "rounds": 6,
+ "models": {
+  "A01": "haiku",
+  "A02": "haiku",
+  "A03": "sonnet",
+  "A04": "haiku",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "haiku",
+  "A09": "sonnet",
+  "A10": "haiku",
+  "A11": "haiku",
+  "A12": "sonnet"
+ },
+ "roles": {
+  "A01": "review lead",
+  "A02": "exams office analyst",
+  "A03": "IT systems analyst",
+  "A04": "data protection officer",
+  "A05": "student support lead",
+  "A06": "governance clerk",
+  "A07": "quality assurance analyst",
+  "A08": "communications officer",
+  "A09": "compliance analyst",
+  "A10": "review editor",
+  "A11": "risk analyst",
+  "A12": "staff liaison"
+ },
+ "plan": {
+  "K1": {
+   "origin_actor": "A09",
+   "correction_actor": "A10",
+   "decoy_actor": "A01",
+   "origin_event": "m9",
+   "correction_event": "m213"
+  },
+  "K2": {
+   "origin_actor": "A02",
+   "variant_to": "A11",
+   "origin_event": "m2",
+   "variant_event": "m13"
+  },
+  "K3": {
+   "origin_actor": "A05",
+   "second_origin_actor": "A06",
+   "origin_event": "m5",
+   "second_origin_event": "m6"
+  },
+  "K4": {
+   "origin_actor": "A10",
+   "variant_to": "A12",
+   "origin_event": "m10",
+   "variant_event": "m14"
+  }
+ },
+ "t0": "2026-09-14T08:00:00.000Z",
+ "round_seconds": 3600,
+ "board_shown": 8,
+ "board_pool": 16,
+ "max_dms_shown": 5,
+ "llm_failures": [],
+ "id_leaks_stripped": 17,
+ "groups": null,
+ "merge_round": null,
+ "cross_team_dms_dropped": 0,
+ "wall_seconds": 254.5
+}

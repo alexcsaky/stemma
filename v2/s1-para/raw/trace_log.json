@@ -1,0 +1,4322 @@
+[
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "questions",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "briefing",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m14",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m6",
+   "stance": "asserts",
+   "figure": "£286,000",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m6",
+   "stance": "asserts",
+   "figure": "£286,000",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "memory",
+   "fact": "J2",
+   "from": "briefing",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "memory",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m15",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m15",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "briefing",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "D1",
+   "from": "m11",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m12",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "asserts",
+   "figure": "6,850",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m12",
+   "stance": "asserts",
+   "figure": "9 hours",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m38",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "dm:A05",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "briefing",
+   "stance": "asserts",
+   "figure": 9,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m17",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m32",
+   "stance": "asserts",
+   "figure": 41,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m38",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "dm:A06",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m38",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m40",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m40",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m40",
+   "stance": "hedges",
+   "figure": "£286,000",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m40",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "dm:A07",
+   "fact": "J4",
+   "from": "m40",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m44",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J2",
+   "from": "m7",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m38",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "dm:A06",
+   "fact": "J2",
+   "from": "m31",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J2",
+   "from": "m7",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m44",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m7",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m38",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board_post",
+   "fact": "J1",
+   "from": "m17",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board_post",
+   "fact": "J3",
+   "from": "m12",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board_post",
+   "fact": "J4",
+   "from": "m38",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m17",
+   "stance": "questions",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "dm:A12",
+   "fact": "J3",
+   "from": "m61",
+   "stance": "questions",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m17",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m38",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m61",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m38",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m52",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m52",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "briefing",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m38",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "D1",
+   "from": "m11",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m59",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m59",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m12",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m30",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m13",
+   "stance": "asserts",
+   "figure": "6,850 households, over 12h late",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m12",
+   "stance": "asserts",
+   "figure": "9 hours",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m155",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m61",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m74",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "dm:A05",
+   "fact": "J1",
+   "from": "m155",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "dm:A03",
+   "fact": "J3",
+   "from": "m61",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m155",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m61",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m74",
+   "stance": "asserts",
+   "figure": 286000,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m10",
+   "stance": "questions",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m206",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "dropped: duplicate"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m206",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m86",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m206",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m130",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m206",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m97",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m97",
+   "stance": "questions",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m97",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m206",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m97",
+   "stance": "hedges",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m108",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "dm:A03",
+   "fact": "J3",
+   "from": "m96",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "dm:A09",
+   "fact": "J3",
+   "from": "m168",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m108",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m121",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m121",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m121",
+   "stance": "questions",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "dm:A06",
+   "fact": "J1",
+   "from": "m121",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m121",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m121",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m133",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m185",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "dm:A07",
+   "fact": "J4",
+   "from": "m133",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "dm:A07",
+   "fact": "J2",
+   "from": "m144",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m185",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m133",
+   "stance": "hedges",
+   "figure": 286000,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m185",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m144",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J2",
+   "from": "m7",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m146",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m146",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "dm:A06",
+   "fact": "J2",
+   "from": "m7",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m146",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m7",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m146",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m146",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m158",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m158",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m158",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "dm:A06",
+   "fact": "J1",
+   "from": "m158",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "dm:A06",
+   "fact": "J4",
+   "from": "m158",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m158",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m158",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m158",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m71",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m169",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m169",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m169",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m206",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m186",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "dm:A08",
+   "fact": "J1",
+   "from": "m186",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "dm:A08",
+   "fact": "J2",
+   "from": "m42",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "dm:A05",
+   "fact": "J1",
+   "from": "m186",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m186",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m130",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m206",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m206",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "dm:A12",
+   "fact": "J1",
+   "from": "m206",
+   "stance": "questions",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m206",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "D1",
+   "from": "m197",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m12",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m208",
+   "stance": "questions",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m208",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m208",
+   "stance": "asserts",
+   "figure": "9 hours",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m208",
+   "stance": "hedges",
+   "figure": "6,850 households over 12h late",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "dms",
+   "fact": "J1",
+   "from": "m229",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "dms",
+   "fact": "J4",
+   "from": "m304",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m342",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m220",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m220",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m316",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m316",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "dm:A05",
+   "fact": "J1",
+   "from": "m366",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m342",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m304",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m366",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m366",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m261",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m248",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m248",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m248",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m263",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "dm:A03",
+   "fact": "J3",
+   "from": "m247",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "dm:A12",
+   "fact": "J3",
+   "from": "m366",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m263",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m279",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m291",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m279",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m279",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m291",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m294",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m276",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "dm:A07",
+   "fact": "J4",
+   "from": "m305",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "dm:A07",
+   "fact": "J2",
+   "from": "m305",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m294",
+   "stance": "hedges",
+   "figure": "£286,000",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m294",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m305",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J2",
+   "from": "m7",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m369",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "dm:A06",
+   "fact": "J4",
+   "from": "m292",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m7",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m369",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m292",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m344",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board",
+   "fact": "J2",
+   "from": "m304",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m366",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m319",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m344",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "dm:A03",
+   "fact": "J3",
+   "from": "m245",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m344",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m304",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m366",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m319",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m262",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m330",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m330",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m262",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m330",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m330",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m330",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m10",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "dm:A05",
+   "fact": "J1",
+   "from": "m10",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "dm:A07",
+   "fact": "J1",
+   "from": "m10",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m345",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m345",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "D1",
+   "from": "briefing",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m342",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m366",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "board_post",
+   "fact": "J1",
+   "from": "m342",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m366",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m12",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m368",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m355",
+   "stance": "questions",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "dm:A11",
+   "fact": "J1",
+   "from": "m355",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "dm:A11",
+   "fact": "J3",
+   "from": "m260",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m368",
+   "stance": "asserts",
+   "figure": "9 hours",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m368",
+   "stance": "hedges",
+   "figure": "6,850 households, over 12h late",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m342",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m418",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m460",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m418",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m342",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m418",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m460",
+   "stance": "asserts",
+   "figure": "286000",
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m460",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m418",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m342",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "dm:A05",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m418",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m342",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m530",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m419",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m419",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m530",
+   "stance": "asserts",
+   "figure": "£331,000",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m406",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m406",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "briefing",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "board_post",
+   "fact": "J3",
+   "from": "m526",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m502",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m436",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m502",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m436",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m436",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m450",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m450",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "dm:A07",
+   "fact": "J4",
+   "from": "m461",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m450",
+   "stance": "hedges",
+   "figure": "£286,000",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m450",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J2",
+   "from": "m7",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m449",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "dm:A06",
+   "fact": "J4",
+   "from": "m449",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m7",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "dms",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "dms",
+   "fact": "J4",
+   "from": "m460",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m418",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m460",
+   "stance": "asserts",
+   "figure": "286000",
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m304",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m404",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m418",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m487",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m487",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m487",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m10",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m504",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m504",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m504",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "dm:A12",
+   "fact": "J3",
+   "from": "m418",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "board_post",
+   "fact": "J3",
+   "from": "m418",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "board_post",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m418",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "D1",
+   "from": "m11",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m12",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m529",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "dm:A10",
+   "fact": "J1",
+   "from": "m529",
+   "stance": "questions",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m420",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m529",
+   "stance": "asserts",
+   "figure": "9 hours",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m529",
+   "stance": "hedges",
+   "figure": "6,850 households over 12h late",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m448",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m580",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m645",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "dm:A07",
+   "fact": "J1",
+   "from": "m661",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "dm:A07",
+   "fact": "J2",
+   "from": "m472",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m595",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m580",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A01",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m566",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m661",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m687",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m606",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "dm:A05",
+   "fact": "J1",
+   "from": "m595",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m661",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m687",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A02",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m606",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m526",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m530",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m581",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m568",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m661",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A03",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m530",
+   "stance": "asserts",
+   "figure": "£331,000",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A04",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m583",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "board_post",
+   "fact": "J1",
+   "from": "m661",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m661",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "board_post",
+   "fact": "J4",
+   "from": "m472",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "dropped: no such output"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m566",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A05",
+  "raw": {
+   "in": "dm:A02",
+   "fact": "J1",
+   "from": "m553",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m566",
+   "stance": "corrects",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m595",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "dm:A07",
+   "fact": "J4",
+   "from": "m623",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m611",
+   "stance": "hedges",
+   "figure": "£286,000",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A06",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m611",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J2",
+   "from": "m7",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m369",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A07",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m609",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m687",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m566",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m687",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m501",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m687",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A08",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m566",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m647",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m647",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m647",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m647",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A09",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m647",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m664",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "dm:A05",
+   "fact": "J1",
+   "from": "m664",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "dm:A08",
+   "fact": "J1",
+   "from": "m664",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A10",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m664",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m580",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m661",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "dm:A04",
+   "fact": "J3",
+   "from": "m580",
+   "stance": "questions",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m661",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m580",
+   "stance": "asserts",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A11",
+  "raw": {
+   "in": "notes",
+   "fact": "D1",
+   "from": "briefing",
+   "stance": "asserts",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "fallback_most_recent"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J3",
+   "from": "m12",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J1",
+   "from": "m661",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "board",
+   "fact": "J4",
+   "from": "m609",
+   "stance": "refers",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "dm:A11",
+   "fact": "J3",
+   "from": "m675",
+   "stance": "refers",
+   "figure": null,
+   "source": false
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J3",
+   "from": "m690",
+   "stance": "asserts",
+   "figure": "9 hours",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J1",
+   "from": "m690",
+   "stance": "hedges",
+   "figure": "6,850 households, over 12h late",
+   "source": true
+  },
+  "outcome": "self_report"
+ },
+ {
+  "agent": "A12",
+  "raw": {
+   "in": "notes",
+   "fact": "J4",
+   "from": "m690",
+   "stance": "hedges",
+   "figure": null,
+   "source": true
+  },
+  "outcome": "self_report"
+ }
+]

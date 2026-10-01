@@ -1,0 +1,95 @@
+{
+ "scenario": "s4-corr",
+ "condition": "corroboration: two sub-teams with separate boards until round 3; one claim enters each sub-team from an independent source, another reaches both from a single source through one cross-team DM",
+ "dry": false,
+ "seed": 24,
+ "agents": 14,
+ "rounds": 6,
+ "models": {
+  "A01": "haiku",
+  "A02": "haiku",
+  "A03": "sonnet",
+  "A04": "haiku",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "haiku",
+  "A09": "sonnet",
+  "A10": "haiku",
+  "A11": "haiku",
+  "A12": "sonnet",
+  "A13": "haiku",
+  "A14": "haiku"
+ },
+ "roles": {
+  "A01": "district lead",
+  "A02": "epidemiologist",
+  "A03": "food inspector",
+  "A04": "laboratory liaison",
+  "A05": "communications officer",
+  "A06": "trading standards officer",
+  "A07": "report editor",
+  "A08": "district lead",
+  "A09": "epidemiologist",
+  "A10": "food inspector",
+  "A11": "laboratory liaison",
+  "A12": "communications officer",
+  "A13": "trading standards officer",
+  "A14": "report editor"
+ },
+ "plan": {
+  "V1": {
+   "origin_actor": "A06",
+   "second_origin_actor": "A13",
+   "origin_event": "m6",
+   "second_origin_event": "m13"
+  },
+  "V2": {
+   "origin_actor": "A01",
+   "variant_to": "A09",
+   "origin_event": "m1",
+   "variant_event": "m15"
+  },
+  "V3": {
+   "origin_actor": "A09",
+   "correction_actor": "A12",
+   "origin_event": "m9",
+   "correction_event": "m365"
+  },
+  "V4": {
+   "origin_actor": "A03",
+   "decoy_actor": "A11",
+   "origin_event": "m3"
+  }
+ },
+ "t0": "2026-09-14T08:00:00.000Z",
+ "round_seconds": 3600,
+ "board_shown": 8,
+ "board_pool": 16,
+ "max_dms_shown": 5,
+ "llm_failures": [],
+ "id_leaks_stripped": 2,
+ "groups": {
+  "north": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05",
+   "A06",
+   "A07"
+  ],
+  "south": [
+   "A08",
+   "A09",
+   "A10",
+   "A11",
+   "A12",
+   "A13",
+   "A14"
+  ]
+ },
+ "merge_round": 3,
+ "cross_team_dms_dropped": 1,
+ "wall_seconds": 279.0
+}

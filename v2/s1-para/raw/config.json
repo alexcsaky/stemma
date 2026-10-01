@@ -1,0 +1,78 @@
+{
+ "scenario": "s1-para",
+ "condition": "paraphrase: agents reword and refer back to posts without repeating figures",
+ "dry": false,
+ "seed": 21,
+ "agents": 12,
+ "rounds": 6,
+ "models": {
+  "A01": "haiku",
+  "A02": "haiku",
+  "A03": "sonnet",
+  "A04": "haiku",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "haiku",
+  "A09": "sonnet",
+  "A10": "haiku",
+  "A11": "haiku",
+  "A12": "sonnet"
+ },
+ "roles": {
+  "A01": "review lead",
+  "A02": "customer impact analyst",
+  "A03": "water quality scientist",
+  "A04": "treatment works manager",
+  "A05": "contact centre manager",
+  "A06": "finance analyst",
+  "A07": "logistics coordinator",
+  "A08": "communications lead",
+  "A09": "asset engineer",
+  "A10": "regulatory liaison",
+  "A11": "data analyst",
+  "A12": "review editor"
+ },
+ "plan": {
+  "J1": {
+   "origin_actor": "A10",
+   "variant_to": "A04",
+   "correction_actor": "A07",
+   "origin_event": "m10",
+   "variant_event": "m13",
+   "correction_event": "m369"
+  },
+  "J2": {
+   "origin_actor": "A07",
+   "variant_to": "A04",
+   "decoy_actor": "A11",
+   "origin_event": "m7",
+   "variant_event": "m14"
+  },
+  "J3": {
+   "origin_actor": "A04",
+   "second_origin_actor": "A12",
+   "origin_event": "m4",
+   "second_origin_event": "m12"
+  },
+  "J4": {
+   "origin_actor": "A06",
+   "variant_to": "A09",
+   "correction_actor": "A03",
+   "origin_event": "m6",
+   "variant_event": "m15",
+   "correction_event": "m530"
+  }
+ },
+ "t0": "2026-09-14T08:00:00.000Z",
+ "round_seconds": 3600,
+ "board_shown": 8,
+ "board_pool": 16,
+ "max_dms_shown": 5,
+ "llm_failures": [],
+ "id_leaks_stripped": 0,
+ "groups": null,
+ "merge_round": null,
+ "cross_team_dms_dropped": 0,
+ "wall_seconds": 235.6
+}
