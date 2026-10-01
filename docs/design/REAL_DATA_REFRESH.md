@@ -401,7 +401,7 @@ Rows marked are unchanged (both 39, annotator only 25, Stemma only 9), and so ar
 
 `python -m stemma trace --dataset aivillage --seed-id o3_list_core --no-llm --match llm --out out/ledgers_llm_match/aivillage__o3_list_core.jsonl` (rules-only labels, LLM matching; run with the fix above). The rules-only ledger stays the committed default in `out/ledgers/`.
 
-**Cost.** 482 calls through `claude -p`, no errors: 336 statement extractions (Haiku, 0.73M input and 0.36M output tokens) and 146 judge batches (Sonnet, 0.48M input and 0.09M output tokens), notional $6.56 on the plan, logged in `costs.jsonl`. 1,481 events were shortlisted, nearly every message and note in the window. Wall time about 50 minutes (the first attempt was stopped at a 30-minute limit and resumed from the cache).
+**Cost.** 482 calls through `claude -p`, no errors: 336 statement extractions (Haiku, 0.73M input and 0.36M output tokens) and 146 judge batches (Sonnet, 0.48M input and 0.09M output tokens), notional $6.56 on the plan, logged in `costs.jsonl`. 1,481 events were shortlisted, nearly every message and note in the window. Wall time about 40 minutes (the first attempt was stopped at a 30-minute limit; the rerun resumed from the cache and took 10 minutes).
 
 **Result.** Same mention count (365), but 20 mentions added and 20 dropped; 315 of the 344 shared edges keep their parent. Correction reach stays 1.0 (6 of 6 actors, now including adam). Corrections 99 to 92; `relapse` 108 to 105; `correction_ignored` 149 to 137.
 
