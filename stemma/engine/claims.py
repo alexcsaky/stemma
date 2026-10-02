@@ -707,7 +707,7 @@ def group(statements: list[dict], use_llm: bool = True, workers: int = 4,
 CONSOLIDATE = os.environ.get("STEMMA_TRACEALL_CONSOLIDATE", "1") == "1"
 CONS_SPLIT = os.environ.get("STEMMA_TRACEALL_CONS_SPLIT", "1") == "1"
 CONS_ASSIGN = os.environ.get("STEMMA_TRACEALL_CONS_ASSIGN", "1") == "1"
-CONS_MOVE_FROM_MAJOR = os.environ.get("STEMMA_TRACEALL_CONS_MOVE", "1") == "1"
+CONS_MOVE_FROM_MAJOR = os.environ.get("STEMMA_TRACEALL_CONS_MOVE", "0") == "1"
 CONS_JOIN_SHARE = float(os.environ.get("STEMMA_TRACEALL_CONS_JOIN", "0.6"))  # above 1: never join major claims
 CONS_ATTACH = os.environ.get("STEMMA_TRACEALL_CONS_ATTACH", "1") == "1"
 CONS_ATTACH_MAX = int(os.environ.get("STEMMA_TRACEALL_CONS_ATTACH_MAX", "99"))  # attach only items about this many claims or fewer
@@ -850,7 +850,9 @@ def _docs(statements: list[dict], sts: list[int]) -> tuple[Counter, Counter]:
 
 
 def assign_units(statements: list[dict], micro: list[list[int]], members: dict[int, list[int]],
-                 attach: dict[int, set[int]], workers: int = 4) -> tuple[dict[int, list[int]], dict[int, set[int]], dict]:
+                 attach: dict[int, set[int]], workers: int = 4,
+                 only: set[int] | None = None,
+                 focus: set[int] | None = None) -> tuple[dict[int, list[int]], dict[int, set[int]], dict]:
     """Cluster-level assignment: every micro-claim is shown to the judge with a menu of major claims (its own claim when
     that is major, and the ASSIGN_CANDS majors most like it), and the judge lists the claims it is about. A micro-claim
     of a minor claim moves to the claim it is about (the most similar one when several; it is attached to the others);
@@ -863,7 +865,7 @@ def assign_units(statements: list[dict], micro: list[list[int]], members: dict[i
     majors = sorted(g for g, mem in members.items() if _is_major(statements, [i for j in mem for i in micro[j]]))
     if not majors:
         return members, attach, {"majors": 0, "assign_prompts": 0}
-    units = sorted(owner)
+    units = sorted(owner if only is None else set(owner) & only)  # `only`: judge these micro-claims alone (checks)
     docs_a, docs_s = [], []
     for g in majors:
         a, s = _docs(statements, [i for j in members[g] for i in micro[j]])
@@ -892,6 +894,8 @@ def assign_units(statements: list[dict], micro: list[list[int]], members: dict[i
             cs = [owner[j]] + cs[:ASSIGN_CANDS - 1]
         if cs:
             cands[j] = cs
+    if focus is not None:  # checks: judge only micro-claims of, or offered to, these claims
+        cands = {j: cs for j, cs in cands.items() if owner[j] in focus or set(cs) & focus}
     order = sorted(cands, key=lambda j: (cands[j][0], j))
     batches, cur, menu = [], [], set()
     for j in order:
