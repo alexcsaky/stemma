@@ -292,7 +292,18 @@ def map_cmd(args) -> int:
               "(model inputs as reads, tool calls, memory), which a flat mapping cannot.\n")
     except SystemExit:
         pass
-    mapping, notes, source = propose(rows, use_llm=not args.no_llm, model=args.model, n_show=args.rows)
+    from stemma import progress
+    if getattr(args, "mapping", None):  # check (and confirm) a mapping someone has written or edited
+        mapping = yaml.safe_load(Path(args.mapping).read_text()) or {}
+        if not isinstance(mapping, dict):
+            print(f"{args.mapping}: not a YAML mapping")
+            return 1
+        mapping.pop("confirmed", None)
+        notes, source = [], f"file {Path(args.mapping).name}"
+    else:
+        progress.stage("proposing a mapping" + ("" if args.no_llm else f" (LLM, {args.model})"), f"{len(rows)} sample rows")
+        mapping, notes, source = propose(rows, use_llm=not args.no_llm, model=args.model, n_show=args.rows)
+    progress.stage("checking the mapping on the sample")
     mapping, problems = _clean(mapping, field_paths(rows))
     mapping.setdefault("swarm", sample.stem)
     lines = check_mapping(mapping, rows, sample)
@@ -313,6 +324,7 @@ def map_cmd(args) -> int:
               + ("" if confirmed else "# DRAFT: check every field against your log, then set confirmed: true.\n"))
     out.write_text(header + yaml.safe_dump(mapping, sort_keys=False))
     print(f"\nwrote {out} ({'confirmed' if confirmed else 'draft, not confirmed'})")
+    progress.result(out=str(out), source=source, ok=ok, confirmed=confirmed, lines=problems + [f"NOTE    {n}" for n in notes] + lines)
     if confirmed:
         print(f"next: python -m stemma convert {sample} {out} <swarm folder>")
     return 0 if ok else 1

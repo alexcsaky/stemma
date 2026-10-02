@@ -200,8 +200,11 @@ def trace_all(swarm: str, use_llm: bool = True, min_agents: int = 2, start: str 
               end: str | None = None, out: Path | None = None, workers: int = 4, quiet: bool = False) -> Path:
     from stemma.llm import CALLS
 
+    from stemma import progress
+
     t0 = time.time()
     n_cost0 = len(CALLS)
+    progress.stage("loading events", str(swarm))
     stats0 = dict(cl.STATS)
     name, fam, events = load_swarm(swarm)
     if start:
@@ -211,8 +214,10 @@ def trace_all(swarm: str, use_llm: bool = True, min_agents: int = 2, start: str 
     by_id = {e["event_id"]: e for e in events}
     pieces = cl.new_texts(events, diff_memory=fam != "canary")
     t1 = time.time()
+    progress.stage("extracting statements" + (" (LLM)" if use_llm else " (rules)"), f"{len(pieces)} texts")
     statements = cl.extract(pieces, use_llm=use_llm, workers=workers)
     t2 = time.time()
+    progress.stage("grouping statements into claims" + (" (LLM)" if use_llm else " (rules)"), f"{len(statements)} statements")
     groups, attach, gstats = cl.group(statements, use_llm=use_llm, workers=workers)
     t3 = time.time()
     expo = Exposure(events, "canary" if fam == "canary" else fam)
@@ -224,7 +229,9 @@ def trace_all(swarm: str, use_llm: bool = True, min_agents: int = 2, start: str 
         old.unlink()
     rows_out, st_rows = [], []
     width = max(4, len(str(len(groups))))
+    progress.stage("tracing claims", f"{len(groups)} claims")
     for n, g in enumerate(groups, 1):
+        progress.step("tracing claims", n, len(groups))
         cid = f"claim_{n:0{width}d}"
         sts = [statements[i] for i in g]
         for s in sts:
@@ -261,6 +268,7 @@ def trace_all(swarm: str, use_llm: bool = True, min_agents: int = 2, start: str 
                         "tracing": round(t4 - t3, 1), "total": round(t4 - t0, 1)}}
     write_jsonl([meta] + rows_out, out / "claims.jsonl")
     write_jsonl(st_rows, out / "statements.jsonl")
+    progress.result(out=str(out), swarm=name, claims_traced=len(rows_out), claims=len(groups))
     if not quiet:
         c = meta["counts"]
         print(f"trace-all {name}: {c['events']} events, {c['texts']} texts, {c['statements']} statements, "

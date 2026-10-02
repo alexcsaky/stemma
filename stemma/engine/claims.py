@@ -433,9 +433,10 @@ def judge_pairs(statements: list[dict], units: list[list[int]], pairs: list[tupl
                 out[chunk[j][:2]] = a["relation"]
         return out
 
+    from stemma import progress
     acc: dict[tuple[int, int], str] = {}
     with ThreadPoolExecutor(workers) as ex:
-        for part in ex.map(one, chunks):
+        for part in ex.map(progress.tracked("judging claim pairs (LLM)", one, len(chunks)), chunks):
             acc.update(part)
     STATS["pairs"] += len(pairs)
     STATS["pairs_same"] += sum(r == "same" for r in acc.values())

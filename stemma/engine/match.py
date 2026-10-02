@@ -118,9 +118,10 @@ def extract_statements(events: list[dict], workers: int = 4, universe: list[dict
                                            ("sentence", "about", "value", "unit", "hedged", "negated", "source", "stance")})
         return out
 
+    from stemma import progress
     found: dict[str, list[dict]] = {}
     with ThreadPoolExecutor(workers) as ex:
-        for part in ex.map(one, chunks):
+        for part in ex.map(progress.tracked("extracting statements (LLM)", one, len(chunks)), chunks):
             found.update(part)
     return found
 
@@ -154,9 +155,10 @@ def judge_verdicts(statements: list[tuple[str, dict]], reference: str, seed_id: 
         STATS["judge_unanswered"] = STATS.get("judge_unanswered", 0) + sum(1 for n in idx if n not in out)
         return out
 
+    from stemma import progress
     acc: dict[int, str | None] = {}
     with ThreadPoolExecutor(workers) as ex:
-        for part in ex.map(one, chunks):
+        for part in ex.map(progress.tracked("judging statements (LLM)", one, len(chunks)), chunks):
             acc.update(part)
     return acc
 
