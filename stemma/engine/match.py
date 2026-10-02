@@ -268,14 +268,16 @@ def llm_match(events: list[dict], mentions: list[dict], seed, expo, passes: int 
     strs = [x.lower() for x in seed.extra.get("lineage_strings") or [] if x]
     for m in mentions:
         m.setdefault("match", "exact")
-    from_description = not mentions and bool(seed.extra.get("claim_text"))
+    # seeded from the description: no exact mention at all, or a seed with no figure or name pattern (its exact
+    # matches are correction wording only, which starts after the claim's origin)
+    from_description = bool(seed.extra.get("claim_text")) and (not mentions or not (seed.regexes or seed.strings))
     if not mentions and not from_description:
         return mentions, {"added": 0, "dropped": 0}
     by_id = {e["event_id"]: e for e in events}
     reference, first = reference_text(mentions, strs, seed)
     about = reference_about(first, by_id, seed)
     pool = [e for e in events if e["kind"] in ("message", "memory", "revision", "file") and (e.get("text") or "").strip()]
-    if mentions:
+    if mentions and not from_description:
         t0 = min(m["ts"] for m in mentions)
         pool = [e for e in pool if e["ts"] >= t0]
     if seed.start:
@@ -294,6 +296,8 @@ def llm_match(events: list[dict], mentions: list[dict], seed, expo, passes: int 
         shortlist = []
         if from_description and k_pass == 0:
             shortlist = description_candidates(pool, reference + " " + about)
+            have = {e["event_id"] for e in shortlist}
+            shortlist += [e for e in pool if e["event_id"] in exact and e["event_id"] not in have]
         else:
             for e in pool:
                 if e["event_id"] in judged or e["event_id"] in keep_exact:

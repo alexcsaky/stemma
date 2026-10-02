@@ -235,3 +235,18 @@ def test_dev_swarm_dry_run_writes_both_keys(tmp_path):
     assert all(m["stance"] in devswarm.STANCES for m in key["mentions"])
     events = [json.loads(line) for line in (run / "events.jsonl").read_text().splitlines()]
     assert all("tags" not in e for e in events)
+
+
+def test_plain_seed_with_correction_matches_still_finds_the_origin(monkeypatch):
+    """A description with no figure or name gives a seed whose only exact matches are correction wording, which
+    come after the origin: the matcher seeds from the description over the whole log, so the origin is found."""
+    seen = []
+    monkeypatch.setattr(mt, "_complete", pier_fake(seen))
+    text = "The harbour authority has withdrawn permission for evening sailings from the north pier."
+    events = PIER + [ev(6, "A03", "11:30:00", "Correction: the pier permission was not withdrawn after all.")]
+    seed = Seed(seed_id="n", dataset="t", regexes=[], correction_regexes=[r"(?i)correction"], context_regex="(?i)pier",
+                extra={"claim_text": text})
+    exact = find_mentions(events, seed, dedupe_memory=False)
+    assert [m["event_id"] for m in exact] == ["e6"]
+    out, st = mt.llm_match(events, exact, seed, Exposure(events, "canary"))
+    assert st["from_description"] and min(out, key=lambda m: m["ts"])["event_id"] == "e1"

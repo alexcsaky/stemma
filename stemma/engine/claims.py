@@ -527,6 +527,83 @@ def membership_check(statements: list[dict], micro: list[list[int]], G: "Groups"
             "left": sum(len(v) for v in leave.values()), "claims_split": len(leave)}
 
 
+CHECK_MODE = os.environ.get("STEMMA_TRACEALL_CHECK_MODE", "core")  # "split": tried, lost completeness on dev
+SPLIT_CANDIDATES = 6
+
+
+def split_check(statements: list[dict], micro: list[list[int]], G: "Groups", r1: dict[tuple[int, int], str],
+                workers: int = 4) -> dict:
+    """Two-way split of large claims (docs/design/FIX_BATCH_1.md, item 4). A claim can hold two claims joined by a
+    few bridging verdicts (a figure and its same-number decoy; on AI Village, a mailing list and the RSVP count it was
+    meant to produce). For every claim with at least CHECK_MIN_MICRO micro-claims and CHECK_MIN_STATEMENTS
+    statements: core A is its largest micro-claims (up to CORE_MAX, until they hold CORE_SHARE of its statements);
+    the next SPLIT_CANDIDATES largest micro-claims are judged against A, and those judged "different" (up to
+    CORE_MAX) form core B. If there is no B the claim stays whole. Otherwise every other member is judged against
+    both cores and moves to B only when judged the same as B and different from A; anything else (both, neither,
+    no answer) stays. B and the members that moved become a claim of their own."""
+    def core_of(order):
+        core, cov, n_st = [], 0, sum(len(micro[j]) for j in order)
+        for j in order:
+            core.append(j)
+            cov += len(micro[j])
+            if cov >= CORE_SHARE * n_st or len(core) == CORE_MAX:
+                break
+        return core
+    plans = []
+    units, pairs = [], []
+    for g, mem in sorted(G.members.items()):
+        n_st = sum(len(micro[j]) for j in mem)
+        if len(mem) < CHECK_MIN_MICRO or n_st < CHECK_MIN_STATEMENTS:
+            continue
+        order = sorted(mem, key=lambda j: (-len(micro[j]), j))
+        A = core_of(order)
+        cands = [j for j in order if j not in A][:SPLIT_CANDIDATES]
+        if not cands:
+            continue
+        ua = len(units)
+        units.append([i for j in A for i in micro[j]])
+        for j in cands:
+            pairs.append((ua, len(units), 0.0))
+            units.append(micro[j])
+        plans.append({"g": g, "A": A, "ua": ua, "cands": cands, "first": len(pairs) - len(cands)})
+    if not plans:
+        return {"claims_checked": 0, "split": 0, "moved": 0}
+    v1 = judge_pairs(statements, units, pairs, workers, n_ex=3)
+    units2, pairs2, owner = [], [], []
+    for p in plans:
+        diff = [j for k, j in enumerate(p["cands"]) if v1.get(pairs[p["first"] + k][:2]) == "different"][:CORE_MAX]
+        if not diff:
+            continue
+        p["B"] = diff
+        ua, ub = len(units2), len(units2) + 1
+        units2 += [[i for j in p["A"] for i in micro[j]], [i for j in diff for i in micro[j]]]
+        for j in sorted(set(G.members[p["g"]]) - set(p["A"]) - set(diff)):
+            for u in (ua, ub):
+                pairs2.append((u, len(units2), 0.0))
+                owner.append((p["g"], j, u == ub))
+            units2.append(micro[j])
+    v2 = judge_pairs(statements, units2, pairs2, workers, n_ex=3) if pairs2 else {}
+    verdict: dict[tuple[int, int], dict[bool, str | None]] = defaultdict(dict)
+    for (a, b, _), (g, j, is_b) in zip(pairs2, owner):
+        verdict[(g, j)][is_b] = v2.get((a, b))
+    nxt, moved, split = max(G.members) + 1, 0, 0
+    for p in plans:
+        if "B" not in p:
+            continue
+        go = [j for j in G.members[p["g"]] if verdict.get((p["g"], j), {}).get(True) == "same"
+              and verdict[(p["g"], j)].get(False) == "different"]
+        new = sorted(set(p["B"]) | set(go))
+        G.members[p["g"]] = [j for j in G.members[p["g"]] if j not in set(new)]
+        G.members[nxt] = new
+        for j in new:
+            G.of[j] = nxt
+        nxt += 1
+        moved += len(go)
+        split += 1
+    return {"claims_checked": len(plans), "split": split, "moved": moved,
+            "pairs_judged": len(pairs) + len(pairs2)}
+
+
 def group(statements: list[dict], use_llm: bool = True, workers: int = 4,
           rounds: int = 5) -> tuple[list[list[int]], dict[int, list[int]], dict]:
     """Claims as lists of statement indices, earliest first; attachments {claim index: [statement index, ...]}
@@ -582,7 +659,8 @@ def group(statements: list[dict], use_llm: bool = True, workers: int = 4,
     st["joins_refused_unit"] = G.refused
     LAST["micro"], LAST["log"] = micro, G.log
     if CHECK and use_llm and st["rounds"]:
-        st["check"] = membership_check(statements, micro, G, r1, workers)
+        st["check"] = (split_check if CHECK_MODE == "split" else membership_check)(statements, micro, G, r1, workers)
+        st["check"]["mode"] = CHECK_MODE
     claims = [sorted((i for j in m for i in micro[j]), key=lambda i: (statements[i]["ts"], statements[i]["statement_id"]))
               for m in G.members.values()]
     claims.sort(key=lambda g: (statements[g[0]]["ts"], statements[g[0]]["statement_id"]))
