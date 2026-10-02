@@ -12,10 +12,12 @@ included, in time order. A mention's origin set is:
   followed transitively, so a mention that read an item which itself combined two origins inherits both. With a read
   log only alternatives the author read or wrote (grade A) are followed; without one, alternatives below `p_alt` probability (when the ledger has probabilities) are not followed, because
   inferred exposure lists many items the author probably never saw.
-Not every origin is a source. Corrections are not sources of the claim they correct, and a root that no other mention
-took up as its source (a lineage of one mention, outside the claim's own lineage and not confirmed by LLM matching) is
-usually a stray match that later mentions list only as an alternative; neither is counted (`weak_origins`). The count
-is the number of remaining origins, at least 1.
+Not every origin is a source (`weak_origins`). Corrections are not sources of the claim they correct. Outside the
+claim's own lineage (the trace's "claim" cluster, which LLM matching extends to every root the judge confirmed), an
+origin counts only if some other mention took it up and it states the claim itself: one of the seed's figures, with
+the words around the figure overlapping the claim description's (`states_claim`). Otherwise it is usually a stray
+match that later mentions list only as an alternative: a request for the figure, another claim, or a same-figure
+decoy. The count is the number of remaining origins, at least 1.
 
 `method="roots"` is the count before 2 Oct 2026: the distinct roots reached from the chosen parent and the listed
 alternatives, each followed back through chosen parents only.
@@ -25,8 +27,9 @@ from __future__ import annotations
 from collections import Counter
 
 P_ORIGIN = 0.5   # p_independent at or above which a mention with candidates counts as an origin of its own
-P_ALT = 0.05     # without a read log: alternatives below this probability are not followed
+P_ALT = 0.02     # without a read log: alternatives below this probability are not followed
 MIN_LINEAGE = 2  # a root no other mention took up (a lineage of one) is not counted as a source
+CTX_ORIGIN = 0.15  # an origin outside the claim's lineage must state the figure in this much of the claim's context
 
 
 def _roots_count(rows: list[dict]) -> dict[str, int]:
@@ -55,7 +58,7 @@ def _roots_count(rows: list[dict]) -> dict[str, int]:
 def origin_sets(rows: list[dict], p_origin: float = P_ORIGIN, p_alt: float | None = P_ALT,
                 has_reads: bool | None = None) -> dict[str, set[str]]:
     """{mention_id: ids of the origin mentions behind it} (see the module docstring)."""
-    ms = sorted((r for r in rows if r.get("type") == "mention"), key=lambda m: (m["ts"], m["mention_id"]))
+    ms = sorted((r for r in rows if r.get("type") == "mention"), key=lambda m: m.get("ts") or "")
     edges = {r["child_mention"]: r for r in rows if r.get("type") == "edge"}
     if has_reads is None:
         has_reads = any("logged read" in ((e.get("evidence") or {}).get("text") or "") for e in edges.values())
@@ -81,16 +84,35 @@ def origin_sets(rows: list[dict], p_origin: float = P_ORIGIN, p_alt: float | Non
     return out
 
 
+def states_claim(m: dict, seed: dict | None) -> bool:
+    """Does mention `m` state the seeded claim itself: one of the seed's figures, said about the same thing (the words
+    around the figure overlap the description's by at least CTX_ORIGIN)? False when the seed has no figure."""
+    from stemma.engine.parents import _jac, number_context
+    if not seed:
+        return False
+    hit = {x.replace(",", "") for x in seed.get("numbers") or []} & \
+        {x.replace(",", "") for x in (m.get("unit_values") or {}).get("numbers", [])}
+    desc = seed.get("description") or (seed.get("extra") or {}).get("claim_text") or ""
+    return bool(hit) and _jac(number_context(desc, sorted(hit)), number_context(m.get("span_text") or "", sorted(hit))) >= CTX_ORIGIN
+
+
 def weak_origins(rows: list[dict], min_lineage: int = MIN_LINEAGE) -> set[str]:
-    """Origins that do not count as sources: corrections, and roots with no candidate whose lineage nobody took up
-    (fewer than `min_lineage` mentions chose it, directly or through others), outside the claim's own lineage and not
-    confirmed by LLM matching. Such a root is usually a stray match (the same figure about something else) that later
-    mentions list only as an alternative."""
+    """Origins that do not count as sources (see the module docstring): corrections; roots that nobody took up (fewer
+    than `min_lineage` mentions in their lineage); and, when the ledger carries its seed, origins outside the claim's
+    own lineage (and not confirmed by LLM matching) that do not state the claim's figure about the same thing."""
     ms = [r for r in rows if r.get("type") == "mention"]
+    meta = next((r for r in rows if r.get("type") == "meta"), None)
+    seed = meta.get("seed") if meta else None
+    edges = {r["child_mention"] for r in rows if r.get("type") == "edge"}
     size = Counter(m.get("cluster") for m in ms)
     weak = {m["mention_id"] for m in ms if m.get("stance") == "correct"}
-    weak |= {m["mention_id"] for m in ms if m.get("is_root") and m.get("cluster") != "claim" and not m.get("confirmed")
-             and size[m.get("cluster")] < min_lineage}
+    for m in ms:
+        if m.get("cluster") == "claim" or m.get("confirmed"):
+            continue
+        if m.get("is_root") and size[m.get("cluster")] < min_lineage:
+            weak.add(m["mention_id"])
+        elif meta is not None and (m.get("is_root") or m["mention_id"] in edges) and not states_claim(m, seed):
+            weak.add(m["mention_id"])
     return weak
 
 

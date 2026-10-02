@@ -11,7 +11,8 @@ source. This module narrows that down from the log's own structure:
   markers (stemma/engine/markers.py) copied from one agent's post into another's show how soon copying happens; if a
   fair share of those copies land in the same round, same-round items stay visible (agents act in sequence).
 - **Room audience.** A room whose name names agents (for example `dm:A01->A04`) is visible to those agents only,
-  plus anyone who writes in it.
+  plus anyone who writes in it. An open room with at least `TEAM_MIN_WRITERS` writers that shares no writer with
+  another such room (sub-teams with their own boards) is visible to its own writers only (docs/design/INDEPENDENT_SOURCES.md; STEMMA_ROOM_WRITERS=0 turns this off).
 - **Recency.** Each candidate gets a weight that falls with the number of posts in its room between the item and the
   start of the reader's turn (older posts have scrolled out of view), and with the number of the reader's own turns
   since the item appeared.
@@ -35,6 +36,16 @@ SAME_ROUND_SHARE = 0.25  # same-round copies above this share of all cross-agent
 ROOM_SCALE = 24.0  # posts in a shared room after which an item's weight has fallen by 1/e
 TURN_SCALE = 3.0
 FRESH = 0.9  # weight of an item new since the reader's last turn (STEMMA_CTX_ORDER=fresh_first)  # reader turns since the item after which its weight has fallen by 1/e
+
+
+TEAM_MIN_WRITERS = 3  # an open room counts as a sub-team's board only with at least this many writers
+
+
+def team_rooms(writers: dict[str, set[str]], open_rooms: set[str]) -> set[str]:
+    """Open rooms (at least TEAM_MIN_WRITERS writers) that share no writer with some other such room: sub-team boards.
+    A room everyone writes in (a shared board after the sub-teams merge) shares writers with every room and stays open."""
+    big = [r for r in open_rooms if len(writers[r]) >= TEAM_MIN_WRITERS]
+    return {r for r in big if any(q != r and not (writers[q] & writers[r]) for q in big)}
 
 
 def _t(ts: str) -> float:
@@ -72,6 +83,10 @@ class ContextModel:
         for r in rooms:
             named = set(pat.findall(r)) if pat else set()
             self.room_audience[r] = (named | writers[r]) if named else None
+        self.team_rooms = team_rooms(writers, {r for r in rooms if self.room_audience[r] is None}) \
+            if os.environ.get("STEMMA_ROOM_WRITERS", "1") == "1" else set()
+        for r in self.team_rooms:
+            self.room_audience[r] = set(writers[r])
         # posts per room in time order, for recency
         self.room_ts: dict[str, list[float]] = defaultdict(list)
         for e in writes:
@@ -191,7 +206,7 @@ class ContextModel:
         between = bisect.bisect_left(room, start) - bisect.bisect_right(room, te)
         st = self.starts.get(actor, [])
         turns_since = max(0, bisect.bisect_left(st, start) - bisect.bisect_right(st, te))
-        named = self.room_audience.get(e["channel"]) is not None
+        named = self.room_audience.get(e["channel"]) is not None and e["channel"] not in self.team_rooms
         w = math.exp(-max(0, turns_since - 1) / TURN_SCALE)
         if not named:  # a shared room scrolls; a named (direct) room shows its messages to its members
             w *= math.exp(-max(0, between) / ROOM_SCALE)

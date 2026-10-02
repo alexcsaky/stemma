@@ -102,3 +102,29 @@ def test_long_run_own_lines_are_sources_not_siblings():
     ms = find_mentions(events, SEED)
     edges = {e["child_mention"]: e for e in infer_parents(ms, {e["event_id"]: e for e in events}, expo)}
     assert edges["sw:e20"]["parent_mention"] == "sw:e2"
+
+
+def test_parallel_team_boards_are_visible_to_their_writers_only():
+    """Sub-teams with their own boards, then a shared board: inferred from who writes where (no audiences)."""
+    from stemma.engine.context import team_rooms
+    g1, g2 = ["A1", "A2", "A3"], ["A4", "A5", "A6"]
+    events, i = [], 0
+    for r in range(3):
+        for k, a in enumerate(g1 + g2):
+            i += 1
+            ch = "board" if r == 2 else ("board:g1" if a in g1 else "board:g2")
+            e = ev(i, a, ts(r, 2 * k), f"{a} round {r} note.", channel=ch)
+            e["audience"] = None
+            events.append(e)
+    writers = {}
+    for e in events:
+        writers.setdefault(e["channel"], set()).add(e["actor"])
+    assert team_rooms(writers, set(writers)) == {"board:g1", "board:g2"}
+    expo = Exposure(events, "t")
+    g2_post = next(e for e in events if e["actor"] == "A4" and e["channel"] == "board:g2")
+    g1_post = next(e for e in events if e["actor"] == "A1" and e["channel"] == "board:g1")
+    shared = next(e for e in events if e["actor"] == "A4" and e["channel"] == "board")
+    assert expo.level("A1", ts(2, 0), g2_post["event_id"])[0] == "none"
+    assert expo.level("A2", ts(1, 2), g1_post["event_id"])[0] == "inferred"
+    assert expo.level("A1", ts(2, 59), shared["event_id"])[0] in ("inferred", "none")
+    assert expo.context.room_audience["board"] is None
