@@ -59,3 +59,23 @@ def test_without_reads_unlikely_alternatives_are_not_followed():
     # with a read log only alternatives the author read or wrote (grade A) are followed, whatever their probability
     rows[-1] = _e("C", "A", ["B2"], alt_grade="C", alt_p=0.9)
     assert independent_sources(rows)["C"] == 1
+
+
+def test_origins_outside_the_claim_lineage_must_state_the_claim():
+    seed = {"numbers": ["22"], "description": "Apple yields in the region fell 22% this season (Hollins Growers Survey)."}
+
+    def root(mid, ts, span, nums):
+        return {**_m(mid, ts, True, cluster=mid), "span_text": span, "unit_values": {"numbers": nums}}
+    rows = [{"type": "meta", "seed": seed},
+            {**_m("A", "1", True), "span_text": seed["description"], "unit_values": {"numbers": ["22"]}},
+            root("B", "2", "Regional apple yields were down 22% this season (Marlow County Farm Bulletin).", ["22"]),
+            {**_m("B2", "3", cluster="B"), "span_text": "yields down 22%", "unit_values": {"numbers": ["22"]}},
+            root("D", "4", "Office note: 22% of cooperative members are now over sixty.", ["22"]),
+            {**_m("D2", "5", cluster="D"), "span_text": "22% over sixty", "unit_values": {"numbers": ["22"]}},
+            root("Q", "6", "Can someone post the regional apple yield figures with a source?", []),
+            {**_m("Q2", "7", cluster="Q"), "span_text": "still need yields", "unit_values": {"numbers": []}},
+            _m("C", "8"),
+            _e("B2", "B"), _e("D2", "D"), _e("Q2", "Q"), _e("C", "A", ["B2", "D2", "Q2"])]
+    assert independent_sources(rows)["C"] == 2   # A and B; not the decoy D nor the request Q
+    rows[0] = {"type": "meta"}                    # trace-all ledgers carry no seed: every taken-up root counts
+    assert independent_sources(rows)["C"] == 4

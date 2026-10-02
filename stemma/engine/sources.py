@@ -98,8 +98,8 @@ def states_claim(m: dict, seed: dict | None) -> bool:
 
 def weak_origins(rows: list[dict], min_lineage: int = MIN_LINEAGE) -> set[str]:
     """Origins that do not count as sources (see the module docstring): corrections; roots that nobody took up (fewer
-    than `min_lineage` mentions in their lineage); and, when the ledger carries its seed, origins outside the claim's
-    own lineage (and not confirmed by LLM matching) that do not state the claim's figure about the same thing."""
+    than `min_lineage` mentions in their lineage); and, when the ledger carries its seed (a seeded trace; trace-all
+    ledgers have none, their statements being already judged to be one claim), origins outside the claim's own lineage (and not confirmed by LLM matching) that do not state the claim's figure about the same thing."""
     ms = [r for r in rows if r.get("type") == "mention"]
     meta = next((r for r in rows if r.get("type") == "meta"), None)
     seed = meta.get("seed") if meta else None
@@ -111,7 +111,7 @@ def weak_origins(rows: list[dict], min_lineage: int = MIN_LINEAGE) -> set[str]:
             continue
         if m.get("is_root") and size[m.get("cluster")] < min_lineage:
             weak.add(m["mention_id"])
-        elif meta is not None and (m.get("is_root") or m["mention_id"] in edges) and not states_claim(m, seed):
+        elif seed is not None and (m.get("is_root") or m["mention_id"] in edges) and not states_claim(m, seed):
             weak.add(m["mention_id"])
     return weak
 
