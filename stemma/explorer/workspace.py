@@ -37,6 +37,7 @@ DEFAULT_WORKSPACE = Path("workspace")
 # Operon stays out (brief section 2): never load a dataset by that name, whatever a source folder holds.
 EXCLUDED = re.compile(r"operon", re.I)
 SWARM_NAMES = {"aivillage": "AI Village, June 2025", "wiki": "collusion.wiki"}
+OWN_SOURCES = ("ledgers", "traceall")  # <workspace>/ledgers (stemma trace) and <workspace>/traceall (stemma trace-all)
 
 
 def _now() -> str:
@@ -202,6 +203,12 @@ class Workspace:
                 if p not in self.config["sources"][kind]:
                     self.config["sources"][kind].append(p)
                     changed = True
+        # the workspace's own output folders (written by explorer jobs, docs/design/EXPLORER_PHASE2.md) are always
+        # sources, listed by relative path, and read before the others, so a re-trace replaces an older trace
+        for kind in OWN_SOURCES:
+            if kind not in self.config["sources"][kind]:
+                self.config["sources"][kind].insert(0, kind)
+                changed = True
         if changed:
             cfg_path.write_text(json.dumps(self.config, indent=2) + "\n")
         self._lock = threading.RLock()
@@ -263,16 +270,21 @@ class Workspace:
             return idx.setdefault(s, {"swarm": s, "label": swarm_label(s), "family": swarm_family(s),
                                       "meta": None, "claims": {}, "paths": {}})
 
+        seen_ta: set[str] = set()  # a swarm's trace-all claims come from one folder only (the first, own first)
         for d in self.config["sources"].get("traceall", []):
             base = self._resolve(d)
             if not base.is_dir():
                 continue
             for cj in sorted(base.glob("*/claims.jsonl")):
-                rows = [json.loads(line) for line in cj.read_text().splitlines() if line.strip()]
+                try:
+                    rows = [json.loads(line) for line in cj.read_text().splitlines() if line.strip()]
+                except (OSError, json.JSONDecodeError):
+                    continue  # a trace-all still writing its index
                 meta = next((r for r in rows if r.get("type") == "meta"), {})
                 s = meta.get("swarm") or cj.parent.name
-                if EXCLUDED.search(s):
+                if EXCLUDED.search(s) or s in seen_ta:
                     continue
+                seen_ta.add(s)
                 e = swarm_entry(s)
                 e["meta"] = {k: meta.get(k) for k in ("source", "family", "created", "settings", "counts", "llm")}
                 for r in rows:

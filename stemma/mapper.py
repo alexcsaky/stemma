@@ -203,13 +203,10 @@ def _clean(m: dict, stats: dict[str, dict]) -> tuple[dict, list[str]]:
     return out, problems
 
 
-def propose(rows: list[dict], use_llm: bool = True, model: str = "sonnet", n_show: int = 6) -> tuple[dict, list[str], str]:
-    """Return (mapping, notes, source) where source is "llm:<model>" or "rules"."""
-    stats = field_paths(rows)
-    g = guess(rows, stats)
-    if not use_llm:
-        return g, [], "rules"
-    from stemma.llm import LLMError, complete
+def map_prompt(rows: list[dict], n_show: int = 6, stats: dict | None = None, g: dict | None = None) -> str:
+    """The prompt `propose` sends (also used to estimate the cost before running)."""
+    stats = stats or field_paths(rows)
+    g = g if g is not None else guess(rows, stats)
 
     def short(v):
         s = json.dumps(v, ensure_ascii=False)
@@ -218,7 +215,18 @@ def propose(rows: list[dict], use_llm: bool = True, model: str = "sonnet", n_sho
     fields = "\n".join(f"{p}  {s['share']}  {short(s['example'])}" for p, s in sorted(stats.items()))
     shown = "\n".join(json.dumps(r, ensure_ascii=False)[:1200] + ("..." if len(json.dumps(r)) > 1200 else "")
                       for r in varied(rows, n_show))
-    prompt = PROMPT.format(spec=SPEC, fields=fields[:12000], rows=shown, guess=json.dumps(g))
+    return PROMPT.format(spec=SPEC, fields=fields[:12000], rows=shown, guess=json.dumps(g))
+
+
+def propose(rows: list[dict], use_llm: bool = True, model: str = "sonnet", n_show: int = 6) -> tuple[dict, list[str], str]:
+    """Return (mapping, notes, source) where source is "llm:<model>" or "rules"."""
+    stats = field_paths(rows)
+    g = guess(rows, stats)
+    if not use_llm:
+        return g, [], "rules"
+    from stemma.llm import LLMError, complete
+
+    prompt = map_prompt(rows, n_show, stats, g)
     try:
         res = complete(prompt, model=model, purpose="map", timeout=240)
     except LLMError as e:

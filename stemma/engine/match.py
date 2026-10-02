@@ -91,22 +91,30 @@ def _clip(t: str) -> str:
     return " ".join((t or "").split())[:MAX_TEXT]
 
 
-def extract_statements(events: list[dict], workers: int = 4, universe: list[dict] | None = None) -> dict[str, list[dict]]:
-    """{event_id: [statement, ...]} for the given events. With `universe` (all events of the dataset), batches are
-    fixed slices of it, so every seed reuses the same cached extraction prompts."""
+def extract_chunks(events: list[dict], universe: list[dict] | None = None) -> list[list[dict]]:
+    """The batches extract_statements sends (also used to estimate a job's cost before it runs)."""
     need = {e["event_id"] for e in events}
     if universe is not None:
         allv = [e for e in universe if e["kind"] != "read" and (e.get("text") or "").strip()]
         chunks = [allv[k:k + EXTRACT_BATCH] for k in range(0, len(allv), EXTRACT_BATCH)]
-        chunks = [c for c in chunks if any(e["event_id"] in need for e in c)]
-    else:
-        evs = [e for e in events if (e.get("text") or "").strip()]
-        chunks = [evs[k:k + EXTRACT_BATCH] for k in range(0, len(evs), EXTRACT_BATCH)]
+        return [c for c in chunks if any(e["event_id"] in need for e in c)]
+    evs = [e for e in events if (e.get("text") or "").strip()]
+    return [evs[k:k + EXTRACT_BATCH] for k in range(0, len(evs), EXTRACT_BATCH)]
+
+
+def extract_prompt(chunk: list[dict]) -> str:
+    texts = "\n\n".join(f"{i}. [{e['actor']}, {e['channel']}] {_clip(e['text'])}" for i, e in enumerate(chunk))
+    return EXTRACT_PROMPT.format(texts=texts)
+
+
+def extract_statements(events: list[dict], workers: int = 4, universe: list[dict] | None = None) -> dict[str, list[dict]]:
+    """{event_id: [statement, ...]} for the given events. With `universe` (all events of the dataset), batches are
+    fixed slices of it, so every seed reuses the same cached extraction prompts."""
+    chunks = extract_chunks(events, universe)
 
     def one(chunk):
-        texts = "\n\n".join(f"{i}. [{e['actor']}, {e['channel']}] {_clip(e['text'])}" for i, e in enumerate(chunk))
         STATS["extract_prompts"] += 1
-        res = _complete(EXTRACT_PROMPT.format(texts=texts), "match:extract")
+        res = _complete(extract_prompt(chunk), "match:extract")
         out = {e["event_id"]: [] for e in chunk}
         for s in (res.get("statements") if isinstance(res, dict) else None) or []:
             try:
