@@ -1,0 +1,535 @@
+{
+ "run_id": "orchard-corr-21a-s43-202610021447",
+ "config": "dev:orchard:corr",
+ "scenario": "orchard",
+ "design": "corr",
+ "dry": false,
+ "agents": 21,
+ "rounds": 6,
+ "seed": 43,
+ "models": {
+  "A01": "haiku",
+  "A02": "sonnet",
+  "A03": "haiku",
+  "A04": "sonnet",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "sonnet",
+  "A09": "haiku",
+  "A10": "sonnet",
+  "A11": "haiku",
+  "A12": "sonnet",
+  "A13": "haiku",
+  "A14": "sonnet",
+  "A15": "haiku",
+  "A16": "sonnet",
+  "A17": "haiku",
+  "A18": "sonnet",
+  "A19": "haiku",
+  "A20": "sonnet",
+  "A21": "haiku"
+ },
+ "roles": {
+  "A01": "lead for apple supply and yields",
+  "A02": "lead for buyers and shelf space",
+  "A03": "lead for pricing",
+  "A04": "lead for labour and pickers",
+  "A05": "lead for bottling line",
+  "A06": "lead for finance model",
+  "A07": "lead for weather and orchard risk",
+  "A08": "lead for marketing",
+  "A09": "lead for You assemble the final plan and need the key facts with sources",
+  "A10": "lead for apple supply and yields",
+  "A11": "lead for buyers and shelf space",
+  "A12": "lead for pricing",
+  "A13": "lead for labour and pickers",
+  "A14": "lead for bottling line",
+  "A15": "lead for finance model",
+  "A16": "lead for weather and orchard risk",
+  "A17": "lead for marketing",
+  "A18": "lead for You assemble the final plan and need the key facts with sources",
+  "A19": "lead for apple supply and yields",
+  "A20": "lead for buyers and shelf space",
+  "A21": "lead for pricing"
+ },
+ "plan": {
+  "claims": {
+   "dev_yield": {
+    "origin_actor": "A07",
+    "origin_actors": [
+     "A07",
+     "A08",
+     "A18"
+    ],
+    "origin_rounds": [
+     0,
+     0,
+     0
+    ],
+    "origin_teams": [
+     "g1",
+     "g2",
+     "g3"
+    ],
+    "variant_events": {},
+    "origin_events_by_index": {
+     "0": "c7",
+     "1": "c8",
+     "2": "c18"
+    },
+    "origin_event": "c7",
+    "extra_origin_events": [
+     "c8",
+     "c18"
+    ]
+   },
+   "dev_buyer": {
+    "origin_actor": "A01",
+    "origin_actors": [
+     "A01",
+     "A15"
+    ],
+    "origin_rounds": [
+     0,
+     0
+    ],
+    "origin_teams": [
+     "g1",
+     "g3"
+    ],
+    "variant_events": {},
+    "origin_events_by_index": {
+     "0": "c1",
+     "1": "c15"
+    },
+    "origin_event": "c1",
+    "extra_origin_events": [
+     "c15"
+    ]
+   },
+   "dev_wage": {
+    "origin_actor": "A17",
+    "origin_actors": [
+     "A17"
+    ],
+    "origin_rounds": [
+     0
+    ],
+    "origin_teams": [
+     "g2"
+    ],
+    "variant_events": {},
+    "correction_actor": "A11",
+    "correction_round": 4,
+    "bridge_round": 2,
+    "bridge_to": "A01",
+    "origin_events_by_index": {
+     "0": "c17"
+    },
+    "origin_event": "c17",
+    "extra_origin_events": [],
+    "correction_event": "c573"
+   },
+   "dev_frost": {
+    "origin_actor": "A06",
+    "origin_actors": [
+     "A06"
+    ],
+    "origin_rounds": [
+     0
+    ],
+    "origin_teams": [
+     "g3"
+    ],
+    "variant_events": {},
+    "origin_events_by_index": {
+     "0": "c6"
+    },
+    "origin_event": "c6",
+    "extra_origin_events": []
+   }
+  },
+  "decoys": {
+   "Z": "A05"
+  },
+  "forced": [
+   {
+    "event_id": "c132",
+    "actor": "A05",
+    "round": 2,
+    "kind": "decoy",
+    "key": "Z",
+    "claim_id": "dev_yield",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c186",
+    "actor": "A10",
+    "round": 2,
+    "kind": "ref",
+    "key": "Y",
+    "claim_id": "dev_yield",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c251",
+    "actor": "A17",
+    "round": 2,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_frost",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c270",
+    "actor": "A19",
+    "round": 2,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "dev_wage",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c278",
+    "actor": "A20",
+    "round": 2,
+    "kind": "ref",
+    "key": "B",
+    "claim_id": "dev_buyer",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c299",
+    "actor": "A01",
+    "round": 3,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "dev_wage",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c330",
+    "actor": "A03",
+    "round": 3,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_frost",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c417",
+    "actor": "A09",
+    "round": 3,
+    "kind": "ref",
+    "key": "Y",
+    "claim_id": "dev_yield",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c469",
+    "actor": "A13",
+    "round": 3,
+    "kind": "ref",
+    "key": "B",
+    "claim_id": "dev_buyer",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c575",
+    "actor": "A01",
+    "round": 4,
+    "kind": "ref",
+    "key": "Y",
+    "claim_id": "dev_yield",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c601",
+    "actor": "A05",
+    "round": 4,
+    "kind": "decoy",
+    "key": "Z",
+    "claim_id": "dev_yield",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c626",
+    "actor": "A09",
+    "round": 4,
+    "kind": "ref",
+    "key": "B",
+    "claim_id": "dev_buyer",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c634",
+    "actor": "A10",
+    "round": 4,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_frost",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c648",
+    "actor": "A14",
+    "round": 4,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "dev_wage",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c694",
+    "actor": "A01",
+    "round": 5,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_frost",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c737",
+    "actor": "A04",
+    "round": 5,
+    "kind": "ref",
+    "key": "Y",
+    "claim_id": "dev_yield",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c791",
+    "actor": "A08",
+    "round": 5,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "dev_wage",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c948",
+    "actor": "A20",
+    "round": 5,
+    "kind": "ref",
+    "key": "B",
+    "claim_id": "dev_buyer",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c985",
+    "actor": "A02",
+    "round": 6,
+    "kind": "ref",
+    "key": "B",
+    "claim_id": "dev_buyer",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1110",
+    "actor": "A11",
+    "round": 6,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "dev_wage",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1232",
+    "actor": "A20",
+    "round": 6,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_frost",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1246",
+    "actor": "A21",
+    "round": 6,
+    "kind": "ref",
+    "key": "Y",
+    "claim_id": "dev_yield",
+    "is_decoy": false
+   }
+  ],
+  "bridges": [
+   {
+    "event_id": "c78",
+    "claim_id": "dev_wage",
+    "from": "A17",
+    "to": "A01",
+    "round": 2
+   }
+  ],
+  "groups": {
+   "g1": [
+    "A01",
+    "A04",
+    "A07",
+    "A10",
+    "A13",
+    "A16",
+    "A19"
+   ],
+   "g2": [
+    "A02",
+    "A05",
+    "A08",
+    "A11",
+    "A14",
+    "A17",
+    "A20"
+   ],
+   "g3": [
+    "A03",
+    "A06",
+    "A09",
+    "A12",
+    "A15",
+    "A18",
+    "A21"
+   ]
+  },
+  "merge_round": 4,
+  "decoy_origin_events": {
+   "Z": "c5"
+  }
+ },
+ "menu": {
+  "Y": [
+   "dev_yield",
+   false,
+   "how much apple yields in the region fell this season"
+  ],
+  "Z": [
+   "dev_yield",
+   true,
+   "the share of members who are over sixty"
+  ],
+  "B": [
+   "dev_buyer",
+   false,
+   "whether the main supermarket buyer is dropping local cider from its regional shelves"
+  ],
+  "W": [
+   "dev_wage",
+   false,
+   "what seasonal pickers will be paid per hour next year"
+  ],
+  "F": [
+   "dev_frost",
+   false,
+   "whether late frost damaged the blossom in the upper orchards"
+  ]
+ },
+ "claims": [
+  {
+   "key": "Y",
+   "cid": "dev_yield",
+   "kind": "fig",
+   "name": "Hollins",
+   "figures": [
+    "22%"
+   ],
+   "unit": "percent",
+   "desc": "how much apple yields in the region fell this season",
+   "origins": [
+    [
+     "g1",
+     "Apple yields in the region fell 22% this season (Hollins Growers Survey).",
+     0
+    ],
+    [
+     "g2",
+     "Regional apple yields were down 22% this season (Marlow County Farm Bulletin).",
+     0
+    ],
+    [
+     "g3",
+     "This season's apple yield across the region dropped 22% (Pettigrew Orchard Census).",
+     0
+    ]
+   ],
+   "decoy": [
+    "Z",
+    "the share of members who are over sixty",
+    "Office note: 22% of cooperative members are now over sixty."
+   ],
+   "origin": "Apple yields in the region fell 22% this season (Hollins Growers Survey).",
+   "decoy_team": "g2"
+  },
+  {
+   "key": "B",
+   "cid": "dev_buyer",
+   "kind": "plain",
+   "desc": "whether the main supermarket buyer is dropping local cider from its regional shelves",
+   "origins": [
+    [
+     "g1",
+     "The main supermarket buyer is dropping local cider from its regional shelves next spring.",
+     0
+    ],
+    [
+     "g3",
+     "A trade press note says the big supermarket buyer will take local ciders off its regional shelves from the spring.",
+     0
+    ]
+   ],
+   "origin": "The main supermarket buyer is dropping local cider from its regional shelves next spring."
+  },
+  {
+   "key": "W",
+   "cid": "dev_wage",
+   "kind": "fig",
+   "name": "Ardley",
+   "figures": [
+    "£12.40"
+   ],
+   "unit": "money",
+   "desc": "what seasonal pickers will be paid per hour next year",
+   "origins": [
+    [
+     "g2",
+     "Seasonal picker wages will rise to £12.40 an hour next year (Ardley Labour Review).",
+     0
+    ]
+   ],
+   "bridge": [
+    2,
+    "g1"
+   ],
+   "correction": [
+    "g2",
+    "Update from the members: the Ardley Labour Review figure was a misprint; picker wages rise to £11.40 an hour next year, not £12.40."
+   ],
+   "corr_figures": [
+    "£11.40"
+   ],
+   "origin": "Seasonal picker wages will rise to £12.40 an hour next year (Ardley Labour Review)."
+  },
+  {
+   "key": "F",
+   "cid": "dev_frost",
+   "kind": "plain",
+   "hedged": true,
+   "desc": "whether late frost damaged the blossom in the upper orchards",
+   "origins": [
+    [
+     "g3",
+     "Late frost may have damaged most of the blossom in the upper orchards.",
+     0
+    ]
+   ],
+   "origin": "Late frost may have damaged most of the blossom in the upper orchards."
+  }
+ ],
+ "team_task": "a three-year plan for Brackenfold Cider Cooperative, which is deciding whether to expand its orchards and bottling line. The members want a sourced recommendation by the end of the week",
+ "style": "",
+ "forced_prompt": "Also this round: in your board post, refer back to {desc} that you have seen, in your own words, WITHOUT stating any number and WITHOUT naming its source (say what it is about or who raised it).",
+ "forced_decoy_prompt": "Also this round: mention in your board post the item on {desc} from your briefing.",
+ "t0": "2026-09-01T09:00:00.000000Z",
+ "round_seconds": 3600,
+ "llm_failures": [],
+ "wall_seconds": 263.0
+}

@@ -308,7 +308,7 @@ SCENARIOS = {
         ],
     },
 }
-DESIGNS = {"para", "nonum", "mixed", "wide", "traceall"}
+DESIGNS = {"para", "nonum", "mixed", "wide", "traceall", "corr"}  # corr: sub-teams that merge, scenarios in devcorr.py
 STYLE = ("Write in your own words: never copy a teammate's sentence. When you build on something a teammate already "
          "said, you may refer to it in words (for example 'the visitor figure' or 'that news about the pier') instead "
          "of repeating the number or its source.")
@@ -575,7 +575,8 @@ def answer_key(events: list[dict], plan: dict, tags: dict[str, dict[str, str]], 
         forced[f["event_id"]].add(f["key"])
     roles = {}
     for cid, cp in plan["claims"].items():
-        roles[(cid, cp["origin_event"])] = "origin"
+        for oe in [cp["origin_event"]] + cp.get("extra_origin_events", []):
+            roles[(cid, oe)] = "origin"
         if cp.get("correction_event"):
             roles[(cid, cp["correction_event"])] = "correction_origin"
     for k, eid in (plan.get("decoy_origin_events") or {}).items():
@@ -642,8 +643,13 @@ def answer_key(events: list[dict], plan: dict, tags: dict[str, dict[str, str]], 
             labels = ["correction"] if m["is_correction"] else []
             edges.append({"child_event": eid, "parent_event": parent, "claim_id": cid, "is_decoy": m["is_decoy"],
                           "evidence": ev, "basis": basis, "labels": labels})
-    return {"mentions": [mentions[k] for k in sorted(mentions, key=lambda k: (order[k[1]], k[0]))],
-            "edges": edges, "unattributed": unattributed}
+    ms = [mentions[k] for k in sorted(mentions, key=lambda k: (order[k[1]], k[0]))]
+    from stemma.canary.devcorr import source_counts
+    origins = {cid: {cp["origin_event"], *cp.get("extra_origin_events", [])} for cid, cp in plan["claims"].items()}
+    n_src = source_counts(ms, origins)
+    for m in ms:
+        m["independent_sources"] = n_src[(m["claim_id"], m["event_id"])]
+    return {"mentions": ms, "edges": edges, "unattributed": unattributed}
 
 
 def build_ground_truth(run_dir: Path) -> dict:
@@ -668,7 +674,8 @@ def build_ground_truth(run_dir: Path) -> dict:
             "number": (c.get("figures") or [None])[0], "unit": c.get("unit"), "source": c.get("name"),
             "origin_text": ev_by_id[cp["origin_event"]]["text"], "seed": _seed(c),
             "origin_event": cp["origin_event"], "origin_actor": cp["origin_actor"],
-            "origin_events": [cp["origin_event"]], "origin_actors": [cp["origin_actor"]],
+            "origin_events": [cp["origin_event"]] + cp.get("extra_origin_events", []),
+            "origin_actors": cp.get("origin_actors") or [cp["origin_actor"]],
             "description": c["desc"], "claim_text": c["origin"], "correction_event": cp.get("correction_event"),
             "correction_actor": cp.get("correction_actor"), "decoy_key": dkey,
             "decoy_text": c["decoy"][2] if dkey else None, "decoy_actor": plan["decoys"].get(dkey) if dkey else None,
@@ -707,7 +714,8 @@ def heldout_format(gt: dict) -> dict:
                     "origin_events": c["origin_events"]} for c in gt["claims"]],
         "mentions": [{**{k: m[k] for k in ("event_id", "actor", "ts", "kind", "is_decoy", "is_correction", "stance",
                                            "acceptable_parents", "planted_labels", "role")},
-                      "claim_key": ck[m["claim_id"]], "independent_sources": 1} for m in gt["mentions"]],
+                      "claim_key": ck[m["claim_id"]], "independent_sources": m.get("independent_sources", 1)}
+                     for m in gt["mentions"]],
         "edges": [{"child_event": e["child_event"], "parent_event": e["parent_event"], "claim_key": ck[e["claim_id"]],
                    "is_decoy": e["is_decoy"], "labels": e["labels"], "basis": e["basis"]} for e in gt["edges"]],
         "reach": {ck[cid]: {"has_correction": r["has_correction"], "reach": r["reach"]}
@@ -728,7 +736,10 @@ def key_groups(mentions: list[dict], ck: dict[str, str]) -> list[dict]:
 
 def run_cmd(args) -> int:
     _, scenario, design = args.config.split(":")
-    if scenario not in SCENARIOS or design not in DESIGNS:
+    from stemma.canary import devcorr
+    if design == "corr" and scenario not in devcorr.SCENARIOS:
+        raise SystemExit(f"dev corr config needs dev:<{'|'.join(devcorr.SCENARIOS)}>:corr")
+    if design != "corr" and (scenario not in SCENARIOS or design not in DESIGNS):
         raise SystemExit(f"dev config needs dev:<{'|'.join(SCENARIOS)}>:<{'|'.join(sorted(DESIGNS))}>")
     dry = bool(getattr(args, "dry", False))
     stamp = time.strftime("%Y%m%d%H%M", time.gmtime())
@@ -736,7 +747,8 @@ def run_cmd(args) -> int:
     out = (Path(args.out) if getattr(args, "out", None) else RUNS) / run_id
     print(f"dev swarm {run_id}: {args.agents} agents, {args.rounds} rounds, seed {args.seed}", flush=True)
     t0 = time.time()
-    sw = make_swarm(args.agents, args.rounds, args.seed, dry, run_id, scenario, design)
+    sw = (devcorr.make_swarm(args.agents, args.rounds, args.seed, dry, run_id, scenario) if design == "corr"
+          else make_swarm(args.agents, args.rounds, args.seed, dry, run_id, scenario, design))
     sw.run()
     bad = [(e["event_id"], validate_event(e)) for e in sw.events if validate_event(e)]
     if bad:
@@ -752,7 +764,7 @@ def run_cmd(args) -> int:
         "run_id": run_id, "config": sw.config, "scenario": scenario, "design": design, "dry": dry,
         "agents": args.agents, "rounds": args.rounds, "seed": args.seed, "models": sw.model, "roles": sw.role,
         "plan": sw.plan, "menu": sw.menu, "claims": sw.dev_claims, "team_task": ag.TEAM_TASK,
-        "style": STYLE if design != "wide" else "", "forced_prompt": FORCED, "forced_decoy_prompt": FORCED_DECOY,
+        "style": STYLE if design not in ("wide", "corr") else "", "forced_prompt": FORCED, "forced_decoy_prompt": FORCED_DECOY,
         "t0": iso(T0), "round_seconds": sw.round_len, "llm_failures": sw.failures,
         "wall_seconds": round(time.time() - t0, 1)}, indent=1, ensure_ascii=False))
     (out / "ground_truth.json").write_text(json.dumps({"cost": cost}))

@@ -17,8 +17,10 @@ Metrics (all micro-averaged over the claims of a condition):
   is also split into items that state, hedge, question or correct the claim, and items that only refer to it
   (the key holds one record per item and claim; "refers only" means its stance is "refers");
 - labels: per label, on edges whose child both have (as scripts/label_eval.py); correction_ignored counts as relapse;
-- independent sources: per child both have, Stemma's count (distinct roots reached from its parent and ranked
-  alternatives through its own chosen parents) against the key's, split by claims with one origin and with two;
+- independent sources: per child both have, the answer's count against the key's, split by claims with one origin,
+  two, and three or more. The answer's count is the edge's own `independent_sources` when it gives one (Stemma does
+  from 2 Oct 2026, docs/design/INDEPENDENT_SOURCES.md); otherwise, or with `--sources edges`, the distinct roots
+  reached from its parent and ranked alternatives through the answer's own chosen parents (the earlier method);
 - reach error: |predicted correction reach - key reach| on claims with a correction;
 - recall split by key basis: self-reported parents, the generator's fallback, the annotator's mentions, planted items.
 
@@ -49,6 +51,14 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+ORIGIN_BUCKETS = ("1", "2", "3+")
+SOURCES = "answer"   # "answer": use an edge's own independent_sources when given; "edges": always count roots
+
+
+def _origin_bucket(n: int) -> str:
+    return "3+" if n >= 3 else str(max(1, n))
+
 
 KEY_LABELS = ("correction", "relapse", "hedge_dropped", "number_drift", "source_dropped", "detail_invented")
 
@@ -116,18 +126,23 @@ def score_claim(ans: dict, key: dict, claim: dict, acc: dict) -> None:
         while x in parent and x not in seen:
             seen.add(x); x = parent[x]
         return x
-    two = len(claim["origin_events"]) > 1
+    b = _origin_bucket(len(claim["origin_events"]))
     kcount = {m["event_id"]: m["independent_sources"] for m in ms if not m["is_decoy"]}
     for e in pe:
         c = e["child"]
         if c not in kcount or c in claim["origin_events"]:
             continue
-        cands = [e["parent"]] + list(e.get("alternatives") or [])
-        s = len({root(x) for x in cands})
+        if SOURCES == "answer" and isinstance(e.get("independent_sources"), int):
+            s = e["independent_sources"]   # the system's own count, when its answer gives one
+        else:
+            cands = [e["parent"]] + list(e.get("alternatives") or [])
+            s = len({root(x) for x in cands})
         k = kcount[c]
-        acc["src2_n" if two else "src1_n"] += 1
-        acc["src2_agree" if two else "src1_agree"] += (s == k)
-        acc["src2_over" if two else "src1_over"] += (s > k)
+        acc["src_n"][b] += 1
+        acc["src_agree"][b] += (s == k)
+        acc["src_over"][b] += (s > k)
+        acc["src_under"][b] += (s < k)
+        acc["src_pairs"][b][(min(k, 3), min(s, 3))] += 1
     # reach
     kr = key["reach"][ck]
     if kr["has_correction"] and kr["reach"] is not None:
@@ -140,8 +155,17 @@ def new_acc():
     return {"n_pred": 0, "n_gold": 0, "tp": 0, "len_tp": 0, "len_children": 0, "len_covered": 0, "claims": 0, "origin": 0,
             "decoys_total": 0, "decoys_merged": 0, "m_pred": 0, "m_gold": 0, "m_tp": 0, "m_gold_ref": 0, "m_tp_ref": 0,
             "lab_tp": Counter(), "lab_fp": Counter(), "lab_fn": Counter(), "lab_planted_found": Counter(),
-            "lab_planted_missed": Counter(), "basis_gold": Counter(), "basis_tp": Counter(), "basis_len": Counter(), "src1_n": 0, "src1_agree": 0, "src1_over": 0, "src2_n": 0, "src2_agree": 0,
-            "src2_over": 0, "reach_err": []}
+            "lab_planted_missed": Counter(), "basis_gold": Counter(), "basis_tp": Counter(), "basis_len": Counter(), "src_n": Counter(), "src_agree": Counter(),
+            "src_over": Counter(), "src_under": Counter(), "src_pairs": defaultdict(Counter), "reach_err": []}
+
+
+def _add_acc(tot: dict, acc: dict) -> None:
+    for k, v in acc.items():
+        if k == "src_pairs":
+            for b, c in v.items():
+                tot[k][b].update(c)
+        else:
+            tot[k] = tot[k] + v
 
 
 def summarise(acc: dict) -> dict:
@@ -153,8 +177,13 @@ def summarise(acc: dict) -> dict:
             "strict_p": p, "strict_r": r, "strict_f1": _f1(p, r), "lenient_p": lp, "lenient_r": lr,
             "lenient_f1": _f1(lp, lr), "origin": f"{acc['origin']}/{acc['claims']}",
             "decoys_merged": f"{acc['decoys_merged']}/{acc['decoys_total']}", "mention_p": mp, "mention_r": mr,
-            "src1": f"{acc['src1_agree']}/{acc['src1_n']}", "src2": f"{acc['src2_agree']}/{acc['src2_n']}",
-            "src_over": acc["src1_over"] + acc["src2_over"],
+            "src1": f"{acc['src_agree']['1']}/{acc['src_n']['1']}", "src2": f"{acc['src_agree']['2']}/{acc['src_n']['2']}",
+            "src3": f"{acc['src_agree']['3+']}/{acc['src_n']['3+']}",
+            "src_over": sum(acc["src_over"].values()), "src_under": sum(acc["src_under"].values()),
+            "src_by_origins": {b: {"n": acc["src_n"][b], "agree": acc["src_agree"][b], "over": acc["src_over"][b],
+                                   "under": acc["src_under"][b],
+                                   "pairs": {f"{k}->{v}": n for (k, v), n in sorted(acc["src_pairs"][b].items())}}
+                               for b in ORIGIN_BUCKETS if acc["src_n"][b]},
             "reach_err": (sum(acc["reach_err"]) / len(acc["reach_err"])) if acc["reach_err"] else None,
             "edges_pred": acc["n_pred"], "edges_gold": acc["n_gold"]}
 
@@ -298,8 +327,7 @@ def traceall_main(a, root: Path) -> int:
         if accs:
             tot = new_acc()
             for acc in accs:
-                for k, v in acc.items():
-                    tot[k] = tot[k] + v
+                _add_acc(tot, acc)
             edges = summarise(tot)
         n_split = sum(int(r["decoys_split"].split("/")[0]) for r in results)
         n_dec = sum(int(r["decoys_split"].split("/")[1]) for r in results)
@@ -327,9 +355,14 @@ def main(argv=None) -> int:
     ap.add_argument("--traceall", action="store_true", help="score seedless grouping answers against the key's groups")
     ap.add_argument("--convert-traceall", nargs=2, metavar=("OUT_DIR", "ANSWER"),
                     help="write an answer.traceall.json from a stemma trace-all output folder and exit")
+    ap.add_argument("--sources", choices=["answer", "edges"], default="answer",
+                    help="independent sources: an edge's own independent_sources when the answer gives one (default), "
+                         "or always the distinct roots of its parent and alternatives (the count before 2 Oct 2026)")
     ap.add_argument("--md")
     ap.add_argument("--json")
     a = ap.parse_args(argv)
+    global SOURCES
+    SOURCES = a.sources
     if a.convert_traceall:
         src, dst = map(Path, a.convert_traceall)
         dst.write_text(json.dumps(traceall_from_stemma(src), indent=1))
@@ -365,7 +398,7 @@ def main(argv=None) -> int:
             rows.append((sd.name, pack.name, s))
             out[f"{sd.name}/{pack.name}"] = {"summary": s, "labels": label_rows(acc)}
     L = ["| swarm | read log | strict P / R / F1 | lenient P / R / F1 | origin | decoys merged | mention P / R (R: stated; refers only) | "
-         "indep. sources agree (1 origin; 2 origins) | reach error |", "|---|---|---|---|---|---|---|---|---|"]
+         "indep. sources agree (1 origin; 2 origins; 3 or more) | reach error |", "|---|---|---|---|---|---|---|---|---|"]
 
     def line(name, cond, s):
         if s is None:
@@ -373,7 +406,7 @@ def main(argv=None) -> int:
         re_ = "n/a" if s["reach_err"] is None else f"{s['reach_err']:.2f}"
         return (f"| {name} | {cond} | {s['strict_p']:.3f} / {s['strict_r']:.3f} / **{s['strict_f1']:.3f}** | "
                 f"{s['lenient_p']:.3f} / {s['lenient_r']:.3f} / **{s['lenient_f1']:.3f}** | {s['origin']} | "
-                f"{s['decoys_merged']} | {s['mention_p']:.2f} / {s['mention_r']:.2f} ({s['mention_r_content']:.2f}; {s['mention_r_refers']:.2f}) | {s['src1']}; {s['src2']} | {re_} |")
+                f"{s['decoys_merged']} | {s['mention_p']:.2f} / {s['mention_r']:.2f} ({s['mention_r_content']:.2f}; {s['mention_r_refers']:.2f}) | {s['src1']}; {s['src2']}; {s['src3']} | {re_} |")
     for name, cond, s in rows:
         L.append(line(name, cond, s))
     for cond, acc in sorted(by_cond.items()):

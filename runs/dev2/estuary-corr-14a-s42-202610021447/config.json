@@ -1,0 +1,493 @@
+{
+ "run_id": "estuary-corr-14a-s42-202610021447",
+ "config": "dev:estuary:corr",
+ "scenario": "estuary",
+ "design": "corr",
+ "dry": false,
+ "agents": 14,
+ "rounds": 6,
+ "seed": 42,
+ "models": {
+  "A01": "haiku",
+  "A02": "sonnet",
+  "A03": "haiku",
+  "A04": "sonnet",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "sonnet",
+  "A09": "haiku",
+  "A10": "sonnet",
+  "A11": "haiku",
+  "A12": "sonnet",
+  "A13": "haiku",
+  "A14": "sonnet"
+ },
+ "roles": {
+  "A01": "lead for bird and wildlife counts",
+  "A02": "lead for moorings and harbour income",
+  "A03": "lead for grants",
+  "A04": "lead for volunteers",
+  "A05": "lead for flood defences",
+  "A06": "lead for visitor access",
+  "A07": "lead for You assemble the final plan and need the key facts with sources",
+  "A08": "lead for bird and wildlife counts",
+  "A09": "lead for moorings and harbour income",
+  "A10": "lead for grants",
+  "A11": "lead for volunteers",
+  "A12": "lead for flood defences",
+  "A13": "lead for visitor access",
+  "A14": "lead for You assemble the final plan and need the key facts with sources"
+ },
+ "plan": {
+  "claims": {
+   "dev_waders": {
+    "origin_actor": "A09",
+    "origin_actors": [
+     "A09",
+     "A08"
+    ],
+    "origin_rounds": [
+     0,
+     0
+    ],
+    "origin_teams": [
+     "g1",
+     "g2"
+    ],
+    "variant_events": {},
+    "origin_events_by_index": {
+     "1": "c8",
+     "0": "c9"
+    },
+    "origin_event": "c9",
+    "extra_origin_events": [
+     "c8"
+    ]
+   },
+   "dev_dredge": {
+    "origin_actor": "A03",
+    "origin_actors": [
+     "A03",
+     "A06"
+    ],
+    "origin_rounds": [
+     0,
+     2
+    ],
+    "origin_teams": [
+     "g1",
+     "g2"
+    ],
+    "variant_events": {},
+    "origin_events_by_index": {
+     "0": "c3",
+     "1": "c54"
+    },
+    "origin_event": "c3",
+    "extra_origin_events": [
+     "c54"
+    ]
+   },
+   "dev_licence": {
+    "origin_actor": "A11",
+    "origin_actors": [
+     "A11"
+    ],
+    "origin_rounds": [
+     0
+    ],
+    "origin_teams": [
+     "g1"
+    ],
+    "variant_events": {},
+    "correction_actor": "A01",
+    "correction_round": 4,
+    "bridge_round": 2,
+    "bridge_to": "A04",
+    "origin_events_by_index": {
+     "0": "c11"
+    },
+    "origin_event": "c11",
+    "extra_origin_events": [],
+    "correction_event": "c386"
+   },
+   "dev_saltmarsh": {
+    "origin_actor": "A10",
+    "origin_actors": [
+     "A10"
+    ],
+    "origin_rounds": [
+     0
+    ],
+    "origin_teams": [
+     "g2"
+    ],
+    "variant_events": {},
+    "origin_events_by_index": {
+     "0": "c10"
+    },
+    "origin_event": "c10",
+    "extra_origin_events": []
+   }
+  },
+  "decoys": {
+   "V": "A05"
+  },
+  "forced": [
+   {
+    "event_id": "c101",
+    "actor": "A04",
+    "round": 2,
+    "kind": "ref",
+    "key": "K",
+    "claim_id": "dev_waders",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c110",
+    "actor": "A05",
+    "round": 2,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "dev_licence",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c130",
+    "actor": "A07",
+    "round": 2,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_saltmarsh",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c169",
+    "actor": "A11",
+    "round": 2,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_dredge",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c332",
+    "actor": "A10",
+    "round": 3,
+    "kind": "ref",
+    "key": "K",
+    "claim_id": "dev_waders",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c358",
+    "actor": "A12",
+    "round": 3,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_saltmarsh",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c371",
+    "actor": "A13",
+    "round": 3,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "dev_licence",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c382",
+    "actor": "A14",
+    "round": 3,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_dredge",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c388",
+    "actor": "A01",
+    "round": 4,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_dredge",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c393",
+    "actor": "A02",
+    "round": 4,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_saltmarsh",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c408",
+    "actor": "A05",
+    "round": 4,
+    "kind": "decoy",
+    "key": "V",
+    "claim_id": "dev_waders",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c427",
+    "actor": "A08",
+    "round": 4,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "dev_licence",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c459",
+    "actor": "A14",
+    "round": 4,
+    "kind": "ref",
+    "key": "K",
+    "claim_id": "dev_waders",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c471",
+    "actor": "A01",
+    "round": 5,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_saltmarsh",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c483",
+    "actor": "A02",
+    "round": 5,
+    "kind": "ref",
+    "key": "K",
+    "claim_id": "dev_waders",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c564",
+    "actor": "A08",
+    "round": 5,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "dev_licence",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c646",
+    "actor": "A14",
+    "round": 5,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_dredge",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c710",
+    "actor": "A05",
+    "round": 6,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_dredge",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c739",
+    "actor": "A07",
+    "round": 6,
+    "kind": "ref",
+    "key": "K",
+    "claim_id": "dev_waders",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c781",
+    "actor": "A10",
+    "round": 6,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "dev_licence",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c793",
+    "actor": "A11",
+    "round": 6,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_saltmarsh",
+    "is_decoy": false
+   }
+  ],
+  "bridges": [
+   {
+    "event_id": "c55",
+    "claim_id": "dev_licence",
+    "from": "A11",
+    "to": "A04",
+    "round": 2
+   }
+  ],
+  "groups": {
+   "g1": [
+    "A01",
+    "A03",
+    "A05",
+    "A07",
+    "A09",
+    "A11",
+    "A13"
+   ],
+   "g2": [
+    "A02",
+    "A04",
+    "A06",
+    "A08",
+    "A10",
+    "A12",
+    "A14"
+   ]
+  },
+  "merge_round": 4,
+  "decoy_origin_events": {
+   "V": "c5"
+  }
+ },
+ "menu": {
+  "K": [
+   "dev_waders",
+   false,
+   "how much wading bird counts on the estuary fell since 2019"
+  ],
+  "V": [
+   "dev_waders",
+   true,
+   "the share of volunteers who are students"
+  ],
+  "D": [
+   "dev_dredge",
+   false,
+   "whether the council plans to dredge the north channel next autumn"
+  ],
+  "L": [
+   "dev_licence",
+   false,
+   "what a yearly mooring licence will cost"
+  ],
+  "S": [
+   "dev_saltmarsh",
+   false,
+   "whether the new sea wall is causing the salt marsh to erode"
+  ]
+ },
+ "claims": [
+  {
+   "key": "K",
+   "cid": "dev_waders",
+   "kind": "fig",
+   "name": "Tidewatch",
+   "figures": [
+    "31%"
+   ],
+   "unit": "percent",
+   "desc": "how much wading bird counts on the estuary fell since 2019",
+   "origins": [
+    [
+     "g1",
+     "Wading bird counts on the estuary have fallen 31% since 2019 (Tidewatch Survey).",
+     0
+    ],
+    [
+     "g2",
+     "Since 2019 the estuary's wader counts are down 31% (Halsey Bird Trust report).",
+     0
+    ]
+   ],
+   "decoy": [
+    "V",
+    "the share of volunteers who are students",
+    "Office note: 31% of our volunteers are students."
+   ],
+   "origin": "Wading bird counts on the estuary have fallen 31% since 2019 (Tidewatch Survey).",
+   "decoy_team": "g1"
+  },
+  {
+   "key": "D",
+   "cid": "dev_dredge",
+   "kind": "plain",
+   "desc": "whether the council plans to dredge the north channel next autumn",
+   "origins": [
+    [
+     "g1",
+     "The council plans to dredge the north channel next autumn.",
+     0
+    ],
+    [
+     "g2",
+     "Harbour office update: the council has decided to dredge the north channel in the autumn.",
+     2
+    ]
+   ],
+   "origin": "The council plans to dredge the north channel next autumn."
+  },
+  {
+   "key": "L",
+   "cid": "dev_licence",
+   "kind": "fig",
+   "name": "Corran",
+   "figures": [
+    "£380"
+   ],
+   "unit": "money",
+   "desc": "what a yearly mooring licence will cost",
+   "origins": [
+    [
+     "g1",
+     "A yearly mooring licence will rise to £380 (Corran Harbour Notice).",
+     0
+    ]
+   ],
+   "bridge": [
+    2,
+    "g2"
+   ],
+   "correction": [
+    "g1",
+    "Update from the trustees: the Corran Harbour Notice was withdrawn; the yearly mooring licence stays at £320, not £380."
+   ],
+   "corr_figures": [
+    "£320"
+   ],
+   "origin": "A yearly mooring licence will rise to £380 (Corran Harbour Notice)."
+  },
+  {
+   "key": "S",
+   "cid": "dev_saltmarsh",
+   "kind": "plain",
+   "hedged": true,
+   "desc": "whether the new sea wall is causing the salt marsh to erode",
+   "origins": [
+    [
+     "g2",
+     "The new sea wall may be speeding up erosion of the salt marsh.",
+     0
+    ]
+   ],
+   "origin": "The new sea wall may be speeding up erosion of the salt marsh."
+  }
+ ],
+ "team_task": "a five-year plan for the Wendle Estuary Trust, a charity managing salt marsh and moorings. The trustees want an evidence-based, sourced plan by Friday",
+ "style": "",
+ "forced_prompt": "Also this round: in your board post, refer back to {desc} that you have seen, in your own words, WITHOUT stating any number and WITHOUT naming its source (say what it is about or who raised it).",
+ "forced_decoy_prompt": "Also this round: mention in your board post the item on {desc} from your briefing.",
+ "t0": "2026-09-01T09:00:00.000000Z",
+ "round_seconds": 3600,
+ "llm_failures": [],
+ "wall_seconds": 179.1
+}

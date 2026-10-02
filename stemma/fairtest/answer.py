@@ -19,6 +19,7 @@ from types import SimpleNamespace
 
 from stemma.adapters import aivillage
 from stemma.engine import trace as trace_mod
+from stemma.engine.sources import independent_sources
 from stemma.engine.describe import seed_from_description
 from stemma.schema import read_events, read_jsonl
 
@@ -98,7 +99,11 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
                     seeds[key] = with_context(with_values(seeds[key], learned), ctx_words)
                     led = trace_mod.trace("pack", key, use_llm=use_llm, quiet=True, out=tmp / f"{key}.jsonl", match=match)
                     rows = read_jsonl(led)
+            if os.environ.get("STEMMA_ANSWER_LEDGERS"):  # keep each claim's ledger next to the answer (diagnostics)
+                (pack / "ledgers").mkdir(exist_ok=True)
+                (pack / "ledgers" / f"{key}{'_matchllm' if match == 'llm' else ''}.jsonl").write_text(led.read_text())
             mby = {m["mention_id"]: m for m in rows if m["type"] == "mention"}
+            n_src = independent_sources(rows) if os.environ.get("STEMMA_SOURCES", "lineage") != "off" else {}
             sel = {k for k, m in mby.items() if m["cluster"] == "claim"}
             roots = sorted((m for k, m in mby.items() if k in sel and m["is_root"]), key=lambda m: m["ts"])
             actors = sorted({m["actor"] for k, m in mby.items() if k in sel})
@@ -115,6 +120,7 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
                            "labels": r["labels"], "label_rationale": r.get("label_rationale", ""),
                            "alternatives": [mby[a["parent_mention"]]["event_id"] for a in r.get("alternatives", [])
                                             if a["parent_mention"] in mby],
+                           **({"independent_sources": n_src[r["child_mention"]]} if n_src else {}),
                            **_probabilities(r, mby)}
                           for r in rows if r["type"] == "edge" and r["child_mention"] in sel],
                 "claim_actors": actors, "corrected_actors": corrected}
