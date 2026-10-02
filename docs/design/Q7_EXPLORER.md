@@ -1,5 +1,7 @@
 # Q7: The Stemma explorer
 
+> **Revised 2 Oct 2026:** `Q8_EXPLORER_DIRECTION.md` changes sections 5, 6 and 10 (visible queries instead of a fixed set of composed views, description by default with readings flagged, checks focused on facts, Claude Code integration, evaluation against plain Claude Code). Where they disagree, Q8 wins.
+
 Status: design, agreed in outline with the owner on 1 Oct 2026. Phase 1 built on 1 Oct 2026: see [EXPLORER_PHASE1.md](EXPLORER_PHASE1.md) (frontend framework chosen there: Preact with htm, no build step, and Vega-Lite). Phase 2 (jobs) built on 2 Oct 2026: see [EXPLORER_PHASE2.md](EXPLORER_PHASE2.md).
 
 ## 1. Decisions so far
