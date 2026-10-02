@@ -10,16 +10,24 @@ included, in time order. A mention's origin set is:
   mentions were visible to it);
 - otherwise the union of the origin sets of its candidate sources: the chosen parent and the listed alternatives,
   followed transitively, so a mention that read an item which itself combined two origins inherits both. With a read
-  log only alternatives the author read or wrote (grade A) are followed; without one, alternatives below `p_alt` probability (when the ledger has probabilities) are not followed, because
-  inferred exposure lists many items the author probably never saw.
-Not every origin is a source (`weak_origins`). Only a mention that states the claim (asserts or hedges it) can be a
-source: corrections are not sources of the claim they correct, and an agent asking about a claim ("Need data on the
-dredging plans") or only referring to it has not brought it in. Outside the
-claim's own lineage (the trace's "claim" cluster, which LLM matching extends to every root the judge confirmed), an
-origin counts only if some other mention took it up and it states the claim itself: one of the seed's figures, with
-the words around the figure overlapping the claim description's (`states_claim`). Otherwise it is usually a stray
-match that later mentions list only as an alternative: a request for the figure, another claim, or a same-figure
-decoy. The count is the number of remaining origins, at least 1.
+  log only alternatives the author read or wrote (grade A) are followed; without one, alternatives below `p_alt`
+  probability (when the ledger has probabilities) are not followed, because inferred exposure lists many items the
+  author probably never saw.
+Not every origin is a source (`weak_origins`):
+- only a mention that states the claim (asserts or hedges it) can be one: corrections are not sources of the claim
+  they correct, and an agent asking about a claim ("Need data on the dredging plans") or only referring to it has not
+  brought it in;
+- a hedged mention that has candidate sources is not an origin of its own, whatever its probability of independent
+  origin: such notes are mostly "no verified figures yet, open items: ..." lists, not new material;
+- a root that no other mention took up (a lineage of one), outside the claim's own lineage and not confirmed by LLM
+  matching, is a stray match;
+- in a seeded trace, an origin the LLM judge did not itself confirm (exact matches, also in LLM-matched ledgers) must
+  state the claim: one of the seed's figures, with the words around the figure overlapping the claim description's
+  (`states_claim`). Without a figure in the seed this cannot be checked, so the origin must then lie in the claim's
+  own lineage (the trace's "claim" cluster). Otherwise it is usually a request for the figure, another claim matched
+  by its words, or a same-figure decoy. Trace-all ledgers carry no seed and skip this test: their statements were
+  already judged to be one claim.
+The count is the number of remaining origins, at least 1.
 
 `method="roots"` is the count before 2 Oct 2026: the distinct roots reached from the chosen parent and the listed
 alternatives, each followed back through chosen parents only.
@@ -31,7 +39,7 @@ from collections import Counter
 P_ORIGIN = 0.7   # p_independent at or above which a mention with candidates counts as an origin of its own
 P_ALT = 0.02     # without a read log: alternatives below this probability are not followed
 MIN_LINEAGE = 2  # a root no other mention took up (a lineage of one) is not counted as a source
-CTX_ORIGIN = 0.15  # an origin outside the claim's lineage must state the figure in this much of the claim's context
+CTX_ORIGIN = 0.15  # an origin not confirmed by the LLM judge must state the figure in this much of the claim's context
 
 
 def _roots_count(rows: list[dict]) -> dict[str, int]:
@@ -105,24 +113,35 @@ def _states(m: dict) -> bool:
 
 
 def weak_origins(rows: list[dict], min_lineage: int = MIN_LINEAGE) -> set[str]:
-    """Origins that do not count as sources (see the module docstring): mentions that correct the claim, ask about it
-    or only refer to it; roots that nobody took up (fewer
-    than `min_lineage` mentions in their lineage); and, when the ledger carries its seed (a seeded trace; trace-all
-    ledgers have none, their statements being already judged to be one claim), origins outside the claim's own lineage (and not confirmed by LLM matching) that do not state the claim's figure about the same thing."""
+    """Origins that do not count as sources (see the module docstring)."""
     ms = [r for r in rows if r.get("type") == "mention"]
     meta = next((r for r in rows if r.get("type") == "meta"), None)
     seed = meta.get("seed") if meta else None
-    edges = {r["child_mention"] for r in rows if r.get("type") == "edge"}
+    edges = {r["child_mention"]: r for r in rows if r.get("type") == "edge"}
     size = Counter(m.get("cluster") for m in ms)
     weak = {m["mention_id"] for m in ms if not _states(m)}
     for m in ms:
-        if m.get("cluster") == "claim" or m.get("confirmed"):
+        mid = m["mention_id"]
+        if mid in weak:
             continue
-        if m.get("is_root") and size[m.get("cluster")] < min_lineage:
-            weak.add(m["mention_id"])
-        elif seed is not None and (m.get("is_root") or m["mention_id"] in edges) and not states_claim(m, seed):
-            weak.add(m["mention_id"])
+        judged = bool((m.get("statement") or {}).get("judge_stance"))
+        if mid in edges and _hedged(m):
+            weak.add(mid)   # a hedged note with candidates is not taken as an independent origin of its own
+        elif m.get("cluster") != "claim" and not m.get("confirmed") and m.get("is_root") and size[m.get("cluster")] < min_lineage:
+            weak.add(mid)
+        elif seed is None or judged:
+            continue
+        elif seed.get("numbers"):
+            if not states_claim(m, seed):
+                weak.add(mid)
+        elif m.get("cluster") != "claim" and not m.get("confirmed"):
+            weak.add(mid)
     return weak
+
+
+def _hedged(m: dict) -> bool:
+    js = (m.get("statement") or {}).get("judge_stance") or (m.get("statement") or {}).get("stance")
+    return js == "hedges" or (js is None and m.get("stance") == "hedge")
 
 
 def independent_sources(rows: list[dict], method: str = "lineage", min_lineage: int = MIN_LINEAGE,

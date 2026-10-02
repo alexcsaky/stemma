@@ -79,3 +79,14 @@ def test_origins_outside_the_claim_lineage_must_state_the_claim():
     assert independent_sources(rows)["C"] == 2   # A and B; not the decoy D nor the request Q
     rows[0] = {"type": "meta"}                    # trace-all ledgers carry no seed: every taken-up root counts
     assert independent_sources(rows)["C"] == 4
+
+
+def test_questions_and_hedged_notes_are_not_origins():
+    q = {**_m("Q", "1", True), "stance": "query"}                     # "Need data on the dredging plans"
+    rows = [_m("A", "0", True), q, _m("H", "2"), _m("C", "3"),
+            _e("H", "A", p_ind=0.9, evidence="shared channel board"),
+            _e("C", "A", ["Q", "H"])]
+    rows[2] = {**rows[2], "statement": {"judge_stance": "hedges"}}   # "no verified figures yet; open items: ..."
+    assert independent_sources(rows)["C"] == 1
+    rows[2] = {**rows[2], "statement": {"judge_stance": "asserts"}}  # an assertion from the agent's own material
+    assert independent_sources(rows)["C"] == 2
