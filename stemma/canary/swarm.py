@@ -352,6 +352,9 @@ def _scenario(config: str) -> None:
 
 def run_cmd(args) -> int:
     config = getattr(args, "config", "default") or "default"
+    if config.startswith("dev:"):  # held-out designs on new scenarios (devswarm.py), own run folder
+        from stemma.canary import devswarm
+        return devswarm.run_cmd(args)
     if config not in CONFIGS:
         raise SystemExit(f"unknown canary config {config!r}; defined: {sorted(CONFIGS)}")
     if config == "paraphrase":  # Q2 paraphrase condition: own module, own run folder

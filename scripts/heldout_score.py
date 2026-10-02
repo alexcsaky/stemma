@@ -320,7 +320,10 @@ def main(argv=None) -> int:
     ap.add_argument("root", nargs="?")
     ap.add_argument("--run", action="store_true", help="run Stemma (rules only) on every pack first")
     ap.add_argument("--answer", default=None, help="answer file name in each pack (default answer.stemma.json, "
-                                                   "or answer.traceall.json with --traceall)")
+                                                   "answer.stemma_matchllm.json with --match llm, or answer.traceall.json "
+                                                   "with --traceall)")
+    ap.add_argument("--match", choices=["exact", "llm"], default="exact",
+                    help="with --run: Stemma's claim matching (llm writes and scores answer.stemma_matchllm.json)")
     ap.add_argument("--traceall", action="store_true", help="score seedless grouping answers against the key's groups")
     ap.add_argument("--convert-traceall", nargs=2, metavar=("OUT_DIR", "ANSWER"),
                     help="write an answer.traceall.json from a stemma trace-all output folder and exit")
@@ -347,8 +350,9 @@ def main(argv=None) -> int:
         key = json.loads((sd / "key.json").read_text())
         for pack in sorted((sd / "packs").iterdir()):
             if a.run:
-                subprocess.run([sys.executable, "-m", "stemma.fairtest.answer", str(pack)], check=True)
-            ans_path = pack / a.answer
+                subprocess.run([sys.executable, "-m", "stemma.fairtest.answer", str(pack), "--match", a.match], check=True)
+            ans_path = pack / (a.answer if a.match == "exact" or a.answer != "answer.stemma.json"
+                               else "answer.stemma_matchllm.json")
             if not ans_path.exists():
                 rows.append((sd.name, pack.name, None))
                 continue

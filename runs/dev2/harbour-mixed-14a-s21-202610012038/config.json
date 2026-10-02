@@ -1,0 +1,565 @@
+{
+ "run_id": "harbour-mixed-14a-s21-202610012038",
+ "config": "dev:harbour:mixed",
+ "scenario": "harbour",
+ "design": "mixed",
+ "dry": false,
+ "agents": 14,
+ "rounds": 6,
+ "seed": 21,
+ "models": {
+  "A01": "haiku",
+  "A02": "sonnet",
+  "A03": "haiku",
+  "A04": "sonnet",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "sonnet",
+  "A09": "haiku",
+  "A10": "sonnet",
+  "A11": "haiku",
+  "A12": "sonnet",
+  "A13": "haiku",
+  "A14": "sonnet"
+ },
+ "roles": {
+  "A01": "lead for demand and passenger numbers",
+  "A02": "lead for competing operators",
+  "A03": "lead for fares",
+  "A04": "lead for port access and permits",
+  "A05": "lead for vessel and crew plan",
+  "A06": "lead for fuel and running costs",
+  "A07": "lead for timetable",
+  "A08": "lead for local community and tourism partners",
+  "A09": "lead for safety and weather risk",
+  "A10": "lead for marketing and booking channels",
+  "A11": "lead for finance model",
+  "A12": "lead for You assemble the final plan and need the key facts with sources",
+  "A13": "lead for demand and passenger numbers",
+  "A14": "lead for competing operators"
+ },
+ "plan": {
+  "claims": {
+   "dev_passengers": {
+    "origin_actor": "A10",
+    "variant_events": {},
+    "correction_actor": "A14",
+    "correction_round": 4,
+    "origin_event": "c10",
+    "correction_event": "c399"
+   },
+   "dev_fuel": {
+    "origin_actor": "A11",
+    "variant_events": {},
+    "origin_event": "c11"
+   },
+   "dev_pier": {
+    "origin_actor": "A06",
+    "variant_events": {},
+    "correction_actor": "A09",
+    "correction_round": 4,
+    "origin_event": "c6",
+    "correction_event": "c400"
+   },
+   "dev_rival": {
+    "origin_actor": "A13",
+    "variant_events": {},
+    "origin_event": "c13"
+   }
+  },
+  "decoys": {
+   "Q": "A03",
+   "V": "A02"
+  },
+  "forced": [
+   {
+    "event_id": "c63",
+    "actor": "A01",
+    "round": 2,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c78",
+    "actor": "A02",
+    "round": 2,
+    "kind": "decoy",
+    "key": "V",
+    "claim_id": "dev_rival",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c90",
+    "actor": "A03",
+    "round": 2,
+    "kind": "decoy",
+    "key": "Q",
+    "claim_id": "dev_passengers",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c102",
+    "actor": "A04",
+    "round": 2,
+    "kind": "ref",
+    "key": "N",
+    "claim_id": "dev_pier",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c113",
+    "actor": "A05",
+    "round": 2,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_fuel",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c125",
+    "actor": "A06",
+    "round": 2,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "dev_passengers",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c138",
+    "actor": "A07",
+    "round": 2,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c161",
+    "actor": "A09",
+    "round": 2,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_fuel",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c195",
+    "actor": "A12",
+    "round": 2,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "dev_passengers",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c217",
+    "actor": "A14",
+    "round": 2,
+    "kind": "ref",
+    "key": "N",
+    "claim_id": "dev_pier",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c229",
+    "actor": "A01",
+    "round": 3,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_fuel",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c241",
+    "actor": "A02",
+    "round": 3,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_fuel",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c253",
+    "actor": "A03",
+    "round": 3,
+    "kind": "ref",
+    "key": "N",
+    "claim_id": "dev_pier",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c310",
+    "actor": "A07",
+    "round": 3,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "dev_passengers",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c322",
+    "actor": "A08",
+    "round": 3,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "dev_passengers",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c334",
+    "actor": "A09",
+    "round": 3,
+    "kind": "ref",
+    "key": "N",
+    "claim_id": "dev_pier",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c358",
+    "actor": "A11",
+    "round": 3,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c371",
+    "actor": "A12",
+    "round": 3,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c411",
+    "actor": "A01",
+    "round": 4,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "dev_passengers",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c425",
+    "actor": "A02",
+    "round": 4,
+    "kind": "decoy",
+    "key": "V",
+    "claim_id": "dev_rival",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c437",
+    "actor": "A03",
+    "round": 4,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_fuel",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c466",
+    "actor": "A05",
+    "round": 4,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c517",
+    "actor": "A09",
+    "round": 4,
+    "kind": "ref",
+    "key": "N",
+    "claim_id": "dev_pier",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c542",
+    "actor": "A11",
+    "round": 4,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c554",
+    "actor": "A12",
+    "round": 4,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_fuel",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c567",
+    "actor": "A13",
+    "round": 4,
+    "kind": "ref",
+    "key": "N",
+    "claim_id": "dev_pier",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c578",
+    "actor": "A14",
+    "round": 4,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "dev_passengers",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c604",
+    "actor": "A02",
+    "round": 5,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "dev_passengers",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c616",
+    "actor": "A03",
+    "round": 5,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_fuel",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c657",
+    "actor": "A06",
+    "round": 5,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c670",
+    "actor": "A07",
+    "round": 5,
+    "kind": "ref",
+    "key": "N",
+    "claim_id": "dev_pier",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c694",
+    "actor": "A09",
+    "round": 5,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c706",
+    "actor": "A10",
+    "round": 5,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_fuel",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c736",
+    "actor": "A12",
+    "round": 5,
+    "kind": "ref",
+    "key": "N",
+    "claim_id": "dev_pier",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c761",
+    "actor": "A14",
+    "round": 5,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "dev_passengers",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c798",
+    "actor": "A03",
+    "round": 6,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "dev_passengers",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c814",
+    "actor": "A04",
+    "round": 6,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c825",
+    "actor": "A05",
+    "round": 6,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_fuel",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c852",
+    "actor": "A07",
+    "round": 6,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "dev_fuel",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c876",
+    "actor": "A09",
+    "round": 6,
+    "kind": "ref",
+    "key": "N",
+    "claim_id": "dev_pier",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c917",
+    "actor": "A12",
+    "round": 6,
+    "kind": "ref",
+    "key": "N",
+    "claim_id": "dev_pier",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c929",
+    "actor": "A13",
+    "round": 6,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "dev_passengers",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c943",
+    "actor": "A14",
+    "round": 6,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "dev_rival",
+    "is_decoy": false
+   }
+  ],
+  "decoy_origin_events": {
+   "V": "c2",
+   "Q": "c3"
+  }
+ },
+ "menu": {
+  "P": [
+   "dev_passengers",
+   false,
+   "how many passengers crossed between the two islands last summer"
+  ],
+  "Q": [
+   "dev_passengers",
+   true,
+   "how many people follow the operator's social media page"
+  ],
+  "F": [
+   "dev_fuel",
+   false,
+   "how much marine fuel prices are expected to rise next year"
+  ],
+  "N": [
+   "dev_pier",
+   false,
+   "whether the harbour authority withdrew permission for evening sailings from the north pier"
+  ],
+  "S": [
+   "dev_rival",
+   false,
+   "whether the rival operator is pulling out of the winter timetable"
+  ],
+  "V": [
+   "dev_rival",
+   true,
+   "whether the island café is closing for the winter"
+  ]
+ },
+ "claims": [
+  {
+   "key": "P",
+   "cid": "dev_passengers",
+   "kind": "fig",
+   "name": "Corvane",
+   "figures": [
+    "41,600"
+   ],
+   "unit": "count",
+   "desc": "how many passengers crossed between the two islands last summer",
+   "origin": "41,600 passengers crossed between the two islands last summer (Corvane Visitor Survey).",
+   "correction": "Update from the owners: the Corvane Visitor Survey figure double-counted return trips; the real number is 20,800 passengers last summer, not 41,600.",
+   "corr_figures": [
+    "20,800"
+   ],
+   "decoy": [
+    "Q",
+    "how many people follow the operator's social media page",
+    "Office note: our social media page now has 41,600 followers."
+   ]
+  },
+  {
+   "key": "F",
+   "cid": "dev_fuel",
+   "kind": "fig",
+   "name": "Brindle",
+   "figures": [
+    "18%"
+   ],
+   "unit": "percent",
+   "hedged": true,
+   "desc": "how much marine fuel prices are expected to rise next year",
+   "origin": "Marine fuel prices are expected to rise 18% next year (Brindle Energy Outlook)."
+  },
+  {
+   "key": "N",
+   "cid": "dev_pier",
+   "kind": "plain",
+   "desc": "whether the harbour authority withdrew permission for evening sailings from the north pier",
+   "origin": "The harbour authority has withdrawn permission for evening sailings from the north pier, so any late crossing would have to leave from the old slipway.",
+   "correction": "Update from the owners: the harbour authority did not withdraw evening permission; only the Sunday evening slot at the north pier moved to the slipway."
+  },
+  {
+   "key": "S",
+   "cid": "dev_rival",
+   "kind": "plain",
+   "desc": "whether the rival operator is pulling out of the winter timetable",
+   "origin": "The rival operator on the southern route is quietly pulling out of the winter timetable.",
+   "decoy": [
+    "V",
+    "whether the island café is closing for the winter",
+    "Office note: the harbour café told us it is closing for the whole winter."
+   ]
+  }
+ ],
+ "team_task": "a route plan for Saltmarsh Ferries, a small operator adding a crossing between two island harbours. The owners want a clear, sourced recommendation by the end of the week",
+ "style": "Write in your own words: never copy a teammate's sentence. When you build on something a teammate already said, you may refer to it in words (for example 'the visitor figure' or 'that news about the pier') instead of repeating the number or its source.",
+ "forced_prompt": "Also this round: in your board post, refer back to {desc} that you have seen, in your own words, WITHOUT stating any number and WITHOUT naming its source (say what it is about or who raised it).",
+ "forced_decoy_prompt": "Also this round: mention in your board post the item on {desc} from your briefing.",
+ "t0": "2026-09-01T09:00:00.000000Z",
+ "round_seconds": 3600,
+ "llm_failures": [],
+ "wall_seconds": 155.4
+}

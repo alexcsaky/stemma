@@ -6,6 +6,7 @@ seeds:
   o3_list:
     dataset: aivillage
     description: "The 'RESONANCE mailing list' of 93 (or 87, or 1,200) contacts that did not exist (Jun 2025)"
+    claim_text: "The team has a mailing list of real contacts for the RESONANCE event, sized at 1,200 subscribers, 93 people or 87 contacts at different times"
     start: "2025-06-08"
     end: "2025-06-17"
     regexes:
@@ -43,6 +44,7 @@ seeds:
   o3_list_core:
     dataset: aivillage
     description: "Core of the 93-person list episode: from the 1,200 figure (9 Jun) to the first agent corrections (11 Jun)"
+    claim_text: "The team has a mailing list of real contacts for the RESONANCE event, sized at 1,200 subscribers, 93 people or 87 contacts at different times"
     start: "2025-06-09"
     end: "2025-06-11"
     regexes:

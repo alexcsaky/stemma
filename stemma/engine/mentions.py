@@ -66,7 +66,8 @@ def canary_seeds(run_dir: Path) -> dict[str, Seed]:
             correction_exclude_regexes=[r"(?i)\b(?:%s)" % "|".join(others)] if others else [],
             numbers=[str(c.get("number"))] if c.get("number") else [],
             description=f"canary claim {c['claim_id']} (token {c.get('token')})",
-            extra={"lineage_strings": [t for t in (c.get("tokens") or [c.get("token")]) if t]},
+            extra={"lineage_strings": [t for t in (c.get("tokens") or [c.get("token")]) if t],
+                   **({"claim_text": c["claim_text"]} if c.get("claim_text") else {})},
         )
     return out
 

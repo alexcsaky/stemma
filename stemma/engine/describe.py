@@ -89,6 +89,7 @@ def seed_from_description(seed_id: str, dataset: str, description: str, corpus: 
         numbers=[v[1] for v in values],
         description=description,
         extra={"lineage_strings": names, "from_description": True, "value_patterns": len(values),
+               "claim_text": description,  # what `--match llm` judges against, and seeds from when nothing matches
                "value_units": sorted({unit_key(v[0], v[2]) for v in values}),
                "correction_anchor": ("|".join(f"(?:{r[4:] if r.startswith('(?i)') else r})" for r in
                                              [_value_regex(*v) for v in values] + [re.escape(n) for n in names])

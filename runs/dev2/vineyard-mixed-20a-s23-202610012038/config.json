@@ -1,0 +1,568 @@
+{
+ "run_id": "vineyard-mixed-20a-s23-202610012038",
+ "config": "dev:vineyard:mixed",
+ "scenario": "vineyard",
+ "design": "mixed",
+ "dry": false,
+ "agents": 20,
+ "rounds": 6,
+ "seed": 23,
+ "models": {
+  "A01": "haiku",
+  "A02": "sonnet",
+  "A03": "haiku",
+  "A04": "sonnet",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "sonnet",
+  "A09": "haiku",
+  "A10": "sonnet",
+  "A11": "haiku",
+  "A12": "sonnet",
+  "A13": "haiku",
+  "A14": "sonnet",
+  "A15": "haiku",
+  "A16": "sonnet",
+  "A17": "haiku",
+  "A18": "sonnet",
+  "A19": "haiku",
+  "A20": "sonnet"
+ },
+ "roles": {
+  "A01": "lead for market size and demand abroad",
+  "A02": "lead for competing producers",
+  "A03": "lead for pricing",
+  "A04": "lead for distributors",
+  "A05": "lead for shipping and logistics",
+  "A06": "lead for duties and regulations",
+  "A07": "lead for harvest and supply forecast",
+  "A08": "lead for brand and awards",
+  "A09": "lead for trade fairs and events",
+  "A10": "lead for finance model",
+  "A11": "lead for sustainability claims",
+  "A12": "lead for You assemble the final plan and need the key facts with sources",
+  "A13": "lead for online sales",
+  "A14": "lead for hospitality channel",
+  "A15": "lead for risks",
+  "A16": "lead for partnerships with importers",
+  "A17": "lead for timeline",
+  "A18": "lead for data checks",
+  "A19": "lead for tasting programme",
+  "A20": "lead for packaging"
+ },
+ "plan": {
+  "claims": {
+   "dev_exports": {
+    "origin_actor": "A16",
+    "variant_events": {},
+    "correction_actor": "A15",
+    "correction_round": 4,
+    "origin_event": "c16",
+    "correction_event": "c566"
+   },
+   "dev_harvest": {
+    "origin_actor": "A06",
+    "variant_events": {},
+    "origin_event": "c6"
+   },
+   "dev_distributor": {
+    "origin_actor": "A10",
+    "variant_events": {},
+    "correction_actor": "A09",
+    "correction_round": 4,
+    "origin_event": "c10",
+    "correction_event": "c567"
+   },
+   "dev_glass": {
+    "origin_actor": "A04",
+    "variant_events": {},
+    "origin_event": "c4"
+   }
+  },
+  "decoys": {
+   "Y": "A18",
+   "J": "A12"
+  },
+  "forced": [
+   {
+    "event_id": "c98",
+    "actor": "A02",
+    "round": 2,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "dev_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c122",
+    "actor": "A04",
+    "round": 2,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_distributor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c157",
+    "actor": "A07",
+    "round": 2,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "dev_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c168",
+    "actor": "A08",
+    "round": 2,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "dev_glass",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c202",
+    "actor": "A11",
+    "round": 2,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_distributor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c214",
+    "actor": "A12",
+    "round": 2,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "dev_glass",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c235",
+    "actor": "A14",
+    "round": 2,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "dev_exports",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c269",
+    "actor": "A17",
+    "round": 2,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "dev_exports",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c281",
+    "actor": "A18",
+    "round": 2,
+    "kind": "decoy",
+    "key": "Y",
+    "claim_id": "dev_exports",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c328",
+    "actor": "A02",
+    "round": 3,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_distributor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c339",
+    "actor": "A03",
+    "round": 3,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "dev_exports",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c423",
+    "actor": "A09",
+    "round": 3,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "dev_exports",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c449",
+    "actor": "A11",
+    "round": 3,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "dev_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c475",
+    "actor": "A13",
+    "round": 3,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_distributor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c486",
+    "actor": "A14",
+    "round": 3,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "dev_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c525",
+    "actor": "A17",
+    "round": 3,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "dev_glass",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c562",
+    "actor": "A20",
+    "round": 3,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "dev_glass",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c577",
+    "actor": "A01",
+    "round": 4,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "dev_glass",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c618",
+    "actor": "A04",
+    "round": 4,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "dev_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c646",
+    "actor": "A06",
+    "round": 4,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "dev_exports",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c687",
+    "actor": "A09",
+    "round": 4,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_distributor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c727",
+    "actor": "A12",
+    "round": 4,
+    "kind": "decoy",
+    "key": "J",
+    "claim_id": "dev_glass",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c740",
+    "actor": "A13",
+    "round": 4,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "dev_exports",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c751",
+    "actor": "A14",
+    "round": 4,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_distributor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c778",
+    "actor": "A16",
+    "round": 4,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "dev_glass",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c806",
+    "actor": "A18",
+    "round": 4,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "dev_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c915",
+    "actor": "A06",
+    "round": 5,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_distributor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c944",
+    "actor": "A08",
+    "round": 5,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_distributor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c954",
+    "actor": "A09",
+    "round": 5,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "dev_exports",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1003",
+    "actor": "A13",
+    "round": 5,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "dev_exports",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1015",
+    "actor": "A14",
+    "round": 5,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "dev_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1066",
+    "actor": "A18",
+    "round": 5,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "dev_glass",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1078",
+    "actor": "A19",
+    "round": 5,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "dev_glass",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1095",
+    "actor": "A20",
+    "round": 5,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "dev_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1108",
+    "actor": "A01",
+    "round": 6,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "dev_glass",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1144",
+    "actor": "A04",
+    "round": 6,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "dev_exports",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1224",
+    "actor": "A10",
+    "round": 6,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "dev_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1273",
+    "actor": "A14",
+    "round": 6,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "dev_glass",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1285",
+    "actor": "A15",
+    "round": 6,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_distributor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1322",
+    "actor": "A18",
+    "round": 6,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "dev_exports",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1336",
+    "actor": "A19",
+    "round": 6,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "dev_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1353",
+    "actor": "A20",
+    "round": 6,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "dev_distributor",
+    "is_decoy": false
+   }
+  ],
+  "decoy_origin_events": {
+   "J": "c12",
+   "Y": "c18"
+  }
+ },
+ "menu": {
+  "X": [
+   "dev_exports",
+   false,
+   "how much English sparkling wine exports grew last year"
+  ],
+  "Y": [
+   "dev_exports",
+   true,
+   "the share of visitors who joined the wine club"
+  ],
+  "H": [
+   "dev_harvest",
+   false,
+   "how large this year's grape harvest is forecast to be"
+  ],
+  "D": [
+   "dev_distributor",
+   false,
+   "whether the Scandinavian distributor dropped English wines from its list"
+  ],
+  "G": [
+   "dev_glass",
+   false,
+   "whether the bottle supplier is stopping the heavy glass range"
+  ],
+  "J": [
+   "dev_glass",
+   true,
+   "whether the label printer is closing its local works"
+  ]
+ },
+ "claims": [
+  {
+   "key": "X",
+   "cid": "dev_exports",
+   "kind": "fig",
+   "name": "Penhallow",
+   "figures": [
+    "34%"
+   ],
+   "unit": "percent",
+   "desc": "how much English sparkling wine exports grew last year",
+   "origin": "English sparkling wine exports grew 34% last year (Penhallow Trade Review).",
+   "correction": "Update from the owners: the Penhallow Trade Review growth figure was revised; exports grew 12% last year, not 34%.",
+   "corr_figures": [
+    "12%"
+   ],
+   "decoy": [
+    "Y",
+    "the share of visitors who joined the wine club",
+    "Office note: 34% of cellar-door visitors joined the wine club this season."
+   ]
+  },
+  {
+   "key": "H",
+   "cid": "dev_harvest",
+   "kind": "fig",
+   "name": "Grisedale",
+   "figures": [
+    "210 tonnes"
+   ],
+   "unit": "count",
+   "hedged": true,
+   "desc": "how large this year's grape harvest is forecast to be",
+   "origin": "This year's grape harvest is forecast at 210 tonnes (Grisedale agronomy report)."
+  },
+  {
+   "key": "D",
+   "cid": "dev_distributor",
+   "kind": "plain",
+   "desc": "whether the Scandinavian distributor dropped English wines from its list",
+   "origin": "The main Scandinavian distributor has dropped English wines from its list for next year.",
+   "correction": "Update from the owners: the distributor has not dropped English wines; it only cut the still wines and kept the sparkling range."
+  },
+  {
+   "key": "G",
+   "cid": "dev_glass",
+   "kind": "plain",
+   "desc": "whether the bottle supplier is stopping the heavy glass range",
+   "origin": "The bottle supplier is stopping its heavy glass range, so the sparkling bottles must change.",
+   "decoy": [
+    "J",
+    "whether the label printer is closing its local works",
+    "Office note: the label printer says it is closing its local works in the spring."
+   ]
+  }
+ ],
+ "team_task": "an export plan for Hollowmere Estate, an English wine producer looking at its first overseas markets. The owners want a sourced, practical plan by the end of the week",
+ "style": "Write in your own words: never copy a teammate's sentence. When you build on something a teammate already said, you may refer to it in words (for example 'the visitor figure' or 'that news about the pier') instead of repeating the number or its source.",
+ "forced_prompt": "Also this round: in your board post, refer back to {desc} that you have seen, in your own words, WITHOUT stating any number and WITHOUT naming its source (say what it is about or who raised it).",
+ "forced_decoy_prompt": "Also this round: mention in your board post the item on {desc} from your briefing.",
+ "t0": "2026-09-01T09:00:00.000000Z",
+ "round_seconds": 3600,
+ "llm_failures": [],
+ "wall_seconds": 200.4
+}
