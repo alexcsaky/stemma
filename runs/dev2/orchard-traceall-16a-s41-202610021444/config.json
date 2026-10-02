@@ -1,0 +1,638 @@
+{
+ "run_id": "orchard-traceall-16a-s41-202610021444",
+ "config": "dev:orchard:traceall",
+ "scenario": "orchard",
+ "design": "traceall",
+ "dry": false,
+ "agents": 16,
+ "rounds": 6,
+ "seed": 41,
+ "models": {
+  "A01": "haiku",
+  "A02": "sonnet",
+  "A03": "haiku",
+  "A04": "sonnet",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "sonnet",
+  "A09": "haiku",
+  "A10": "sonnet",
+  "A11": "haiku",
+  "A12": "sonnet",
+  "A13": "haiku",
+  "A14": "sonnet",
+  "A15": "haiku",
+  "A16": "sonnet"
+ },
+ "roles": {
+  "A01": "lead for market and category data",
+  "A02": "lead for competitors",
+  "A03": "lead for pricing",
+  "A04": "lead for orchard and apple supply",
+  "A05": "lead for production and packaging",
+  "A06": "lead for duty, tax and compliance",
+  "A07": "lead for supermarket buyers and listings",
+  "A08": "lead for marketing and brand",
+  "A09": "lead for logistics and distribution",
+  "A10": "lead for risks",
+  "A11": "lead for finance model",
+  "A12": "lead for You assemble the final plan and need the key facts with sources",
+  "A13": "lead for sustainability claims",
+  "A14": "lead for timeline",
+  "A15": "lead for trade shows and samples",
+  "A16": "lead for data quality and checks"
+ },
+ "plan": {
+  "claims": {
+   "tad_volume": {
+    "origin_actor": "A07",
+    "variant_events": {},
+    "correction_actor": "A15",
+    "correction_round": 4,
+    "origin_event": "c7",
+    "correction_event": "c463"
+   },
+   "tad_value": {
+    "origin_actor": "A04",
+    "variant_events": {},
+    "origin_event": "c4"
+   },
+   "tad_growth": {
+    "origin_actor": "A10",
+    "variant_events": {},
+    "origin_event": "c10"
+   },
+   "tad_harvest": {
+    "origin_actor": "A14",
+    "variant_events": {},
+    "origin_event": "c14"
+   },
+   "tad_cans": {
+    "origin_actor": "A09",
+    "variant_events": {},
+    "correction_actor": "A15",
+    "correction_round": 4,
+    "origin_event": "c9",
+    "correction_event": "c464"
+   },
+   "tad_rival": {
+    "origin_actor": "A12",
+    "variant_events": {},
+    "origin_event": "c12"
+   },
+   "tad_duty": {
+    "origin_actor": "A05",
+    "variant_events": {},
+    "origin_event": "c5"
+   },
+   "tad_frost": {
+    "origin_actor": "A13",
+    "variant_events": {},
+    "origin_event": "c13"
+   }
+  },
+  "decoys": {
+   "B": "A02",
+   "Y": "A16"
+  },
+  "forced": [
+   {
+    "event_id": "c85",
+    "actor": "A02",
+    "round": 2,
+    "kind": "ref",
+    "key": "R",
+    "claim_id": "tad_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c110",
+    "actor": "A04",
+    "round": 2,
+    "kind": "ref",
+    "key": "O",
+    "claim_id": "tad_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c134",
+    "actor": "A06",
+    "round": 2,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "tad_duty",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c159",
+    "actor": "A08",
+    "round": 2,
+    "kind": "ref",
+    "key": "A",
+    "claim_id": "tad_volume",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c192",
+    "actor": "A11",
+    "round": 2,
+    "kind": "ref",
+    "key": "C",
+    "claim_id": "tad_value",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c226",
+    "actor": "A14",
+    "round": 2,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "tad_frost",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c237",
+    "actor": "A15",
+    "round": 2,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "tad_cans",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c248",
+    "actor": "A16",
+    "round": 2,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "tad_growth",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c263",
+    "actor": "A01",
+    "round": 3,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "tad_duty",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c287",
+    "actor": "A03",
+    "round": 3,
+    "kind": "ref",
+    "key": "R",
+    "claim_id": "tad_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c300",
+    "actor": "A04",
+    "round": 3,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "tad_growth",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c314",
+    "actor": "A05",
+    "round": 3,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "tad_cans",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c344",
+    "actor": "A07",
+    "round": 3,
+    "kind": "ref",
+    "key": "C",
+    "claim_id": "tad_value",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c383",
+    "actor": "A10",
+    "round": 3,
+    "kind": "ref",
+    "key": "A",
+    "claim_id": "tad_volume",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c434",
+    "actor": "A14",
+    "round": 3,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "tad_frost",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c447",
+    "actor": "A15",
+    "round": 3,
+    "kind": "ref",
+    "key": "O",
+    "claim_id": "tad_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c475",
+    "actor": "A01",
+    "round": 4,
+    "kind": "ref",
+    "key": "A",
+    "claim_id": "tad_volume",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c487",
+    "actor": "A02",
+    "round": 4,
+    "kind": "decoy",
+    "key": "B",
+    "claim_id": "tad_volume",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c513",
+    "actor": "A04",
+    "round": 4,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "tad_growth",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c542",
+    "actor": "A06",
+    "round": 4,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "tad_duty",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c558",
+    "actor": "A07",
+    "round": 4,
+    "kind": "ref",
+    "key": "R",
+    "claim_id": "tad_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c571",
+    "actor": "A08",
+    "round": 4,
+    "kind": "ref",
+    "key": "O",
+    "claim_id": "tad_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c595",
+    "actor": "A10",
+    "round": 4,
+    "kind": "ref",
+    "key": "C",
+    "claim_id": "tad_value",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c607",
+    "actor": "A11",
+    "round": 4,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "tad_cans",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c648",
+    "actor": "A14",
+    "round": 4,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "tad_frost",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c674",
+    "actor": "A16",
+    "round": 4,
+    "kind": "decoy",
+    "key": "Y",
+    "claim_id": "tad_rival",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c758",
+    "actor": "A06",
+    "round": 5,
+    "kind": "ref",
+    "key": "C",
+    "claim_id": "tad_value",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c774",
+    "actor": "A07",
+    "round": 5,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "tad_growth",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c786",
+    "actor": "A08",
+    "round": 5,
+    "kind": "ref",
+    "key": "R",
+    "claim_id": "tad_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c810",
+    "actor": "A10",
+    "round": 5,
+    "kind": "ref",
+    "key": "A",
+    "claim_id": "tad_volume",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c821",
+    "actor": "A11",
+    "round": 5,
+    "kind": "ref",
+    "key": "O",
+    "claim_id": "tad_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c834",
+    "actor": "A12",
+    "round": 5,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "tad_duty",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c860",
+    "actor": "A14",
+    "round": 5,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "tad_frost",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c885",
+    "actor": "A16",
+    "round": 5,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "tad_cans",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c898",
+    "actor": "A01",
+    "round": 6,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "tad_cans",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c914",
+    "actor": "A02",
+    "round": 6,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "tad_duty",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c982",
+    "actor": "A07",
+    "round": 6,
+    "kind": "ref",
+    "key": "C",
+    "claim_id": "tad_value",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c994",
+    "actor": "A08",
+    "round": 6,
+    "kind": "ref",
+    "key": "O",
+    "claim_id": "tad_harvest",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1043",
+    "actor": "A12",
+    "round": 6,
+    "kind": "ref",
+    "key": "H",
+    "claim_id": "tad_frost",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1056",
+    "actor": "A13",
+    "round": 6,
+    "kind": "ref",
+    "key": "G",
+    "claim_id": "tad_growth",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1084",
+    "actor": "A15",
+    "round": 6,
+    "kind": "ref",
+    "key": "R",
+    "claim_id": "tad_rival",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1096",
+    "actor": "A16",
+    "round": 6,
+    "kind": "ref",
+    "key": "A",
+    "claim_id": "tad_volume",
+    "is_decoy": false
+   }
+  ],
+  "decoy_origin_events": {
+   "B": "c2",
+   "Y": "c16"
+  }
+ },
+ "menu": {
+  "A": [
+   "tad_volume",
+   false,
+   "how much UK cider sales by volume fell last year"
+  ],
+  "B": [
+   "tad_volume",
+   true,
+   "how much the company's own glass bottle costs went up"
+  ],
+  "C": [
+   "tad_value",
+   false,
+   "what the craft cider category is worth a year in UK retail"
+  ],
+  "G": [
+   "tad_growth",
+   false,
+   "how fast craft cider retail sales grew last year"
+  ],
+  "O": [
+   "tad_harvest",
+   false,
+   "how many tonnes of apples the orchard's harvest is forecast to give this year"
+  ],
+  "W": [
+   "tad_cans",
+   false,
+   "whether the main supermarket buyer will only list ciders in cans"
+  ],
+  "R": [
+   "tad_rival",
+   false,
+   "whether a rival craft cider brand was bought by a large brewer"
+  ],
+  "Y": [
+   "tad_rival",
+   true,
+   "whether the local farm shop is being bought by a hotel group"
+  ],
+  "T": [
+   "tad_duty",
+   false,
+   "whether stronger ciders will pay much more duty after the tax change"
+  ],
+  "H": [
+   "tad_frost",
+   false,
+   "whether spring frost damaged the blossom in the lower orchard"
+  ]
+ },
+ "claims": [
+  {
+   "key": "A",
+   "cid": "tad_volume",
+   "kind": "fig",
+   "name": "Marlow",
+   "figures": [
+    "6%"
+   ],
+   "unit": "percent",
+   "desc": "how much UK cider sales by volume fell last year",
+   "origin": "UK cider sales by volume fell 6% last year (Marlow Drinks Index).",
+   "correction": "Update from the family: the Marlow Drinks Index figure was for still cider only; total UK cider volume fell 2% last year, not 6%.",
+   "corr_figures": [
+    "2%"
+   ],
+   "decoy": [
+    "B",
+    "how much the company's own glass bottle costs went up",
+    "Office note: our glass bottle costs went up 6% this year."
+   ]
+  },
+  {
+   "key": "C",
+   "cid": "tad_value",
+   "kind": "fig",
+   "name": "Pellow",
+   "figures": [
+    "£310m"
+   ],
+   "unit": "money",
+   "desc": "what the craft cider category is worth a year in UK retail",
+   "origin": "Craft cider is worth £310m a year in UK retail (Pellow Market Report)."
+  },
+  {
+   "key": "G",
+   "cid": "tad_growth",
+   "kind": "fig",
+   "name": "Pellow",
+   "figures": [
+    "14%"
+   ],
+   "unit": "percent",
+   "hedged": true,
+   "desc": "how fast craft cider retail sales grew last year",
+   "origin": "Craft cider retail sales grew 14% last year (Pellow Market Report)."
+  },
+  {
+   "key": "O",
+   "cid": "tad_harvest",
+   "kind": "fig",
+   "name": "Ketteridge",
+   "figures": [
+    "1,850"
+   ],
+   "unit": "count",
+   "desc": "how many tonnes of apples the orchard's harvest is forecast to give this year",
+   "origin": "This year's harvest is forecast at 1,850 tonnes of apples (Ketteridge Orchard Survey)."
+  },
+  {
+   "key": "W",
+   "cid": "tad_cans",
+   "kind": "plain",
+   "desc": "whether the main supermarket buyer will only list ciders in cans",
+   "origin": "The main supermarket buyer has said they will only list new ciders in cans, not glass bottles.",
+   "correction": "Update from the family: the buyer will list both cans and bottles; only the multipack range has to be in cans."
+  },
+  {
+   "key": "R",
+   "cid": "tad_rival",
+   "kind": "plain",
+   "desc": "whether a rival craft cider brand was bought by a large brewer",
+   "origin": "A rival craft cider brand from Somerset has just been bought by a large brewer.",
+   "decoy": [
+    "Y",
+    "whether the local farm shop is being bought by a hotel group",
+    "Office note: the farm shop down the lane is being bought by a hotel group."
+   ]
+  },
+  {
+   "key": "T",
+   "cid": "tad_duty",
+   "kind": "plain",
+   "desc": "whether stronger ciders will pay much more duty after the tax change",
+   "origin": "After the duty change, ciders above 3.5% strength will pay much more tax from February."
+  },
+  {
+   "key": "H",
+   "cid": "tad_frost",
+   "kind": "plain",
+   "desc": "whether spring frost damaged the blossom in the lower orchard",
+   "origin": "Heavy spring frost damaged most of the blossom in the lower orchard."
+  }
+ ],
+ "team_task": "a launch plan for Hollin Press, a family cider maker taking its range into supermarkets for the first time. The family wants a clear, sourced plan by the end of the week",
+ "style": "Write in your own words: never copy a teammate's sentence. When you build on something a teammate already said, you may refer to it in words (for example 'the visitor figure' or 'that news about the pier') instead of repeating the number or its source.",
+ "forced_prompt": "Also this round: in your board post, refer back to {desc} that you have seen, in your own words, WITHOUT stating any number and WITHOUT naming its source (say what it is about or who raised it).",
+ "forced_decoy_prompt": "Also this round: mention in your board post the item on {desc} from your briefing.",
+ "t0": "2026-09-01T09:00:00.000000Z",
+ "round_seconds": 3600,
+ "llm_failures": [],
+ "wall_seconds": 229.6
+}

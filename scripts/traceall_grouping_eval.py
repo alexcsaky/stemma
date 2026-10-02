@@ -26,6 +26,19 @@ import dev_packs  # noqa: E402
 import heldout_score as hs  # noqa: E402
 
 
+def single_claim(key: dict, ans: dict) -> tuple[dict, dict]:
+    """The key and answer restricted to items the key gives to exactly one planted group (claim or decoy). Canary
+    notes often list several planted claims, so an event-level key cannot tell which of an event's statements is
+    which claim; on single-group items it can, so this view separates grouping errors from multi-claim events."""
+    from collections import Counter
+    n = Counter(i for g in key["groups"] for i in g["items"])
+    multi = {i for i, c in n.items() if c > 1}
+    k2 = dict(key, groups=[dict(g, items=[i for i in g["items"] if i not in multi]) for g in key["groups"]])
+    a2 = dict(ans, claims=[dict(c, items=[i for i in c.get("items") or [] if i not in multi], edges=[])
+                           for c in ans.get("claims") or []])
+    return k2, a2
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("runs", nargs="+")
@@ -33,6 +46,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="out/devscore_grouping")
     ap.add_argument("--cond", default="reads,noreads", help="pack conditions to trace (comma separated)")
     ap.add_argument("--workers", default="6")
+    ap.add_argument("--score-only", action="store_true", help="score answers already written for this tag")
     ap.add_argument("--md")
     ap.add_argument("--json")
     a = ap.parse_args(argv)
@@ -47,7 +61,7 @@ def main(argv=None) -> int:
         # keys are rebuilt each time from the run (cheap), so a key fix reaches every score
         key = json.loads((run / "key.json").read_text()) if (run / "key.json").exists() else dev_packs.convert_key(run)
         (dest / "key.json").write_text(json.dumps(key, indent=1))
-        for cond in conds:
+        for cond in conds if not a.score_only else []:
             pack = dest / "packs" / cond
             to = pack / f"traceall_{a.tag}"
             t0 = time.time()
@@ -80,6 +94,21 @@ def main(argv=None) -> int:
             (tmp / src.name / "packs" / cond).symlink_to((src / "packs" / cond).resolve())
     ns = argparse.Namespace(answer=f"answer.traceall.{a.tag}.json", md=a.md, json=a.json)
     hs.traceall_main(ns, tmp)
+    # the same answers on single-group items only (see single_claim); the grouping is the same in every condition
+    print("\nSingle-group items only (events the key gives to exactly one planted claim or decoy):")
+    sroot = out / f"_single_{a.tag}"
+    if sroot.exists():
+        import shutil
+        shutil.rmtree(sroot)
+    for r in a.runs:
+        name, cond = Path(r).name, conds[0]
+        k2, a2 = single_claim(json.loads((out / name / "key.json").read_text()),
+                              json.loads((out / name / "packs" / cond / ns.answer).read_text()))
+        (sroot / name / "packs" / cond).mkdir(parents=True)
+        (sroot / name / "key.json").write_text(json.dumps(k2))
+        (sroot / name / "packs" / cond / ns.answer).write_text(json.dumps(a2))
+    hs.traceall_main(argparse.Namespace(answer=ns.answer, md=a.md and a.md.replace(".md", ".single.md"),
+                                        json=a.json and a.json.replace(".json", ".single.json")), sroot)
     if a.json:
         res = json.loads(Path(a.json).read_text())
         res["_runs"] = stats
