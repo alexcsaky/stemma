@@ -238,6 +238,8 @@ class Groups:
         self.evidence: dict[int, dict[int, float]] = defaultdict(lambda: defaultdict(float))
         self.of = list(range(n))
         self.refused = 0
+        self.log: list[tuple] = []   # (round, kept group, joined group, their sizes, net evidence) for diagnosis
+        self.round = 0
 
     def add(self, a: int, b: int, w: float) -> None:
         ga, gb = self.of[a], self.of[b]
@@ -280,6 +282,7 @@ class Groups:
                 continue
             if self.size(a) < self.size(b):
                 a, b = b, a
+            self.log.append((self.round, a, b, self.size(a), self.size(b), self.evidence[a][b]))
             for j in self.members.pop(b):
                 self.of[j] = a
                 self.members[a].append(j)
@@ -401,6 +404,7 @@ def _show(statements: list[dict], g: list[int], n_ex: int = 2) -> str:
 
 
 RELATIONS = ("same", "a_covers_b", "b_covers_a", "different")
+LAST: dict = {}  # the last grouping's micro-claims and join log (for diagnosis)
 
 
 def judge_pairs(statements: list[dict], units: list[list[int]], pairs: list[tuple[int, int, float]],
@@ -442,6 +446,164 @@ def _rule_verdict(pairs: list[tuple[int, int, float]]) -> dict[tuple[int, int], 
     return {(a, b): "same" if s >= RULE_MERGE else "different" for a, b, s in pairs}
 
 
+CHECK = os.environ.get("STEMMA_TRACEALL_CHECK", "1") == "1"
+CHECK_MIN_MICRO, CHECK_MIN_STATEMENTS, CORE_SHARE, CORE_MAX = 4, 8, 0.3, 3
+CHECK_VIEWS = int(os.environ.get("STEMMA_TRACEALL_CHECK_VIEWS", "2"))
+
+
+def membership_check(statements: list[dict], micro: list[list[int]], G: "Groups", r1: dict[tuple[int, int], str],
+                     workers: int = 4) -> dict:
+    """Purity check after grouping (docs/design/FIX_BATCH_1.md, item 4). Most impure joins are a small micro-claim
+    pulled into a large claim by "same" verdicts against one or two members, judged on two example sentences each.
+    For every claim with at least CHECK_MIN_MICRO micro-claims and CHECK_MIN_STATEMENTS statements, every member
+    outside its core that asserts a figure (the shape of a same-number decoy; questions, corrections and references
+    without a figure were the members this check wrongly removed on development data) is shown to the judge next to
+    two views of the core: the claim's largest micro-claims (up to
+    CORE_MAX, until they hold CORE_SHARE of its statements), and the next largest ones, three examples each. A member
+    judged "different" in both views leaves the claim; members that left the same claim are regrouped among
+    themselves by their round-1 "same" verdicts (so a second claim merged into a big one comes out whole). A member
+    the judge did not answer for in either view stays."""
+    units, pairs, owner = [], [], []
+    for g, mem in sorted(G.members.items()):
+        n_st = sum(len(micro[j]) for j in mem)
+        if len(mem) < CHECK_MIN_MICRO or n_st < CHECK_MIN_STATEMENTS:
+            continue
+        order = sorted(mem, key=lambda j: (-len(micro[j]), j))
+        views: list[list[int]] = []
+        for _ in range(CHECK_VIEWS):
+            core, cov = [], 0
+            for j in order:
+                if any(j in v for v in views):
+                    continue
+                core.append(j)
+                cov += len(micro[j])
+                if cov >= CORE_SHARE * n_st or len(core) == CORE_MAX:
+                    break
+            if core:
+                views.append(core)
+        in_view = {j for v in views for j in v}
+        for core in views:
+            cu = len(units)
+            units.append([i for j in core for i in micro[j]])
+            for j in sorted(set(mem) - in_view):
+                if not any(values(statements[i]) and statements[i].get("stance") in ("asserts", None)
+                           for i in micro[j]):
+                    continue  # questions, corrections and references without a figure are left alone
+                pairs.append((cu, len(units), 0.0))
+                units.append(micro[j])
+                owner.append((g, (j,)))
+    if not pairs:
+        return {"claims_checked": 0, "members_checked": 0, "left": 0}
+    verdict = judge_pairs(statements, units, pairs, workers, n_ex=3)
+    votes: dict[tuple[int, int], list[str | None]] = defaultdict(list)
+    for (a, b, _), gj in zip(pairs, owner):
+        votes[gj].append(verdict.get((a, b)))
+    leave: dict[int, list[int]] = defaultdict(list)
+    for (g, comp), vs in votes.items():
+        if vs and all(v == "different" for v in vs):
+            leave[g].extend(comp)
+    nxt = max(G.members) + 1
+    for g, js in leave.items():
+        G.members[g] = [j for j in G.members[g] if j not in set(js)]
+        parent = {j: j for j in js}
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+        for (a, b), v in r1.items():
+            if v == "same" and a in parent and b in parent:
+                parent[find(a)] = find(b)
+        comps: dict[int, list[int]] = defaultdict(list)
+        for j in js:
+            comps[find(j)].append(j)
+        for comp in comps.values():
+            G.members[nxt] = sorted(comp)
+            for j in comp:
+                G.of[j] = nxt
+            nxt += 1
+    return {"claims_checked": len({g for g, _ in owner}), "members_checked": len(votes), "pairs_judged": len(pairs),
+            "left": sum(len(v) for v in leave.values()), "claims_split": len(leave)}
+
+
+CHECK_MODE = os.environ.get("STEMMA_TRACEALL_CHECK_MODE", "core")  # "split": tried, lost completeness on dev
+SPLIT_CANDIDATES = 6
+
+
+def split_check(statements: list[dict], micro: list[list[int]], G: "Groups", r1: dict[tuple[int, int], str],
+                workers: int = 4) -> dict:
+    """Two-way split of large claims (docs/design/FIX_BATCH_1.md, item 4). A claim can hold two claims joined by a
+    few bridging verdicts (a figure and its same-number decoy; on AI Village, a mailing list and the RSVP count it was
+    meant to produce). For every claim with at least CHECK_MIN_MICRO micro-claims and CHECK_MIN_STATEMENTS
+    statements: core A is its largest micro-claims (up to CORE_MAX, until they hold CORE_SHARE of its statements);
+    the next SPLIT_CANDIDATES largest micro-claims are judged against A, and those judged "different" (up to
+    CORE_MAX) form core B. If there is no B the claim stays whole. Otherwise every other member is judged against
+    both cores and moves to B only when judged the same as B and different from A; anything else (both, neither,
+    no answer) stays. B and the members that moved become a claim of their own."""
+    def core_of(order):
+        core, cov, n_st = [], 0, sum(len(micro[j]) for j in order)
+        for j in order:
+            core.append(j)
+            cov += len(micro[j])
+            if cov >= CORE_SHARE * n_st or len(core) == CORE_MAX:
+                break
+        return core
+    plans = []
+    units, pairs = [], []
+    for g, mem in sorted(G.members.items()):
+        n_st = sum(len(micro[j]) for j in mem)
+        if len(mem) < CHECK_MIN_MICRO or n_st < CHECK_MIN_STATEMENTS:
+            continue
+        order = sorted(mem, key=lambda j: (-len(micro[j]), j))
+        A = core_of(order)
+        cands = [j for j in order if j not in A][:SPLIT_CANDIDATES]
+        if not cands:
+            continue
+        ua = len(units)
+        units.append([i for j in A for i in micro[j]])
+        for j in cands:
+            pairs.append((ua, len(units), 0.0))
+            units.append(micro[j])
+        plans.append({"g": g, "A": A, "ua": ua, "cands": cands, "first": len(pairs) - len(cands)})
+    if not plans:
+        return {"claims_checked": 0, "split": 0, "moved": 0}
+    v1 = judge_pairs(statements, units, pairs, workers, n_ex=3)
+    units2, pairs2, owner = [], [], []
+    for p in plans:
+        diff = [j for k, j in enumerate(p["cands"]) if v1.get(pairs[p["first"] + k][:2]) == "different"][:CORE_MAX]
+        if not diff:
+            continue
+        p["B"] = diff
+        ua, ub = len(units2), len(units2) + 1
+        units2 += [[i for j in p["A"] for i in micro[j]], [i for j in diff for i in micro[j]]]
+        for j in sorted(set(G.members[p["g"]]) - set(p["A"]) - set(diff)):
+            for u in (ua, ub):
+                pairs2.append((u, len(units2), 0.0))
+                owner.append((p["g"], j, u == ub))
+            units2.append(micro[j])
+    v2 = judge_pairs(statements, units2, pairs2, workers, n_ex=3) if pairs2 else {}
+    verdict: dict[tuple[int, int], dict[bool, str | None]] = defaultdict(dict)
+    for (a, b, _), (g, j, is_b) in zip(pairs2, owner):
+        verdict[(g, j)][is_b] = v2.get((a, b))
+    nxt, moved, split = max(G.members) + 1, 0, 0
+    for p in plans:
+        if "B" not in p:
+            continue
+        go = [j for j in G.members[p["g"]] if verdict.get((p["g"], j), {}).get(True) == "same"
+              and verdict[(p["g"], j)].get(False) == "different"]
+        new = sorted(set(p["B"]) | set(go))
+        G.members[p["g"]] = [j for j in G.members[p["g"]] if j not in set(new)]
+        G.members[nxt] = new
+        for j in new:
+            G.of[j] = nxt
+        nxt += 1
+        moved += len(go)
+        split += 1
+    return {"claims_checked": len(plans), "split": split, "moved": moved,
+            "pairs_judged": len(pairs) + len(pairs2)}
+
+
 def group(statements: list[dict], use_llm: bool = True, workers: int = 4,
           rounds: int = 5) -> tuple[list[list[int]], dict[int, list[int]], dict]:
     """Claims as lists of statement indices, earliest first; attachments {claim index: [statement index, ...]}
@@ -457,6 +619,7 @@ def group(statements: list[dict], use_llm: bool = True, workers: int = 4,
           "pairs_covers": 0, "rounds": 0}
     G = Groups(len(micro), [Counter(u for i in g if (u := unit(statements[i]))) for g in micro])
     judged: set[frozenset] = set()                   # group pairs (by content) already judged
+    r1: dict[tuple[int, int], str] = {}
     covers: list[tuple[list[int], list[int]]] = []   # (broad statements, narrow statements)
     for r in range(rounds):
         ids = sorted(G.members)
@@ -474,6 +637,8 @@ def group(statements: list[dict], use_llm: bool = True, workers: int = 4,
         verdict = (judge_pairs(statements, units, pairs, workers, n_ex=2 if r == 0 else 3) if use_llm
                    else _rule_verdict(pairs))
         judged |= {frozenset((keys[a], keys[b])) for a, b in verdict}
+        if r == 0:
+            r1 = dict(verdict)  # round 1 units are the micro-claims themselves
         st["pairs_shortlisted"] += len(pairs)
         st["pairs_same"] += sum(v == "same" for v in verdict.values())
         st["pairs_covers"] += sum(v in ("a_covers_b", "b_covers_a") for v in verdict.values())
@@ -485,12 +650,17 @@ def group(statements: list[dict], use_llm: bool = True, workers: int = 4,
                 ga, gb = ids[a], ids[b]
                 w = 1.0 if r == 0 else float(need(G.size(ga), G.size(gb)))
                 G.add(G.members[ga][0], G.members[gb][0], w if v == "same" else -w)
+        G.round = r + 1
         joined = G.agglomerate()
         st["rounds"] = r + 1
         st[f"round{r + 1}"] = {"units": len(units), "pairs": len(pairs), "joined": joined}
         if not joined and r > 0:
             break
     st["joins_refused_unit"] = G.refused
+    LAST["micro"], LAST["log"] = micro, G.log
+    if CHECK and use_llm and st["rounds"]:
+        st["check"] = (split_check if CHECK_MODE == "split" else membership_check)(statements, micro, G, r1, workers)
+        st["check"]["mode"] = CHECK_MODE
     claims = [sorted((i for j in m for i in micro[j]), key=lambda i: (statements[i]["ts"], statements[i]["statement_id"]))
               for m in G.members.values()]
     claims.sort(key=lambda g: (statements[g[0]]["ts"], statements[g[0]]["statement_id"]))

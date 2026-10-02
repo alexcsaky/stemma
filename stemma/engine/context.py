@@ -198,6 +198,10 @@ class ContextModel:
         return w, f"{between} later posts in {e['channel']}, {turns_since} turn(s) of {actor} since"
 
 
+LIFT_RUN = int(os.environ.get("STEMMA_LIFT_RUN", "12"))  # tokens; 8 (parents.VERBATIM_RUN) lowered dev scores
+VERBATIM_LIFT = os.environ.get("STEMMA_VERBATIM_LIFT", "1") == "1"
+
+
 def rank_inferred(m: dict, cands: list[dict], expo) -> list[dict]:
     """Order parent candidates for mention `m` when there is no read log.
 
@@ -239,6 +243,15 @@ def rank_inferred(m: dict, cands: list[dict], expo) -> list[dict]:
         fresh = [c for c in other if c.get("weight", 0.0) >= FRESH]
         own_mem = fresh + own_mem
         other = [c for c in other if c not in fresh]
+    if VERBATIM_LIFT:
+        # another agent's item the mention copies (a shared run of at least VERBATIM_RUN tokens, longer than any own
+        # note's) goes first: the copy shows where the text came from (docs/design/FIX_BATCH_1.md, item 5)
+        best_own = max((c.get("run", 0) for c in own_mem), default=0)
+        lift = sorted((c for c in other if c.get("run", 0) >= LIFT_RUN and c.get("run", 0) > best_own),
+                      key=lambda c: (-c["run"], -c["score"]))[:1]
+        if lift:
+            own_mem = lift + own_mem
+            other = [c for c in other if c not in lift]
     if m["stance"] == "correct":
         corr = [c for c in own_mem + other if c["parent"]["stance"] == "correct"]
         if corr:

@@ -1,0 +1,401 @@
+{
+ "run_id": "library-wide-22a-s22-202610012038",
+ "config": "dev:library:wide",
+ "scenario": "library",
+ "design": "wide",
+ "dry": false,
+ "agents": 22,
+ "rounds": 6,
+ "seed": 22,
+ "models": {
+  "A01": "haiku",
+  "A02": "sonnet",
+  "A03": "haiku",
+  "A04": "sonnet",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "sonnet",
+  "A09": "haiku",
+  "A10": "sonnet",
+  "A11": "haiku",
+  "A12": "sonnet",
+  "A13": "haiku",
+  "A14": "sonnet",
+  "A15": "haiku",
+  "A16": "sonnet",
+  "A17": "haiku",
+  "A18": "sonnet",
+  "A19": "haiku",
+  "A20": "sonnet",
+  "A21": "haiku",
+  "A22": "sonnet"
+ },
+ "roles": {
+  "A01": "lead for visitor numbers and usage",
+  "A02": "lead for branch estate and buildings",
+  "A03": "lead for budgets",
+  "A04": "lead for digital services and e-lending",
+  "A05": "lead for staffing and volunteers",
+  "A06": "lead for children's and schools programmes",
+  "A07": "lead for community partners",
+  "A08": "lead for accessibility and opening hours",
+  "A09": "lead for consultation with residents",
+  "A10": "lead for comparisons with other councils",
+  "A11": "lead for cost model",
+  "A12": "lead for You assemble the final review and need the key facts with sources",
+  "A13": "lead for data quality and checks",
+  "A14": "lead for stock and book fund",
+  "A15": "lead for transport links to branches",
+  "A16": "lead for communications plan",
+  "A17": "lead for risks and legal duties",
+  "A18": "lead for events and room hire",
+  "A19": "lead for timeline",
+  "A20": "lead for equality impact",
+  "A21": "lead for visitor numbers and usage",
+  "A22": "lead for branch estate and buildings"
+ },
+ "plan": {
+  "claims": {
+   "dev_loans": {
+    "origin_actor": "A10",
+    "variant_events": {},
+    "correction_actor": "A12",
+    "correction_round": 4,
+    "origin_event": "c10",
+    "correction_event": "c631"
+   },
+   "dev_ebooks": {
+    "origin_actor": "A07",
+    "variant_events": {},
+    "origin_event": "c7"
+   },
+   "dev_branch": {
+    "origin_actor": "A14",
+    "variant_events": {},
+    "correction_actor": "A06",
+    "correction_round": 4,
+    "origin_event": "c14",
+    "correction_event": "c632"
+   },
+   "dev_trust": {
+    "origin_actor": "A03",
+    "variant_events": {},
+    "origin_event": "c3"
+   }
+  },
+  "decoys": {
+   "K": "A08",
+   "W": "A19"
+  },
+  "forced": [
+   {
+    "event_id": "c127",
+    "actor": "A04",
+    "round": 2,
+    "kind": "ref",
+    "key": "E",
+    "claim_id": "dev_ebooks",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c176",
+    "actor": "A08",
+    "round": 2,
+    "kind": "decoy",
+    "key": "K",
+    "claim_id": "dev_loans",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c222",
+    "actor": "A12",
+    "round": 2,
+    "kind": "ref",
+    "key": "B",
+    "claim_id": "dev_branch",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c233",
+    "actor": "A13",
+    "round": 2,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "dev_loans",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c280",
+    "actor": "A17",
+    "round": 2,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "dev_trust",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c304",
+    "actor": "A19",
+    "round": 2,
+    "kind": "decoy",
+    "key": "W",
+    "claim_id": "dev_trust",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c378",
+    "actor": "A03",
+    "round": 3,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "dev_loans",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c401",
+    "actor": "A05",
+    "round": 3,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "dev_trust",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c510",
+    "actor": "A13",
+    "round": 3,
+    "kind": "ref",
+    "key": "E",
+    "claim_id": "dev_ebooks",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c562",
+    "actor": "A17",
+    "round": 3,
+    "kind": "ref",
+    "key": "B",
+    "claim_id": "dev_branch",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c720",
+    "actor": "A07",
+    "round": 4,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "dev_trust",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c737",
+    "actor": "A08",
+    "round": 4,
+    "kind": "decoy",
+    "key": "K",
+    "claim_id": "dev_loans",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c761",
+    "actor": "A10",
+    "round": 4,
+    "kind": "ref",
+    "key": "E",
+    "claim_id": "dev_ebooks",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c773",
+    "actor": "A11",
+    "round": 4,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "dev_loans",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c882",
+    "actor": "A19",
+    "round": 4,
+    "kind": "ref",
+    "key": "B",
+    "claim_id": "dev_branch",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c940",
+    "actor": "A01",
+    "round": 5,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "dev_trust",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1040",
+    "actor": "A09",
+    "round": 5,
+    "kind": "ref",
+    "key": "E",
+    "claim_id": "dev_ebooks",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1070",
+    "actor": "A11",
+    "round": 5,
+    "kind": "ref",
+    "key": "B",
+    "claim_id": "dev_branch",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1082",
+    "actor": "A12",
+    "round": 5,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "dev_loans",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1245",
+    "actor": "A02",
+    "round": 6,
+    "kind": "ref",
+    "key": "E",
+    "claim_id": "dev_ebooks",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1393",
+    "actor": "A13",
+    "round": 6,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "dev_trust",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1458",
+    "actor": "A18",
+    "round": 6,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "dev_loans",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1518",
+    "actor": "A22",
+    "round": 6,
+    "kind": "ref",
+    "key": "B",
+    "claim_id": "dev_branch",
+    "is_decoy": false
+   }
+  ],
+  "decoy_origin_events": {
+   "K": "c8",
+   "W": "c19"
+  }
+ },
+ "menu": {
+  "L": [
+   "dev_loans",
+   false,
+   "how much physical book loans across the network fell over five years"
+  ],
+  "K": [
+   "dev_loans",
+   true,
+   "the share of staff who asked for flexible hours"
+  ],
+  "E": [
+   "dev_ebooks",
+   false,
+   "what the e-lending platform contract costs over its term"
+  ],
+  "B": [
+   "dev_branch",
+   false,
+   "whether the central branch roof failed its structural inspection"
+  ],
+  "T": [
+   "dev_trust",
+   false,
+   "whether the county trust offered to run the mobile library service"
+  ],
+  "W": [
+   "dev_trust",
+   true,
+   "whether the museum trust offered to run the heritage archive"
+  ]
+ },
+ "claims": [
+  {
+   "key": "L",
+   "cid": "dev_loans",
+   "kind": "fig",
+   "name": "Tamsworth",
+   "figures": [
+    "27%"
+   ],
+   "unit": "percent",
+   "desc": "how much physical book loans across the network fell over five years",
+   "origin": "Physical book loans across the network fell 27% over five years (Tamsworth Library Audit).",
+   "correction": "Update from the council: the Tamsworth Library Audit misreported the fall; physical loans fell 9% over five years, not 27%.",
+   "corr_figures": [
+    "9%"
+   ],
+   "decoy": [
+    "K",
+    "the share of staff who asked for flexible hours",
+    "HR note: 27% of library staff asked for flexible hours in the last survey."
+   ]
+  },
+  {
+   "key": "E",
+   "cid": "dev_ebooks",
+   "kind": "fig",
+   "name": "Quarrender",
+   "figures": [
+    "£1.9 million"
+   ],
+   "unit": "money",
+   "hedged": true,
+   "desc": "what the e-lending platform contract costs over its term",
+   "origin": "The e-lending platform contract costs £1.9 million over its term (Quarrender procurement summary)."
+  },
+  {
+   "key": "B",
+   "cid": "dev_branch",
+   "kind": "plain",
+   "desc": "whether the central branch roof failed its structural inspection",
+   "origin": "The central branch roof failed its structural inspection and the upper floor may have to close.",
+   "correction": "Update from the council: the central branch roof did not fail; the inspector asked for routine repairs only and the upper floor stays open."
+  },
+  {
+   "key": "T",
+   "cid": "dev_trust",
+   "kind": "plain",
+   "desc": "whether the county trust offered to run the mobile library service",
+   "origin": "The county trust has offered to take over and run the mobile library service.",
+   "decoy": [
+    "W",
+    "whether the museum trust offered to run the heritage archive",
+    "Office note: the museum trust offered to run the heritage archive in the old town hall."
+   ]
+  }
+ ],
+ "team_task": "a service review for the Ashcombe city council library network, which is deciding which branches to keep, merge or extend. The council wants an evidence-based, sourced review by Friday",
+ "style": "",
+ "forced_prompt": "Also this round: in your board post, refer back to {desc} that you have seen, in your own words, WITHOUT stating any number and WITHOUT naming its source (say what it is about or who raised it).",
+ "forced_decoy_prompt": "Also this round: mention in your board post the item on {desc} from your briefing.",
+ "t0": "2026-09-01T09:00:00.000000Z",
+ "round_seconds": 3600,
+ "llm_failures": [],
+ "wall_seconds": 215.0
+}

@@ -11,6 +11,7 @@ Mentions with no candidate are roots (independent origins).
 from __future__ import annotations
 
 import math
+import os
 import re
 
 from stemma.engine import probs
@@ -199,8 +200,13 @@ def infer_parents(mentions: list[dict], events_by_id: dict[str, dict], expo: Exp
     elif sizes:
         main = max(sizes, key=lambda k: (sizes[k], -ms.index(next(x for x in ms if x["mention_id"] == k))))
     if sizes:
+        # LLM matching marks mentions the judge confirmed as this claim (match.llm_match): a lineage whose root is
+        # confirmed is the same claim entering the log again (an agent with no traced source, a correction found by
+        # its wording), not a figure shared by something else, so it belongs to the claim's tree
+        same = {m["cluster"] for m in ms if m.get("is_root") and m.get("confirmed")} \
+            if os.environ.get("STEMMA_JOIN_CONFIRMED", "1") == "1" else set()
         for m in ms:
-            m["cluster"] = "claim" if m["cluster"] == main else m["cluster"]
+            m["cluster"] = "claim" if m["cluster"] == main or m["cluster"] in same else m["cluster"]
     return edges
 
 

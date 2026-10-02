@@ -39,7 +39,7 @@ def _probabilities(edge: dict, mby: dict) -> dict:
             "p_own": edge.get("p_own"), "p_independent": edge.get("p_independent"), "p_unlisted": edge.get("p_unlisted")}
 
 
-def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool = False) -> dict:
+def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool = False, match: str = "exact") -> dict:
     folder = pack / "swarm"
     tmp = Path(tempfile.mkdtemp(prefix="stemma_answer_"))
     parquet = tmp / "events.parquet"
@@ -84,7 +84,7 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
         for key in claims:
             ev_k = events_for(key)
             trace_mod.load_dataset = lambda *a, _ev=ev_k, **k: ("pack", _ev, seeds)
-            led = trace_mod.trace("pack", key, use_llm=use_llm, quiet=True, out=tmp / f"{key}.jsonl")
+            led = trace_mod.trace("pack", key, use_llm=use_llm, quiet=True, out=tmp / f"{key}.jsonl", match=match)
             rows = read_jsonl(led)
             if os.environ.get("STEMMA_LEARN_VALUES", "1") == "1":  # second pass with values learned from corrections
                 from stemma.engine.describe import learned_context, learned_values, with_context, with_values
@@ -96,7 +96,7 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
                     ctx_words = learned_context(seeds[key], confident, [e.get("text") or "" for e in ev_k])
                 if learned or ctx_words:
                     seeds[key] = with_context(with_values(seeds[key], learned), ctx_words)
-                    led = trace_mod.trace("pack", key, use_llm=use_llm, quiet=True, out=tmp / f"{key}.jsonl")
+                    led = trace_mod.trace("pack", key, use_llm=use_llm, quiet=True, out=tmp / f"{key}.jsonl", match=match)
                     rows = read_jsonl(led)
             mby = {m["mention_id"]: m for m in rows if m["type"] == "mention"}
             sel = {k for k, m in mby.items() if m["cluster"] == "claim"}
@@ -120,7 +120,8 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
                 "claim_actors": actors, "corrected_actors": corrected}
     finally:
         trace_mod.load_dataset, trace_mod.find_mentions = original, original_find
-    name = "answer.stemma" + ("_judge" if judge else "") + ("_expand" if expand else "") + ".json"
+    name = "answer.stemma" + ("_judge" if judge else "") + ("_expand" if expand else "") + \
+        ("_matchllm" if match == "llm" else "") + ".json"
     (pack / name).write_text(json.dumps(out, indent=1))
     return out
 
@@ -131,8 +132,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--llm", action="store_true", help="also use Stemma's LLM steps (default: rules only)")
     p.add_argument("--judge", action="store_true", help="confirm found mentions with an LLM judge (Haiku, cached)")
     p.add_argument("--expand", action="store_true", help="add mentions an LLM judge finds by meaning (Haiku, cached)")
+    p.add_argument("--match", choices=["exact", "llm"], default="exact",
+                   help="claim matching (stemma trace --match); llm writes answer.stemma_matchllm.json")
     a = p.parse_args(argv)
-    res = answer(Path(a.pack), use_llm=a.llm, judge=a.judge, expand=a.expand)
+    res = answer(Path(a.pack), use_llm=a.llm, judge=a.judge, expand=a.expand, match=a.match)
     print({k: len(v["edges"]) for k, v in res["claims"].items()})
     return 0
 
