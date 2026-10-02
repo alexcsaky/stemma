@@ -54,11 +54,15 @@ def import_log(fmt: str, log: Path, out: Path, swarm_id: str | None = None) -> d
 
 
 def import_cmd(args) -> int:
+    from stemma import progress
     from stemma.validate import check
 
+    progress.stage("importing", f"{args.format}: {args.log}")
     counts = import_log(args.format, Path(args.log), Path(args.out), args.swarm)
     print(json.dumps(counts))
+    progress.stage("validating", str(args.out))
     res = check(Path(args.out))
+    progress.result(counts=counts, out=str(args.out), valid=res["ok"], checks=res["lines"], villages=res["villages"])
     print("\n".join(res["lines"]))
     print("VALID" if res["ok"] else "INVALID")
     if res["ok"]:

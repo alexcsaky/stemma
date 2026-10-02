@@ -6,6 +6,7 @@ import { COMPONENTS } from "stemma/registry";
 import { html, anc, actorColour, setActors, fmtTime, fmtFull, multiDay, n0, pct, fmtP, Actor, Chip, Grade, GRADE_TEXT,
   LABEL_KIND, LABEL_SHORT, STANCE_GLYPH, CHECK_TEXT, KIND_NAME, strongest, download, plural } from "stemma/util";
 import { SourcesView } from "stemma/components/sources";
+import { JobsPage, connectJobs, onJobFinish, useJobs } from "stemma/jobs";
 
 const BOOT = window.__STEMMA_BOOT || {};
 
@@ -15,7 +16,8 @@ function parseRoute() {
   if (EMBEDDED) return { ...BOOT.route, filter: BOOT.route.filter || {}, anchor: null };
   const [path, qs] = (location.hash.slice(1) || "/").split("?");
   const seg = path.split("/").filter(Boolean).map(decodeURIComponent);
-  const r = { swarm: null, claim: null, view: null, filter: {}, anchor: null };
+  const r = { swarm: null, claim: null, view: null, filter: {}, anchor: null, jobs: false, job: null };
+  if (seg[0] === "jobs") { r.jobs = true; r.job = seg[1] || null; return r; }
   for (let i = 0; i < seg.length; i += 2) {
     if (seg[i] === "s") r.swarm = seg[i + 1];
     if (seg[i] === "c") r.claim = seg[i + 1];
@@ -60,6 +62,12 @@ function Logo() {
   return html`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v4M8 6 4 10M8 6l4 4M4 10v4M12 10l-2 4M12 10l2 4" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 }
 
+function JobsButton({ route }) {
+  const { jobs } = useJobs();
+  const n = jobs.filter((j) => j.status === "running" || j.status === "queued").length;
+  return html`<a class=${"btn ghost small" + (route.jobs ? " on" : "")} href="#/jobs" name="jobs">Jobs${n ? html` <span class="badge">${n} running</span>` : ""}</a>`;
+}
+
 function Topbar({ route, swarmLabel, claimTitle, viewTitle, onSettings }) {
   const theme = document.documentElement.dataset.theme || "";
   const toggle = () => {
@@ -72,12 +80,14 @@ function Topbar({ route, swarmLabel, claimTitle, viewTitle, onSettings }) {
   return html`<header class="topbar">
     <a class="brand" href="#/"><${Logo} />Stemma</a>
     <nav class="crumbs" aria-label="breadcrumb">
-      ${route.swarm ? html`<span class="sep">/</span><a href=${href({ swarm: route.swarm })} class=${route.claim ? "" : "cur"}>${swarmLabel || route.swarm}</a>` : html`<span class="sep">/</span><span class="cur">Swarms</span>`}
+      ${route.jobs ? html`<span class="sep">/</span><a href="#/jobs" class=${route.job ? "" : "cur"}>Jobs</a>${route.job ? html`<span class="sep">/</span><span class="cur mono">${route.job}</span>` : ""}`
+        : route.swarm ? html`<span class="sep">/</span><a href=${href({ swarm: route.swarm })} class=${route.claim ? "" : "cur"}>${swarmLabel || route.swarm}</a>` : html`<span class="sep">/</span><span class="cur">Swarms</span>`}
       ${route.claim ? html`<span class="sep">/</span><a href=${href({ swarm: route.swarm, claim: route.claim })} class=${viewTitle ? "" : "cur"} title=${claimTitle}>${claimTitle || route.claim}</a>` : ""}
       ${viewTitle ? html`<span class="sep">/</span><span class="cur" title=${viewTitle}>${viewTitle}</span>` : ""}
     </nav>
     <div class="tb-actions">
       ${EMBEDDED ? html`<span class="small muted">Exported ${BOOT.exported_at || ""} from the Stemma explorer</span>` : html`
+        <${JobsButton} route=${route} />
         <button class="btn ghost small" onClick=${toggle} title="Switch light or dark">${theme === "dark" ? "Light" : "Dark"}</button>
         <button class="btn ghost small" onClick=${onSettings}>Workspace</button>`}
     </div></header>`;
@@ -93,8 +103,9 @@ function Home() {
   const groups = [["real", "Real swarms"], ["synthetic", "Test swarms with a known answer key"]];
   return html`<div class="home">
     <h1>Swarms</h1>
-    <p class="lede">Open a swarm to see its claims ranked by interest, then a claim to see how it spread, changed and was corrected. Click any mark for the raw texts behind it.</p>
-    ${data.swarms.length ? "" : html`<div class="empty">No traces found. Point the workspace at ledger folders: <code>stemma serve --ledgers out/ledgers --traceall out/traceall</code>.</div>`}
+    <p class="lede">Open a swarm to see its claims ranked by interest, then a claim to see how it spread, changed and was corrected. Click any mark for the raw texts behind it.
+      ${EMBEDDED ? "" : html` To add a swarm, <a href="#/jobs">load logs and trace claims</a>.`}</p>
+    ${data.swarms.length ? "" : html`<div class="empty">No traces yet. <a href="#/jobs">Load logs and trace a claim</a>, or point the workspace at ledger folders: <code>stemma serve --ledgers out/ledgers --traceall out/traceall</code>.</div>`}
     ${groups.map(([fam, title]) => {
       const ss = data.swarms.filter((s) => s.family === fam);
       return ss.length ? html`<h2>${title}</h2><div class="swarms">${ss.map((s) => html`<a class="sc" href=${href({ swarm: s.swarm })}>
@@ -503,6 +514,21 @@ function App() {
   const [route, setRoute] = useState(parseRoute());
   const [titles, setTitles] = useState({});
   const [settings, setSettings] = useState(false);
+  // new traces from jobs: refresh what is shown without a restart (an open claim refreshes only if it was re-traced)
+  const [version, setVersion] = useState({ n: 0, swarms: {}, claims: {}, whole: {} });
+  useEffect(() => {
+    if (EMBEDDED || parseRoute().render) return;
+    connectJobs((ev, d) => {
+      if (ev !== "workspace" && ev !== "views") return;
+      setVersion((v) => {
+        const n = v.n + 1;
+        return { n, swarms: { ...v.swarms, [d.swarm]: n },
+          claims: d.claim ? { ...v.claims, [d.swarm + "/" + d.claim]: n } : v.claims,
+          whole: d.claim ? v.whole : { ...v.whole, [d.swarm]: n } };
+      });
+    });
+    onJobFinish((j) => toast(`${j.title}: ${j.status}${j.status === "failed" && j.error ? ": " + j.error.slice(0, 120) : ""}`));
+  }, []);
   useEffect(() => {
     const on = () => setRoute(parseRoute());
     window.addEventListener("hashchange", on);
@@ -534,10 +560,18 @@ function App() {
   }, [titles]);
   return html`<div class=${"shell" + (EMBEDDED ? " exported" : "") + (route.render ? " render" : "")}>
     <${Topbar} route=${route} swarmLabel=${titles.swarm} claimTitle=${titles.claim} viewTitle=${titles.view} onSettings=${() => setSettings(true)} />
-    ${route.swarm ? html`<${Page} key=${route.swarm + "/" + route.claim} route=${route} setTitles=${setTitles} />` : html`<${Home} />`}
+    ${route.jobs ? html`<${JobsPage} route=${route} markReady=${markReady} />`
+      : route.swarm ? html`<${Page} key=${route.swarm + "/" + route.claim + "/" + pageVersion(route, version)} route=${route} setTitles=${setTitles} />` : html`<${Home} key=${version.n} />`}
     ${settings ? html`<${Settings} onClose=${() => setSettings(false)} />` : ""}
     <${Toast} />
   </div>`;
+}
+
+function pageVersion(route, v) {
+  // the swarm page refreshes when its swarm gets new traces; a claim page when that claim was re-traced or got views
+  // (or when its whole swarm was traced again)
+  if (!route.claim) return v.swarms[route.swarm] || 0;
+  return Math.max(v.claims[route.swarm + "/" + route.claim] || 0, v.whole[route.swarm] || 0);
 }
 
 export function start(el) {

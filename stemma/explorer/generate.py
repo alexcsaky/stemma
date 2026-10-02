@@ -27,7 +27,7 @@ import uuid
 from collections import Counter
 from pathlib import Path
 
-from stemma import llm
+from stemma import llm, progress
 from stemma.explorer import queries as Q
 from stemma.explorer import store
 from stemma.explorer.profile import profile
@@ -77,6 +77,7 @@ def _call_image(ws: Workspace, prompt: str, png: Path, model: str, purpose: str)
     cp = llm.CACHE_DIR / k[:2] / f"{k}.json"
     if cp.exists():
         ws.log_llm({"purpose": purpose, "model": model, "cached": True, "calls": 0, "notional_usd": 0, "prompt_hash": k[:16]})
+        progress.emit("llm", model=model, purpose=f"explorer:{purpose}", cached=True, notional_usd=0.0)
         return llm.extract_json(json.loads(cp.read_text())["result"])
     if os.environ.get("STEMMA_LLM_OFFLINE"):
         raise llm.LLMError("offline mode and no cached result")

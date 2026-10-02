@@ -203,13 +203,10 @@ def _clean(m: dict, stats: dict[str, dict]) -> tuple[dict, list[str]]:
     return out, problems
 
 
-def propose(rows: list[dict], use_llm: bool = True, model: str = "sonnet", n_show: int = 6) -> tuple[dict, list[str], str]:
-    """Return (mapping, notes, source) where source is "llm:<model>" or "rules"."""
-    stats = field_paths(rows)
-    g = guess(rows, stats)
-    if not use_llm:
-        return g, [], "rules"
-    from stemma.llm import LLMError, complete
+def map_prompt(rows: list[dict], n_show: int = 6, stats: dict | None = None, g: dict | None = None) -> str:
+    """The prompt `propose` sends (also used to estimate the cost before running)."""
+    stats = stats or field_paths(rows)
+    g = g if g is not None else guess(rows, stats)
 
     def short(v):
         s = json.dumps(v, ensure_ascii=False)
@@ -218,7 +215,18 @@ def propose(rows: list[dict], use_llm: bool = True, model: str = "sonnet", n_sho
     fields = "\n".join(f"{p}  {s['share']}  {short(s['example'])}" for p, s in sorted(stats.items()))
     shown = "\n".join(json.dumps(r, ensure_ascii=False)[:1200] + ("..." if len(json.dumps(r)) > 1200 else "")
                       for r in varied(rows, n_show))
-    prompt = PROMPT.format(spec=SPEC, fields=fields[:12000], rows=shown, guess=json.dumps(g))
+    return PROMPT.format(spec=SPEC, fields=fields[:12000], rows=shown, guess=json.dumps(g))
+
+
+def propose(rows: list[dict], use_llm: bool = True, model: str = "sonnet", n_show: int = 6) -> tuple[dict, list[str], str]:
+    """Return (mapping, notes, source) where source is "llm:<model>" or "rules"."""
+    stats = field_paths(rows)
+    g = guess(rows, stats)
+    if not use_llm:
+        return g, [], "rules"
+    from stemma.llm import LLMError, complete
+
+    prompt = map_prompt(rows, n_show, stats, g)
     try:
         res = complete(prompt, model=model, purpose="map", timeout=240)
     except LLMError as e:
@@ -292,7 +300,18 @@ def map_cmd(args) -> int:
               "(model inputs as reads, tool calls, memory), which a flat mapping cannot.\n")
     except SystemExit:
         pass
-    mapping, notes, source = propose(rows, use_llm=not args.no_llm, model=args.model, n_show=args.rows)
+    from stemma import progress
+    if getattr(args, "mapping", None):  # check (and confirm) a mapping someone has written or edited
+        mapping = yaml.safe_load(Path(args.mapping).read_text()) or {}
+        if not isinstance(mapping, dict):
+            print(f"{args.mapping}: not a YAML mapping")
+            return 1
+        mapping.pop("confirmed", None)
+        notes, source = [], f"file {Path(args.mapping).name}"
+    else:
+        progress.stage("proposing a mapping" + ("" if args.no_llm else f" (LLM, {args.model})"), f"{len(rows)} sample rows")
+        mapping, notes, source = propose(rows, use_llm=not args.no_llm, model=args.model, n_show=args.rows)
+    progress.stage("checking the mapping on the sample")
     mapping, problems = _clean(mapping, field_paths(rows))
     mapping.setdefault("swarm", sample.stem)
     lines = check_mapping(mapping, rows, sample)
@@ -313,6 +332,7 @@ def map_cmd(args) -> int:
               + ("" if confirmed else "# DRAFT: check every field against your log, then set confirmed: true.\n"))
     out.write_text(header + yaml.safe_dump(mapping, sort_keys=False))
     print(f"\nwrote {out} ({'confirmed' if confirmed else 'draft, not confirmed'})")
+    progress.result(out=str(out), source=source, ok=ok, confirmed=confirmed, lines=problems + [f"NOTE    {n}" for n in notes] + lines)
     if confirmed:
         print(f"next: python -m stemma convert {sample} {out} <swarm folder>")
     return 0 if ok else 1

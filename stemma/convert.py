@@ -123,6 +123,10 @@ def convert_cmd(args) -> int:
         print(f"{args.mapping} is an unconfirmed draft (confirmed: false). Check every field against your log, "
               "then set confirmed: true.")
         return 1
+    from stemma import progress
+
+    progress.stage("converting", f"{args.log} with {args.mapping}")
     counts = convert(Path(args.log), mapping, Path(args.out))
+    progress.result(counts=counts, out=str(args.out))
     print(counts)
     return 0

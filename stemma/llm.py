@@ -17,10 +17,11 @@ import threading
 import time
 from pathlib import Path
 
+from stemma import progress
 from stemma.schema import ROOT
 
-CACHE_DIR = ROOT / "cache" / "llm"
-COSTS = ROOT / "costs.jsonl"
+CACHE_DIR = Path(os.environ.get("STEMMA_LLM_CACHE") or ROOT / "cache" / "llm")
+COSTS = Path(os.environ.get("STEMMA_COSTS") or ROOT / "costs.jsonl")
 _SEM = threading.BoundedSemaphore(int(os.environ.get("STEMMA_LLM_CONCURRENCY", "4")))
 _LOCK = threading.Lock()
 DEFAULT_SYSTEM = "You are a precise annotator. Reply with a single JSON value only, no prose, no code fences."
@@ -62,6 +63,8 @@ def log_cost(rec: dict) -> None:
     with _LOCK, open(COSTS, "a") as f:
         f.write(json.dumps(rec) + "\n")
         CALLS.append(rec)
+    progress.emit("llm", model=rec.get("model"), purpose=rec.get("purpose"), cached=False,
+                  notional_usd=rec.get("notional_usd") or 0.0, is_error=bool(rec.get("is_error")))
 
 
 def complete(prompt: str, model: str = "haiku", system: str = DEFAULT_SYSTEM, purpose: str = "",
@@ -71,6 +74,7 @@ def complete(prompt: str, model: str = "haiku", system: str = DEFAULT_SYSTEM, pu
     cp = CACHE_DIR / k[:2] / f"{k}.json"
     if cache and cp.exists():
         rec = json.loads(cp.read_text())
+        progress.emit("llm", model=model, purpose=purpose, cached=True, notional_usd=0.0)
         return extract_json(rec["result"]) if want_json else rec["result"]
     if os.environ.get("STEMMA_LLM_OFFLINE"):
         raise LLMError("offline mode and no cached result")
@@ -86,6 +90,9 @@ def complete(prompt: str, model: str = "haiku", system: str = DEFAULT_SYSTEM, pu
             except subprocess.TimeoutExpired:
                 last = "timeout"
                 continue
+            except FileNotFoundError:  # not an LLM failure to retry or skip: stop the command with a plain reason
+                raise SystemExit("the `claude` command was not found: install Claude Code (https://claude.com/claude-code) "
+                                 "and sign in, or run without the LLM (--no-llm)") from None
         out = proc.stdout.strip()
         try:
             d = json.loads(out)

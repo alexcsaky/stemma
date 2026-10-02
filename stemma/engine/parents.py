@@ -230,8 +230,11 @@ def llm_identity_veto(edges: list[dict], mentions: dict[str, dict], model: str =
             and mentions[e["child_mention"]]["actor"] != mentions[e["parent_mention"]]["actor"]
             # a correction contradicts its parent by design; low context overlap there is expected, not a decoy
             and "correct" not in (mentions[e["child_mention"]]["stance"], mentions[e["parent_mention"]]["stance"])]
+    from stemma import progress
     veto = set()
+    n_batches = (len(todo) + batch - 1) // batch
     for i in range(0, len(todo), batch):
+        progress.step("checking cross-agent links (LLM)", i // batch, n_batches)
         b = todo[i : i + batch]
         pairs = "\n\n".join(f"## id {k}\nA: {mentions[e['parent_mention']]['span_text'][:400]}\n"
                              f"B: {mentions[e['child_mention']]['span_text'][:400]}" for k, e in enumerate(b))
