@@ -1,6 +1,6 @@
 """Tracing every claim without seeds (stemma/engine/claims.py, stemma/engine/traceall.py), with a stubbed LLM."""
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 import re
 from argparse import Namespace
 
@@ -177,3 +177,101 @@ def test_groups_refuse_to_join_different_units(monkeypatch):
     g.add(1, 2, 1)
     assert g.agglomerate() == 1 and g.refused >= 1
     assert g.of[1] == g.of[2] != g.of[0]
+
+
+# ---------------------------------------------------------------- consolidation (docs/design/TRACE_ALL_GROUPING.md)
+
+def _st(k, actor, about, value=None, stance="asserts"):
+    return {"statement_id": f"s{k}", "event_id": f"e{k}", "actor": actor, "ts": iso(f"2026-09-01 10:{k:02d}:00"),
+            "channel": "board", "kind": "message", "sentence": f"{about} {value or ''}".strip(), "about": about,
+            "value": value, "unit": None, "hedged": False, "negated": False, "source": None, "stance": stance}
+
+
+def _consolidation_case():
+    """Two facts merged into one claim (tickets sold and a grant cut), plus a minor claim about the grant cut and a
+    statement listing both facts."""
+    sts = []
+    for k in range(6):
+        sts.append(_st(k, f"A0{k % 3 + 1}", "tickets sold last year" if k < 3 else "festival ticket count", "18,400"))
+    for k in range(6, 12):
+        sts.append(_st(k, f"A0{k % 3 + 1}", "arts council grant cut" if k < 9 else "regional grant reduction", "9%"))
+    sts.append(_st(12, "A04", "grant cut size"))                       # minor claim about the grant cut
+    sts.append(_st(13, "A05", "ticket sales and grant cut status"))    # lists both facts
+    micro = cl.micro_claims(sts)
+    mi = {sts[g[0]]["about"]: j for j, g in enumerate(micro)}
+    members = {0: [mi["tickets sold last year"], mi["festival ticket count"], mi["arts council grant cut"],
+                   mi["regional grant reduction"], mi["ticket sales and grant cut status"]],
+               1: [mi["grant cut size"]]}
+    return sts, micro, mi, members
+
+
+def fake_consolidate(prompt, model="sonnet", system=None, purpose="", **kw):
+    if purpose == "traceall:split":
+        lines = dict(re.findall(r"^(m\d+): \(\d+ statements\) about: ([^;]*)", prompt, re.M))
+        grp = {"tickets": [], "grant": []}
+        for m, about in lines.items():
+            for k in grp:
+                if k.rstrip("s") in about:
+                    grp[k].append(m)
+        return {"groups": [v for v in grp.values() if v]}
+    if purpose == "traceall:pairs":
+        return {"answers": [{"i": int(i), "relation": "different"} for i in re.findall(r"^(\d+)\. A:", prompt, re.M)]}
+    assert purpose == "traceall:assign"
+    menu = dict((a, c) for c, a in re.findall(r"^(C\d+): about: ([^;]*)", prompt, re.M))
+    answers = []
+    for i, about in re.findall(r"^(\d+)\. about: ([^;]*)", prompt, re.M):
+        said = [c for a, c in menu.items() if ("grant" in about and "grant" in a) or ("ticket" in about and "ticket" in a)]
+        answers.append({"i": int(i), "claims": said})
+    return {"answers": answers}
+
+
+def test_split_separates_two_facts_and_attaches_the_list_statement(monkeypatch):
+    import stemma.llm
+
+    monkeypatch.setattr(stemma.llm, "complete", fake_consolidate)
+    sts, micro, mi, members = _consolidation_case()
+    monkeypatch.setattr(cl, "SPLIT_MIN_OWN", 2)
+    new, attach, st = cl.split_claims(sts, micro, members)
+    assert st["claims_split"] == 1 and st["claims_added"] == 1
+    tick = next(g for g, m in new.items() if mi["tickets sold last year"] in m)
+    grant = next(g for g, m in new.items() if mi["arts council grant cut"] in m)
+    assert tick != grant
+    both = mi["ticket sales and grant cut status"]
+    assert (both in new[tick]) != (both in new[grant])            # the list statement has one home
+    assert both in attach[tick] | attach[grant]                    # and is attached to the other claim
+
+
+def test_split_needs_the_pair_judge_to_agree(monkeypatch):
+    import stemma.llm
+
+    def same_pairs(prompt, purpose="", **kw):
+        if purpose == "traceall:pairs":
+            return {"answers": [{"i": int(i), "relation": "same"} for i in re.findall(r"^(\d+)\. A:", prompt, re.M)]}
+        return fake_consolidate(prompt, purpose=purpose)
+    monkeypatch.setattr(stemma.llm, "complete", same_pairs)
+    monkeypatch.setattr(cl, "SPLIT_MIN_OWN", 2)
+    sts, micro, mi, members = _consolidation_case()
+    new, attach, st = cl.split_claims(sts, micro, members)
+    assert st["claims_split"] == 0 and new == members
+
+
+def test_assign_moves_minor_claims_and_attaches_list_statements(monkeypatch):
+    import stemma.llm
+
+    monkeypatch.setattr(stemma.llm, "complete", fake_consolidate)
+    monkeypatch.setattr(cl, "CONS_MOVE_FROM_MAJOR", False)
+    sts, micro, mi, members = _consolidation_case()
+    members = {0: [mi["tickets sold last year"], mi["festival ticket count"], mi["ticket sales and grant cut status"]],
+               1: [mi["arts council grant cut"], mi["regional grant reduction"]], 2: [mi["grant cut size"]]}
+    new, attach, st = cl.assign_units(sts, micro, members, defaultdict(set))
+    assert st["majors"] == 2
+    assert mi["grant cut size"] in new[1] and 2 not in new            # the minor claim joined the grant claim
+    assert mi["ticket sales and grant cut status"] in new[0]          # stays in its major claim ...
+    assert mi["ticket sales and grant cut status"] in attach[1]       # ... and is attached to the other one
+
+
+def test_group_runs_consolidation_and_reports_it(monkeypatch):
+    _stub(monkeypatch)
+    sts = cl.extract(cl.new_texts(EVENTS, diff_memory=False))
+    claims, attach, st = cl.group(sts)
+    assert "consolidate" in st and st["consolidate"]["majors"] == 0   # too small for major claims: nothing changes

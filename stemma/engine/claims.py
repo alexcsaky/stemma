@@ -149,11 +149,31 @@ def _rule_statements(piece: dict) -> list[dict]:
     return out
 
 
+# Extraction for trace-all (docs/design/TRACE_ALL_GROUPING.md): `--match llm`'s prompt is about figures, and on
+# development swarms it dropped most passing mentions of claims without a figure ("Pier evening access: awaiting the
+# authority's reply"), which left those claims incomplete. "wide" asks for events, decisions and statuses too.
+EXTRACT_MODE = os.environ.get("STEMMA_TRACEALL_EXTRACT", "wide")
+WIDE_EXTRACT_PROMPT = mt.EXTRACT_PROMPT.replace(
+    """into STATEMENTS: one per fact, figure or finding the text states, questions, corrects, or refers back to. Include
+questions about a figure, corrections, and references to an earlier figure that do not repeat the number (for
+example "that purchase figure looks high" or "per A03's panel number"). Skip greetings, plans and requests with no
+factual content.""",
+    """into STATEMENTS: one per fact, figure, event, decision, status or finding the text states, questions, corrects, or
+refers back to. Facts without a number count as much as figures: an event or decision ("the authority withdrew
+evening permission"), or a fact named only with its status ("pier evening access: awaiting written reply", "rival
+exit unverified"). Include questions about a fact, corrections, and references to an earlier fact or figure that do
+not repeat it (for example "that purchase figure looks high", "per A03's panel number", "once the authority replies on
+the pier"). Notes and lists that name several facts give one statement per fact. Skip greetings, and plans or
+requests that name no specific fact.""")
+assert WIDE_EXTRACT_PROMPT != mt.EXTRACT_PROMPT
+
+
 def extract(pieces: list[dict], use_llm: bool = True, workers: int = 4) -> list[dict]:
     """Flat list of statements, each with its event's actor, time, channel and kind, and a statement id."""
     if use_llm:
         before = mt.STATS["extract_prompts"]
-        found = mt.extract_statements(pieces, workers=workers)
+        found = mt.extract_statements(pieces, workers=workers,
+                                      prompt=WIDE_EXTRACT_PROMPT if EXTRACT_MODE == "wide" else None)
         STATS["extract_prompts"] += mt.STATS["extract_prompts"] - before
     else:
         found = {p["event_id"]: _rule_statements(p) for p in pieces}
@@ -690,6 +710,7 @@ CONS_ASSIGN = os.environ.get("STEMMA_TRACEALL_CONS_ASSIGN", "1") == "1"
 CONS_MOVE_FROM_MAJOR = os.environ.get("STEMMA_TRACEALL_CONS_MOVE", "1") == "1"
 CONS_JOIN_SHARE = float(os.environ.get("STEMMA_TRACEALL_CONS_JOIN", "0.6"))  # above 1: never join major claims
 CONS_ATTACH = os.environ.get("STEMMA_TRACEALL_CONS_ATTACH", "1") == "1"
+CONS_ATTACH_MAX = int(os.environ.get("STEMMA_TRACEALL_CONS_ATTACH_MAX", "99"))  # attach only items about this many claims or fewer
 MAJOR_AGENTS, MAJOR_STATEMENTS = 3, 5
 SPLIT_MAX_LINES = 50
 SPLIT_MIN_OWN, SPLIT_MIN_SHARE = 4, 0.1
@@ -716,7 +737,8 @@ numbered ITEMS, each a set of statements with the same subject. For each item, l
 whose fact it states, repeats, doubts, questions, checks, corrects, revises or refers back to (a corrected, revised or
 rounded value still counts). An item that lists several facts can be about several claims. A shared topic, number,
 source or document is NOT enough: a different measured quantity, population, item, time period or event is a different
-claim. Give [] when the item is about none of the claims.
+claim. An item that names no specific fact (a general status such as "no sourced figures yet", a plan, or a request
+that does not say which fact it is about) is about none of them. Give [] when the item is about none of the claims.
 Answer every item, {n} answers in all. Reply JSON only: {{"answers": [{{"i": 0, "claims": ["C2"]}}]}}
 
 CLAIMS
@@ -926,7 +948,7 @@ def assign_units(statements: list[dict], micro: list[list[int]], members: dict[i
             new[g0].remove(j)
             new[dest].append(j)
             moved += 1
-        for g in said if CONS_ATTACH else ():
+        for g in said if CONS_ATTACH and len(said) <= CONS_ATTACH_MAX else ():
             if g != dest and j not in attach[g]:
                 attach[g].add(j)
                 attached += 1
