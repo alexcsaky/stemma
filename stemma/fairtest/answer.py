@@ -98,6 +98,9 @@ def answer(pack: Path, use_llm: bool = False, judge: bool = False, expand: bool 
                     seeds[key] = with_context(with_values(seeds[key], learned), ctx_words)
                     led = trace_mod.trace("pack", key, use_llm=use_llm, quiet=True, out=tmp / f"{key}.jsonl", match=match)
                     rows = read_jsonl(led)
+            if os.environ.get("STEMMA_ANSWER_LEDGERS"):  # keep each claim's ledger next to the answer (diagnostics)
+                (pack / "ledgers").mkdir(exist_ok=True)
+                (pack / "ledgers" / f"{key}{'_matchllm' if match == 'llm' else ''}.jsonl").write_text(led.read_text())
             mby = {m["mention_id"]: m for m in rows if m["type"] == "mention"}
             sel = {k for k, m in mby.items() if m["cluster"] == "claim"}
             roots = sorted((m for k, m in mby.items() if k in sel and m["is_root"]), key=lambda m: m["ts"])
