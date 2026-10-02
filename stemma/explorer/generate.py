@@ -33,7 +33,7 @@ from stemma.explorer import store
 from stemma.explorer.profile import profile
 from stemma.explorer.provenance import check_takeaway, split_anchor_lists
 from stemma.explorer.specs import CATALOGUE, check_schema, describe_catalogue, view_id
-from stemma.explorer.workspace import Workspace
+from stemma.explorer.workspace import Workspace, write_atomic
 
 MODEL_DEFAULT = os.environ.get("STEMMA_VIEW_MODEL", "haiku")      # routine view choice
 MODEL_QUESTION = os.environ.get("STEMMA_ASK_MODEL", "sonnet")     # open questions
@@ -125,7 +125,7 @@ def _call_image(ws: Workspace, prompt: str, png: Path, model: str, purpose: str)
             last = str(e)
             continue
         cp.parent.mkdir(parents=True, exist_ok=True)
-        cp.write_text(json.dumps({"model": model, "prompt": prompt[:2000], "result": res.get("result", "")}))
+        write_atomic(cp, json.dumps({"model": model, "prompt": prompt[:2000], "result": res.get("result", "")}))
         return parsed
     raise llm.LLMError(f"image critique failed: {last}")
 

@@ -43,6 +43,13 @@ def _now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+def write_atomic(path: Path, text: str) -> None:
+    """Write via a temporary file and rename, so a concurrent reader never sees a half-written file."""
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
+
+
 def file_hash(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -119,6 +126,7 @@ class Loaded:
         self.row = None  # claim row, set by the workspace
         self.load_seconds = round(time.time() - t0, 3)
         self._markers = None
+        self._mlock = threading.Lock()
 
     def _root(self, mid: str) -> str:
         seen = set()
@@ -140,12 +148,18 @@ class Loaded:
         return out
 
     def markers(self, cache_dir: Path | None = None) -> list[dict]:
-        """Rare details carried by two or more actors (`stemma.engine.markers.marker_spread`), cached by ledger hash."""
-        if self._markers is None:
+        """Rare details carried by two or more actors (`stemma.engine.markers.marker_spread`), cached by ledger hash.
+        Computed once per ledger even when several requests ask at the same time."""
+        with self._mlock:
+            if self._markers is not None:
+                return self._markers
             cp = (cache_dir / f"markers_{self.hash}.json") if cache_dir else None
             if cp and cp.exists():
-                self._markers = json.loads(cp.read_text())
-                return self._markers
+                try:
+                    self._markers = json.loads(cp.read_text())
+                    return self._markers
+                except (OSError, json.JSONDecodeError):
+                    pass  # recompute below
             from stemma.engine.markers import marker_spread
             spread = marker_spread(self.mentions)
             for r in spread:
@@ -155,10 +169,10 @@ class Loaded:
             self._markers = spread
             if cp:
                 try:
-                    cp.write_text(json.dumps(spread))
+                    write_atomic(cp, json.dumps(spread))
                 except OSError:
                     pass
-        return self._markers
+            return self._markers
 
     def title(self) -> str:
         meta = self.meta
@@ -237,7 +251,7 @@ class Workspace:
         row = lo.row
         self._rowcache[key] = {"size": st.st_size, "mtime": st.st_mtime, "row": row}
         try:
-            self._rowcache_path.write_text(json.dumps(self._rowcache))
+            write_atomic(self._rowcache_path, json.dumps(self._rowcache))
         except OSError:
             pass
         return row

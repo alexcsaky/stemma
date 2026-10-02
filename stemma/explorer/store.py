@@ -10,7 +10,7 @@ import json
 import time
 from stemma.explorer.specs import fixed_claim_layout, fixed_swarm_layout, view_id
 from stemma.explorer.profile import profile
-from stemma.explorer.workspace import Workspace
+from stemma.explorer.workspace import Workspace, write_atomic
 
 
 def _now() -> str:
@@ -32,8 +32,8 @@ def save(ws: Workspace, spec: dict) -> dict:
                 continue
             if old.get("kind") == "default" and old.get("id") != spec["id"] and not old.get("superseded"):
                 old["superseded"] = spec["created"]
-                p.write_text(json.dumps(old, indent=2) + "\n")
-    (d / f"{spec['id']}.json").write_text(json.dumps(spec, indent=2) + "\n")
+                write_atomic(p, json.dumps(old, indent=2) + "\n")
+    write_atomic(d / f"{spec['id']}.json", json.dumps(spec, indent=2) + "\n")
     return spec
 
 
@@ -101,6 +101,6 @@ def update(ws: Workspace, swarm: str, claim: str | None, vid: str, **fields) -> 
         raise KeyError(f"no view {vid!r}")
     v = json.loads(p.read_text())
     v.update(fields)
-    p.write_text(json.dumps(v, indent=2) + "\n")
+    write_atomic(p, json.dumps(v, indent=2) + "\n")
     return _annotate(ws, v)
 

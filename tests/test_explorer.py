@@ -17,6 +17,7 @@ from stemma.schema import ROOT
 
 pytestmark = pytest.mark.skipif(not (ROOT / "out" / "traceall").is_dir(), reason="needs the committed traces")
 CANARY = "default-12a-s1-202609300427"
+CLAIM_RACE = "claim_0001"
 
 
 @pytest.fixture(scope="module")
@@ -166,3 +167,17 @@ def test_api_and_export(ws):
     # self-contained: no network references other than data: URLs
     assert not re.search(r"""(src|href)=["']https?://""", html)
     assert "data:text/javascript;base64," in html and 'id="stemma-spec"' in html
+
+
+def test_concurrent_first_requests_do_not_read_half_written_caches(tmp_path):
+    """Regression: the view's profile and the marker query used to race on the marker cache file (HTTP 400)."""
+    from concurrent.futures import ThreadPoolExecutor
+    ws = Workspace(tmp_path / "race")
+    lo = ws.load(CANARY, CLAIM_RACE)
+
+    def hit(i):
+        return profile(lo)["markers"] if i % 2 else Q.q_markers(lo)["rows"]
+    with ThreadPoolExecutor(8) as ex:
+        results = list(ex.map(hit, range(16)))
+    assert all(r is not None for r in results)
+    assert len(list((tmp_path / "race" / "cache").glob("markers_*.json"))) == 1
