@@ -11,6 +11,9 @@ A workspace is a plain folder:
     llm.jsonl              every explorer LLM call (model, purpose, cached or not, notional cost)
     recipe.log             every action as the equivalent stemma command
     notes/                 researcher notes
+    jobs/<id>/             explorer jobs (phase 2): job.json, log.txt, progress.jsonl (stemma/explorer/jobs.py)
+    swarms/ maps/ events/ discover/ uploads/   what jobs make: swarm folders, field mappings, event tables, ...
+    ledgers/ traceall/     traces made by jobs; always read as sources, before the others
 
 Traces are read where they are; nothing is copied. The workspace is not meant for git in this repository
 (`workspace/` is ignored), but it is plain files and can be versioned on its own.

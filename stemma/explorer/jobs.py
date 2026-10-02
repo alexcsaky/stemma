@@ -741,6 +741,12 @@ class JobManager:
         self.procs.pop(job["id"], None)
         code = proc.returncode
         job["exit_code"] = code
+        if code == 0 and not job.get("cancel_requested") and self.on_output is not None:
+            # refresh the explorer before the job reads as done, so whoever reacts to "done" sees the new traces
+            try:
+                self.on_output(job)
+            except Exception as exc:
+                self._append_log(job, f"(the explorer could not refresh after this job: {exc})")
         with self.cv:
             if job.get("cancel_requested"):
                 self._finish(job, "cancelled", error=job.get("cancel_reason") or "cancelled")
@@ -748,11 +754,6 @@ class JobManager:
                 self._finish(job, "done")
             else:
                 self._finish(job, "failed", error=self._error_text(job, code))
-        if job["status"] == "done" and self.on_output is not None:
-            try:
-                self.on_output(job)
-            except Exception as exc:
-                self._append_log(job, f"(the explorer could not refresh after this job: {exc})")
 
     def _read_progress(self, job: dict, path: Path, pos: int) -> tuple[int, bool]:
         try:

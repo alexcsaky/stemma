@@ -273,7 +273,8 @@ def test_server_sent_events_stream_jobs_logs_and_new_traces(served):
                     events.append((ev, json.loads(line[6:])))
                     if ev == "hello":
                         ready.set()
-                    if ev == "workspace":
+                    d = events[-1][1]
+                    if ev == "job" and d.get("kind") == "trace" and d.get("status") == "done":
                         return
     t = threading.Thread(target=listen, daemon=True)
     t.start()
@@ -282,12 +283,15 @@ def test_server_sent_events_stream_jobs_logs_and_new_traces(served):
     call(app, "/api/jobs", {"kind": "trace", "params": {"dataset": "relay", "describe": CLAIM, "no_llm": True}})
     t.join(30)
     kinds = [e for e, _ in events]
-    assert kinds[0] == "hello" and "log" in kinds and kinds[-1] == "workspace"
+    assert kinds[0] == "hello" and "log" in kinds
     statuses = [d["status"] for e, d in events if e == "job" and d["kind"] == "trace"]
     assert statuses[0] == "queued" and statuses[-1] == "done" and "running" in statuses
-    logs = [d for e, d in events if e == "log" and d["id"] == events[-1][1]["job"]]
+    # the explorer is refreshed (workspace event) before the job reads as done
+    ws_ev = [d for e, d in events if e == "workspace"]
+    assert len(ws_ev) == 1 and ws_ev[0]["swarm"] == "relay" and kinds.index("workspace") < len(kinds) - 1
+    jid = ws_ev[0]["job"]
+    logs = [d for e, d in events if e == "log" and d["id"] == jid]
     assert [d["n"] for d in logs] == list(range(len(logs))) and logs[0]["line"].startswith("$ python -m stemma trace")
-    assert events[-1][1]["swarm"] == "relay"
 
 
 def test_restart_marks_running_jobs_interrupted_and_keeps_history(tmp_path, monkeypatch):
