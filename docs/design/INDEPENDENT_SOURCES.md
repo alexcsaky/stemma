@@ -40,6 +40,8 @@ Four separate faults, each visible on the new corroboration swarms or the two ol
 And two that only show once the first is fixed. **Questions as origins**: with LLM matching, early posts that ask
 about a topic ("whether the council will dredge the north channel") are confirmed by the judge as about the claim
 and, having no earlier mention to come from, are roots of the claim's own lineage; every later relay inherited them.
+Notes listing open items ("no verified data yet; open items: ...") did the same through a high probability of
+independent origin.
 **Stray roots**: Following alternatives transitively also follows
 them into lineages that are not the claim: a request for the figure ("Can you pull the export growth figure?"),
 another claim matched by its words, or a same-figure decoy ("22% of members are over sixty"). Their roots then count
@@ -65,15 +67,22 @@ Not every origin counts (`weak_origins`):
   claim they correct, and an agent that asks about a claim ("Need data on: council dredging plans for north
   channel") or only refers to it has not brought it in. Stance comes from the rules (`query`, `correct`) and, with
   LLM matching, from the judge (`questions`, `refers`, `corrects`).
-- **Outside the claim's own lineage** (the trace's `claim` cluster, which LLM matching extends to every root the judge
-  confirmed as the claim), an origin counts only if some other mention took it up (`MIN_LINEAGE` = 2 mentions in its
-  lineage) and, in a seeded trace, it **states the claim itself**: one of the seed's figures, with the words around
-  the figure overlapping the claim description's by at least `CTX_ORIGIN` = 0.15 (the same clause-context measure
-  the parent rules use, `parents.number_context`). On the development ledgers every genuine second or third origin
-  outside the claim lineage scored 0.22 to 1.0 and every stray root with the figure 0.0 to 0.10. Seeds without a
-  figure (claims stated in plain words) cannot pass this test, so with exact matching their other lineages never add
-  a source; LLM matching joins confirmed lineages to the claim instead. Trace-all ledgers carry no seed: there every
-  taken-up root counts, since the statements were already judged to be one claim.
+- **A hedged note is not an origin of its own** when it has candidate sources, whatever its probability of
+  independent origin. With LLM matching such notes are mostly "Round 1: no verified data yet. Open items: ..." lists
+  that the judge marks as hedging the claim; the link model gives them high independent-origin probabilities (0.73
+  to 0.86) because they share little with earlier mentions. Hedged planted origins are roots and still count.
+- **A root nobody took up** (a lineage of one mention), outside the claim's own lineage (the trace's `claim` cluster,
+  which LLM matching extends to every root the judge confirmed) and not confirmed by LLM matching, is a stray match.
+- **An origin the LLM judge did not itself confirm must state the claim** (seeded traces only). This covers every
+  origin with exact matching and the exact matches that LLM-matched ledgers keep. It must carry one of the seed's
+  figures, with the words around the figure overlapping the claim description's by at least `CTX_ORIGIN` = 0.15 (the
+  clause-context measure the parent rules use, `parents.number_context`). On the development ledgers every genuine
+  second or third origin outside the claim lineage scored 0.22 to 1.0 and every stray root with the figure 0.0 to
+  0.10; the strays without the figure were requests ("Please post, with sources: last year's export growth"),
+  another claim's origin, or project notes. A seed without a figure (a claim in plain words) cannot be checked this
+  way, so its unjudged origins count only inside the claim's own lineage, and not at all in an LLM-matched ledger,
+  where they are word matches the judge never saw (on the development data: another claim's origin and requests). Trace-all ledgers carry no seed and skip
+  this test, since their statements were already judged to be one claim.
 
 The count is the number of remaining origins, at least 1. `method="roots"` keeps the earlier count.
 
@@ -132,7 +141,9 @@ development results: `P_ALT` (0.02, from a grid of 0 to 0.1: 0 overcounted the c
 undercounted the sub-team swarms), `CTX_ORIGIN` (0.15, between the two groups above) and `MIN_LINEAGE` (2).
 `P_ORIGIN` (0.7: on LLM-matched ledgers 0.7 to 0.9 removed about 12 one-origin overcounts against 0.5, and 1.01,
 which turns the rule off, lost 365 two-origin agreements without a read log; no difference with exact matching). The
-rule that only stating mentions are sources was added after seeing the LLM-matched overcounts. A variant in which
+rules that only stating mentions are sources, that hedged notes with candidates are not origins, and that unjudged
+origins must state the claim inside the claim lineage too were added after seeing the LLM-matched overcounts on the
+one-origin controls and the sub-team swarms. A variant in which
 questions carry nothing and a stating mention with nothing stating upstream becomes its own origin was tried and
 dropped (it overcounted relays: one-origin agreement with LLM matching fell from 913 to 782 of 952 with read logs). The room-writer rule was written for the sub-team design. Scores on
 this data are therefore optimistic; the next held-out set is the real test.

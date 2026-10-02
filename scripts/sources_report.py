@@ -24,8 +24,10 @@ MODES = {"before": ({"STEMMA_ROOM_WRITERS": "0", "STEMMA_SOURCES": "off"}, ["--s
          "after": ({}, [])}
 
 
-def run(root: Path, work: Path, match: str, mode: str) -> dict:
+def run(root: Path, work: Path, match: str, mode: str, reuse: bool = False) -> dict:
     dst = work / f"{root.name}-{match}-{mode}"
+    if reuse and (dst / "score.json").exists():
+        return json.loads((dst / "score.json").read_text())
     if dst.exists():
         shutil.rmtree(dst)
     shutil.copytree(root, dst, ignore=shutil.ignore_patterns("answer*.json", "ledgers"))
@@ -46,13 +48,15 @@ def main(argv=None) -> int:
     ap.add_argument("roots", nargs="+")
     ap.add_argument("--work", required=True)
     ap.add_argument("--match", nargs="+", default=["exact"], choices=["exact", "llm"])
+    ap.add_argument("--reuse", nargs="*", default=[], choices=list(MODES),
+                    help="versions to read from an earlier run's score.json in --work instead of answering again")
     ap.add_argument("--md")
     a = ap.parse_args(argv)
     L = ["| data | matching | read log | version | 1 origin: agree / n (over, under) | 2 origins | 3 origins | "
          "lenient F1 | mention recall |", "|---|---|---|---|---|---|---|---|---|"]
     for r in map(Path, a.roots):
         for match in a.match:
-            res = {mode: run(r, Path(a.work), match, mode) for mode in MODES}
+            res = {mode: run(r, Path(a.work), match, mode, mode in a.reuse) for mode in MODES}
             for cond in ("reads", "noreads"):
                 for mode in MODES:
                     s = res[mode][f"all/{cond}"]["summary"]

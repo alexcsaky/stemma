@@ -24,7 +24,8 @@ Not every origin is a source (`weak_origins`):
 - in a seeded trace, an origin the LLM judge did not itself confirm (exact matches, also in LLM-matched ledgers) must
   state the claim: one of the seed's figures, with the words around the figure overlapping the claim description's
   (`states_claim`). Without a figure in the seed this cannot be checked, so the origin must then lie in the claim's
-  own lineage (the trace's "claim" cluster). Otherwise it is usually a request for the figure, another claim matched
+  own lineage (the trace's "claim" cluster), and in an LLM-matched ledger it does not count at all (there the exact
+  matches of a figure-less seed are word matches the judge never saw: requests, other claims). Otherwise it is usually a request for the figure, another claim matched
   by its words, or a same-figure decoy. Trace-all ledgers carry no seed and skip this test: their statements were
   already judged to be one claim.
 The count is the number of remaining origins, at least 1.
@@ -120,6 +121,7 @@ def weak_origins(rows: list[dict], min_lineage: int = MIN_LINEAGE) -> set[str]:
     edges = {r["child_mention"]: r for r in rows if r.get("type") == "edge"}
     size = Counter(m.get("cluster") for m in ms)
     weak = {m["mention_id"] for m in ms if not _states(m)}
+    llm_matched = any(m.get("match") == "llm" for m in ms)
     for m in ms:
         mid = m["mention_id"]
         if mid in weak:
@@ -134,8 +136,8 @@ def weak_origins(rows: list[dict], min_lineage: int = MIN_LINEAGE) -> set[str]:
         elif seed.get("numbers"):
             if not states_claim(m, seed):
                 weak.add(mid)
-        elif m.get("cluster") != "claim" and not m.get("confirmed"):
-            weak.add(mid)
+        elif llm_matched or (m.get("cluster") != "claim" and not m.get("confirmed")):
+            weak.add(mid)   # no figure to check: with LLM matching only the judge's own matches count
     return weak
 
 
