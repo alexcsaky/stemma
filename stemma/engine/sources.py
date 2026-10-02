@@ -25,11 +25,11 @@ Not every origin is a source (`weak_origins`):
 - in a seeded trace, an origin the LLM judge did not itself confirm (exact matches, also in LLM-matched ledgers) must
   state the claim: one of the seed's figures, with the words around the figure overlapping the claim description's
   (`states_claim`; when the description is a placeholder without the figure, the claim lineage's earliest mention of
-  the figure stands in for it). Without a figure in the seed this cannot be checked, so the origin must then lie in the claim's
-  own lineage (the trace's "claim" cluster), and in an LLM-matched ledger it does not count at all (there the exact
-  matches of a figure-less seed are word matches the judge never saw: requests, other claims). Otherwise it is usually a request for the figure, another claim matched
-  by its words, or a same-figure decoy. Trace-all ledgers carry no seed and skip this test: their statements were
-  already judged to be one claim.
+  the figure stands in for it). Origins failing this are mostly requests for the figure, other claims matched by
+  their words, and same-figure decoys. Without a figure in the seed this cannot be checked, so the origin must then
+  lie in the claim's own lineage (the trace's "claim" cluster), and in an LLM-matched ledger it does not count at all
+  (there a figure-less seed's exact matches are word matches the judge never saw). Trace-all ledgers carry no seed
+  and skip this test: their statements were already judged to be one claim.
 The count is the number of remaining origins, at least 1.
 
 `method="roots"` is the count before 2 Oct 2026: the distinct roots reached from the chosen parent and the listed
