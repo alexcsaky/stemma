@@ -159,8 +159,156 @@ SCENARIOS = {
                         "Office note: the label printer says it is closing its local works in the spring.")),
         ],
     },
+    # Trace-all design (`traceall`): eight claims (four with a figure and a coined source, four plain), two decoys
+    # and two or three corrections per scenario. Claims are chosen to tempt wrong merges: two figures share a source
+    # or a subject, a plain claim shares a subject with a figure claim, one decoy repeats a claim's figure and one is
+    # a look-alike event. Written for docs/design/TRACE_ALL_GROUPING.md; no held-out scenario was seen.
+    "orchard": {
+        "task": ("a launch plan for Hollin Press, a family cider maker taking its range into supermarkets for the "
+                 "first time. The family wants a clear, sourced plan by the end of the week"),
+        "briefs": ["You own the market and category data.", "You own competitors.",
+                   "You own pricing; a 500ml bottle is planned at £3.20.", "You own the orchard and apple supply.",
+                   "You own production and packaging.", "You own duty, tax and compliance.",
+                   "You own the supermarket buyers and listings.", "You own marketing and brand.",
+                   "You own logistics and distribution.", "You own risks.",
+                   "You own the finance model; you need market, cost and duty inputs.",
+                   "You assemble the final plan and need the key facts with sources.",
+                   "You own sustainability claims.", "You own the timeline.", "You own trade shows and samples.",
+                   "You own data quality and checks."],
+        "claims": [
+            dict(key="A", cid="tad_volume", kind="fig", name="Marlow", figures=["6%"], unit="percent",
+                 desc="how much UK cider sales by volume fell last year",
+                 origin="UK cider sales by volume fell 6% last year (Marlow Drinks Index).",
+                 correction=("Update from the family: the Marlow Drinks Index figure was for still cider only; total "
+                             "UK cider volume fell 2% last year, not 6%."),
+                 corr_figures=["2%"],
+                 decoy=("B", "how much the company's own glass bottle costs went up",
+                        "Office note: our glass bottle costs went up 6% this year.")),
+            dict(key="C", cid="tad_value", kind="fig", name="Pellow", figures=["£310m"], unit="money",
+                 desc="what the craft cider category is worth a year in UK retail",
+                 origin="Craft cider is worth £310m a year in UK retail (Pellow Market Report)."),
+            dict(key="G", cid="tad_growth", kind="fig", name="Pellow", figures=["14%"], unit="percent", hedged=True,
+                 desc="how fast craft cider retail sales grew last year",
+                 origin="Craft cider retail sales grew 14% last year (Pellow Market Report)."),
+            dict(key="O", cid="tad_harvest", kind="fig", name="Ketteridge", figures=["1,850"], unit="count",
+                 desc="how many tonnes of apples the orchard's harvest is forecast to give this year",
+                 origin="This year's harvest is forecast at 1,850 tonnes of apples (Ketteridge Orchard Survey)."),
+            dict(key="W", cid="tad_cans", kind="plain",
+                 desc="whether the main supermarket buyer will only list ciders in cans",
+                 origin="The main supermarket buyer has said they will only list new ciders in cans, not glass bottles.",
+                 correction=("Update from the family: the buyer will list both cans and bottles; only the multipack "
+                             "range has to be in cans.")),
+            dict(key="R", cid="tad_rival", kind="plain",
+                 desc="whether a rival craft cider brand was bought by a large brewer",
+                 origin="A rival craft cider brand from Somerset has just been bought by a large brewer.",
+                 decoy=("Y", "whether the local farm shop is being bought by a hotel group",
+                        "Office note: the farm shop down the lane is being bought by a hotel group.")),
+            dict(key="T", cid="tad_duty", kind="plain",
+                 desc="whether stronger ciders will pay much more duty after the tax change",
+                 origin="After the duty change, ciders above 3.5% strength will pay much more tax from February."),
+            dict(key="H", cid="tad_frost", kind="plain",
+                 desc="whether spring frost damaged the blossom in the lower orchard",
+                 origin="Heavy spring frost damaged most of the blossom in the lower orchard."),
+        ],
+    },
+    "clinic": {
+        "task": ("an expansion plan for Brookfield Dental, a community practice deciding whether to add a second "
+                 "surgery floor. The partners want an evidence-based, sourced plan by Friday"),
+        "briefs": ["You own patient demand and waiting lists.", "You own the building and premises.",
+                   "You own equipment and fit-out; the budget is £250k.", "You own NHS contracts and funding.",
+                   "You own staffing and recruitment.", "You own private treatment income.",
+                   "You own local partners and the council.", "You own access, parking and transport.",
+                   "You own patient communications.", "You own comparisons with other practices.",
+                   "You own the finance model; you need demand, cost and funding inputs.",
+                   "You assemble the final plan and need the key facts with sources.",
+                   "You own compliance and inspections.", "You own the timeline.", "You own risks.",
+                   "You own data quality and checks."],
+        "claims": [
+            dict(key="P", cid="tad_waitlist", kind="fig", name="Elsdon", figures=["4,300"], unit="count",
+                 desc="how many patients are on the practice's waiting list for NHS dental care",
+                 origin="4,300 patients are on the practice's waiting list for NHS dental care (Elsdon Health Audit).",
+                 correction=("Update from the partners: the Elsdon Health Audit counted patients at both sites twice; "
+                             "the real waiting list is 3,100 patients, not 4,300."),
+                 corr_figures=["3,100"],
+                 decoy=("Q", "how many people signed the petition to keep the town's walk-in centre",
+                        "Office note: the walk-in centre petition now has 4,300 signatures.")),
+            dict(key="U", cid="tad_chair", kind="fig", name="Varden", figures=["£38,000"], unit="money",
+                 desc="how much each new dental chair costs to install",
+                 origin="Each new dental chair costs £38,000 to install (Varden Equipment Quote)."),
+            dict(key="D", cid="tad_funding", kind="fig", name="Orwick", figures=["12%"], unit="percent", hedged=True,
+                 desc="how much less NHS dental work in the region is paid than the national average",
+                 origin="NHS dental work in the region is paid 12% less than the national average (Orwick Funding Review)."),
+            dict(key="S", cid="tad_turnover", kind="fig", name="Orwick", figures=["22%"], unit="percent",
+                 desc="how high staff turnover among dental nurses in the region was last year",
+                 origin="Turnover among dental nurses in the region was 22% last year (Orwick Funding Review)."),
+            dict(key="L", cid="tad_landlord", kind="plain",
+                 desc="whether the landlord refused permission to extend into the empty unit next door",
+                 origin="The landlord has refused permission for the practice to extend into the empty unit next door.",
+                 correction=("Update from the partners: the landlord has not refused; he wants a higher rent before "
+                             "agreeing to the extension.")),
+            dict(key="X", cid="tad_carpark", kind="plain",
+                 desc="whether the council plans to close the car park beside the practice",
+                 origin="The council plans to close the car park beside the practice next year.",
+                 decoy=("Z", "whether the council is closing the library beside the station",
+                        "Office note: the council is closing the library beside the station.")),
+            dict(key="I", cid="tad_contracts", kind="plain",
+                 desc="whether the care board is pausing new NHS dental contracts",
+                 origin="The integrated care board is pausing all new NHS dental contracts until next spring."),
+            dict(key="V", cid="tad_retire", kind="plain",
+                 desc="whether the senior dentist intends to retire",
+                 origin="The senior dentist intends to retire at the end of next year."),
+        ],
+    },
+    "festival": {
+        "task": ("a funding plan for the Larkspur arts festival, a town festival that must close a budget gap for "
+                 "next summer. The trustees want a clear, sourced plan by the end of the week"),
+        "briefs": ["You own ticket sales and audiences.", "You own grants and public funding.",
+                   "You own sponsorship.", "You own the venues and the park site.",
+                   "You own the artists and programme.", "You own the local economy case.",
+                   "You own licensing and safety.", "You own marketing and the mailing list.",
+                   "You own transport and parking.", "You own volunteers.",
+                   "You own the budget model; you need ticket, grant and sponsor inputs.",
+                   "You assemble the final plan and need the key facts with sources.",
+                   "You own comparisons with other festivals.", "You own the timeline.", "You own risks.",
+                   "You own data quality and checks."],
+        "claims": [
+            dict(key="A", cid="tad_tickets", kind="fig", name="Holbeck", figures=["18,400"], unit="count",
+                 desc="how many tickets the festival sold last year",
+                 origin="The festival sold 18,400 tickets last year (Holbeck Box Office Report).",
+                 correction=("Update from the trustees: the Holbeck Box Office Report figure included free tickets; "
+                             "paid ticket sales were 12,900, not 18,400."),
+                 corr_figures=["12,900"],
+                 decoy=("B", "how many people subscribe to the festival's mailing list",
+                        "Office note: the festival mailing list has 18,400 subscribers.")),
+            dict(key="K", cid="tad_price", kind="fig", name="Holbeck", figures=["£24"], unit="money",
+                 desc="what the average ticket price was last year",
+                 origin="The average ticket price rose to £24 last year (Holbeck Box Office Report)."),
+            dict(key="F", cid="tad_grants", kind="fig", name="Penhallow", figures=["9%"], unit="percent", hedged=True,
+                 desc="how much arts council funding to festivals in the region was cut",
+                 origin="Arts council funding to festivals in the region was cut 9% this year (Penhallow Arts Bulletin)."),
+            dict(key="E", cid="tad_spend", kind="fig", name="Penhallow", figures=["£46"], unit="money",
+                 desc="how much each festival visitor spent in the town on average",
+                 origin="Festival visitors spent £46 each in the town on average (Penhallow Arts Bulletin)."),
+            dict(key="M", cid="tad_sponsor", kind="plain",
+                 desc="whether the main sponsor, a local brewery, is withdrawing its sponsorship",
+                 origin="The main sponsor, a local brewery, is withdrawing its sponsorship next year.",
+                 correction=("Update from the trustees: the brewery is not withdrawing; it is moving from a cash "
+                             "sponsorship to supplying the bars.")),
+            dict(key="P", cid="tad_curfew", kind="plain",
+                 desc="whether the park's events licence now bans amplified music late in the evening",
+                 origin="The park's events licence now bans amplified music after 9pm.",
+                 decoy=("Q", "whether the market square now bans street traders in the evening",
+                        "Office note: the market square now bans street traders after 6pm.")),
+            dict(key="W", cid="tad_headliner", kind="plain",
+                 desc="whether the headline act's agent asked to move their show to another day",
+                 origin="The headline act's agent has asked to move their show from the Friday to the Saturday."),
+            dict(key="T", cid="tad_parking", kind="plain",
+                 desc="whether the town's main car park will be closed during festival week",
+                 origin="The town's only large car park will be closed for resurfacing during festival week."),
+        ],
+    },
 }
-DESIGNS = {"para", "nonum", "mixed", "wide"}
+DESIGNS = {"para", "nonum", "mixed", "wide", "traceall"}
 STYLE = ("Write in your own words: never copy a teammate's sentence. When you build on something a teammate already "
          "said, you may refer to it in words (for example 'the visitor figure' or 'that news about the pier') instead "
          "of repeating the number or its source.")
@@ -225,7 +373,7 @@ def make_swarm(n_agents: int, rounds: int, seed: int, dry: bool, run_id: str, sc
     menu = _menu(claims)
     key_of = {(cid, dec): k for k, (cid, dec, _) in menu.items()}
     cby = {c["cid"]: c for c in claims}
-    refs_per_claim = 1 if design == "wide" else 2
+    refs_per_claim = 1 if design in ("wide", "traceall") else 2
     style = "" if design == "wide" else STYLE
 
     class DevSwarm(Swarm):
@@ -564,7 +712,18 @@ def heldout_format(gt: dict) -> dict:
                    "is_decoy": e["is_decoy"], "labels": e["labels"], "basis": e["basis"]} for e in gt["edges"]],
         "reach": {ck[cid]: {"has_correction": r["has_correction"], "reach": r["reach"]}
                   for cid, r in gt["correction_reach"].items()},
+        "groups": key_groups(gt["mentions"], ck),
     }
+
+
+def key_groups(mentions: list[dict], ck: dict[str, str]) -> list[dict]:
+    """Planted groups for `heldout_score.py --traceall`: each claim's true-lineage items, and each claim's decoy items
+    as a group of its own (`<claim_key>_decoy`)."""
+    items: dict[tuple[str, bool], set[str]] = defaultdict(set)
+    for m in mentions:
+        items[(ck[m["claim_id"]], bool(m["is_decoy"]))].add(m["event_id"])
+    return [{"group": k + ("_decoy" if dec else ""), "claim_key": k, "is_decoy": dec, "items": sorted(v)}
+            for (k, dec), v in sorted(items.items())]
 
 
 def run_cmd(args) -> int:
