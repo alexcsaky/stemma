@@ -21,6 +21,25 @@ Metrics (all micro-averaged over the claims of a condition):
   alternatives through its own chosen parents) against the key's, split by claims with one origin and with two;
 - reach error: |predicted correction reach - key reach| on claims with a correction;
 - recall split by key basis: self-reported parents, the generator's fallback, the annotator's mentions, planted items.
+
+Trace-all mode (`--traceall`, held-out v2 keys onwards, which list every planted claim and decoy in `groups`): scores a
+seedless answer (`answer.traceall.json` by default, format in the pack's TASK_TRACEALL.md: claims, each with its items)
+for how it groups items into claims. For each planted group (a claim, or a decoy as its own group):
+- best claim: the answer claim holding most of the group's key items (ties: better rank, then id); its rank;
+- completeness: share of the group's key items in the best claim;
+- purity: share of the best claim's items that are key items of the group; the rest split into the group's own decoy
+  (or, for a decoy group, its true claim), other planted groups, and items the key gives to no planted group (these
+  can be real unplanted claims, so purity is a lower bound);
+- fragments: other answer claims holding 2 or more of the group's key items, not counting items such a claim holds as
+  the best claim of another group (an item about two planted claims rightly sits in both);
+- merges: pairs of planted claims (decoys aside) with the same best claim; decoys split: decoy groups whose best claim
+  is not their true claim's best claim;
+- spurious: answer claims that are no group's best claim (split by whether they hold any key item);
+- parent edges: when answer claims carry `edges` and `origin_event`, the best claim of each planted claim is scored as
+  a seeded answer for that claim (strict and lenient, as above).
+Completeness and purity are pooled over groups (sums of items), true claims and decoys separately.
+`--convert-traceall OUT_DIR ANSWER` writes an answer file from a `stemma trace-all` output folder (claims.jsonl and
+ledgers), keeping event ids, so Stemma's trace-all can be scored like any other system.
 """
 from __future__ import annotations
 
@@ -151,17 +170,179 @@ def label_rows(acc: dict) -> list[str]:
     return rows
 
 
+def _best(items: set, claims: list[dict]) -> tuple[int, dict | None]:
+    best, n_best = None, 0
+    for c in claims:
+        n = len(items & c["_items"])
+        if n > n_best or (n == n_best and n and best is not None
+                          and (c.get("rank") or 1e9, str(c["claim_id"])) < (best.get("rank") or 1e9, str(best["claim_id"]))):
+            best, n_best = c, n
+    return n_best, best
+
+
+def score_traceall(ans: dict, key: dict) -> dict:
+    """Grouping scores of a seedless answer against a key with `groups` (see the module docstring)."""
+    claims = [dict(c, _items={str(x) for x in c.get("items") or []}) for c in ans.get("claims") or []
+              if isinstance(c, dict) and c.get("claim_id") is not None]
+    groups = key["groups"]
+    G = {g["group"]: set(g["items"]) for g in groups}
+    any_key = set().union(*G.values()) if G else set()
+    best_of = {g["group"]: _best(G[g["group"]], claims) for g in groups}
+    owned: dict = defaultdict(set)   # answer claim -> key items of the groups it is the best claim of
+    for gname, (_, b) in best_of.items():
+        if b is not None:
+            owned[b["claim_id"]] |= G[gname]
+    rows = []
+    for g in groups:
+        T = G[g["group"]]
+        twin = next((h["group"] for h in groups if h["claim_key"] == g["claim_key"] and h["group"] != g["group"]), None)
+        n_best, best = best_of[g["group"]]
+        D = best["_items"] if best else set()
+        twin_items = (G[twin] - T) if twin else set()
+        other = set().union(*(v for k, v in G.items() if k not in (g["group"], twin))) - T - twin_items if G else set()
+        # another claim holding 2+ of the group's items, not counting items it holds as the best claim of another
+        # group (an item about two planted claims rightly sits in both)
+        frag = [c for c in claims if c is not best and len((T - owned[c["claim_id"]]) & c["_items"]) >= 2]
+        rows.append({"group": g["group"], "claim_key": g["claim_key"], "is_decoy": g["is_decoy"], "key_items": len(T),
+                     "best": best["claim_id"] if best else None, "best_rank": best.get("rank") if best else None,
+                     "in_best": n_best, "best_items": len(D), "best_true": len(D & T),
+                     "completeness": n_best / len(T) if T else None, "purity": len(D & T) / len(D) if D else None,
+                     "impure_twin": len(D & twin_items), "impure_other": len(D & other),
+                     "impure_untagged": len(D - any_key), "fragments": len(frag)})
+    true_rows = [r for r in rows if not r["is_decoy"]]
+    by_best = Counter(r["best"] for r in true_rows if r["best"] is not None)
+    merges = sum(n * (n - 1) // 2 for n in by_best.values())
+    dec = [r for r in rows if r["is_decoy"]]
+    best_id = {k: (b["claim_id"] if b else None) for k, (_, b) in best_of.items()}
+    split = sum(1 for r in dec if r["best"] is not None and r["best"] != best_id.get(r["claim_key"]))
+    bests = {v for v in best_id.values() if v is not None}
+    spurious = [c for c in claims if c["claim_id"] not in bests]
+    out = {"groups": rows, "claims_in_answer": len(claims), "merges": merges, "decoys_split": f"{split}/{len(dec)}",
+           "spurious": len(spurious), "spurious_with_key_items": sum(1 for c in spurious if c["_items"] & any_key)}
+    if any(c.get("edges") for c in claims):
+        by_id = {c["claim_id"]: c for c in claims}
+        seeded = {r["claim_key"]: by_id[r["best"]] for r in true_rows if r["best"] is not None}
+        acc = new_acc()
+        for c in key["claims"]:
+            score_claim(seeded, key, c, acc)
+        out["edges"] = summarise(acc)
+        out["_acc"] = acc
+    return out
+
+
+def _pool(results: list[dict], decoy: bool) -> dict:
+    rs = [r for res in results for r in res["groups"] if r["is_decoy"] == decoy]
+    k, ib = sum(r["key_items"] for r in rs), sum(r["in_best"] for r in rs)
+    bi, bt = sum(r["best_items"] for r in rs), sum(r["best_true"] for r in rs)
+    return {"groups": len(rs), "completeness": ib / k if k else None, "purity": bt / bi if bi else None,
+            "fragments": sum(r["fragments"] for r in rs) / len(rs) if rs else None, "items": f"{ib}/{k}",
+            "best_items": f"{bt}/{bi}"}
+
+
+def traceall_from_stemma(out_dir: Path) -> dict:
+    """An answer.traceall.json from a `stemma trace-all` output folder: every traced claim with its ledger's mention
+    events, origin and parent edges (event ids as in the input)."""
+    from stemma.evaluate import stemma_prediction
+    rows = [json.loads(l) for l in (out_dir / "claims.jsonl").read_text().splitlines() if l.strip()]
+    claims = []
+    for r in rows:
+        if r.get("type") != "claim":
+            continue
+        led = out_dir / r["ledger"]
+        pred, ms = stemma_prediction(led)
+        claims.append({"claim_id": r["claim_id"], "title": r.get("title"), "rank": r.get("rank"),
+                       "items": sorted({m["event_id"] for m in ms}), "origin_event": pred["origin_event"],
+                       "edges": [{"child": e["child_event"], "parent": e["parent_event"], "labels": e["labels"]}
+                                 for e in pred["edges"]]})
+    return {"source": str(out_dir), "claims": claims}
+
+
+def traceall_main(a, root: Path) -> int:
+    swarms = sorted(p.parent for p in root.glob("*/key.json"))
+    rows, by_cond, out = [], defaultdict(list), {}
+    for sd in swarms:
+        key = json.loads((sd / "key.json").read_text())
+        if "groups" not in key:
+            rows.append((sd.name, "-", None, "key has no groups (held-out v1 keys predate trace-all scoring)"))
+            continue
+        for pack in sorted((sd / "packs").iterdir()):
+            ans_path = pack / a.answer
+            if not ans_path.exists():
+                rows.append((sd.name, pack.name, None, "no answer file"))
+                continue
+            res = score_traceall(json.loads(ans_path.read_text()), key)
+            by_cond[pack.name].append(res)
+            rows.append((sd.name, pack.name, res, ""))
+            out[f"{sd.name}/{pack.name}"] = {k: v for k, v in res.items() if k != "_acc"}
+    L = ["| swarm | read log | claims: completeness / purity (items) | fragments per claim | merged claim pairs | "
+         "decoys: completeness / purity | decoys split from their claim | spurious claims (with key items) | "
+         "parents strict F1 / lenient F1 (best claims) |", "|---|---|---|---|---|---|---|---|---|"]
+
+    def fmt(x):
+        return "n/a" if x is None else f"{x:.3f}"
+
+    def line(name, cond, results, merges, split, spur, edges):
+        t, d = _pool(results, False), _pool(results, True)
+        e = (f"{fmt(edges['strict_f1'])} / {fmt(edges['lenient_f1'])}" if edges else "no edges")
+        return (f"| {name} | {cond} | {fmt(t['completeness'])} / {fmt(t['purity'])} ({t['items']}; {t['best_items']}) | "
+                f"{fmt(t['fragments'])} | {merges} | {fmt(d['completeness'])} / {fmt(d['purity'])} | {split} | {spur} | {e} |")
+    for name, cond, res, why in rows:
+        if res is None:
+            L.append(f"| {name} | {cond} | not scored ({why}) | | | | | | |")
+            continue
+        L.append(line(name, cond, [res], res["merges"], res["decoys_split"],
+                      f"{res['spurious']} ({res['spurious_with_key_items']})", res.get("edges")))
+    for cond, results in sorted(by_cond.items()):
+        accs = [r["_acc"] for r in results if "_acc" in r]
+        edges = None
+        if accs:
+            tot = new_acc()
+            for acc in accs:
+                for k, v in acc.items():
+                    tot[k] = tot[k] + v
+            edges = summarise(tot)
+        n_split = sum(int(r["decoys_split"].split("/")[0]) for r in results)
+        n_dec = sum(int(r["decoys_split"].split("/")[1]) for r in results)
+        L.append(line("**all**", cond, results, sum(r["merges"] for r in results), f"{n_split}/{n_dec}",
+                      f"{sum(r['spurious'] for r in results)} ({sum(r['spurious_with_key_items'] for r in results)})", edges))
+        out[f"all/{cond}"] = {"claims": _pool(results, False), "decoys": _pool(results, True), "edges": edges}
+    text = "\n".join(L)
+    print(text)
+    if a.md:
+        Path(a.md).write_text(text + "\n")
+    if a.json:
+        Path(a.json).write_text(json.dumps(out, indent=1))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("root")
+    ap.add_argument("root", nargs="?")
     ap.add_argument("--run", action="store_true", help="run Stemma (rules only) on every pack first")
-    ap.add_argument("--answer", default="answer.stemma.json")
+    ap.add_argument("--answer", default=None, help="answer file name in each pack (default answer.stemma.json, "
+                                                   "answer.stemma_matchllm.json with --match llm, or answer.traceall.json "
+                                                   "with --traceall)")
     ap.add_argument("--match", choices=["exact", "llm"], default="exact",
                     help="with --run: Stemma's claim matching (llm writes and scores answer.stemma_matchllm.json)")
+    ap.add_argument("--traceall", action="store_true", help="score seedless grouping answers against the key's groups")
+    ap.add_argument("--convert-traceall", nargs=2, metavar=("OUT_DIR", "ANSWER"),
+                    help="write an answer.traceall.json from a stemma trace-all output folder and exit")
     ap.add_argument("--md")
     ap.add_argument("--json")
     a = ap.parse_args(argv)
+    if a.convert_traceall:
+        src, dst = map(Path, a.convert_traceall)
+        dst.write_text(json.dumps(traceall_from_stemma(src), indent=1))
+        return 0
+    if not a.root:
+        ap.error("root is required")
     root = Path(a.root)
+    if a.traceall:
+        if a.run:
+            ap.error("--run is not available with --traceall: run stemma trace-all and --convert-traceall separately")
+        a.answer = a.answer or "answer.traceall.json"
+        return traceall_main(a, root)
+    a.answer = a.answer or "answer.stemma.json"
     swarms = sorted(p.parent for p in root.glob("*/key.json"))
     by_cond: dict[str, dict] = defaultdict(new_acc)
     rows, out = [], {}
