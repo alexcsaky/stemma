@@ -102,19 +102,20 @@ def extract_chunks(events: list[dict], universe: list[dict] | None = None) -> li
     return [evs[k:k + EXTRACT_BATCH] for k in range(0, len(evs), EXTRACT_BATCH)]
 
 
-def extract_prompt(chunk: list[dict]) -> str:
+def extract_prompt(chunk: list[dict], prompt: str | None = None) -> str:
     texts = "\n\n".join(f"{i}. [{e['actor']}, {e['channel']}] {_clip(e['text'])}" for i, e in enumerate(chunk))
-    return EXTRACT_PROMPT.format(texts=texts)
+    return (prompt or EXTRACT_PROMPT).format(texts=texts)
 
 
-def extract_statements(events: list[dict], workers: int = 4, universe: list[dict] | None = None) -> dict[str, list[dict]]:
+def extract_statements(events: list[dict], workers: int = 4, universe: list[dict] | None = None,
+                       prompt: str | None = None) -> dict[str, list[dict]]:
     """{event_id: [statement, ...]} for the given events. With `universe` (all events of the dataset), batches are
     fixed slices of it, so every seed reuses the same cached extraction prompts."""
     chunks = extract_chunks(events, universe)
 
     def one(chunk):
         STATS["extract_prompts"] += 1
-        res = _complete(extract_prompt(chunk), "match:extract")
+        res = _complete(extract_prompt(chunk, prompt), "match:extract")
         out = {e["event_id"]: [] for e in chunk}
         for s in (res.get("statements") if isinstance(res, dict) else None) or []:
             try:

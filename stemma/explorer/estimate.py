@@ -165,7 +165,8 @@ def _trace_all(p: dict) -> dict:
         events = [e for e in events if e["ts"][:len(p["end"])] <= p["end"]]
     pieces = cl.new_texts(events, diff_memory=fam != "canary")
     chunks = mt.extract_chunks(pieces)
-    hit = sum(cached(mt.extract_prompt(c), mt.MODEL) for c in chunks)
+    ta_prompt = cl.WIDE_EXTRACT_PROMPT if cl.EXTRACT_MODE == "wide" else None  # the prompt trace-all sends
+    hit = sum(cached(mt.extract_prompt(c, ta_prompt), mt.MODEL) for c in chunks)
     todo = len(chunks) - hit
     lo, hi = _ratio_judge_per_extract()
     stages = [_stage("extract statements", mt.MODEL, "match", todo, todo, hit,
