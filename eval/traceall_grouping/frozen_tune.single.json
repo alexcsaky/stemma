@@ -16,7 +16,7 @@
     "impure_twin": 0,
     "impure_other": 5,
     "impure_untagged": 5,
-    "fragments": 6
+    "fragments": 7
    },
    {
     "group": "claim_1_decoy",
@@ -43,13 +43,13 @@
     "best": "claim_0012",
     "best_rank": 4,
     "in_best": 27,
-    "best_items": 40,
+    "best_items": 42,
     "best_true": 27,
     "completeness": 0.84375,
-    "purity": 0.675,
+    "purity": 0.6428571428571429,
     "impure_twin": 0,
-    "impure_other": 5,
-    "impure_untagged": 8,
+    "impure_other": 6,
+    "impure_untagged": 9,
     "fragments": 5
    },
    {
@@ -58,7 +58,7 @@
     "is_decoy": false,
     "key_items": 7,
     "best": "claim_0008",
-    "best_rank": 10,
+    "best_rank": 9,
     "in_best": 5,
     "best_items": 7,
     "best_true": 5,
@@ -75,7 +75,7 @@
     "is_decoy": false,
     "key_items": 5,
     "best": "claim_0015",
-    "best_rank": 12,
+    "best_rank": 11,
     "in_best": 5,
     "best_items": 7,
     "best_true": 5,
@@ -109,7 +109,7 @@
     "is_decoy": false,
     "key_items": 28,
     "best": "claim_0011",
-    "best_rank": 11,
+    "best_rank": 10,
     "in_best": 27,
     "best_items": 36,
     "best_true": 27,
@@ -125,8 +125,8 @@
     "claim_key": "claim_6",
     "is_decoy": true,
     "key_items": 4,
-    "best": "claim_0045",
-    "best_rank": 16,
+    "best": "claim_0044",
+    "best_rank": 15,
     "in_best": 3,
     "best_items": 6,
     "best_true": 3,
@@ -143,7 +143,7 @@
     "is_decoy": false,
     "key_items": 22,
     "best": "claim_0004",
-    "best_rank": 9,
+    "best_rank": 8,
     "in_best": 20,
     "best_items": 28,
     "best_true": 20,
@@ -160,23 +160,23 @@
     "is_decoy": false,
     "key_items": 20,
     "best": "claim_0003",
-    "best_rank": 8,
+    "best_rank": 3,
     "in_best": 20,
-    "best_items": 25,
+    "best_items": 33,
     "best_true": 20,
     "completeness": 1.0,
-    "purity": 0.8,
+    "purity": 0.6060606060606061,
     "impure_twin": 0,
-    "impure_other": 2,
-    "impure_untagged": 3,
+    "impure_other": 7,
+    "impure_untagged": 6,
     "fragments": 2
    }
   ],
-  "claims_in_answer": 31,
+  "claims_in_answer": 29,
   "merges": 0,
   "decoys_split": "2/2",
-  "spurious": 21,
-  "spurious_with_key_items": 17
+  "spurious": 19,
+  "spurious_with_key_items": 15
  },
  "harbour-mixed-14a-s21-202610012038/reads": {
   "groups": [
@@ -195,7 +195,7 @@
     "impure_twin": 4,
     "impure_other": 5,
     "impure_untagged": 17,
-    "fragments": 2
+    "fragments": 1
    },
    {
     "group": "claim_1_decoy",
@@ -220,7 +220,7 @@
     "is_decoy": false,
     "key_items": 26,
     "best": "claim_0007",
-    "best_rank": 6,
+    "best_rank": 4,
     "in_best": 24,
     "best_items": 33,
     "best_true": 24,
@@ -237,16 +237,16 @@
     "is_decoy": false,
     "key_items": 46,
     "best": "claim_0004",
-    "best_rank": 4,
-    "in_best": 40,
-    "best_items": 59,
-    "best_true": 40,
-    "completeness": 0.8695652173913043,
-    "purity": 0.6779661016949152,
+    "best_rank": 3,
+    "in_best": 41,
+    "best_items": 60,
+    "best_true": 41,
+    "completeness": 0.8913043478260869,
+    "purity": 0.6833333333333333,
     "impure_twin": 0,
     "impure_other": 2,
     "impure_untagged": 17,
-    "fragments": 3
+    "fragments": 2
    },
    {
     "group": "claim_4",
@@ -254,7 +254,7 @@
     "is_decoy": false,
     "key_items": 25,
     "best": "claim_0008",
-    "best_rank": 9,
+    "best_rank": 7,
     "in_best": 21,
     "best_items": 29,
     "best_true": 21,
@@ -271,7 +271,7 @@
     "is_decoy": true,
     "key_items": 8,
     "best": "claim_0001",
-    "best_rank": 7,
+    "best_rank": 5,
     "in_best": 7,
     "best_items": 15,
     "best_true": 7,
@@ -283,11 +283,11 @@
     "fragments": 0
    }
   ],
-  "claims_in_answer": 19,
+  "claims_in_answer": 17,
   "merges": 0,
   "decoys_split": "2/2",
-  "spurious": 13,
-  "spurious_with_key_items": 9
+  "spurious": 11,
+  "spurious_with_key_items": 7
  },
  "library-wide-22a-s22-202610012038/reads": {
   "groups": [
@@ -348,16 +348,16 @@
     "is_decoy": false,
     "key_items": 48,
     "best": "claim_0012",
-    "best_rank": 11,
-    "in_best": 35,
-    "best_items": 54,
-    "best_true": 35,
-    "completeness": 0.7291666666666666,
-    "purity": 0.6481481481481481,
+    "best_rank": 10,
+    "in_best": 39,
+    "best_items": 58,
+    "best_true": 39,
+    "completeness": 0.8125,
+    "purity": 0.6724137931034483,
     "impure_twin": 0,
     "impure_other": 5,
     "impure_untagged": 14,
-    "fragments": 9
+    "fragments": 7
    },
    {
     "group": "claim_4",
@@ -365,7 +365,7 @@
     "is_decoy": false,
     "key_items": 16,
     "best": "claim_0003",
-    "best_rank": 10,
+    "best_rank": 9,
     "in_best": 10,
     "best_items": 20,
     "best_true": 10,
@@ -374,7 +374,7 @@
     "impure_twin": 0,
     "impure_other": 1,
     "impure_untagged": 9,
-    "fragments": 5
+    "fragments": 4
    },
    {
     "group": "claim_4_decoy",
@@ -382,23 +382,23 @@
     "is_decoy": true,
     "key_items": 15,
     "best": "claim_0018",
-    "best_rank": 12,
+    "best_rank": 11,
     "in_best": 14,
-    "best_items": 24,
+    "best_items": 29,
     "best_true": 14,
     "completeness": 0.9333333333333333,
-    "purity": 0.5833333333333334,
-    "impure_twin": 4,
+    "purity": 0.4827586206896552,
+    "impure_twin": 6,
     "impure_other": 1,
-    "impure_untagged": 5,
-    "fragments": 2
+    "impure_untagged": 8,
+    "fragments": 1
    }
   ],
-  "claims_in_answer": 43,
+  "claims_in_answer": 40,
   "merges": 0,
   "decoys_split": "2/2",
-  "spurious": 37,
-  "spurious_with_key_items": 32
+  "spurious": 34,
+  "spurious_with_key_items": 29
  },
  "orchard-traceall-16a-s41-202610021444/reads": {
   "groups": [
@@ -425,7 +425,7 @@
     "is_decoy": true,
     "key_items": 4,
     "best": "claim_0001",
-    "best_rank": 13,
+    "best_rank": 12,
     "in_best": 3,
     "best_items": 5,
     "best_true": 3,
@@ -573,28 +573,28 @@
     "fragments": 2
    }
   ],
-  "claims_in_answer": 31,
+  "claims_in_answer": 29,
   "merges": 1,
   "decoys_split": "2/2",
-  "spurious": 22,
-  "spurious_with_key_items": 15
+  "spurious": 20,
+  "spurious_with_key_items": 14
  },
  "all/reads": {
   "claims": {
    "groups": 24,
-   "completeness": 0.8398637137989778,
-   "purity": 0.6538461538461539,
-   "fragments": 3.5,
-   "items": "493/587",
-   "best_items": "493/754"
+   "completeness": 0.848381601362862,
+   "purity": 0.647594278283485,
+   "fragments": 3.3333333333333335,
+   "items": "498/587",
+   "best_items": "498/769"
   },
   "decoys": {
    "groups": 8,
    "completeness": 0.8888888888888888,
-   "purity": 0.5,
-   "fragments": 1.125,
+   "purity": 0.47863247863247865,
+   "fragments": 1.0,
    "items": "56/63",
-   "best_items": "56/112"
+   "best_items": "56/117"
   },
   "edges": null
  }
