@@ -101,15 +101,114 @@ class Jobs:
 
 
 class App:
-    def __init__(self, ws: Workspace):
+    def __init__(self, ws: Workspace, run_jobs: bool = False):
         self.ws = ws
         self.jobs = Jobs()
         self.drafts: dict[str, dict] = {}
         self.base_url = None  # set when the server is listening
+        # phase 2 jobs (stemma/explorer/jobs.py): only the `stemma serve` process runs them; the short-lived servers
+        # that `stemma views` starts for rendering must not touch the job queue of the same workspace
+        self.runner = None
+        self.runner_error = "jobs run only in `stemma serve`"
+        if run_jobs:
+            from stemma.explorer.jobs import JobManager
+            try:
+                self.runner = JobManager(ws, on_output=self._job_done)
+            except RuntimeError as exc:  # another server runs this workspace's jobs: explore, but do not run jobs
+                self.runner_error = str(exc)
+                print(f"jobs are off: {exc}")
+
+    def _job_done(self, job: dict) -> None:
+        """A job finished well: refresh what the explorer shows (no restart needed)."""
+        out = job.get("outputs") or {}
+        if out.get("makes_traces"):
+            self.ws.reload()
+            self.runner.broker.publish("workspace", {"job": job["id"], "swarm": out.get("swarm"), "claim": out.get("claim")})
+        if out.get("makes_dataset"):
+            self.runner.broker.publish("datasets", {"job": job["id"], "dataset": out.get("dataset")})
+        if out.get("makes_views"):
+            self.runner.broker.publish("views", {"job": job["id"], "swarm": out.get("swarm"), "claim": out.get("claim")})
+
+    def _need_runner(self):
+        if self.runner is None:
+            raise ValueError(self.runner_error)
+        return self.runner
+
+    def jobs_api(self, method: str, path: str, qs: dict, body: dict | None, raw: bytes | None = None):
+        from stemma.explorer import jobs as J
+        g = lambda k, d=None: (qs.get(k) or [d])[0]
+        ws = self.ws
+        if path == "/api/jobs" and method == "GET":
+            r = self._need_runner()
+            return {"jobs": r.list(), "kinds": {k: v["title"] for k, v in J.KINDS.items()}, "formats": J.FORMATS,
+                    "parallel": r.parallel, "workspace": str(ws.root)}
+        if path == "/api/jobs" and method == "POST":
+            r = self._need_runner()
+            job = r.submit(body.get("kind"), body.get("params") or {}, budget_usd=body.get("budget_usd"))
+            follow = [r.get(x) for x in r.jobs[job["id"]].get("parent_of") or []]
+            return {"job": job, "follow_ups": follow}
+        if path == "/api/jobs/preview" and method == "POST":
+            return J.preview(ws, body.get("kind"), body.get("params") or {})
+        if path == "/api/jobs/get":
+            return self._need_runner().get(g("id"))
+        if path == "/api/jobs/log":
+            return self._need_runner().log(g("id"), int(g("since") or 0))
+        if path == "/api/jobs/output":
+            return job_output(self._need_runner().get(g("id")))
+        if path == "/api/jobs/cancel" and method == "POST":
+            return self._need_runner().cancel(body.get("id"))
+        if path == "/api/jobs/rerun" and method == "POST":
+            return self._need_runner().rerun(body.get("id"))
+        if path == "/api/datasets":
+            return {"datasets": list(J.datasets(ws).values())}
+        if path == "/api/inspect":
+            return inspect_path(g("path") or "")
+        if path == "/api/upload" and method == "POST":
+            name = safe_name(Path(g("name") or "upload").name)
+            d = ws.root / "uploads"
+            d.mkdir(exist_ok=True)
+            p = d / name
+            k = 1
+            while p.exists():
+                p = d / f"{Path(name).stem}-{k}{Path(name).suffix}"
+                k += 1
+            p.write_bytes(raw or b"")
+            ws.log_recipe(f"# uploaded {g('name')} to {p} ({len(raw or b'')} bytes)")
+            return {"path": str(p), "name": p.name, "bytes": len(raw or b"")}
+        if path == "/api/mapping" and method == "GET":
+            name = J._name({"name": g("name")})
+            p = J.map_path(ws, name)
+            if not p.exists():
+                raise KeyError(f"no mapping called {name}")
+            import yaml
+            text = p.read_text()
+            try:
+                confirmed = bool((yaml.safe_load(text) or {}).get("confirmed"))
+            except yaml.YAMLError:
+                confirmed = False
+            return {"name": name, "path": str(p), "yaml": text, "confirmed": confirmed}
+        if path == "/api/mapping" and method == "POST":
+            import yaml
+            name = J._name(body)
+            text = body.get("yaml") or ""
+            try:
+                m = yaml.safe_load(text)
+            except yaml.YAMLError as exc:
+                raise ValueError(f"the mapping is not valid YAML: {exc}") from None
+            if not isinstance(m, dict):
+                raise ValueError("the mapping must be a YAML mapping of keys to fields")
+            p = J.map_path(ws, name)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text if text.endswith("\n") else text + "\n")
+            ws.log_recipe(f"# edited the mapping {p} in the explorer (the file holds the edited text)")
+            return {"name": name, "path": str(p), "saved": True}
+        raise KeyError(f"no route {path}")
 
     # ---------------------------------------------------------------- API
 
-    def api(self, method: str, path: str, qs: dict, body: dict | None):
+    def api(self, method: str, path: str, qs: dict, body: dict | None, raw: bytes | None = None):
+        if path.startswith(("/api/jobs", "/api/datasets", "/api/inspect", "/api/upload", "/api/mapping")):
+            return self.jobs_api(method, path, qs, body, raw)
         ws = self.ws
         g = lambda k, d=None: (qs.get(k) or [d])[0]
         swarm, claim = g("swarm"), g("claim") or None
@@ -220,12 +319,75 @@ class App:
         raise KeyError(f"no route {path}")
 
 
+def inspect_path(path: str) -> dict:
+    """What a path the researcher typed holds: a log file (and its likely format) or a swarm folder (its date range
+    and villages), for filling in the job forms. Read only."""
+    from stemma.explorer.jobs import folder_window
+    p = Path(path).expanduser()
+    if not path or not p.exists():
+        return {"path": path, "exists": False}
+    p = p.resolve()
+    if p.is_file():
+        out = {"path": str(p), "exists": True, "kind": "file", "bytes": p.stat().st_size}
+        try:
+            from stemma.importers import sniff
+            out["format"] = sniff(p)
+        except (SystemExit, OSError) as exc:
+            out["format"] = None
+            out["format_note"] = str(exc)
+        return out
+    from stemma.adapters.hf import villages
+    out = {"path": str(p), "exists": True, "kind": "folder"}
+    try:
+        out["start"], out["end"] = folder_window(p)
+        out["villages"] = villages(p)
+    except Exception as exc:  # not a swarm folder: say why rather than fail
+        out["note"] = f"{type(exc).__name__}: {exc}"
+    return out
+
+
 def trace_command(ws: Workspace, swarm: str, claim: str, row: dict) -> str:
+    cmd = recorded_command(ws, swarm, claim)
+    if cmd:
+        return cmd
     if row.get("kind") == "trace-all":
         return f"python -m stemma trace-all {swarm if swarm == 'aivillage' else 'runs/.../' + swarm}"
     ds = "aivillage" if swarm == "aivillage" else "wiki" if swarm == "wiki" else "canary"
     run = "" if ds != "canary" else f" --run {swarm}"
     return f"python -m stemma trace --dataset {ds} --seed-id {claim}{run}"
+
+
+def job_output(job: dict) -> dict:
+    """A short view of what a finished job wrote, where the job page shows it (discover's ranked candidates)."""
+    out = (job.get("result") or {}).get("out")
+    if job["kind"] == "discover" and job["status"] == "done" and out and Path(out).is_file():
+        d = json.loads(Path(out).read_text())
+        cands = []
+        for c in d.get("ranked", [])[:int(job["params"].get("top") or 20)]:
+            ex = next((x.get("sentence") for x in c.get("examples") or [] if x.get("sentence")), None)
+            cands.append({"rank": c.get("rank"), "key": c.get("key"), "score": c.get("score"), "agents": c.get("agents"),
+                          "mentions": c.get("mentions"), "first_ts": c.get("first_ts"), "first_actor": c.get("first_actor"),
+                          "example": (ex or "")[:300]})
+        return {"kind": "discover", "candidates": cands, "events_scanned": d.get("events_scanned")}
+    return {"kind": job["kind"]}
+
+
+def recorded_command(ws: Workspace, swarm: str, claim: str | None) -> str | None:
+    """The command of the latest finished job that made this trace, if the explorer made it."""
+    d = ws.root / "jobs"
+    if not d.is_dir():
+        return None
+    best = None
+    for jp in d.glob("*/job.json"):
+        try:
+            j = json.loads(jp.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        o = j.get("outputs") or {}
+        if j.get("status") == "done" and o.get("makes_traces") and o.get("swarm") == swarm and \
+                (o.get("claim") in (None, claim)) and (best is None or j["created"] > best["created"]):
+            best = j
+    return best.get("command") if best else None
 
 
 def make_handler(app: App):
@@ -255,12 +417,19 @@ def make_handler(app: App):
             u = urlparse(self.path)
             path = u.path
             try:
+                if path == "/api/events":
+                    return self._sse()
+                if method == "POST" and not self._same_site(path):
+                    return self._json(403, {"error": "refused: requests that change things must come from the explorer page"})
                 if path.startswith("/api/"):
-                    body = None
+                    body, raw = None, None
                     if method == "POST":
                         n = int(self.headers.get("Content-Length") or 0)
-                        body = json.loads(self.rfile.read(n) or b"{}")
-                    return self._json(200, app.api(method, path, parse_qs(u.query), body))
+                        if path == "/api/upload":
+                            raw = self._read_body(n)
+                        else:
+                            body = json.loads(self.rfile.read(n) or b"{}")
+                    return self._json(200, app.api(method, path, parse_qs(u.query), body, raw))
                 if path in ("/", "/index.html"):
                     return self._send(200, index_html().encode(), "text/html; charset=utf-8")
                 if path.startswith("/static/"):
@@ -268,6 +437,8 @@ def make_handler(app: App):
                 if path.startswith("/files/"):
                     return self._file(app.ws.root, path[len("/files/"):], download=path.endswith(".html") and "dl" in u.query)
                 return self._json(404, {"error": f"not found: {path}"})
+            except (BrokenPipeError, ConnectionResetError):
+                return  # the browser went away (a closed tab, a cancelled fetch): nothing to answer
             except (KeyError, FileNotFoundError) as exc:
                 return self._json(404, {"error": str(exc).strip("'\"")})
             except (Q.QueryError, ValueError, json.JSONDecodeError) as exc:
@@ -275,6 +446,68 @@ def make_handler(app: App):
             except Exception as exc:
                 traceback.print_exc()
                 return self._json(500, {"error": f"{type(exc).__name__}: {exc}"})
+
+        def _same_site(self, path: str) -> bool:
+            """POSTs start jobs that read files and spend LLM money, so they must come from the explorer itself: a
+            JSON content type or the X-Stemma header (neither can be sent cross-site without a CORS preflight, which
+            this server never answers), and, on a loopback address, a loopback Host header (against DNS rebinding)."""
+            ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+            if ctype != "application/json" and self.headers.get("X-Stemma") != "1":
+                return False
+            origin = self.headers.get("Origin")
+            if origin and urlparse(origin).netloc != (self.headers.get("Host") or ""):
+                return False
+            bound = self.server.server_address[0]
+            if bound in ("127.0.0.1", "::1", "localhost"):
+                host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]")
+                return host in ("127.0.0.1", "localhost", "::1")
+            return True
+
+        def _read_body(self, n: int) -> bytes:
+            parts, left = [], n
+            while left > 0:
+                chunk = self.rfile.read(min(left, 1 << 20))
+                if not chunk:
+                    break
+                parts.append(chunk)
+                left -= len(chunk)
+            return b"".join(parts)
+
+        def _sse(self):
+            """Server-sent events: job snapshots, log lines, and "workspace" when new traces are on disk."""
+            import queue as _q
+            runner = app.runner
+            if runner is None:
+                return self._json(404, {"error": app.runner_error})
+            q = runner.broker.subscribe()
+            self.close_connection = True
+            try:
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Connection", "close")
+                self.send_header("X-Accel-Buffering", "no")
+                self.end_headers()
+                self.wfile.write(b"retry: 2000\n\n")
+                self._event("hello", {"jobs": runner.list()})
+                while not runner.broker.closed:
+                    try:
+                        ev, data = q.get(timeout=15)
+                    except _q.Empty:
+                        self.wfile.write(b": ping\n\n")
+                        self.wfile.flush()
+                        continue
+                    if ev == "bye":
+                        break
+                    self._event(ev, data)
+            except (BrokenPipeError, ConnectionResetError, OSError):
+                pass
+            finally:
+                runner.broker.unsubscribe(q)
+
+        def _event(self, ev: str, data: dict):
+            self.wfile.write(f"event: {ev}\ndata: {json.dumps(data, default=str)}\n\n".encode())
+            self.wfile.flush()
 
         def _file(self, base: Path, rel: str, download: bool = False):
             p = (base / rel).resolve()
@@ -298,8 +531,9 @@ def make_handler(app: App):
     return Handler
 
 
-def start_server(ws: Workspace, host: str = "127.0.0.1", port: int = 0, warm: bool = False) -> tuple[ThreadingHTTPServer, App]:
-    app = App(ws)
+def start_server(ws: Workspace, host: str = "127.0.0.1", port: int = 0, warm: bool = False,
+                 run_jobs: bool = False) -> tuple[ThreadingHTTPServer, App]:
+    app = App(ws, run_jobs=run_jobs)
     if warm:
         threading.Thread(target=ws.warm, daemon=True).start()
     httpd = ThreadingHTTPServer((host, port), make_handler(app))
@@ -312,7 +546,7 @@ def start_server(ws: Workspace, host: str = "127.0.0.1", port: int = 0, warm: bo
 def serve_cmd(args) -> int:
     ws = Workspace(args.workspace, ledgers=args.ledgers, traceall=args.traceall)
     n = sum(s["claims"] for s in ws.swarms())
-    httpd, app = start_server(ws, args.host, args.port, warm=True)
+    httpd, app = start_server(ws, args.host, args.port, warm=True, run_jobs=True)
     print(f"Stemma explorer: {app.base_url}/   (workspace {ws.root}; {len(ws.swarms())} swarms, {n} claims)")
     print("Press Ctrl+C to stop.")
     ws.log_recipe(["python", "-m", "stemma", "serve", str(ws.root)])
@@ -325,6 +559,8 @@ def serve_cmd(args) -> int:
         while True:
             time.sleep(3600)
     except KeyboardInterrupt:
+        if app.runner is not None:
+            app.runner.shutdown()
         httpd.shutdown()
     return 0
 

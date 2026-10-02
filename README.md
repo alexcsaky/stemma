@@ -45,6 +45,7 @@ python -m stemma trace --dataset aivillage --seed-id o3_list_core
 python -m stemma trace --dataset wiki --seed-id wiki_precision_POL_16_38
 python -m stemma trace --dataset canary --seed-id all
 python -m stemma trace --dataset canary --seed-id all --match llm   # also reworded mentions (LLM, cached)
+python -m stemma trace --dataset aivillage --describe "93 people RSVPed to the event"   # a claim from a plain description
 python -m stemma eval
 python -m stemma report          # HTML + PNG per ledger in out/reports/
 python -m stemma export          # PROV-JSON and Docent-style metadata in out/export/
@@ -60,7 +61,7 @@ LLM calls go through `claude -p` (a Claude plan, no API key needed). They are ca
 
 ## Explorer (`stemma serve`)
 
-A local web app for digging into swarms: claims ranked by interest, then each claim's story in linked views (lineage tree, swimlanes, reach matrix, hardening ladder, sources with probabilities, corroboration, change strip, rare-detail trail, checks, coverage, mentions table, charts). Every mark opens the evidence drawer with both raw texts, the matched spans, the link's grade, labels and rationale, and the candidate sources with their probabilities, including own earlier belief and independent origin. Design: `docs/design/Q7_EXPLORER.md`; what phase 1 built and how it did: `docs/design/EXPLORER_PHASE1.md`.
+A local web app for digging into swarms: claims ranked by interest, then each claim's story in linked views (lineage tree, swimlanes, reach matrix, hardening ladder, sources with probabilities, corroboration, change strip, rare-detail trail, checks, coverage, mentions table, charts). Every mark opens the evidence drawer with both raw texts, the matched spans, the link's grade, labels and rationale, and the candidate sources with their probabilities, including own earlier belief and independent origin. From the Jobs screen it also loads logs and traces claims. Design: `docs/design/Q7_EXPLORER.md`; what phase 1 built and how it did: `docs/design/EXPLORER_PHASE1.md`; phase 2 (jobs): `docs/design/EXPLORER_PHASE2.md`.
 
 ```bash
 pip install -e ".[dev]"                 # Playwright is only needed for generated views, the gallery and the UI tests
@@ -70,6 +71,7 @@ python -m stemma serve myws --ledgers path/to/ledgers --traceall path/to/traceal
 
 - **Workspace.** Generated files live in the workspace folder (default `./workspace`, ignored by git): `views/` (view specifications), `exports/`, `shots/`, `gallery/`, `llm.jsonl` (every explorer LLM prompt, model and notional cost) and `recipe.log` (every action as the equivalent command). Traces are read where they are.
 - **Views.** Each claim opens on its default view: a generated one if it passed its checks and its ledger has not changed, otherwise the fixed layout (rules over a deterministic trace profile, no LLM). "Generate default view" asks a small model (Claude Haiku) to choose components from the profile; "Ask a question" asks a larger one (Claude Sonnet) for a view that answers it, and alt-click on any mark starts a question about it. Before a generated view is saved it passes a schema check, a data check, a provenance check of every anchor, number and quote in its takeaway, a headless render, and one critique round in which Sonnet reads the screenshot. Views are JSON (button "Specification").
+- **Jobs** ("Jobs" in the top bar, `#/jobs`). Load logs (`stemma import`, or `stemma map` for a flat log with you checking and confirming the drafted mapping, then `stemma convert`), validate a swarm folder, ingest it, discover claims, trace one claim from a plain description (optionally `--match llm`), and trace every claim. Each job is the `python -m stemma ...` command shown in the form, run as is in the background and written to `recipe.log`, so any result can be reproduced from the terminal. The form shows the cost estimate before running; the job page shows live progress (server-sent events), the LLM calls and notional cost spent, the command's own error message if it fails, and a Cancel button (which also stops `claude -p` calls in flight). An optional budget stops a job that spends more. Outputs go into the workspace (`swarms/`, `maps/`, `events/`, `discover/`, `ledgers/`, `traceall/`, with each job's log under `jobs/`), and new traces appear in the explorer without a restart, with their fixed default view at once and, if asked, a generated one (a chained `stemma views defaults` job). `STEMMA_JOBS` sets how many jobs run at a time (default 2).
 - **Export.** "Export HTML" writes one self-contained file (no network access needed; the drawer works offline) with the view's specification and the command that produced the trace.
 - **LLM calls** go through `claude -p` as elsewhere (no tools, no thinking, cached under `cache/llm/`). Models: `STEMMA_VIEW_MODEL` (default `haiku`), `STEMMA_ASK_MODEL` and `STEMMA_CRITIC_MODEL` (default `sonnet`).
 
@@ -81,6 +83,14 @@ python -m stemma views ask [workspace] --swarm S --claim C -q "Which agents neve
 python -m stemma views export [workspace] --swarm S --claim C [--view ID] [--out file.html]
 python -m stemma views gallery [workspace] [--fixed]     # render every trace's default view to <workspace>/gallery/
 pytest -q tests/test_explorer.py tests/test_explorer_ui.py   # STEMMA_UPDATE_SNAPSHOTS=1 refreshes screenshots, STEMMA_UI_FULL=1 checks every trace
+
+# what the Jobs screen runs, e.g. (paths are absolute in recipe.log)
+python -m stemma import auto trace.json workspace/swarms/relay --swarm relay
+python -m stemma ingest hf --source workspace/swarms/relay --name relay --start 2026-09-15 --end 2026-09-15 --out workspace/events/relay.parquet
+python -m stemma trace --dataset relay --events workspace/events/relay.parquet --describe "Halvorsen survey: churn rate 37.4%" \
+  --out workspace/ledgers/relay__halvorsen_survey_churn_rate_37_4.jsonl --no-llm
+python -m stemma trace-all workspace/events/relay.parquet --out workspace/traceall/relay
+pytest -q tests/test_explorer_jobs.py tests/test_explorer_jobs_ui.py   # jobs, with a stubbed LLM
 ```
 
 ## Other swarms and the fair test (branch `design/v2`)

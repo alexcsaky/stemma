@@ -83,7 +83,10 @@ def check(folder: Path) -> dict:
 
 
 def validate_cmd(args) -> int:
+    from stemma import progress
+
     res = check(Path(args.folder))
+    progress.result(valid=res["ok"], checks=res["lines"], villages=res["villages"], folder=str(args.folder))
     print("\n".join(res["lines"]))
     print("VALID" if res["ok"] else "INVALID")
     return 0 if res["ok"] else 1
