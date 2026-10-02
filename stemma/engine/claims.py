@@ -16,8 +16,14 @@
    c. judge: Claude Sonnet answers "same claim?" for the shortlisted pairs, 20 per call; accepted pairs are joined
       in order of shortlist score, unless a pair judged different already lies across the two groups (`merge`).
       Without an LLM, pairs scoring at least `RULE_MERGE` count as judged the same, the rest as different.
+   d. consolidation (docs/design/TRACE_ALL_GROUPING.md): each major claim (5+ statements from 3+ agents) is shown
+      to the judge whole and split when it holds several facts and the pair judge agrees; then every micro-claim is
+      shown with a menu of the major claims it most resembles and the judge lists the claims it is about: minor
+      claims move into the claim they are about, statements about several claims are attached to each, and a major
+      claim most of whose statements are said to be about another major claim joins it.
    A claim is a group of statements about the same thing, whatever their values (a correction or a drifted figure
-   stays in its claim).
+   stays in its claim). Statements come from a wider extraction prompt than `--match llm`'s (STEMMA_TRACEALL_EXTRACT,
+   "wide" by default), which also asks for facts without a figure: events, decisions and statuses.
 """
 from __future__ import annotations
 
@@ -709,6 +715,7 @@ CONS_SPLIT = os.environ.get("STEMMA_TRACEALL_CONS_SPLIT", "1") == "1"
 CONS_ASSIGN = os.environ.get("STEMMA_TRACEALL_CONS_ASSIGN", "1") == "1"
 CONS_MOVE_FROM_MAJOR = os.environ.get("STEMMA_TRACEALL_CONS_MOVE", "0") == "1"
 CONS_JOIN_SHARE = float(os.environ.get("STEMMA_TRACEALL_CONS_JOIN", "0.6"))  # above 1: never join major claims
+CONS_ASK_SHARE = float(os.environ.get("STEMMA_TRACEALL_CONS_ASK", "0.3"))  # above CONS_JOIN_SHARE: never ask
 CONS_ATTACH = os.environ.get("STEMMA_TRACEALL_CONS_ATTACH", "1") == "1"
 CONS_ATTACH_MAX = int(os.environ.get("STEMMA_TRACEALL_CONS_ATTACH_MAX", "99"))  # attach only items about this many claims or fewer
 MAJOR_AGENTS, MAJOR_STATEMENTS = 3, 5
@@ -967,15 +974,23 @@ def assign_units(statements: list[dict], micro: list[list[int]], members: dict[i
         for g in set(said) - {g0}:
             co[g0][g] += len(micro[j])
     size = {g: sum(len(micro[j]) for j in m) for g, m in new.items()}
+    # between CONS_ASK_SHARE and CONS_JOIN_SHARE the judge is asked, claim against claim, whether the smaller one is
+    # about the larger one's fact (its source, evidence, check or status included)
+    ask = sorted((a, co[a].most_common(1)[0][0]) for a in co if n_judged[a]
+                 and CONS_ASK_SHARE * n_judged[a] <= co[a].most_common(1)[0][1] < CONS_JOIN_SHARE * n_judged[a]
+                 and size.get(co[a].most_common(1)[0][0], 0) >= size.get(a, 0))
+    yes = _ask_joins(statements, micro, new, ask, workers) if ask else set()
     dest_of: dict[int, int] = {}
     joined = 0
     for a in sorted(co, key=lambda g: (size.get(g, 0), g)):
         if not n_judged[a] or a not in new or not new[a]:
             continue
         b, n = co[a].most_common(1)[0]
+        if n < CONS_JOIN_SHARE * n_judged[a] and (a, b) not in yes:
+            continue
         while b in dest_of:
             b = dest_of[b]
-        if b == a or n < CONS_JOIN_SHARE * n_judged[a] or size.get(b, 0) < size.get(a, 0):
+        if b == a or size.get(b, 0) < size.get(a, 0):
             continue
         new[b] += new[a]
         attach[b] |= attach.pop(a, set())
@@ -986,7 +1001,49 @@ def assign_units(statements: list[dict], micro: list[list[int]], members: dict[i
     new = {g: m for g, m in new.items() if m}
     attach = {g: s - set(new[g]) for g, s in attach.items() if g in new}
     return new, attach, {"majors": len(majors), "assign_prompts": len(batches), "units_judged": len(verdict),
-                         "moved": moved, "attached": attached, "majors_joined": joined}
+                         "moved": moved, "attached": attached, "majors_joined": joined, "joins_asked": len(ask),
+                         "joins_confirmed": len(yes)}
+
+
+JOIN_PROMPT = """Each numbered item is a PAIR of claims, A and B, found in the messages and notes of AI agents working
+in one team, each shown with examples. B is one specific fact (a figure for one measured quantity, or one event,
+decision or status). Answer "yes" if A is about B's fact: it states, repeats, doubts, checks, corrects or revises it,
+or is about its source, evidence, documents or verification status. Answer "no" if A is about a different fact, even
+one that shares a topic, a number, a source or a document with B.
+Answer every pair, in order, {n} answers in all. Reply JSON only: {{"answers": [{{"i": 0, "about_b": "yes"}}]}}
+
+{items}"""
+
+
+def _ask_joins(statements: list[dict], micro: list[list[int]], members: dict[int, list[int]],
+               pairs: list[tuple[int, int]], workers: int = 4) -> set[tuple[int, int]]:
+    """Pairs (a, b) of claims for which the judge says a is about b's fact (JOIN_PROMPT, three examples each)."""
+    from stemma.llm import LLMError, complete
+
+    chunks = [pairs[k:k + PAIR_BATCH] for k in range(0, len(pairs), PAIR_BATCH)]
+
+    def one(chunk):
+        items = "\n".join(f"{k}. A: {_show(statements, [i for j in members[a] for i in micro[j]], 3)}\n"
+                          f"   B: {_show(statements, [i for j in members[b] for i in micro[j]], 3)}"
+                          for k, (a, b) in enumerate(chunk))
+        STATS["judge_prompts"] += 1
+        try:
+            res = complete(JOIN_PROMPT.format(n=len(chunk), items=items), model=JUDGE_MODEL, purpose="traceall:join")
+        except LLMError:
+            STATS["judge_failed"] += 1
+            return set()
+        out = set()
+        for x in (res.get("answers") if isinstance(res, dict) else None) or []:
+            try:
+                k = int(x.get("i"))
+            except (TypeError, ValueError):
+                continue
+            if 0 <= k < len(chunk) and str(x.get("about_b", "")).strip().lower() == "yes":
+                out.add(chunk[k])
+        return out
+
+    with ThreadPoolExecutor(workers) as ex:
+        return set().union(*ex.map(one, chunks))
 
 
 def consolidate(statements: list[dict], micro: list[list[int]], members: dict[int, list[int]],
