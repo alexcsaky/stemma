@@ -12,7 +12,9 @@ included, in time order. A mention's origin set is:
   followed transitively, so a mention that read an item which itself combined two origins inherits both. With a read
   log only alternatives the author read or wrote (grade A) are followed; without one, alternatives below `p_alt` probability (when the ledger has probabilities) are not followed, because
   inferred exposure lists many items the author probably never saw.
-Not every origin is a source (`weak_origins`). Corrections are not sources of the claim they correct. Outside the
+Not every origin is a source (`weak_origins`). Only a mention that states the claim (asserts or hedges it) can be a
+source: corrections are not sources of the claim they correct, and an agent asking about a claim ("Need data on the
+dredging plans") or only referring to it has not brought it in. Outside the
 claim's own lineage (the trace's "claim" cluster, which LLM matching extends to every root the judge confirmed), an
 origin counts only if some other mention took it up and it states the claim itself: one of the seed's figures, with
 the words around the figure overlapping the claim description's (`states_claim`). Otherwise it is usually a stray
@@ -26,7 +28,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-P_ORIGIN = 0.5   # p_independent at or above which a mention with candidates counts as an origin of its own
+P_ORIGIN = 0.7   # p_independent at or above which a mention with candidates counts as an origin of its own
 P_ALT = 0.02     # without a read log: alternatives below this probability are not followed
 MIN_LINEAGE = 2  # a root no other mention took up (a lineage of one) is not counted as a source
 CTX_ORIGIN = 0.15  # an origin outside the claim's lineage must state the figure in this much of the claim's context
@@ -96,8 +98,15 @@ def states_claim(m: dict, seed: dict | None) -> bool:
     return bool(hit) and _jac(number_context(desc, sorted(hit)), number_context(m.get("span_text") or "", sorted(hit))) >= CTX_ORIGIN
 
 
+def _states(m: dict) -> bool:
+    """Does the mention state the claim (assert or hedge it), rather than correct it, ask about it or only refer to it?"""
+    js = (m.get("statement") or {}).get("judge_stance") or (m.get("statement") or {}).get("stance")
+    return m.get("stance") not in ("correct", "query") and js not in ("questions", "refers", "corrects")
+
+
 def weak_origins(rows: list[dict], min_lineage: int = MIN_LINEAGE) -> set[str]:
-    """Origins that do not count as sources (see the module docstring): corrections; roots that nobody took up (fewer
+    """Origins that do not count as sources (see the module docstring): mentions that correct the claim, ask about it
+    or only refer to it; roots that nobody took up (fewer
     than `min_lineage` mentions in their lineage); and, when the ledger carries its seed (a seeded trace; trace-all
     ledgers have none, their statements being already judged to be one claim), origins outside the claim's own lineage (and not confirmed by LLM matching) that do not state the claim's figure about the same thing."""
     ms = [r for r in rows if r.get("type") == "mention"]
@@ -105,7 +114,7 @@ def weak_origins(rows: list[dict], min_lineage: int = MIN_LINEAGE) -> set[str]:
     seed = meta.get("seed") if meta else None
     edges = {r["child_mention"] for r in rows if r.get("type") == "edge"}
     size = Counter(m.get("cluster") for m in ms)
-    weak = {m["mention_id"] for m in ms if m.get("stance") == "correct"}
+    weak = {m["mention_id"] for m in ms if not _states(m)}
     for m in ms:
         if m.get("cluster") == "claim" or m.get("confirmed"):
             continue
