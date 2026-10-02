@@ -52,7 +52,9 @@ class JobError(ValueError):
 
 
 def _now() -> str:
-    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    """UTC with milliseconds, so jobs made in the same second still sort in order."""
+    t = time.time()
+    return time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(t)) + f".{int(t * 1000) % 1000:03d}Z"
 
 
 # ------------------------------------------------------------------------------------------------- parameters
@@ -696,16 +698,18 @@ class JobManager:
         reader.start()
         pos = 0
         last_pub = 0.0
+        dirty = False
         while True:
             done = proc.poll() is not None
             pos, changed = self._read_progress(job, prog, pos)
+            dirty = dirty or changed
             if job["budget_usd"] is not None and job["spent"]["usd"] > job["budget_usd"] and not job["cancel_requested"]:
                 self.cancel(job["id"], reason=f"stopped: spent ${job['spent']['usd']:.2f}, over the budget of "
                                               f"${job['budget_usd']:.2f}")
-            if changed and time.time() - last_pub > 0.2:
+            if dirty and time.time() - last_pub > 0.2:  # at most five updates a second, and never one held back
                 self._publish(job)
-                last_pub = time.time()
                 self._save(job)
+                last_pub, dirty = time.time(), False
             if done:
                 break
             time.sleep(0.15)
@@ -789,22 +793,24 @@ class JobManager:
         return f"the command exited with code {code} and printed nothing"
 
     def _finish(self, job: dict, status: str, error: str | None = None) -> None:
-        job["status"] = status
-        job["finished"] = _now()
-        if job.get("_t0"):
-            job["seconds"] = round(time.time() - job["_t0"], 1)
+        finished = _now()
+        seconds = round(time.time() - job["_t0"], 1) if job.get("_t0") else None
+        sp = job["spent"]
+        if job.get("started"):  # the recipe line first, so whoever sees the final status also finds the line
+            note = f"job {job['id']} {status} after {seconds} s; {sp['calls']} LLM calls ({sp['cached']} cached), " \
+                   f"${sp['usd']:.2f} notional" + (f"; {error[:200]}" if error else "")
+            self.ws.log_recipe("# " + note)
+        job["finished"], job["seconds"] = finished, seconds
         if error:
             job["error"] = error
+        job["status"] = status
         self._save(job)
-        sp = job["spent"]
-        note = f"job {job['id']} {status}"
-        if job.get("started"):
-            note += f" after {job.get('seconds')} s; {sp['calls']} LLM calls ({sp['cached']} cached), ${sp['usd']:.2f} notional"
-        if error:
-            note += f"; {error[:200]}"
-        if job.get("started"):
-            self.ws.log_recipe("# " + note)
         self._publish(job)
+        if status != "done":  # jobs waiting for this one will not run: say so now, not when a worker is free
+            for cid in job.get("parent_of") or []:
+                child = self.jobs.get(cid)
+                if child is not None and child["status"] == "queued":
+                    self._finish(child, "cancelled", error=f"skipped: job {job['id']} ({job['title']}) {status}")
 
     def _publish(self, job: dict) -> None:
         self.broker.publish("job", self.public(job))

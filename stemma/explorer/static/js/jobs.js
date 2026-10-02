@@ -98,7 +98,7 @@ function PathInput({ value, set, name, placeholder, upload, onInspect }) {
 function DatasetSelect({ value, set, datasets }) {
   return html`<select name="dataset" value=${value} onChange=${(e) => set(e.target.value)}>
     <option value="">Choose a dataset</option>
-    ${datasets.map((d) => html`<option value=${d.name}>${d.name} (${d.events == null ? "?" : n0(d.events)} events${d.source === "workspace" ? ", this workspace" : ""})</option>`)}
+    ${datasets.map((d) => html`<option value=${d.name} selected=${d.name === value}>${d.name} (${d.events == null ? "?" : n0(d.events)} events${d.source === "workspace" ? ", this workspace" : ""})</option>`)}
   </select>`;
 }
 

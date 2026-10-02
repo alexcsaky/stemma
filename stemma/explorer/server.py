@@ -430,6 +430,8 @@ def make_handler(app: App):
                 if path.startswith("/files/"):
                     return self._file(app.ws.root, path[len("/files/"):], download=path.endswith(".html") and "dl" in u.query)
                 return self._json(404, {"error": f"not found: {path}"})
+            except (BrokenPipeError, ConnectionResetError):
+                return  # the browser went away (a closed tab, a cancelled fetch): nothing to answer
             except (KeyError, FileNotFoundError) as exc:
                 return self._json(404, {"error": str(exc).strip("'\"")})
             except (Q.QueryError, ValueError, json.JSONDecodeError) as exc:
