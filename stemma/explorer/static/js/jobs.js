@@ -83,7 +83,7 @@ function PathInput({ value, set, name, placeholder, upload, onInspect }) {
     if (!f) return;
     setBusy(true);
     try {
-      const r = await fetch(`/api/upload?name=${encodeURIComponent(f.name)}`, { method: "POST", body: f });
+      const r = await fetch(`/api/upload?name=${encodeURIComponent(f.name)}`, { method: "POST", body: f, headers: { "X-Stemma": "1" } });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
       set(d.path);
@@ -407,7 +407,10 @@ export function JobsPage({ route, markReady }) {
   const [err, setErr] = useState(null);
   const loadDs = () => api("/api/datasets").then((d) => setDatasets(d.datasets), (e) => setErr(e.message));
   useEffect(() => { loadDs(); }, [jobs.filter((j) => j.kind === "ingest" && j.status === "done").length]);
-  useEffect(() => { markReady && markReady({ view: "jobs", components: [] }); }, []);
+  useEffect(() => {
+    markReady && markReady({ view: "jobs", components: [] });
+    api("/api/jobs").catch((e) => setErr(`Jobs cannot run here: ${e.message}`));
+  }, []);
   const go = (id) => { location.hash = `#/jobs/${id}`; };
   const cur = route.job ? jobs.find((j) => j.id === route.job) : null;
   const onTrace = (p) => { setPreset({ ...p, n: preset.n + 1 }); setTab("trace"); window.scrollTo(0, 0); };

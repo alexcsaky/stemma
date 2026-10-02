@@ -90,6 +90,9 @@ def complete(prompt: str, model: str = "haiku", system: str = DEFAULT_SYSTEM, pu
             except subprocess.TimeoutExpired:
                 last = "timeout"
                 continue
+            except FileNotFoundError:  # not an LLM failure to retry or skip: stop the command with a plain reason
+                raise SystemExit("the `claude` command was not found: install Claude Code (https://claude.com/claude-code) "
+                                 "and sign in, or run without the LLM (--no-llm)") from None
         out = proc.stdout.strip()
         try:
             d = json.loads(out)

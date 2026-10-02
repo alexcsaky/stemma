@@ -461,6 +461,7 @@ class JobManager:
         self.jobs: dict[str, dict] = {}
         self.procs: dict[str, subprocess.Popen] = {}
         self.cv = threading.Condition()
+        self._lock_file = self._take_lock()
         self._load()
         self._stop = False
         self.workers = [threading.Thread(target=self._worker, daemon=True, name=f"stemma-job-{i}")
@@ -469,6 +470,25 @@ class JobManager:
             t.start()
 
     # -------------------------------------------------------------- storage
+
+    def _take_lock(self):
+        """One job runner per workspace: a second `stemma serve` on the same folder would run the queue twice and
+        mark the first one's jobs as interrupted. The lock is released when the process ends, even on a crash."""
+        import fcntl
+        f = open(self.dir / "runner.lock", "a+")
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            f.seek(0)
+            other = f.read().strip() or "another process"
+            f.close()
+            raise RuntimeError(f"another `stemma serve` ({other}) is running this workspace's jobs; stop it, or use "
+                               "another workspace folder") from None
+        f.seek(0)
+        f.truncate()
+        f.write(f"pid {os.getpid()}")
+        f.flush()
+        return f
 
     def _load(self) -> None:
         for jp in sorted(self.dir.glob("*/job.json")):
@@ -603,6 +623,9 @@ class JobManager:
         with self.cv:
             self.cv.notify_all()
         self.broker.close()
+        if self._lock_file is not None:
+            self._lock_file.close()  # releases the lock
+            self._lock_file = None
 
     # -------------------------------------------------------------- running
 

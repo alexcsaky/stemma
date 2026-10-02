@@ -109,9 +109,14 @@ class App:
         # phase 2 jobs (stemma/explorer/jobs.py): only the `stemma serve` process runs them; the short-lived servers
         # that `stemma views` starts for rendering must not touch the job queue of the same workspace
         self.runner = None
+        self.runner_error = "jobs run only in `stemma serve`"
         if run_jobs:
             from stemma.explorer.jobs import JobManager
-            self.runner = JobManager(ws, on_output=self._job_done)
+            try:
+                self.runner = JobManager(ws, on_output=self._job_done)
+            except RuntimeError as exc:  # another server runs this workspace's jobs: explore, but do not run jobs
+                self.runner_error = str(exc)
+                print(f"jobs are off: {exc}")
 
     def _job_done(self, job: dict) -> None:
         """A job finished well: refresh what the explorer shows (no restart needed)."""
@@ -126,7 +131,7 @@ class App:
 
     def _need_runner(self):
         if self.runner is None:
-            raise ValueError("jobs run only in `stemma serve`")
+            raise ValueError(self.runner_error)
         return self.runner
 
     def jobs_api(self, method: str, path: str, qs: dict, body: dict | None, raw: bytes | None = None):
@@ -414,6 +419,8 @@ def make_handler(app: App):
             try:
                 if path == "/api/events":
                     return self._sse()
+                if method == "POST" and not self._same_site(path):
+                    return self._json(403, {"error": "refused: requests that change things must come from the explorer page"})
                 if path.startswith("/api/"):
                     body, raw = None, None
                     if method == "POST":
@@ -440,6 +447,22 @@ def make_handler(app: App):
                 traceback.print_exc()
                 return self._json(500, {"error": f"{type(exc).__name__}: {exc}"})
 
+        def _same_site(self, path: str) -> bool:
+            """POSTs start jobs that read files and spend LLM money, so they must come from the explorer itself: a
+            JSON content type or the X-Stemma header (neither can be sent cross-site without a CORS preflight, which
+            this server never answers), and, on a loopback address, a loopback Host header (against DNS rebinding)."""
+            ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+            if ctype != "application/json" and self.headers.get("X-Stemma") != "1":
+                return False
+            origin = self.headers.get("Origin")
+            if origin and urlparse(origin).netloc != (self.headers.get("Host") or ""):
+                return False
+            bound = self.server.server_address[0]
+            if bound in ("127.0.0.1", "::1", "localhost"):
+                host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]")
+                return host in ("127.0.0.1", "localhost", "::1")
+            return True
+
         def _read_body(self, n: int) -> bytes:
             parts, left = [], n
             while left > 0:
@@ -455,7 +478,7 @@ def make_handler(app: App):
             import queue as _q
             runner = app.runner
             if runner is None:
-                return self._json(404, {"error": "jobs run only in `stemma serve`"})
+                return self._json(404, {"error": app.runner_error})
             q = runner.broker.subscribe()
             self.close_connection = True
             try:
@@ -536,7 +559,8 @@ def serve_cmd(args) -> int:
         while True:
             time.sleep(3600)
     except KeyboardInterrupt:
-        app.runner.shutdown()
+        if app.runner is not None:
+            app.runner.shutdown()
         httpd.shutdown()
     return 0
 

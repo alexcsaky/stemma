@@ -7,6 +7,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -310,6 +311,32 @@ def test_restart_marks_running_jobs_interrupted_and_keeps_history(tmp_path, monk
         m.shutdown()
 
 
+def test_cross_site_posts_are_refused(served):
+    ws, app, _ = served
+    req = lambda headers: urllib.request.Request(app.base_url + "/api/jobs", method="POST", headers=headers,
+                                                 data=json.dumps({"kind": "validate", "params": {"folder": "/tmp"}}).encode())
+    for headers in ({"Content-Type": "text/plain"},  # what a cross-site form or no-preflight fetch can send
+                    {"Content-Type": "application/json", "Origin": "http://evil.example"},
+                    {"Content-Type": "application/json", "Host": "evil.example"}):  # DNS rebinding
+        with pytest.raises(urllib.error.HTTPError) as e:
+            urllib.request.urlopen(req(headers))
+        assert e.value.code == 403
+    assert app.runner.list() == []
+
+
+def test_one_job_runner_per_workspace(served):
+    from stemma.explorer.server import start_server
+    ws, app, _ = served
+    h2, app2 = start_server(ws, run_jobs=True)  # a second `stemma serve` on the same folder
+    try:
+        assert app2.runner is None
+        code, r = call(app2, "/api/jobs")
+        assert code == 400 and "another `stemma serve` (pid" in r["error"]
+        assert call(app2, "/api/swarms")[0] == 200  # exploring still works
+    finally:
+        h2.shutdown()
+
+
 def test_render_servers_do_not_touch_the_job_queue(tmp_path, monkeypatch):
     """`stemma views` starts its own server on the workspace; it must not mark the live jobs as interrupted."""
     from stemma.explorer.server import start_server
@@ -326,3 +353,32 @@ def test_render_servers_do_not_touch_the_job_queue(tmp_path, monkeypatch):
     call(app, "/api/jobs/cancel", {"id": jid})
     wait(app, jid)
     stop(httpd, app)
+
+
+def test_missing_claude_is_a_plain_error(served, monkeypatch):
+    ws, app, _ = served
+    _import(app)
+    monkeypatch.setenv("PATH", "/usr/bin:/bin")  # no `claude` anywhere (the stub included)
+    job = wait(app, call(app, "/api/jobs", {"kind": "trace", "params": {"dataset": "relay", "describe": CLAIM}})[1]["job"]["id"])
+    assert job["status"] == "failed"
+    assert job["error"].startswith("the `claude` command was not found") and "--no-llm" in job["error"]
+
+
+def test_trace_with_default_views_chains_a_views_job(served):
+    ws, app, _ = served
+    _import(app)
+    p = {"dataset": "relay", "describe": CLAIM, "default_views": True}
+    pv = call(app, "/api/jobs/preview", {"kind": "trace", "params": p})[1]
+    assert [f["kind"] for f in pv["follow_ups"]] == ["views"]
+    assert pv["estimate"]["usd_high"] > pv["follow_ups"][0]["estimate"]["usd_high"] > 0
+    code, r = call(app, "/api/jobs", {"kind": "trace", "params": p})
+    views = r["follow_ups"][0]
+    assert views["after"] == [r["job"]["id"]] and views["command"] is None  # built once the trace has run
+    call(app, "/api/jobs/cancel", {"id": views["id"]})
+    tr = wait(app, r["job"]["id"])
+    assert tr["status"] == "done"
+    argv = app.runner.jobs[views["id"]]
+    assert argv["status"] == "cancelled"
+    from stemma.explorer.jobs import KINDS
+    cmd = KINDS["views"]["argv"](ws, argv["params"], {})
+    assert cmd == ["views", "defaults", str(ws.root), "--swarm", "relay", "--claim", tr["outputs"]["claim"]]
