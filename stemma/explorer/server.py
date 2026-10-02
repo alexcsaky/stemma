@@ -148,6 +148,8 @@ class App:
             return self._need_runner().get(g("id"))
         if path == "/api/jobs/log":
             return self._need_runner().log(g("id"), int(g("since") or 0))
+        if path == "/api/jobs/output":
+            return job_output(self._need_runner().get(g("id")))
         if path == "/api/jobs/cancel" and method == "POST":
             return self._need_runner().cancel(body.get("id"))
         if path == "/api/jobs/rerun" and method == "POST":
@@ -348,6 +350,21 @@ def trace_command(ws: Workspace, swarm: str, claim: str, row: dict) -> str:
     ds = "aivillage" if swarm == "aivillage" else "wiki" if swarm == "wiki" else "canary"
     run = "" if ds != "canary" else f" --run {swarm}"
     return f"python -m stemma trace --dataset {ds} --seed-id {claim}{run}"
+
+
+def job_output(job: dict) -> dict:
+    """A short view of what a finished job wrote, where the job page shows it (discover's ranked candidates)."""
+    out = (job.get("result") or {}).get("out")
+    if job["kind"] == "discover" and job["status"] == "done" and out and Path(out).is_file():
+        d = json.loads(Path(out).read_text())
+        cands = []
+        for c in d.get("ranked", [])[:int(job["params"].get("top") or 20)]:
+            ex = next((x.get("sentence") for x in c.get("examples") or [] if x.get("sentence")), None)
+            cands.append({"rank": c.get("rank"), "key": c.get("key"), "score": c.get("score"), "agents": c.get("agents"),
+                          "mentions": c.get("mentions"), "first_ts": c.get("first_ts"), "first_actor": c.get("first_actor"),
+                          "example": (ex or "")[:300]})
+        return {"kind": "discover", "candidates": cands, "events_scanned": d.get("events_scanned")}
+    return {"kind": job["kind"]}
 
 
 def recorded_command(ws: Workspace, swarm: str, claim: str | None) -> str | None:
