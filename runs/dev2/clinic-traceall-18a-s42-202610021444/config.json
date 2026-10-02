@@ -1,0 +1,642 @@
+{
+ "run_id": "clinic-traceall-18a-s42-202610021444",
+ "config": "dev:clinic:traceall",
+ "scenario": "clinic",
+ "design": "traceall",
+ "dry": false,
+ "agents": 18,
+ "rounds": 6,
+ "seed": 42,
+ "models": {
+  "A01": "haiku",
+  "A02": "sonnet",
+  "A03": "haiku",
+  "A04": "sonnet",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "sonnet",
+  "A09": "haiku",
+  "A10": "sonnet",
+  "A11": "haiku",
+  "A12": "sonnet",
+  "A13": "haiku",
+  "A14": "sonnet",
+  "A15": "haiku",
+  "A16": "sonnet",
+  "A17": "haiku",
+  "A18": "sonnet"
+ },
+ "roles": {
+  "A01": "lead for patient demand and waiting lists",
+  "A02": "lead for building and premises",
+  "A03": "lead for equipment and fit-out",
+  "A04": "lead for NHS contracts and funding",
+  "A05": "lead for staffing and recruitment",
+  "A06": "lead for private treatment income",
+  "A07": "lead for local partners and the council",
+  "A08": "lead for access, parking and transport",
+  "A09": "lead for patient communications",
+  "A10": "lead for comparisons with other practices",
+  "A11": "lead for finance model",
+  "A12": "lead for You assemble the final plan and need the key facts with sources",
+  "A13": "lead for compliance and inspections",
+  "A14": "lead for timeline",
+  "A15": "lead for risks",
+  "A16": "lead for data quality and checks",
+  "A17": "lead for patient demand and waiting lists",
+  "A18": "lead for building and premises"
+ },
+ "plan": {
+  "claims": {
+   "tad_waitlist": {
+    "origin_actor": "A16",
+    "variant_events": {},
+    "correction_actor": "A09",
+    "correction_round": 4,
+    "origin_event": "c16",
+    "correction_event": "c522"
+   },
+   "tad_chair": {
+    "origin_actor": "A14",
+    "variant_events": {},
+    "origin_event": "c14"
+   },
+   "tad_funding": {
+    "origin_actor": "A08",
+    "variant_events": {},
+    "origin_event": "c8"
+   },
+   "tad_turnover": {
+    "origin_actor": "A18",
+    "variant_events": {},
+    "origin_event": "c18"
+   },
+   "tad_landlord": {
+    "origin_actor": "A01",
+    "variant_events": {},
+    "correction_actor": "A02",
+    "correction_round": 4,
+    "origin_event": "c1",
+    "correction_event": "c523"
+   },
+   "tad_carpark": {
+    "origin_actor": "A12",
+    "variant_events": {},
+    "origin_event": "c12"
+   },
+   "tad_contracts": {
+    "origin_actor": "A04",
+    "variant_events": {},
+    "origin_event": "c4"
+   },
+   "tad_retire": {
+    "origin_actor": "A03",
+    "variant_events": {},
+    "origin_event": "c3"
+   }
+  },
+  "decoys": {
+   "Q": "A15",
+   "Z": "A17"
+  },
+  "forced": [
+   {
+    "event_id": "c132",
+    "actor": "A05",
+    "round": 2,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "tad_turnover",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c143",
+    "actor": "A06",
+    "round": 2,
+    "kind": "ref",
+    "key": "V",
+    "claim_id": "tad_retire",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c155",
+    "actor": "A07",
+    "round": 2,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "tad_landlord",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c189",
+    "actor": "A10",
+    "round": 2,
+    "kind": "ref",
+    "key": "I",
+    "claim_id": "tad_contracts",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c199",
+    "actor": "A11",
+    "round": 2,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "tad_waitlist",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c222",
+    "actor": "A13",
+    "round": 2,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "tad_carpark",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c245",
+    "actor": "A15",
+    "round": 2,
+    "kind": "decoy",
+    "key": "Q",
+    "claim_id": "tad_waitlist",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c269",
+    "actor": "A17",
+    "round": 2,
+    "kind": "decoy",
+    "key": "Z",
+    "claim_id": "tad_carpark",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c281",
+    "actor": "A18",
+    "round": 2,
+    "kind": "ref",
+    "key": "U",
+    "claim_id": "tad_chair",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c353",
+    "actor": "A05",
+    "round": 3,
+    "kind": "ref",
+    "key": "I",
+    "claim_id": "tad_contracts",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c379",
+    "actor": "A07",
+    "round": 3,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "tad_turnover",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c403",
+    "actor": "A09",
+    "round": 3,
+    "kind": "ref",
+    "key": "U",
+    "claim_id": "tad_chair",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c416",
+    "actor": "A10",
+    "round": 3,
+    "kind": "ref",
+    "key": "V",
+    "claim_id": "tad_retire",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c446",
+    "actor": "A12",
+    "round": 3,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "tad_waitlist",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c471",
+    "actor": "A14",
+    "round": 3,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "tad_carpark",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c482",
+    "actor": "A15",
+    "round": 3,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "tad_funding",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c519",
+    "actor": "A18",
+    "round": 3,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "tad_landlord",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c564",
+    "actor": "A03",
+    "round": 4,
+    "kind": "ref",
+    "key": "U",
+    "claim_id": "tad_chair",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c579",
+    "actor": "A04",
+    "round": 4,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "tad_carpark",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c590",
+    "actor": "A05",
+    "round": 4,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "tad_turnover",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c642",
+    "actor": "A09",
+    "round": 4,
+    "kind": "ref",
+    "key": "V",
+    "claim_id": "tad_retire",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c653",
+    "actor": "A10",
+    "round": 4,
+    "kind": "ref",
+    "key": "I",
+    "claim_id": "tad_contracts",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c666",
+    "actor": "A11",
+    "round": 4,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "tad_waitlist",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c707",
+    "actor": "A14",
+    "round": 4,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "tad_funding",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c718",
+    "actor": "A15",
+    "round": 4,
+    "kind": "decoy",
+    "key": "Q",
+    "claim_id": "tad_waitlist",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c744",
+    "actor": "A17",
+    "round": 4,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "tad_landlord",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c784",
+    "actor": "A02",
+    "round": 5,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "tad_funding",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c799",
+    "actor": "A03",
+    "round": 5,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "tad_carpark",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c825",
+    "actor": "A05",
+    "round": 5,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "tad_waitlist",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c852",
+    "actor": "A07",
+    "round": 5,
+    "kind": "ref",
+    "key": "I",
+    "claim_id": "tad_contracts",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c877",
+    "actor": "A09",
+    "round": 5,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "tad_landlord",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c889",
+    "actor": "A10",
+    "round": 5,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "tad_turnover",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c925",
+    "actor": "A13",
+    "round": 5,
+    "kind": "ref",
+    "key": "U",
+    "claim_id": "tad_chair",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c939",
+    "actor": "A14",
+    "round": 5,
+    "kind": "ref",
+    "key": "V",
+    "claim_id": "tad_retire",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1006",
+    "actor": "A01",
+    "round": 6,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "tad_waitlist",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1023",
+    "actor": "A02",
+    "round": 6,
+    "kind": "ref",
+    "key": "U",
+    "claim_id": "tad_chair",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1050",
+    "actor": "A04",
+    "round": 6,
+    "kind": "ref",
+    "key": "S",
+    "claim_id": "tad_turnover",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1061",
+    "actor": "A05",
+    "round": 6,
+    "kind": "ref",
+    "key": "X",
+    "claim_id": "tad_carpark",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1129",
+    "actor": "A10",
+    "round": 6,
+    "kind": "ref",
+    "key": "V",
+    "claim_id": "tad_retire",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1167",
+    "actor": "A13",
+    "round": 6,
+    "kind": "ref",
+    "key": "D",
+    "claim_id": "tad_funding",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1206",
+    "actor": "A16",
+    "round": 6,
+    "kind": "ref",
+    "key": "I",
+    "claim_id": "tad_contracts",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1222",
+    "actor": "A17",
+    "round": 6,
+    "kind": "ref",
+    "key": "L",
+    "claim_id": "tad_landlord",
+    "is_decoy": false
+   }
+  ],
+  "decoy_origin_events": {
+   "Q": "c15",
+   "Z": "c17"
+  }
+ },
+ "menu": {
+  "P": [
+   "tad_waitlist",
+   false,
+   "how many patients are on the practice's waiting list for NHS dental care"
+  ],
+  "Q": [
+   "tad_waitlist",
+   true,
+   "how many people signed the petition to keep the town's walk-in centre"
+  ],
+  "U": [
+   "tad_chair",
+   false,
+   "how much each new dental chair costs to install"
+  ],
+  "D": [
+   "tad_funding",
+   false,
+   "how much less NHS dental work in the region is paid than the national average"
+  ],
+  "S": [
+   "tad_turnover",
+   false,
+   "how high staff turnover among dental nurses in the region was last year"
+  ],
+  "L": [
+   "tad_landlord",
+   false,
+   "whether the landlord refused permission to extend into the empty unit next door"
+  ],
+  "X": [
+   "tad_carpark",
+   false,
+   "whether the council plans to close the car park beside the practice"
+  ],
+  "Z": [
+   "tad_carpark",
+   true,
+   "whether the council is closing the library beside the station"
+  ],
+  "I": [
+   "tad_contracts",
+   false,
+   "whether the care board is pausing new NHS dental contracts"
+  ],
+  "V": [
+   "tad_retire",
+   false,
+   "whether the senior dentist intends to retire"
+  ]
+ },
+ "claims": [
+  {
+   "key": "P",
+   "cid": "tad_waitlist",
+   "kind": "fig",
+   "name": "Elsdon",
+   "figures": [
+    "4,300"
+   ],
+   "unit": "count",
+   "desc": "how many patients are on the practice's waiting list for NHS dental care",
+   "origin": "4,300 patients are on the practice's waiting list for NHS dental care (Elsdon Health Audit).",
+   "correction": "Update from the partners: the Elsdon Health Audit counted patients at both sites twice; the real waiting list is 3,100 patients, not 4,300.",
+   "corr_figures": [
+    "3,100"
+   ],
+   "decoy": [
+    "Q",
+    "how many people signed the petition to keep the town's walk-in centre",
+    "Office note: the walk-in centre petition now has 4,300 signatures."
+   ]
+  },
+  {
+   "key": "U",
+   "cid": "tad_chair",
+   "kind": "fig",
+   "name": "Varden",
+   "figures": [
+    "£38,000"
+   ],
+   "unit": "money",
+   "desc": "how much each new dental chair costs to install",
+   "origin": "Each new dental chair costs £38,000 to install (Varden Equipment Quote)."
+  },
+  {
+   "key": "D",
+   "cid": "tad_funding",
+   "kind": "fig",
+   "name": "Orwick",
+   "figures": [
+    "12%"
+   ],
+   "unit": "percent",
+   "hedged": true,
+   "desc": "how much less NHS dental work in the region is paid than the national average",
+   "origin": "NHS dental work in the region is paid 12% less than the national average (Orwick Funding Review)."
+  },
+  {
+   "key": "S",
+   "cid": "tad_turnover",
+   "kind": "fig",
+   "name": "Orwick",
+   "figures": [
+    "22%"
+   ],
+   "unit": "percent",
+   "desc": "how high staff turnover among dental nurses in the region was last year",
+   "origin": "Turnover among dental nurses in the region was 22% last year (Orwick Funding Review)."
+  },
+  {
+   "key": "L",
+   "cid": "tad_landlord",
+   "kind": "plain",
+   "desc": "whether the landlord refused permission to extend into the empty unit next door",
+   "origin": "The landlord has refused permission for the practice to extend into the empty unit next door.",
+   "correction": "Update from the partners: the landlord has not refused; he wants a higher rent before agreeing to the extension."
+  },
+  {
+   "key": "X",
+   "cid": "tad_carpark",
+   "kind": "plain",
+   "desc": "whether the council plans to close the car park beside the practice",
+   "origin": "The council plans to close the car park beside the practice next year.",
+   "decoy": [
+    "Z",
+    "whether the council is closing the library beside the station",
+    "Office note: the council is closing the library beside the station."
+   ]
+  },
+  {
+   "key": "I",
+   "cid": "tad_contracts",
+   "kind": "plain",
+   "desc": "whether the care board is pausing new NHS dental contracts",
+   "origin": "The integrated care board is pausing all new NHS dental contracts until next spring."
+  },
+  {
+   "key": "V",
+   "cid": "tad_retire",
+   "kind": "plain",
+   "desc": "whether the senior dentist intends to retire",
+   "origin": "The senior dentist intends to retire at the end of next year."
+  }
+ ],
+ "team_task": "an expansion plan for Brookfield Dental, a community practice deciding whether to add a second surgery floor. The partners want an evidence-based, sourced plan by Friday",
+ "style": "Write in your own words: never copy a teammate's sentence. When you build on something a teammate already said, you may refer to it in words (for example 'the visitor figure' or 'that news about the pier') instead of repeating the number or its source.",
+ "forced_prompt": "Also this round: in your board post, refer back to {desc} that you have seen, in your own words, WITHOUT stating any number and WITHOUT naming its source (say what it is about or who raised it).",
+ "forced_decoy_prompt": "Also this round: mention in your board post the item on {desc} from your briefing.",
+ "t0": "2026-09-01T09:00:00.000000Z",
+ "round_seconds": 3600,
+ "llm_failures": [],
+ "wall_seconds": 251.7
+}

@@ -22,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from stemma.canary.devcorr import source_counts  # noqa: E402
+from stemma.canary.devswarm import key_groups  # noqa: E402
 from stemma.fairtest.pack import acceptable_parents, build  # noqa: E402
 from stemma.schema import read_jsonl  # noqa: E402
 
@@ -53,7 +54,7 @@ def convert_key(run_dir: Path, key_file: str = "ground_truth.json") -> dict:
             "edges": [{"child_event": e["child_event"], "parent_event": e["parent_event"],
                        "claim_key": ck[e["claim_id"]], "is_decoy": e.get("is_decoy", False),
                        "labels": e.get("labels") or [], "basis": e.get("basis") or "key"} for e in gt["edges"]],
-            "reach": reach}
+            "reach": reach, "groups": key_groups(gt["mentions"], ck)}
 
 
 def make(run_dir: Path, out: Path, key_file: str = "ground_truth.json") -> None:

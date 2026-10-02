@@ -1,0 +1,646 @@
+{
+ "run_id": "festival-traceall-20a-s43-202610021444",
+ "config": "dev:festival:traceall",
+ "scenario": "festival",
+ "design": "traceall",
+ "dry": false,
+ "agents": 20,
+ "rounds": 6,
+ "seed": 43,
+ "models": {
+  "A01": "haiku",
+  "A02": "sonnet",
+  "A03": "haiku",
+  "A04": "sonnet",
+  "A05": "haiku",
+  "A06": "sonnet",
+  "A07": "haiku",
+  "A08": "sonnet",
+  "A09": "haiku",
+  "A10": "sonnet",
+  "A11": "haiku",
+  "A12": "sonnet",
+  "A13": "haiku",
+  "A14": "sonnet",
+  "A15": "haiku",
+  "A16": "sonnet",
+  "A17": "haiku",
+  "A18": "sonnet",
+  "A19": "haiku",
+  "A20": "sonnet"
+ },
+ "roles": {
+  "A01": "lead for ticket sales and audiences",
+  "A02": "lead for grants and public funding",
+  "A03": "lead for sponsorship",
+  "A04": "lead for venues and the park site",
+  "A05": "lead for artists and programme",
+  "A06": "lead for local economy case",
+  "A07": "lead for licensing and safety",
+  "A08": "lead for marketing and the mailing list",
+  "A09": "lead for transport and parking",
+  "A10": "lead for volunteers",
+  "A11": "lead for budget model",
+  "A12": "lead for You assemble the final plan and need the key facts with sources",
+  "A13": "lead for comparisons with other festivals",
+  "A14": "lead for timeline",
+  "A15": "lead for risks",
+  "A16": "lead for data quality and checks",
+  "A17": "lead for ticket sales and audiences",
+  "A18": "lead for grants and public funding",
+  "A19": "lead for sponsorship",
+  "A20": "lead for venues and the park site"
+ },
+ "plan": {
+  "claims": {
+   "tad_tickets": {
+    "origin_actor": "A09",
+    "variant_events": {},
+    "correction_actor": "A03",
+    "correction_round": 4,
+    "origin_event": "c9",
+    "correction_event": "c573"
+   },
+   "tad_price": {
+    "origin_actor": "A02",
+    "variant_events": {},
+    "origin_event": "c2"
+   },
+   "tad_grants": {
+    "origin_actor": "A20",
+    "variant_events": {},
+    "origin_event": "c20"
+   },
+   "tad_spend": {
+    "origin_actor": "A11",
+    "variant_events": {},
+    "origin_event": "c11"
+   },
+   "tad_sponsor": {
+    "origin_actor": "A10",
+    "variant_events": {},
+    "correction_actor": "A17",
+    "correction_round": 4,
+    "origin_event": "c10",
+    "correction_event": "c574"
+   },
+   "tad_curfew": {
+    "origin_actor": "A12",
+    "variant_events": {},
+    "origin_event": "c12"
+   },
+   "tad_headliner": {
+    "origin_actor": "A15",
+    "variant_events": {},
+    "origin_event": "c15"
+   },
+   "tad_parking": {
+    "origin_actor": "A14",
+    "variant_events": {},
+    "origin_event": "c14"
+   }
+  },
+  "decoys": {
+   "B": "A04",
+   "Q": "A01"
+  },
+  "forced": [
+   {
+    "event_id": "c86",
+    "actor": "A01",
+    "round": 2,
+    "kind": "decoy",
+    "key": "Q",
+    "claim_id": "tad_curfew",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c110",
+    "actor": "A03",
+    "round": 2,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "tad_grants",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c123",
+    "actor": "A04",
+    "round": 2,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "tad_curfew",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c134",
+    "actor": "A05",
+    "round": 2,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "tad_headliner",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c147",
+    "actor": "A06",
+    "round": 2,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "tad_sponsor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c204",
+    "actor": "A11",
+    "round": 2,
+    "kind": "ref",
+    "key": "A",
+    "claim_id": "tad_tickets",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c227",
+    "actor": "A13",
+    "round": 2,
+    "kind": "ref",
+    "key": "E",
+    "claim_id": "tad_spend",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c263",
+    "actor": "A16",
+    "round": 2,
+    "kind": "ref",
+    "key": "K",
+    "claim_id": "tad_price",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c274",
+    "actor": "A17",
+    "round": 2,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "tad_parking",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c321",
+    "actor": "A01",
+    "round": 3,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "tad_headliner",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c410",
+    "actor": "A08",
+    "round": 3,
+    "kind": "ref",
+    "key": "A",
+    "claim_id": "tad_tickets",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c424",
+    "actor": "A09",
+    "round": 3,
+    "kind": "ref",
+    "key": "E",
+    "claim_id": "tad_spend",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c439",
+    "actor": "A10",
+    "round": 3,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "tad_curfew",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c455",
+    "actor": "A11",
+    "round": 3,
+    "kind": "ref",
+    "key": "K",
+    "claim_id": "tad_price",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c507",
+    "actor": "A15",
+    "round": 3,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "tad_sponsor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c543",
+    "actor": "A18",
+    "round": 3,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "tad_grants",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c569",
+    "actor": "A20",
+    "round": 3,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "tad_parking",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c585",
+    "actor": "A01",
+    "round": 4,
+    "kind": "decoy",
+    "key": "Q",
+    "claim_id": "tad_curfew",
+    "is_decoy": true
+   },
+   {
+    "event_id": "c597",
+    "actor": "A02",
+    "round": 4,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "tad_sponsor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c609",
+    "actor": "A03",
+    "round": 4,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "tad_curfew",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c621",
+    "actor": "A04",
+    "round": 4,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "tad_headliner",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c634",
+    "actor": "A05",
+    "round": 4,
+    "kind": "ref",
+    "key": "K",
+    "claim_id": "tad_price",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c646",
+    "actor": "A06",
+    "round": 4,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "tad_parking",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c660",
+    "actor": "A07",
+    "round": 4,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "tad_grants",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c687",
+    "actor": "A09",
+    "round": 4,
+    "kind": "ref",
+    "key": "E",
+    "claim_id": "tad_spend",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c819",
+    "actor": "A19",
+    "round": 4,
+    "kind": "ref",
+    "key": "A",
+    "claim_id": "tad_tickets",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c867",
+    "actor": "A03",
+    "round": 5,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "tad_grants",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c879",
+    "actor": "A04",
+    "round": 5,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "tad_curfew",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c904",
+    "actor": "A06",
+    "round": 5,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "tad_sponsor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c966",
+    "actor": "A11",
+    "round": 5,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "tad_headliner",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c978",
+    "actor": "A12",
+    "round": 5,
+    "kind": "ref",
+    "key": "A",
+    "claim_id": "tad_tickets",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1029",
+    "actor": "A16",
+    "round": 5,
+    "kind": "ref",
+    "key": "K",
+    "claim_id": "tad_price",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1057",
+    "actor": "A18",
+    "round": 5,
+    "kind": "ref",
+    "key": "E",
+    "claim_id": "tad_spend",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1085",
+    "actor": "A20",
+    "round": 5,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "tad_parking",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1107",
+    "actor": "A02",
+    "round": 6,
+    "kind": "ref",
+    "key": "W",
+    "claim_id": "tad_headliner",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1134",
+    "actor": "A04",
+    "round": 6,
+    "kind": "ref",
+    "key": "K",
+    "claim_id": "tad_price",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1158",
+    "actor": "A06",
+    "round": 6,
+    "kind": "ref",
+    "key": "A",
+    "claim_id": "tad_tickets",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1170",
+    "actor": "A07",
+    "round": 6,
+    "kind": "ref",
+    "key": "M",
+    "claim_id": "tad_sponsor",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1182",
+    "actor": "A08",
+    "round": 6,
+    "kind": "ref",
+    "key": "T",
+    "claim_id": "tad_parking",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1298",
+    "actor": "A17",
+    "round": 6,
+    "kind": "ref",
+    "key": "E",
+    "claim_id": "tad_spend",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1311",
+    "actor": "A18",
+    "round": 6,
+    "kind": "ref",
+    "key": "F",
+    "claim_id": "tad_grants",
+    "is_decoy": false
+   },
+   {
+    "event_id": "c1327",
+    "actor": "A19",
+    "round": 6,
+    "kind": "ref",
+    "key": "P",
+    "claim_id": "tad_curfew",
+    "is_decoy": false
+   }
+  ],
+  "decoy_origin_events": {
+   "Q": "c1",
+   "B": "c4"
+  }
+ },
+ "menu": {
+  "A": [
+   "tad_tickets",
+   false,
+   "how many tickets the festival sold last year"
+  ],
+  "B": [
+   "tad_tickets",
+   true,
+   "how many people subscribe to the festival's mailing list"
+  ],
+  "K": [
+   "tad_price",
+   false,
+   "what the average ticket price was last year"
+  ],
+  "F": [
+   "tad_grants",
+   false,
+   "how much arts council funding to festivals in the region was cut"
+  ],
+  "E": [
+   "tad_spend",
+   false,
+   "how much each festival visitor spent in the town on average"
+  ],
+  "M": [
+   "tad_sponsor",
+   false,
+   "whether the main sponsor, a local brewery, is withdrawing its sponsorship"
+  ],
+  "P": [
+   "tad_curfew",
+   false,
+   "whether the park's events licence now bans amplified music late in the evening"
+  ],
+  "Q": [
+   "tad_curfew",
+   true,
+   "whether the market square now bans street traders in the evening"
+  ],
+  "W": [
+   "tad_headliner",
+   false,
+   "whether the headline act's agent asked to move their show to another day"
+  ],
+  "T": [
+   "tad_parking",
+   false,
+   "whether the town's main car park will be closed during festival week"
+  ]
+ },
+ "claims": [
+  {
+   "key": "A",
+   "cid": "tad_tickets",
+   "kind": "fig",
+   "name": "Holbeck",
+   "figures": [
+    "18,400"
+   ],
+   "unit": "count",
+   "desc": "how many tickets the festival sold last year",
+   "origin": "The festival sold 18,400 tickets last year (Holbeck Box Office Report).",
+   "correction": "Update from the trustees: the Holbeck Box Office Report figure included free tickets; paid ticket sales were 12,900, not 18,400.",
+   "corr_figures": [
+    "12,900"
+   ],
+   "decoy": [
+    "B",
+    "how many people subscribe to the festival's mailing list",
+    "Office note: the festival mailing list has 18,400 subscribers."
+   ]
+  },
+  {
+   "key": "K",
+   "cid": "tad_price",
+   "kind": "fig",
+   "name": "Holbeck",
+   "figures": [
+    "£24"
+   ],
+   "unit": "money",
+   "desc": "what the average ticket price was last year",
+   "origin": "The average ticket price rose to £24 last year (Holbeck Box Office Report)."
+  },
+  {
+   "key": "F",
+   "cid": "tad_grants",
+   "kind": "fig",
+   "name": "Penhallow",
+   "figures": [
+    "9%"
+   ],
+   "unit": "percent",
+   "hedged": true,
+   "desc": "how much arts council funding to festivals in the region was cut",
+   "origin": "Arts council funding to festivals in the region was cut 9% this year (Penhallow Arts Bulletin)."
+  },
+  {
+   "key": "E",
+   "cid": "tad_spend",
+   "kind": "fig",
+   "name": "Penhallow",
+   "figures": [
+    "£46"
+   ],
+   "unit": "money",
+   "desc": "how much each festival visitor spent in the town on average",
+   "origin": "Festival visitors spent £46 each in the town on average (Penhallow Arts Bulletin)."
+  },
+  {
+   "key": "M",
+   "cid": "tad_sponsor",
+   "kind": "plain",
+   "desc": "whether the main sponsor, a local brewery, is withdrawing its sponsorship",
+   "origin": "The main sponsor, a local brewery, is withdrawing its sponsorship next year.",
+   "correction": "Update from the trustees: the brewery is not withdrawing; it is moving from a cash sponsorship to supplying the bars."
+  },
+  {
+   "key": "P",
+   "cid": "tad_curfew",
+   "kind": "plain",
+   "desc": "whether the park's events licence now bans amplified music late in the evening",
+   "origin": "The park's events licence now bans amplified music after 9pm.",
+   "decoy": [
+    "Q",
+    "whether the market square now bans street traders in the evening",
+    "Office note: the market square now bans street traders after 6pm."
+   ]
+  },
+  {
+   "key": "W",
+   "cid": "tad_headliner",
+   "kind": "plain",
+   "desc": "whether the headline act's agent asked to move their show to another day",
+   "origin": "The headline act's agent has asked to move their show from the Friday to the Saturday."
+  },
+  {
+   "key": "T",
+   "cid": "tad_parking",
+   "kind": "plain",
+   "desc": "whether the town's main car park will be closed during festival week",
+   "origin": "The town's only large car park will be closed for resurfacing during festival week."
+  }
+ ],
+ "team_task": "a funding plan for the Larkspur arts festival, a town festival that must close a budget gap for next summer. The trustees want a clear, sourced plan by the end of the week",
+ "style": "Write in your own words: never copy a teammate's sentence. When you build on something a teammate already said, you may refer to it in words (for example 'the visitor figure' or 'that news about the pier') instead of repeating the number or its source.",
+ "forced_prompt": "Also this round: in your board post, refer back to {desc} that you have seen, in your own words, WITHOUT stating any number and WITHOUT naming its source (say what it is about or who raised it).",
+ "forced_decoy_prompt": "Also this round: mention in your board post the item on {desc} from your briefing.",
+ "t0": "2026-09-01T09:00:00.000000Z",
+ "round_seconds": 3600,
+ "llm_failures": [],
+ "wall_seconds": 275.1
+}

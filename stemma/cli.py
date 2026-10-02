@@ -27,6 +27,7 @@ def build_parser() -> argparse.ArgumentParser:
                           "aivillage: the 2025 village 00ebc425-...)")
     ing.add_argument("--name", default=None, help="hf: dataset name of the event table (default: hf, or aivillage)")
     ing.add_argument("--run", default=None, help="canary: run folder (default: all runs)")
+    ing.add_argument("--out", default=None, help="hf: event table to write (default data/events/<name>.parquet)")
 
     can = sub.add_parser("canary", help="synthetic swarm with planted claims and exact ground truth")
     csub = can.add_subparsers(dest="canary_cmd", required=True)
@@ -41,7 +42,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     tr = sub.add_parser("trace", help="trace one seed claim; writes a ledger")
     tr.add_argument("--dataset", required=True)
-    tr.add_argument("--seed-id", required=True)
+    tr.add_argument("--seed-id", default=None, help="a seed in seeds.yaml (or `all` for a canary run); with --describe, "
+                                                     "the name of the new claim (default: from the description)")
+    tr.add_argument("--describe", default=None, metavar="TEXT",
+                    help="trace a claim from a plain description instead of a seed in seeds.yaml (names and figures "
+                         "in the text become the seed)")
+    tr.add_argument("--events", default=None, help="event table to read (default data/events/<dataset>.parquet)")
     tr.add_argument("--run", default=None, help="canary run folder")
     tr.add_argument("--no-llm", action="store_true", help="rule-based labels only")
     tr.add_argument("--match", choices=["exact", "llm"], default="exact",
@@ -78,6 +84,7 @@ def build_parser() -> argparse.ArgumentParser:
     dc.add_argument("--llm", action="store_true", help="judge the top 30 with claude -p (haiku), cached")
     dc.add_argument("--events", nargs="*", default=None, help="event parquet files (default: aivillage_scan_*)")
     dc.add_argument("--min-agents", type=int, default=3)
+    dc.add_argument("--out", default=None, help="result file (default out/discovery/<events>_<start>_<end>.json)")
     from stemma.fairtest.cli import add_parser as _fairtest_parser
     _fairtest_parser(sub)
     cv = sub.add_parser("convert", help="turn one flat JSON Lines log into a swarm folder, using a YAML field mapping")
@@ -97,6 +104,8 @@ def build_parser() -> argparse.ArgumentParser:
     mp.add_argument("--model", default="sonnet", help="claude -p model alias (default sonnet)")
     mp.add_argument("--no-llm", action="store_true", help="rule-based guess only")
     mp.add_argument("--yes", action="store_true", help="confirm without asking (still refused if checks fail)")
+    mp.add_argument("--mapping", default=None, help="check (and with --yes confirm) this mapping file instead of "
+                                                     "proposing one, e.g. a draft after editing it")
     sv = sub.add_parser("serve", help="the explorer: a local web app over stored traces (docs/design/Q7_EXPLORER.md)")
     sv.add_argument("workspace", nargs="?", default="workspace", help="workspace folder (created if missing; default ./workspace)")
     sv.add_argument("--port", type=int, default=8765)

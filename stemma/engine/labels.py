@@ -197,5 +197,6 @@ def llm_label(edges: list[dict], mentions: dict[str, dict], model: str = "haiku"
             n += 1
         return n
 
+    from stemma import progress
     with ThreadPoolExecutor(max_workers=4) as ex:
-        return sum(ex.map(run, batches))
+        return sum(ex.map(progress.tracked("labelling links (LLM)", run, len(batches)), batches))

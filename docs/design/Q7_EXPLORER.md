@@ -1,6 +1,6 @@
 # Q7: The Stemma explorer
 
-Status: design, agreed in outline with the owner on 1 Oct 2026. Phase 1 built on 1 Oct 2026: see [EXPLORER_PHASE1.md](EXPLORER_PHASE1.md) (frontend framework chosen there: Preact with htm, no build step, and Vega-Lite).
+Status: design, agreed in outline with the owner on 1 Oct 2026. Phase 1 built on 1 Oct 2026: see [EXPLORER_PHASE1.md](EXPLORER_PHASE1.md) (frontend framework chosen there: Preact with htm, no build step, and Vega-Lite). Phase 2 (jobs) built on 2 Oct 2026: see [EXPLORER_PHASE2.md](EXPLORER_PHASE2.md).
 
 ## 1. Decisions so far
 

@@ -12,6 +12,8 @@ Cost is about one Haiku call per 5 texts plus one Sonnet call per 15 to 20 short
 
 On AI Village June (11,112 statements, 78 minutes, 3,665 calls, $71 notional) the 93-person mailing list comes out as the top-ranked claim without a seed, holding events from 21 of the 24 rows of the hand-checked o3 chain, but over-merged with the RSVP count and with unrelated access errors; real logs also push generic status lines (a countdown, attendee counts) high in the ranking.
 
+Update 2 Oct 2026: grouping and extraction changed after the held-out v2 results; see [TRACE_ALL_GROUPING.md](TRACE_ALL_GROUPING.md) (a wider extraction prompt, a cluster-level split of major claims and a cluster-level assignment of micro-claims to them). The numbers below are from before that change.
+
 ## What it does
 
 ```bash

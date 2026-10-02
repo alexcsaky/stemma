@@ -50,7 +50,35 @@ def canary_run_dir(run: str | None) -> Path:
     return (real or runs)[-1]
 
 
-def load_dataset(dataset: str, run: str | None = None, seed_id: str | None = None) -> tuple[str, list[dict], dict[str, Seed]]:
+def claim_slug(description: str) -> str:
+    """A claim id from a description: its first few distinctive words and figures, e.g. `churn_rate_37`."""
+    words = re.findall(r"[A-Za-z][A-Za-z'-]+|\d+(?:\.\d+)?", description)
+    stop = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "and", "or", "is", "was", "were", "are", "that",
+            "this", "with", "by", "from", "our", "their", "its", "it", "be", "has", "had", "have", "as", "per", "last",
+            "about", "claim", "claims"}
+    keep = [w.lower().replace("'", "").replace(".", "_") for w in words if w.lower() not in stop][:5]
+    return "_".join(keep)[:60] or "claim"
+
+
+def load_dataset(dataset: str, run: str | None = None, seed_id: str | None = None, events_file: str | Path | None = None,
+                 description: str | None = None) -> tuple[str, list[dict], dict[str, Seed]]:
+    """(dataset name, events sorted by time, seeds). `events_file` reads another event table than the dataset's
+    default; `description` adds a seed built from a plain description of the claim under `seed_id`."""
+    if events_file is not None or description is not None:
+        if events_file is not None:
+            p = Path(events_file)
+            events = read_jsonl(p) if p.suffix == ".jsonl" else read_events(p)
+            for e in events:
+                e["refs"] = e.get("refs") or []
+            events.sort(key=lambda e: (e["ts"], e["event_id"]))
+            ds_name, seeds = dataset, load_seeds()
+        else:
+            ds_name, events, seeds = load_dataset(dataset, run, seed_id)
+        if description is not None:
+            from stemma.engine.describe import seed_from_description
+            corpus = [e.get("text") or "" for e in events]
+            seeds = {**seeds, seed_id: seed_from_description(seed_id, ds_name, description, corpus)}
+        return ds_name, events, seeds
     if dataset.startswith("canary"):
         rd = canary_run_dir(run)
         gt = json.loads((rd / "ground_truth.json").read_text())
@@ -162,26 +190,35 @@ def redact(mentions: list[dict], edges: list[dict], seed: Seed) -> int:
 
 
 def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = True, out: Path | None = None,
-          quiet: bool = False, match: str = "exact") -> Path:
-    ds_name, events, seeds = load_dataset(dataset, run, seed_id)
+          quiet: bool = False, match: str = "exact", description: str | None = None,
+          events_file: str | Path | None = None) -> Path:
+    from stemma import progress
+    progress.stage("loading events", str(events_file or dataset))
+    if description is not None or events_file is not None:
+        ds_name, events, seeds = load_dataset(dataset, run, seed_id, events_file=events_file, description=description)
+    else:  # the plain call, which tests and the fair test replace with their own loader
+        ds_name, events, seeds = load_dataset(dataset, run, seed_id)
     if seed_id not in seeds:
         raise SystemExit(f"unknown seed {seed_id!r}; known: {sorted(seeds)}")
     seed = seeds[seed_id]
     by_id = {e["event_id"]: e for e in events}
     fam = "canary" if ds_name.startswith("canary") else dataset
     # canary memories are one deliberate write per round, not continuous rewrites: no snapshot diffing
+    progress.stage("finding mentions", f"{len(events)} events")
     mentions = find_mentions(events, seed, dedupe_memory=fam != "canary")
     expo = Exposure(events, fam)
     match_stats = None
     if match == "llm":  # reworded mentions and figure-only decoys (stemma/engine/match.py)
         from stemma.engine.match import llm_match
 
+        progress.stage("matching reworded mentions (LLM)", f"{len(mentions)} exact mentions")
         mentions, match_stats = llm_match(events, mentions, seed, expo)
     n_other = 0
     if use_llm and seed.extra.get("lineage_check", False):
         from stemma.engine.parents import assign_lineages
 
         n_other = assign_lineages(mentions)
+    progress.stage("inferring parents", f"{len(mentions)} mentions")
     edges = infer_parents(mentions, by_id, expo, claim_strings=seed.extra.get("lineage_strings"))
     n_veto = 0
     if use_llm and edges:
@@ -223,6 +260,7 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
     mby = {m["mention_id"]: m for m in mentions}
     n_llm = 0
     if use_llm and edges:
+        progress.stage("labelling links (LLM)", f"{len(edges)} links")
         n_llm = llm_label(edges, mby)
         redact(mentions, edges, seed)  # the LLM may quote text in rationales
     edges_by_child = {e["child_mention"]: e for e in edges}
@@ -272,6 +310,7 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
            [{"type": "edge", **e} for e in edges] + [cr, cov] + checks
     out = out or LEDGERS / f"{ds_name}__{seed_id}.jsonl"
     write_jsonl(rows, out)
+    progress.result(ledger=str(out), dataset=ds_name, seed_id=seed_id, mentions=len(mentions), edges=len(edges))
     if not quiet:
         lab = Counter(l for e in edges for l in e["labels"])
         print(f"trace {ds_name} / {seed_id}")
@@ -286,11 +325,22 @@ def trace(dataset: str, seed_id: str, run: str | None = None, use_llm: bool = Tr
 
 
 def trace_cmd(args) -> int:
+    describe = getattr(args, "describe", None)
+    if describe is not None:
+        if not describe.strip():
+            raise SystemExit("--describe needs the claim's text")
+        trace(args.dataset, args.seed_id or claim_slug(describe), run=args.run, use_llm=not args.no_llm,
+              out=Path(args.out) if args.out else None, match=getattr(args, "match", "exact"), description=describe,
+              events_file=getattr(args, "events", None))
+        return 0
+    if not args.seed_id:
+        raise SystemExit("pass --seed-id (a seed in seeds.yaml) or --describe TEXT")
     if args.dataset.startswith("canary") and args.seed_id == "all":
         _, _, seeds = load_dataset(args.dataset, args.run)
         for sid in seeds:
             trace(args.dataset, sid, run=args.run, use_llm=not args.no_llm, match=getattr(args, "match", "exact"))
         return 0
     trace(args.dataset, args.seed_id, run=args.run, use_llm=not args.no_llm,
-          out=Path(args.out) if args.out else None, match=getattr(args, "match", "exact"))
+          out=Path(args.out) if args.out else None, match=getattr(args, "match", "exact"),
+          events_file=getattr(args, "events", None))
     return 0

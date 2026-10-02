@@ -507,7 +507,7 @@ def fmt_table(cands: list[dict], top: int) -> str:
 
 
 def discover(start: str, end: str, top: int = 20, use_llm: bool = False, paths: list[Path] | None = None,
-             min_agents: int = 3, quiet: bool = False) -> dict:
+             min_agents: int = 3, quiet: bool = False, out: Path | None = None) -> dict:
     date.fromisoformat(start), date.fromisoformat(end)
     sc, used = scan_files(start, end, paths)
     cands = sc.candidates(min_agents=min_agents)
@@ -520,19 +520,25 @@ def discover(start: str, end: str, top: int = 20, use_llm: bool = False, paths: 
                                                  for p in used],
            "events_scanned": sc.n_events, "keys": len(sc.mentions), "candidates": len(cands),
            "llm_calls": n_llm, "ranked": cands[:max(top, 50)]}
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    outp = OUT_DIR / f"aivillage_{start}_{end}.json"
+    stems = sorted({Path(p).stem for p in paths or []})
+    name = "aivillage" if all(x.startswith("aivillage") for x in stems) else "_".join(stems)[:60]
+    outp = Path(out) if out else OUT_DIR / f"{name}_{start}_{end}.json"
+    outp.parent.mkdir(parents=True, exist_ok=True)
     outp.write_text(json.dumps(res, ensure_ascii=False, indent=1))
     if not quiet:
-        print(f"discover aivillage {start}..{end}: {sc.n_events} events from {len(used)} file(s); "
+        print(f"discover {name} {start}..{end}: {sc.n_events} events from {len(used)} file(s); "
               f"{len(sc.mentions)} candidate keys; {len(cands)} in 3+ agents; judge calls {n_llm}")
         print(fmt_table(cands, top))
-        print(f"  written {outp.relative_to(ROOT)}")
+        print(f"  written {outp.relative_to(ROOT) if outp.is_relative_to(ROOT) else outp}")
+    from stemma import progress
+    progress.result(out=str(outp), candidates=len(cands), events_scanned=sc.n_events, llm_calls=n_llm)
     return res
 
 
 def discover_cmd(args) -> int:
     paths = [Path(p) for p in (getattr(args, "events", None) or [])] or None
+    from stemma import progress
+    progress.stage("scanning for claims", f"{args.start} to {args.end}")
     discover(args.start, args.end, top=args.top, use_llm=getattr(args, "llm", False), paths=paths,
-             min_agents=getattr(args, "min_agents", 3))
+             min_agents=getattr(args, "min_agents", 3), out=Path(args.out) if getattr(args, "out", None) else None)
     return 0
