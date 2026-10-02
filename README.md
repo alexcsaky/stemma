@@ -58,6 +58,31 @@ pytest -q
 
 LLM calls go through `claude -p` (a Claude plan, no API key needed). They are cached on disk under `cache/llm/` and logged to `costs.jsonl`. Use `--no-llm` on `trace` for rule-only labels.
 
+## Explorer (`stemma serve`)
+
+A local web app for digging into swarms: claims ranked by interest, then each claim's story in linked views (lineage tree, swimlanes, reach matrix, hardening ladder, sources with probabilities, corroboration, change strip, rare-detail trail, checks, coverage, mentions table, charts). Every mark opens the evidence drawer with both raw texts, the matched spans, the link's grade, labels and rationale, and the candidate sources with their probabilities, including own earlier belief and independent origin. Design: `docs/design/Q7_EXPLORER.md`; what phase 1 built and how it did: `docs/design/EXPLORER_PHASE1.md`.
+
+```bash
+pip install -e ".[dev]"                 # Playwright is only needed for generated views, the gallery and the UI tests
+python -m stemma serve                  # opens http://127.0.0.1:8765/ over out/ledgers and out/traceall, workspace ./workspace
+python -m stemma serve myws --ledgers path/to/ledgers --traceall path/to/traceall --port 9000 --no-browser
+```
+
+- **Workspace.** Generated files live in the workspace folder (default `./workspace`, ignored by git): `views/` (view specifications), `exports/`, `shots/`, `gallery/`, `llm.jsonl` (every explorer LLM prompt, model and notional cost) and `recipe.log` (every action as the equivalent command). Traces are read where they are.
+- **Views.** Each claim opens on its default view: a generated one if it passed its checks and its ledger has not changed, otherwise the fixed layout (rules over a deterministic trace profile, no LLM). "Generate default view" asks a small model (Claude Haiku) to choose components from the profile; "Ask a question" asks a larger one (Claude Sonnet) for a view that answers it, and alt-click on any mark starts a question about it. Before a generated view is saved it passes a schema check, a data check, a provenance check of every anchor, number and quote in its takeaway, a headless render, and one critique round in which Sonnet reads the screenshot. Views are JSON (button "Specification").
+- **Export.** "Export HTML" writes one self-contained file (no network access needed; the drawer works offline) with the view's specification and the command that produced the trace.
+- **LLM calls** go through `claude -p` as elsewhere (no tools, no thinking, cached under `cache/llm/`). Models: `STEMMA_VIEW_MODEL` (default `haiku`), `STEMMA_ASK_MODEL` and `STEMMA_CRITIC_MODEL` (default `sonnet`).
+
+The same actions from the terminal:
+
+```bash
+python -m stemma views defaults [workspace] [--swarm S] [--claim C] [--force]    # generate and check default views
+python -m stemma views ask [workspace] --swarm S --claim C -q "Which agents never saw the correction?"
+python -m stemma views export [workspace] --swarm S --claim C [--view ID] [--out file.html]
+python -m stemma views gallery [workspace] [--fixed]     # render every trace's default view to <workspace>/gallery/
+pytest -q tests/test_explorer.py tests/test_explorer_ui.py   # STEMMA_UPDATE_SNAPSHOTS=1 refreshes screenshots, STEMMA_UI_FULL=1 checks every trace
+```
+
 ## Other swarms and the fair test (branch `design/v2`)
 
 ```bash
@@ -92,6 +117,7 @@ Design notes and experiment results: `docs/design/README.md`.
 | `stemma/canary/` | the synthetic canary swarm and its ground truth |
 | `stemma/evaluate.py`, `stemma/baselines.py` | evaluation against the timestamp and LLM-analyst baselines |
 | `stemma/report/html.py` | self-contained offline HTML reports and PNG screenshots |
+| `stemma/explorer/` | the explorer (`stemma serve`): workspace, typed queries, trace profile, view specifications and checks, server, and the single-page app in `static/` |
 | `seeds.yaml` | seed claims for real datasets |
 | `runs/canary/` | canary runs: event log with every read, ground truth, transcript |
 | `out/ledgers/`, `out/reports/` | trace ledgers (JSONL) and reports |

@@ -1,6 +1,6 @@
 # Q7: The Stemma explorer
 
-Status: design, agreed in outline with the owner on 1 Oct 2026. Not yet built. Building starts after items 1 (trace every claim) and 3 (source probabilities) land, because they change the data the explorer shows.
+Status: design, agreed in outline with the owner on 1 Oct 2026. Phase 1 built on 1 Oct 2026: see [EXPLORER_PHASE1.md](EXPLORER_PHASE1.md) (frontend framework chosen there: Preact with htm, no build step, and Vega-Lite).
 
 ## 1. Decisions so far
 
