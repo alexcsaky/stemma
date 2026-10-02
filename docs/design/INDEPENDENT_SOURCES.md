@@ -35,18 +35,18 @@ Four separate faults, each visible on the new corroboration swarms or the two ol
 4. **Sub-team boards were treated as open to everyone without a read log.** The packs say nothing about who can see a
    board. Stemma assumed every agent could see every board, so before the sub-teams met, mentions in one sub-team
    took parents and alternatives from the others' boards: on the new swarms without read logs, 129 of 162 mentions of
-   the three-origin claim were overcounted.
+   the three-origin claims were overcounted.
 
-And two that only show once the first is fixed. **Questions as origins**: with LLM matching, early posts that ask
+Two more show once the first is fixed. **Questions as origins**: with LLM matching, early posts that ask
 about a topic ("whether the council will dredge the north channel") are confirmed by the judge as about the claim
 and, having no earlier mention to come from, are roots of the claim's own lineage; every later relay inherited them.
 Notes listing open items ("no verified data yet; open items: ...") did the same through a high probability of
 independent origin.
-**Stray roots**: Following alternatives transitively also follows
-them into lineages that are not the claim: a request for the figure ("Can you pull the export growth figure?"),
+
+**Stray roots**: following alternatives transitively also follows them into lineages that are not the claim: a request for the figure ("Can you pull the export growth figure?"),
 another claim matched by its words, or a same-figure decoy ("22% of members are over sixty"). Their roots then count
-as extra sources. This is what overcounted one-origin claims (119 of 522 one-origin mentions on the earlier
-development swarms with read logs).
+as extra sources. With fault 2 this is what overcounted one-origin claims (119 of 522 one-origin mentions on the
+earlier development swarms with read logs and exact matching; 741 of 1,323 with LLM matching).
 
 ## The new count
 
@@ -104,7 +104,8 @@ inference from who writes where: an agent that reads a sub-team board but never 
 applies only when boards with disjoint writer sets exist.
 
 This changes parents, not only counts, on logs with sub-team boards and no read log. On the development swarms it
-raised lenient F1 without read logs from 0.330 to 0.356 with exact matching (results note).
+raised lenient F1 without read logs from 0.330 to 0.356 with exact matching and from 0.673 to 0.732 with LLM matching
+(results note); logs with one board are unchanged.
 
 ## Scoring changes
 
@@ -137,16 +138,23 @@ claim (harbour, library with 22 agents, vineyard) as controls.
 ## What was tuned on what
 
 Everything here was developed on the data above; held-out data was not opened. Settings chosen after looking at the
-development results: `P_ALT` (0.02, from a grid of 0 to 0.1: 0 overcounted the canary runs, 0.05 and above
-undercounted the sub-team swarms), `CTX_ORIGIN` (0.15, between the two groups above) and `MIN_LINEAGE` (2).
-`P_ORIGIN` (0.7: on LLM-matched ledgers 0.7 to 0.9 removed about 12 one-origin overcounts against 0.5, and 1.01,
-which turns the rule off, lost 365 two-origin agreements without a read log; no difference with exact matching). The
-rules that only stating mentions are sources, that hedged notes with candidates are not origins, and that unjudged
-origins must state the claim inside the claim lineage too were added after seeing the LLM-matched overcounts on the
-one-origin controls and the sub-team swarms. A variant in which
-questions carry nothing and a stating mention with nothing stating upstream becomes its own origin was tried and
-dropped (it overcounted relays: one-origin agreement with LLM matching fell from 913 to 782 of 952 with read logs). The room-writer rule was written for the sub-team design. Scores on
-this data are therefore optimistic; the next held-out set is the real test.
+development results:
+
+- `P_ALT` = 0.02, from a grid of 0 to 0.1: 0 overcounted the canary runs, 0.05 and above undercounted the sub-team
+  swarms.
+- `CTX_ORIGIN` = 0.15, between the two groups of scores above; `MIN_LINEAGE` = 2.
+- `P_ORIGIN` = 0.7: on LLM-matched ledgers 0.7 to 0.9 removed about 12 one-origin overcounts against 0.5; with exact
+  matching 0.5 to 0.9 made no difference. Turning the rule off (above 1) lost 365 two-origin agreements without a
+  read log with LLM matching and 300 with exact matching.
+- The rules that only stating mentions are sources, that hedged notes with candidates are not origins, and that
+  unjudged origins must state the claim inside the claim lineage too were added after seeing the LLM-matched
+  overcounts on the one-origin controls and the sub-team swarms.
+- A variant in which questions carry nothing and a stating mention with nothing stating upstream becomes its own
+  origin was tried and dropped: it overcounted relays (one-origin agreement with LLM matching fell from 913 to 782 of
+  952 with read logs).
+- The room-writer rule was written for the sub-team design.
+
+Scores on this data are therefore optimistic; the next held-out set is the real test.
 
 ## Limits
 
