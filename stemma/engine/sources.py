@@ -7,7 +7,8 @@ a mention whose sources lead back to two separately planted origins counts as tw
 included, in time order. A mention's origin set is:
 - itself, when it is an origin: a mention with no candidate source, or one whose probability of independent origin
   (probs.py) is at least `p_origin` (an agent that brought the claim in from its own material even though earlier
-  mentions were visible to it);
+  mentions were visible to it), unless it names the author of its chosen parent ("**o3**: Using computer to ...",
+  quoting o3): a mention that credits another agent did not bring the claim in on its own;
 - otherwise the union of the origin sets of its candidate sources: the chosen parent and the listed alternatives,
   followed transitively, so a mention that read an item which itself combined two origins inherits both. With a read
   log only alternatives the author read or wrote (grade A) are followed; without one, alternatives below `p_alt`
@@ -23,7 +24,8 @@ Not every origin is a source (`weak_origins`):
   matching, is a stray match;
 - in a seeded trace, an origin the LLM judge did not itself confirm (exact matches, also in LLM-matched ledgers) must
   state the claim: one of the seed's figures, with the words around the figure overlapping the claim description's
-  (`states_claim`). Without a figure in the seed this cannot be checked, so the origin must then lie in the claim's
+  (`states_claim`; when the description is a placeholder without the figure, the claim lineage's earliest mention of
+  the figure stands in for it). Without a figure in the seed this cannot be checked, so the origin must then lie in the claim's
   own lineage (the trace's "claim" cluster), and in an LLM-matched ledger it does not count at all (there the exact
   matches of a figure-less seed are word matches the judge never saw: requests, other claims). Otherwise it is usually a request for the figure, another claim matched
   by its words, or a same-figure decoy. Trace-all ledgers carry no seed and skip this test: their statements were
@@ -35,7 +37,10 @@ alternatives, each followed back through chosen parents only.
 """
 from __future__ import annotations
 
+import re
 from collections import Counter
+
+from stemma.engine import textutil as tu
 
 P_ORIGIN = 0.7   # p_independent at or above which a mention with candidates counts as an origin of its own
 P_ALT = 0.02     # without a read log: alternatives below this probability are not followed
@@ -73,12 +78,13 @@ def origin_sets(rows: list[dict], p_origin: float = P_ORIGIN, p_alt: float | Non
     edges = {r["child_mention"]: r for r in rows if r.get("type") == "edge"}
     if has_reads is None:
         has_reads = any("logged read" in ((e.get("evidence") or {}).get("text") or "") for e in edges.values())
+    by_id = {m["mention_id"]: m for m in ms}
     out: dict[str, set[str]] = {}
     for m in ms:
         mid = m["mention_id"]
         e = edges.get(mid)
         p_ind = (e or {}).get("p_independent")
-        if not e or (p_ind is not None and p_ind >= p_origin):
+        if not e or (p_ind is not None and p_ind >= p_origin and not _names_author(m, by_id.get(e["parent_mention"]))):
             out[mid] = {mid}
             continue
         cands = [e["parent_mention"]]
@@ -95,16 +101,42 @@ def origin_sets(rows: list[dict], p_origin: float = P_ORIGIN, p_alt: float | Non
     return out
 
 
-def states_claim(m: dict, seed: dict | None) -> bool:
+def _names_author(m: dict, parent: dict | None) -> bool:
+    """Does the mention name the parent's author (as a word, any case), crediting another agent?"""
+    a = (parent or {}).get("actor") or ""
+    if not a or a == m.get("actor"):
+        return False
+    return re.search(r"(?<![\w])" + re.escape(a) + r"(?![\w])", m.get("span_text") or "", re.I) is not None
+
+
+def claim_reference(seed: dict | None, mentions: list[dict]) -> str:
+    """The text an origin's figure context is compared with: the seed's description when it states one of the seed's
+    figures, else (a placeholder such as a canary token's) the earliest mention of the claim's own lineage that does."""
+    nums = {x.replace(",", "") for x in (seed or {}).get("numbers") or []}
+    desc = ((seed or {}).get("extra") or {}).get("claim_text") or (seed or {}).get("description") or ""
+    if not nums or any(x in nums for x in tu.numbers(desc)):
+        return desc
+    for m in sorted(mentions, key=lambda m: m.get("ts") or ""):
+        if m.get("cluster") == "claim" and nums & {x.replace(",", "") for x in (m.get("unit_values") or {}).get("numbers", [])}:
+            return m.get("span_text") or ""
+    return ""
+
+
+def states_claim(m: dict, seed: dict | None, reference: str | None = None) -> bool:
     """Does mention `m` state the seeded claim itself: one of the seed's figures, said about the same thing (the words
-    around the figure overlap the description's by at least CTX_ORIGIN)? False when the seed has no figure."""
+    around the figure overlap the reference's, `claim_reference`, by at least CTX_ORIGIN)? Without a reference that
+    states the figure, carrying the figure is enough. False when the seed has no figure."""
     from stemma.engine.parents import _jac, number_context
     if not seed:
         return False
-    hit = {x.replace(",", "") for x in seed.get("numbers") or []} & \
-        {x.replace(",", "") for x in (m.get("unit_values") or {}).get("numbers", [])}
-    desc = seed.get("description") or (seed.get("extra") or {}).get("claim_text") or ""
-    return bool(hit) and _jac(number_context(desc, sorted(hit)), number_context(m.get("span_text") or "", sorted(hit))) >= CTX_ORIGIN
+    nums = {x.replace(",", "") for x in seed.get("numbers") or []}
+    hit = nums & {x.replace(",", "") for x in (m.get("unit_values") or {}).get("numbers", [])}
+    if not hit:
+        return False
+    ref = claim_reference(seed, []) if reference is None else reference
+    if not any(x in nums for x in tu.numbers(ref)):
+        return True
+    return _jac(number_context(ref, sorted(hit)), number_context(m.get("span_text") or "", sorted(hit))) >= CTX_ORIGIN
 
 
 def _states(m: dict) -> bool:
@@ -122,6 +154,7 @@ def weak_origins(rows: list[dict], min_lineage: int = MIN_LINEAGE) -> set[str]:
     size = Counter(m.get("cluster") for m in ms)
     weak = {m["mention_id"] for m in ms if not _states(m)}
     llm_matched = any(m.get("match") == "llm" for m in ms)
+    ref = claim_reference(seed, ms)
     for m in ms:
         mid = m["mention_id"]
         if mid in weak:
@@ -134,7 +167,7 @@ def weak_origins(rows: list[dict], min_lineage: int = MIN_LINEAGE) -> set[str]:
         elif seed is None or judged:
             continue
         elif seed.get("numbers"):
-            if not states_claim(m, seed):
+            if not states_claim(m, seed, ref):
                 weak.add(mid)
         elif llm_matched or (m.get("cluster") != "claim" and not m.get("confirmed")):
             weak.add(mid)   # no figure to check: with LLM matching only the judge's own matches count

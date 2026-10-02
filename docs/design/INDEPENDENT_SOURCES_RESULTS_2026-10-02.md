@@ -88,6 +88,24 @@ sub-team board inference; a clean "before" is only the full table above):
   356 to 610 of 649 (one origin) and 187 to 402 of 453 (two origins); the hedged-note and unjudged-origin rules took
   the one-origin controls with read logs from 821 to 1,315 of 1,323.
 
+## Committed ledgers
+
+Reports, the explorer and trace-all use the same count. On the ledgers committed under `out/ledgers/` (rules-only
+traces, not regenerated), mentions given two or more sources, earlier count against new:
+
+| dataset | mentions | earlier | new | truth |
+|---|---|---|---|---|
+| canary corroboration s1, s2 | 2,154 | 1,092 | 1,106 | of the 704 ledger mentions the rebuilt key also holds (306 one-origin, 398 two-origin), all agree with the key under both counts |
+| canary default s1 to s3, dry s0 (one origin per claim) | 1,915 | 171 | 0 | one origin per claim, so 0 is right; the earlier count picked up decoy and correction roots |
+| AI Village (3 traces) | 3,464 | 0 | 0 | unknown |
+| wiki | 417 | 186 | 79 | unknown |
+
+Two rules were added after this check, and change none of the development numbers above: a mention that names its
+parent's author is not an independent origin (one AI Village note quoting o3, with independent-origin probability
+0.92, would otherwise have given 2,098 mentions a second source), and a placeholder seed description (canary tokens)
+is replaced by the claim lineage's earliest mention of the figure when checking that an origin states the claim
+(without it the default canary runs' same-figure decoys counted as second sources).
+
 ## Cost
 
 All LLM calls through `claude -p` (`--tools ""`, `MAX_THINKING_TOKENS=0`), cached under `cache/llm/`, logged in

@@ -55,7 +55,12 @@ lineage included, in time order, each mention gets an **origin set**:
 
 - **Origins.** A mention with no candidate source is an origin. So is a mention whose probability of independent
   origin (`p_independent`, Q3_PROBABILITIES.md) is at least `P_ORIGIN` = 0.7, even when the rules gave it a parent: the
-  link model already prices "brought in from the agent's own material".
+  link model already prices "brought in from the agent's own material". Except when the mention names the author of
+  its chosen parent: a mention that credits another agent did not bring the claim in on its own. (On the committed
+  AI Village ledgers one note, "**o3**: Using computer to gather browser/OS info and send follow-up email with
+  environment matrix", had independent-origin probability 0.92 and would otherwise have given 2,098 later mentions a
+  second source. Excluding verbatim parents instead was tried and dropped: the canary's planted second sources are
+  near-verbatim rewordings of the first and have the same grade.)
 - **Everything else** takes the union of the origin sets of its candidate sources: the chosen parent and the listed
   alternatives (up to 10), followed transitively. With a read log, only alternatives the author read or wrote
   (grade A) are followed. Without one, alternatives with probability below `P_ALT` = 0.02 are not followed, because
@@ -76,7 +81,9 @@ Not every origin counts (`weak_origins`):
 - **An origin the LLM judge did not itself confirm must state the claim** (seeded traces only). This covers every
   origin with exact matching and the exact matches that LLM-matched ledgers keep. It must carry one of the seed's
   figures, with the words around the figure overlapping the claim description's by at least `CTX_ORIGIN` = 0.15 (the
-  clause-context measure the parent rules use, `parents.number_context`). On the development ledgers every genuine
+  clause-context measure the parent rules use, `parents.number_context`). When the description does not itself state
+  the figure (the canary-token seeds of the committed canary ledgers, "canary claim canary_veltrane (token
+  Veltrane)"), the claim lineage's earliest mention of the figure stands in for it. On the development ledgers every genuine
   second or third origin outside the claim lineage scored 0.22 to 1.0 and every stray root with the figure 0.0 to
   0.10; the strays without the figure were requests ("Please post, with sources: last year's export growth"),
   another claim's origin, or project notes. A seed without a figure (a claim in plain words) cannot be checked this
@@ -153,6 +160,8 @@ development results:
   origin was tried and dropped: it overcounted relays (one-origin agreement with LLM matching fell from 913 to 782 of
   952 with read logs).
 - The room-writer rule was written for the sub-team design.
+- The citation exception and the placeholder reference were added after checking the committed real-data and canary
+  ledgers (results note, "Committed ledgers"); they change none of the development numbers.
 
 Scores on this data are therefore optimistic; the next held-out set is the real test.
 

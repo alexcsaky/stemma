@@ -90,3 +90,28 @@ def test_questions_and_hedged_notes_are_not_origins():
     assert independent_sources(rows)["C"] == 1
     rows[2] = {**rows[2], "statement": {"judge_stance": "asserts"}}  # an assertion from the agent's own material
     assert independent_sources(rows)["C"] == 2
+
+
+def test_a_mention_crediting_its_parents_author_is_not_an_independent_origin():
+    a = {**_m("A", "1", True), "actor": "o3", "span_text": "Sending the environment matrix to help desk."}
+    b = {**_m("B", "2"), "actor": "Claude", "span_text": "**o3**: Sending the environment matrix to help desk."}
+    rows = [a, b, {**_m("C", "3"), "actor": "Gemini"},
+            _e("B", "A", p_ind=0.92, evidence="verbatim reuse, no known exposure path"), _e("C", "B", ["A"])]
+    assert independent_sources(rows)["C"] == 1
+    rows[1] = {**b, "span_text": "Per the Stenbury Panel: sending the environment matrix to help desk."}
+    assert independent_sources(rows)["C"] == 2
+
+
+def test_placeholder_description_uses_the_claim_lineage_as_reference():
+    seed = {"numbers": ["37.4"], "description": "canary claim canary_veltrane (token Veltrane)"}
+    rows = [{"type": "meta", "seed": seed},
+            {**_m("A", "1", True), "span_text": "37.4% of UK adults bought a plant-based snack", "unit_values": {"numbers": ["37.4"]}},
+            {**_m("D", "2", True, cluster="D"), "span_text": "37.4% of tasters picked seaweed", "unit_values": {"numbers": ["37.4"]}},
+            {**_m("D2", "3", cluster="D"), "span_text": "seaweed 37.4%", "unit_values": {"numbers": ["37.4"]}},
+            {**_m("B", "4", True, cluster="B"), "span_text": "Per the Stenbury Panel, 37.4% of UK adults bought a plant-based snack",
+             "unit_values": {"numbers": ["37.4"]}},
+            {**_m("B2", "5", cluster="B"), "span_text": "adults 37.4%", "unit_values": {"numbers": ["37.4"]}},
+            _m("C", "6"), _m("C2", "7"),
+            _e("D2", "D"), _e("B2", "B"), _e("C", "A", ["D2"]), _e("C2", "A", ["B2"])]
+    n = independent_sources(rows)
+    assert n["C"] == 1 and n["C2"] == 2   # the decoy D is not a source, the second panel B is
